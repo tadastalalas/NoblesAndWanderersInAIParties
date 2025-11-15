@@ -1,0 +1,8 @@
+D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\bin\x64\Debug\WanderersInParties.dll
+D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\bin\x64\Debug\WanderersInParties.pdb
+D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\x64\Debug\WanderersInParties.csproj.AssemblyReference.cache
+D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\x64\Debug\WanderersInParties.Properties.Resources.resources
+D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\x64\Debug\WanderersInParties.csproj.GenerateResource.cache
+D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\x64\Debug\WanderersInParties.csproj.CoreCompileInputs.cache
+D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\x64\Debug\WanderersInParties.dll
+D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\x64\Debug\WanderersInParties.pdb

@@ -31,6 +31,7 @@ namespace WanderersInParties
             // Bind the MCM button to our method
             WanderersSettings.Instance.RefreshWanderers = RefreshAllTavernWanderers;
             WanderersSettings.Instance.ClearWanderers = ClearExcessWanderers;
+            WanderersSettings.Instance.CleanupBuggedWanderers = CleanupBuggedWanderers;
         }
 
         public override void RegisterEvents()
@@ -464,8 +465,6 @@ namespace WanderersInParties
                     new InformationMessage($"[WIP] Error in OnSettlementEntered: {e.Message}")
                 );
             }
-
-
         }
 
         
@@ -474,16 +473,16 @@ namespace WanderersInParties
             try
             {
                 if (clan == null || clan == Clan.PlayerClan || clan.IsBanditFaction) return;
-                var s = WanderersSettings.Instance;
+                var settings = WanderersSettings.Instance;
                 //nobles in parties
                 //leave
-                if (s.NoblesParty)
+                if (settings.NoblesParty)
                 {
                     int partylimit = Campaign.Current.Models.ClanTierModel.GetPartyLimitForTier(clan, clan.Tier);
                     int count = clan.WarPartyComponents.Count;
                     if(count > 0)
                     {
-                        var noblesInParties = clan.Heroes.Where(h => h.IsActive && h.IsAlive && h.GovernorOf == null && !h.IsPartyLeader && h.PartyBelongedTo != null && h.PartyBelongedToAsPrisoner == null && h.Age > (float)Campaign.Current.Models.AgeModel.HeroComesOfAge && h.CharacterObject.Occupation == Occupation.Lord).Where(h=> s.NoblesPartyLeaveConsider * h.PartyBelongedTo.LimitedPartySize <= h.PartyBelongedTo.MemberRoster.TotalManCount).OrderByDescending(n => n.GetTraitLevel(DefaultTraits.Commander)).ToList();
+                        var noblesInParties = clan.Heroes.Where(h => h.IsActive && h.IsAlive && h.GovernorOf == null && !h.IsPartyLeader && h.PartyBelongedTo != null && h.PartyBelongedToAsPrisoner == null && h.Age > (float)Campaign.Current.Models.AgeModel.HeroComesOfAge && h.CharacterObject.Occupation == Occupation.Lord).Where(h=> settings.NoblesPartyLeaveConsider * h.PartyBelongedTo.LimitedPartySize <= h.PartyBelongedTo.MemberRoster.TotalManCount).OrderByDescending(n => n.GetTraitLevel(DefaultTraits.Commander)).ToList();
                         if (noblesInParties != null && noblesInParties.Count > 0)
                         {
                             var needRemove = noblesInParties.Where(n => !EligibleNoble(n)).ToList();
@@ -497,10 +496,23 @@ namespace WanderersInParties
                                     if (party.IsActive)
                                     {
                                         party.MemberRoster.RemoveTroop(n.CharacterObject);
-                                        if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"{n.Name} was removed from the: {party.Name}"));
+                                        if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"{n.Name} was removed from the: {party.Name}"));
                                     }
+
+                                    // ADDITION BY TADAS START
+                                    // If noble is no longer eligible, consider removing from clan
+                                    // (only if they're a wanderer promoted to noble, not actual nobles)
+                                    if (n.IsWanderer)
+                                    {
+                                        if (n.CompanionOf != null)
+                                        {
+                                            n.CompanionOf = null;
+                                        }
+                                        n.Clan = null;
+                                    }
+                                    // ADDITION BY TADAS END
                                 }
-                                noblesInParties = clan.Heroes.Where(h => h.IsActive && h.IsAlive && h.GovernorOf == null && !h.IsPartyLeader && h.PartyBelongedTo != null && h.PartyBelongedToAsPrisoner == null && h.Age > (float)Campaign.Current.Models.AgeModel.HeroComesOfAge && h.CharacterObject.Occupation == Occupation.Lord).Where(h => s.NoblesPartyLeaveConsider * h.PartyBelongedTo.LimitedPartySize <= h.PartyBelongedTo.MemberRoster.TotalManCount).OrderByDescending(n => n.GetTraitLevel(DefaultTraits.Commander)).ToList();
+                                noblesInParties = clan.Heroes.Where(h => h.IsActive && h.IsAlive && h.GovernorOf == null && !h.IsPartyLeader && h.PartyBelongedTo != null && h.PartyBelongedToAsPrisoner == null && h.Age > (float)Campaign.Current.Models.AgeModel.HeroComesOfAge && h.CharacterObject.Occupation == Occupation.Lord).Where(h => settings.NoblesPartyLeaveConsider * h.PartyBelongedTo.LimitedPartySize <= h.PartyBelongedTo.MemberRoster.TotalManCount).OrderByDescending(n => n.GetTraitLevel(DefaultTraits.Commander)).ToList();
                             }
 
                             if(noblesInParties != null && noblesInParties.Count > 0)
@@ -513,8 +525,8 @@ namespace WanderersInParties
 
 
                                 bool modeClanLeader = count < partylimit && clanLeader != null && clanLeader.IsClanLeader;
-                                bool mode1 = count < partylimit && s.NoblesPartyLeave == 1 && !noblesCanLead.Any();
-                                bool mode2 = count < partylimit && s.NoblesPartyLeave == 2 && (
+                                bool mode1 = count < partylimit && settings.NoblesPartyLeave == 1 && !noblesCanLead.Any();
+                                bool mode2 = count < partylimit && settings.NoblesPartyLeave == 2 && (
                                                    !noblesCanLead.Any()
                                                    || (
                                                         bestInParty != null
@@ -523,7 +535,7 @@ namespace WanderersInParties
                                                         > bestCanLead.GetTraitLevel(DefaultTraits.Commander)
                                                       )
                                                 );
-                                bool mode3 = s.NoblesPartyLeave == 3;
+                                bool mode3 = settings.NoblesPartyLeave == 3;
 
                                 if (modeClanLeader)
                                 {
@@ -534,7 +546,7 @@ namespace WanderersInParties
                                         if (party.IsActive)
                                         {
                                             party.MemberRoster.RemoveTroop(clanLeader.CharacterObject);
-                                            if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"{clanLeader.Name} was removed from the: {party.Name}"));
+                                            if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"{clanLeader.Name} was removed from the: {party.Name}"));
                                         }
                                     }
 
@@ -547,7 +559,7 @@ namespace WanderersInParties
                                     var removeList = noblesInParties.Take(toRemove).ToList();
                                     foreach(var w in removeList)
                                     {
-                                        if (MBRandom.RandomFloat >= s.NoblesPartyLeaveChance) continue;
+                                        if (MBRandom.RandomFloat >= settings.NoblesPartyLeaveChance) continue;
                                         var party = w.PartyBelongedTo;
                                         if (party == null) continue;
 
@@ -555,7 +567,7 @@ namespace WanderersInParties
                                         if (party.IsActive)
                                         {
                                             party.MemberRoster.RemoveTroop(w.CharacterObject);
-                                            if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"{w.Name} was removed from the: {party.Name}"));
+                                            if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"{w.Name} was removed from the: {party.Name}"));
                                         }
                                     }
                                 }
@@ -565,15 +577,21 @@ namespace WanderersInParties
                                     var removeList = noblesInParties.Take(toRemove).ToList();
                                     foreach (var w in removeList)
                                     {
-                                        if (MBRandom.RandomFloat >= s.NoblesPartyLeaveChance) continue;
+                                        if (MBRandom.RandomFloat >= settings.NoblesPartyLeaveChance)
+                                            continue;
+
                                         var party = w.PartyBelongedTo;
-                                        if (party == null) continue;
+
+                                        if (party == null)
+                                            continue;
 
                                         // only remove from *ready* parties
                                         if (party.IsActive)
                                         {
                                             party.MemberRoster.RemoveTroop(w.CharacterObject);
-                                            if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"{w.Name} was removed from the: {party.Name}"));
+
+                                            if (settings.Debug)
+                                                InformationManager.DisplayMessage(new InformationMessage($"{w.Name} was removed from the: {party.Name}"));
                                         }
                                     }
                                 }
@@ -583,21 +601,26 @@ namespace WanderersInParties
                         
                     }
                     //join
-                    if (count >= partylimit || s.NoblesPartyLimit)
+                    if (count >= partylimit || settings.NoblesPartyLimit)
                     {
                         var nobles = clan.Heroes
                             .Where(h => h.IsActive && h.IsAlive && h.GovernorOf == null && h.PartyBelongedTo == null && h.PartyBelongedToAsPrisoner == null && h.Age > (float)Campaign.Current.Models.AgeModel.HeroComesOfAge && h.CharacterObject.Occupation == Occupation.Lord)
                             .Where(h => EligibleNoble(h))
                             .OrderByDescending(n => n.GetTraitLevel(DefaultTraits.Fighter))
                             .ThenByDescending(n=> n.Age).ToList();
-                        foreach (var n in nobles)
+
+                        foreach (var noble in nobles)
                         {
-                            if (!s.NoblesPartyClanLeader && n.IsClanLeader) continue;
+                            if (!settings.NoblesPartyClanLeader && noble.IsClanLeader)
+                                continue;
 
-                            if (MBRandom.RandomFloat >= s.NoblesPartyChance) continue;
-                            WandererJoin(n, n.Clan);
+                            if (MBRandom.RandomFloat >= settings.NoblesPartyChance)
+                                continue;
 
-                            if (n.PartyBelongedTo == null) break;
+                            WandererJoin(noble, noble.Clan);
+
+                            if (noble.PartyBelongedTo == null)
+                                break;
                         }
                     }
                 }
@@ -606,16 +629,16 @@ namespace WanderersInParties
                 if (heroes == null || heroes.Count == 0) return;
 
                 var current = heroes.Count;
-                var maxWanderers = s.MaxWanderersClan + (clan.Tier * s.MaxWanderersClanTier);
+                var maxWanderers = settings.MaxWanderersClan + (clan.Tier * settings.MaxWanderersClanTier);
 
-                if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"Wanderers in {clan.Name} amount:{current}"));
+                if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"Wanderers in {clan.Name} amount:{current}"));
 
                 var wandRemove = current - maxWanderers;
                 var AllNobles = clan.Heroes.Where(h => !h.IsChild && h.IsAlive && h.IsLord).ToList();
                 var noblesCount = 0;
                 if (AllNobles != null && AllNobles.Count > 0) noblesCount = AllNobles.Count;
 
-                var noblesLimit = s.NoblesPerClan + (s.NoblesPerClanTier * clan.Tier);
+                var noblesLimit = settings.NoblesPerClan + (settings.NoblesPerClanTier * clan.Tier);
                 foreach (var hero in heroes)
                 {
                     if(wandRemove > 0)
@@ -626,9 +649,10 @@ namespace WanderersInParties
                     }
 
                     // Try promotion
-                    if (MBRandom.RandomFloat < s.PromotionChance && noblesCount < noblesLimit)
+                    if (MBRandom.RandomFloat < settings.PromotionChance && noblesCount < noblesLimit)
                     {
-                        if(s.ChangeName) hero.SetName(hero.FirstName, hero.FirstName);
+                        if(settings.ChangeName)
+                            hero.SetName(hero.FirstName, hero.FirstName);
                         
                         hero.SetNewOccupation(Occupation.Lord);
                         GiveNobleKit(hero);
@@ -636,7 +660,7 @@ namespace WanderersInParties
                     }
 
                     // Try firing
-                    if ((MBRandom.RandomFloat < s.FiringChance || !EligibleWanderer(hero, hero.Clan)) && CanTransferHero(hero))
+                    if ((MBRandom.RandomFloat < settings.FiringChance || !EligibleWanderer(hero, hero.Clan)) && CanTransferHero(hero))
                     {
                         CleanupHeroRoles(hero);
                         continue; // no party joining same day
@@ -644,7 +668,7 @@ namespace WanderersInParties
                     var party = hero.PartyBelongedTo;
                     if (party == null && hero.HeroState == Hero.CharacterStates.Active && hero.IsWanderer && EligibleWanderer(hero, hero.Clan))
                     {
-                        if(s.Debug) InformationManager.DisplayMessage(new InformationMessage($"We check rejoining for {hero.Name}"));
+                        if(settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"We check rejoining for {hero.Name}"));
                         WandererJoin(hero, hero.Clan);
                     }
                     else if(party != null && hero.IsWanderer && !EligibleWanderer(hero, hero.Clan))
@@ -653,8 +677,17 @@ namespace WanderersInParties
                         if (party.IsActive)
                         {
                             party.MemberRoster.RemoveTroop(hero.CharacterObject);
-                            if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"{hero.Name} was removed from the: {party.Name}"));
+                            if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"{hero.Name} was removed from the: {party.Name}"));
                         }
+                        // ADDITION BY TADAS START
+                        // Also remove from clan if they're no longer eligible
+                        if (hero.CompanionOf != null)
+                        {
+                            hero.CompanionOf = null;
+                        }
+                        hero.Clan = null;
+                        if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"{hero.Name} was removed from clan {hero.Clan?.Name}"));
+                        // ADDITION BY TADAS END
                     }
                 }
             }
@@ -675,9 +708,9 @@ namespace WanderersInParties
                 if (victim == null || !victim.IsLord) return;
 
                 var destroyedClan = victim.Clan;
-                var s = WanderersSettings.Instance;
+                var settings = WanderersSettings.Instance;
 
-                if (destroyedClan == null || destroyedClan == Clan.PlayerClan || destroyedClan.Leader != victim || s == null) return;
+                if (destroyedClan == null || destroyedClan == Clan.PlayerClan || destroyedClan.Leader != victim || settings == null) return;
 
                 // Are there any true nobles left? (exclude wanderers and the fallen)
                 bool anyRealNoblesLeft = destroyedClan.Heroes
@@ -692,13 +725,10 @@ namespace WanderersInParties
                     .Where(h => h.IsWanderer && h.IsAlive)
                     .ToList();
 
-
                 if (wanderers == null || wanderers.Count == 0)
                     return;  // no wanderers to elevate
 
-
-
-                if (s.SaveClan)
+                if (settings.SaveClan)
                 {
                     // Pick the highest‐level wanderer
                     var best = wanderers
@@ -706,13 +736,10 @@ namespace WanderersInParties
                         .First();
 
                     // Promote them
-                    if (s.ChangeName) best.SetName(best.FirstName, best.FirstName);
+                    if (settings.ChangeName) best.SetName(best.FirstName, best.FirstName);
                     best.SetNewOccupation(Occupation.Lord);
                     GiveNobleKit(best);
                     destroyedClan.SetLeader(best);
-                    
-
-
                 }
                 else
                 {
@@ -721,7 +748,6 @@ namespace WanderersInParties
                         CleanupHeroRoles(w);
                     }
                 }
-
             }
             catch (Exception e)
             {
@@ -734,26 +760,31 @@ namespace WanderersInParties
 
         private void TryRecruitFromSettlement(Clan clan, IEnumerable<Hero> wanderers)
         {
-            var s = WanderersSettings.Instance;
+            var settings = WanderersSettings.Instance;
 
-            if (s.RecruitmentProbability <= 0 || s.MaxWanderersClan <= 0) return;
+            if (settings.RecruitmentProbability <= 0 || settings.MaxWanderersClan <= 0)
+                return;
 
             // snapshot so we can safely modify the source during recruitment:
             var candidates = wanderers.ToList();
+
             // How many wanderers already in clan?
-            var maxWanderers = s.MaxWanderersClan + (clan.Tier * s.MaxWanderersClanTier);
+            var maxWanderers = settings.MaxWanderersClan + (clan.Tier * settings.MaxWanderersClanTier);
             int current = clan.Heroes.Count(h => h.IsWanderer && h.IsAlive);
 
-            if(s.Debug) InformationManager.DisplayMessage(new InformationMessage($"Amount of wanderers in {clan.Name}: {current},  Max = {maxWanderers}"));
+            if(settings.Debug)
+                InformationManager.DisplayMessage(new InformationMessage($"Amount of wanderers in {clan.Name}: {current},  Max = {maxWanderers}"));
 
-            if (current >= maxWanderers) return;
+            if (current >= maxWanderers)
+                return;
 
             foreach (var wanderer in candidates)
             {
-                if (current >= maxWanderers) break;
-                if (MBRandom.RandomFloat < s.RecruitmentProbability)
+                if (current >= maxWanderers)
+                    break;
+
+                if (MBRandom.RandomFloat < settings.RecruitmentProbability)
                 {
-                    
                     int level = wanderer.Level;
                     var equipment = wanderer.BattleEquipment;
                     int equipmentValue = 0;
@@ -763,18 +794,29 @@ namespace WanderersInParties
                         if (item.IsEmpty) continue;
                         equipmentValue += item.ItemValue;
                     }
-
-
-                    
-                    int cost = (int)(level * equipmentValue * s.CostMultiplier);
+                    int cost = (int)(level * equipmentValue * settings.CostMultiplier);
 
                     if (clan.Leader.Gold >= cost)
                     {
-                        
                         clan.Leader.Gold -= cost;
                         WandererJoin(wanderer, clan);
-                        if(s.TroopKit) GiveTroopKit(wanderer, clan);
+
+                        if(settings.TroopKit)
+                            GiveTroopKit(wanderer, clan);
+
                         current++;
+
+                        if (settings.ShowRecruitmentMessages)
+                        {
+                            InformationManager.DisplayMessage(
+                                new InformationMessage(
+                                    new TextObject("{=wp_recruit_message}{LORD} hired {WANDERER}")
+                                        .SetTextVariable("LORD", clan.Leader.Name)
+                                        .SetTextVariable("WANDERER", wanderer.Name)
+                                        .ToString()
+                                )
+                            );
+                        }
                     }
                 }
             }
@@ -782,8 +824,14 @@ namespace WanderersInParties
 
         private void WandererJoin(Hero wanderer, Clan newClan)
         {
-            var s = WanderersSettings.Instance;
-            if (s == null) return;
+            var settings = WanderersSettings.Instance;
+
+            if (settings == null)
+                return;
+
+            // Store original clan in case we need to revert
+            Clan originalClan = wanderer.Clan;
+
             // 1) Assign to clan & update home
             if (wanderer.Clan != newClan)
             {
@@ -792,101 +840,106 @@ namespace WanderersInParties
             }
 
             var limit = 0;
-            if (wanderer.IsWanderer) limit = s.PartyHeroes;
-            else if (wanderer.IsLord) limit = s.NoblesPartyHeroes;
+            if (wanderer.IsWanderer)
+                limit = settings.WanderersLimitPerParty;
 
-            
+            else if (wanderer.IsLord)
+                limit = settings.LordsLimitPerParty;
 
-                // 2) Pick a random active clan party, or fallback to leader’s
-                var clanParties = Campaign.Current.MobileParties
-                    .Where(p =>
-                        p.IsActive &&
-                        p.IsLordParty &&
-                        p.LeaderHero != null &&
-                        p.LeaderHero.Clan == newClan
-                    )
-                    .Where(p =>
-                    {
-                        if (wanderer.IsWanderer)
-                            return p.MemberRoster.TotalHeroes < s.PartyHeroes;
-                        else if (wanderer.IsLord)
-                            return p.MemberRoster.TotalHeroes < s.NoblesPartyHeroes;
+            // 2) Pick a random active clan party, or fallback to leader’s
+            var clanParties = Campaign.Current.MobileParties
+                .Where(party => party.IsActive
+                    && party.IsLordParty
+                    && party.LeaderHero != null
+                    && party.LeaderHero.Clan == newClan
+                )
+                .Where(party =>
+                {
+                    if (wanderer.IsWanderer)
+                        return party.MemberRoster.TotalHeroes < settings.WanderersLimitPerParty;
+                    else if (wanderer.IsLord)
+                        return party.MemberRoster.TotalHeroes < settings.LordsLimitPerParty;
 
-                        return false;
-                    })
-                    .ToList();
+                    return false;
+                })
+                .ToList();
 
             MobileParty targetParty = null;
             if (clanParties.Count > 0)
             {
                 // choose one at random
                 var parties = clanParties
-                    .Where(p => p.LimitedPartySize > p.MemberRoster.TotalManCount)
-                    .OrderBy(p => p.MemberRoster.TotalManCount)
+                    .Where(party => party.LimitedPartySize > party.MemberRoster.TotalManCount)
+                    .OrderBy(party => party.MemberRoster.TotalManCount)
                     .ToList();
                 if(parties.Count == 1)
                 {
                     targetParty = parties[0];
                 }
-                else if(parties.Count > 0)
+                else if(parties.Count > 1)
                 {
-
                     if (wanderer.IsWanderer)
                     {
-                        if (s.WhichParty == 1)
+                        if (settings.WhichParty == 1)
                         {
-                            targetParty = parties.OrderBy(p=> p.MemberRoster.TotalRegulars).FirstOrDefault();
+                            targetParty = parties.OrderBy(party => party.MemberRoster.TotalRegulars).FirstOrDefault();
                         }
-                        else if (s.WhichParty == 2)
+                        else if (settings.WhichParty == 2)
                         {
-                            targetParty = parties.OrderBy(p => p.MemberRoster.TotalHeroes).FirstOrDefault();
+                            targetParty = parties.OrderBy(party => party.MemberRoster.TotalHeroes).FirstOrDefault();
                         }
-                        else if (s.WhichParty == 3)
+                        else if (settings.WhichParty == 3)
                         {
-                            targetParty = parties.OrderByDescending(p => p.LeaderHero.IsClanLeader).FirstOrDefault();
+                            targetParty = parties.OrderByDescending(party => party.LeaderHero.IsClanLeader).FirstOrDefault();
                         }
-                        else if (s.WhichParty == 4)
+                        else if (settings.WhichParty == 4)
                         {
-                            targetParty = parties.OrderByDescending(p => p.LeaderHero.GetRelation(wanderer)).FirstOrDefault();
+                            targetParty = parties.OrderByDescending(party => party.LeaderHero.GetRelation(wanderer)).FirstOrDefault();
                         }
-
                     }
 
                     if (wanderer.IsLord)
                     {
-                        if (s.NoblesWhichParty == 1)
+                        if (settings.NoblesWhichParty == 1)
                         {
-                            targetParty = parties.OrderBy(p => p.MemberRoster.TotalRegulars).FirstOrDefault();
+                            targetParty = parties.OrderBy(party => party.MemberRoster.TotalRegulars).FirstOrDefault();
                         }
-                        else if (s.NoblesWhichParty == 2)
+                        else if (settings.NoblesWhichParty == 2)
                         {
-                            targetParty = parties.OrderBy(p => p.MemberRoster.TotalHeroes).FirstOrDefault();
+                            targetParty = parties.OrderBy(party => party.MemberRoster.TotalHeroes).FirstOrDefault();
                         }
-                        else if (s.NoblesWhichParty == 3)
+                        else if (settings.NoblesWhichParty == 3)
                         {
-                            targetParty = parties.OrderByDescending(p => p.LeaderHero.IsClanLeader).FirstOrDefault();
+                            targetParty = parties.OrderByDescending(party => party.LeaderHero.IsClanLeader).FirstOrDefault();
                         }
-                        else if (s.NoblesWhichParty == 4)
+                        else if (settings.NoblesWhichParty == 4)
                         {
-                            targetParty = parties.OrderByDescending(p => p.LeaderHero.GetRelation(wanderer)).FirstOrDefault();
+                            targetParty = parties.OrderByDescending(party => party.LeaderHero.GetRelation(wanderer)).FirstOrDefault();
                         }
-
                     }
-
                     if (targetParty == null)
                     targetParty = parties[MBRandom.RandomInt(parties.Count)];
-
                 }
                 else
                 {
                     targetParty = clanParties[MBRandom.RandomInt(clanParties.Count)];
                 }
-
             }
 
+            // CRITICAL FIX: If no party found, revert clan assignment
             if (targetParty == null)
             {
-                if (s.FireNoParty && wanderer.IsWanderer && CanTransferHero(wanderer))
+                if (settings.Debug)
+                {
+                    InformationManager.DisplayMessage(
+                        new InformationMessage($"[WIP] No party found for {wanderer.Name}, reverting clan assignment")
+                    );
+                }
+
+                // Revert clan assignment to prevent bugged state
+                wanderer.Clan = originalClan;
+
+                if (settings.FireNoParty && wanderer.IsWanderer && CanTransferHero(wanderer))
                 {
                     CleanupHeroRoles(wanderer);
                 }
@@ -898,28 +951,44 @@ namespace WanderersInParties
             if (roster != null && !roster.Contains(wanderer.CharacterObject))
             {
                     targetParty.AddElementToMemberRoster(wanderer.CharacterObject, 1);
-                if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"{wanderer.Name} joined the: {targetParty.Name}"));
+                if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"{wanderer.Name} joined the: {targetParty.Name}"));
 
-                bool can = wanderer.IsLord || (s.LeadParty && wanderer.IsWanderer);
+                bool can = wanderer.IsLord || (settings.LeadParty && wanderer.IsWanderer);
 
-                if(s.NoblesPartySwap != 0 && !targetParty.LeaderHero.IsClanLeader && can) 
+                if(settings.NoblesPartySwap != 0 && !targetParty.LeaderHero.IsClanLeader && can) 
                 {
                     if (wanderer.IsClanLeader) targetParty.ChangePartyLeader(wanderer);
-                    else if(s.NoblesPartySwap == 2 && wanderer.GetTraitLevel(DefaultTraits.Commander) > targetParty.LeaderHero.GetTraitLevel(DefaultTraits.Commander)) targetParty.ChangePartyLeader(wanderer);
-                    else if (s.NoblesPartySwap == 2 && wanderer.GetTraitLevel(DefaultTraits.Commander) == targetParty.LeaderHero.GetTraitLevel(DefaultTraits.Commander) && wanderer.Age > targetParty.LeaderHero.Age) targetParty.ChangePartyLeader(wanderer);
-                    else if (s.NoblesPartySwap == 3 && wanderer.Age > targetParty.LeaderHero.Age) targetParty.ChangePartyLeader(wanderer);
-                    else if (s.NoblesPartySwap == 3 && wanderer.Age == targetParty.LeaderHero.Age && wanderer.GetTraitLevel(DefaultTraits.Commander) > targetParty.LeaderHero.GetTraitLevel(DefaultTraits.Commander)) targetParty.ChangePartyLeader(wanderer);
+                    else if(settings.NoblesPartySwap == 2 && wanderer.GetTraitLevel(DefaultTraits.Commander) > targetParty.LeaderHero.GetTraitLevel(DefaultTraits.Commander)) targetParty.ChangePartyLeader(wanderer);
+                    else if (settings.NoblesPartySwap == 2 && wanderer.GetTraitLevel(DefaultTraits.Commander) == targetParty.LeaderHero.GetTraitLevel(DefaultTraits.Commander) && wanderer.Age > targetParty.LeaderHero.Age) targetParty.ChangePartyLeader(wanderer);
+                    else if (settings.NoblesPartySwap == 3 && wanderer.Age > targetParty.LeaderHero.Age) targetParty.ChangePartyLeader(wanderer);
+                    else if (settings.NoblesPartySwap == 3 && wanderer.Age == targetParty.LeaderHero.Age && wanderer.GetTraitLevel(DefaultTraits.Commander) > targetParty.LeaderHero.GetTraitLevel(DefaultTraits.Commander)) targetParty.ChangePartyLeader(wanderer);
 
-                    if(s.Debug && targetParty.LeaderHero == wanderer)
+                    if(settings.Debug && targetParty.LeaderHero == wanderer)
                     {
                         InformationManager.DisplayMessage(new InformationMessage($"{wanderer.Name} became new leader of: {targetParty.Name}"));
                     }
+                }
+            }
+            else
+            {
+                // SAFETY: If roster already contains the character, we're good, but log it
+                if (settings.Debug && roster != null && roster.Contains(wanderer.CharacterObject))
+                {
+                    InformationManager.DisplayMessage(
+                        new InformationMessage($"[WIP] {wanderer.Name} already in {targetParty.Name}")
+                    );
                 }
             }
         }
 
         public static void CleanupHeroRoles(Hero hero)
         {
+            var settings = WanderersSettings.Instance;
+
+            // Store info before cleanup for the message
+            string wandererName = hero?.Name?.ToString();
+            string clanName = hero?.Clan?.Name?.ToString();
+
             // Unassign as governor
             if (hero.GovernorOf != null)
             {
@@ -947,8 +1016,6 @@ namespace WanderersInParties
                 }
             }
 
-
-
             if (hero.CompanionOf != null)
             {
                 hero.CompanionOf = null;
@@ -960,9 +1027,22 @@ namespace WanderersInParties
             }
 
             hero.Clan = null;
+
+            // Show firing message if requested
+            if (settings != null && settings.ShowFiringMessages && !string.IsNullOrEmpty(wandererName) && !string.IsNullOrEmpty(clanName))
+            {
+                InformationManager.DisplayMessage(
+                    new InformationMessage(
+                        new TextObject("{=wp_firing_message}{CLAN} fired {WANDERER}")
+                            .SetTextVariable("CLAN", clanName)
+                            .SetTextVariable("WANDERER", wandererName)
+                            .ToString()
+                    )
+                );
+            }
         }
 
-        //eligible noble
+        // Eligible noble
         private bool EligibleNoble(Hero hero)
         {
             var s = WanderersSettings.Instance;
@@ -976,7 +1056,7 @@ namespace WanderersInParties
             return true;
         }
 
-        //eligible wanderer
+        // Eligible wanderer
         private bool EligibleWanderer(Hero hero, Clan clan)
         {
             var s = WanderersSettings.Instance;
@@ -1541,70 +1621,102 @@ namespace WanderersInParties
 
             // iterate troop roster to find hero troops
             var roster = party.MemberRoster.GetTroopRoster().ToList();
-                foreach (var trElem in roster)
+            foreach (var trElem in roster)
+            {
+                if (!trElem.Character.IsHero) continue;
+                var hero = trElem.Character.HeroObject;
+                if (hero == null) continue;
+                if (hero == leaderHero || hero == Hero.MainHero) continue;
+                if (!hero.IsAlive || !hero.IsActive) continue;
+                if (hero.PartyBelongedToAsPrisoner != null) continue;
+                if (hero.PartyBelongedTo != party) continue; // safety check
+
+                var actionSetAndMonster = GetActionSetAndMonster(hero.CharacterObject);
+                if (actionSetAndMonster == null) continue;
+
+                IFaction mapFaction = hero.MapFaction;
+                uint color1 = (mapFaction != null) ? mapFaction.Color : 4291609515U;
+                uint color2 = color1;
+
+                var origin = new PartyAgentOrigin(party.Party, hero.CharacterObject, -1, default(UniqueTroopDescriptor), false);
+
+                AgentData agentData = new AgentData(origin)
+                    .Monster(actionSetAndMonster.Item2)
+                    .NoHorses(true)
+                    .ClothingColor1(color1)
+                    .ClothingColor2(color2);
+
+                Location location;
+                if (settlement.IsFortification) 
                 {
-                    if (!trElem.Character.IsHero) continue;
-                    var hero = trElem.Character.HeroObject;
-                    if (hero == null) continue;
-                    if (hero == leaderHero || hero == Hero.MainHero) continue;
-                    if (!hero.IsAlive || !hero.IsActive) continue;
-                    if (hero.PartyBelongedToAsPrisoner != null) continue;
-                    if (hero.PartyBelongedTo != party) continue; // safety check
+                    location = LocationComplex.Current.GetLocationWithId("lordshall");
+                    if(hero.IsWanderer && !settlement.IsCastle) location = LocationComplex.Current.GetLocationWithId("tavern");
+                } 
+                else if (settlement.IsVillage) location = LocationComplex.Current.GetLocationWithId("village_center");
+                else location = LocationComplex.Current.GetLocationWithId("center");
 
-                    var actionSetAndMonster = GetActionSetAndMonster(hero.CharacterObject);
-                    if (actionSetAndMonster == null) continue;
+                if (location == null) continue;
 
-                    IFaction mapFaction = hero.MapFaction;
-                    uint color1 = (mapFaction != null) ? mapFaction.Color : 4291609515U;
-                    uint color2 = color1;
+                // Avoid creating obvious duplicates by skipping if hero already in the location characters (best-effort)
+                // Unfortunately Location API for enumerating characters is internal in some versions; skip this if unsafe.
+                // You can add dedupe checks here later if you see duplication.
+                if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"added {hero.Name} to {settlement.Name}"));
 
-                    var origin = new PartyAgentOrigin(party.Party, hero.CharacterObject, -1, default(UniqueTroopDescriptor), false);
-
-                    AgentData agentData = new AgentData(origin)
-                        .Monster(actionSetAndMonster.Item2)
-                        .NoHorses(true)
-                        .ClothingColor1(color1)
-                        .ClothingColor2(color2);
-
-                    Location location;
-                    if (settlement.IsFortification) 
-                    {
-                       location = LocationComplex.Current.GetLocationWithId("lordshall");
-                       if(hero.IsWanderer && !settlement.IsCastle) location = LocationComplex.Current.GetLocationWithId("tavern");
-                    } 
-                    else if (settlement.IsVillage) location = LocationComplex.Current.GetLocationWithId("village_center");
-                    else location = LocationComplex.Current.GetLocationWithId("center");
-
-                    if (location == null) continue;
-
-                    // Avoid creating obvious duplicates by skipping if hero already in the location characters (best-effort)
-                    // Unfortunately Location API for enumerating characters is internal in some versions; skip this if unsafe.
-                    // You can add dedupe checks here later if you see duplication.
-                    if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"added {hero.Name} to {settlement.Name}"));
-
-                    location.AddCharacter(new LocationCharacter(
-                        agentData,
-                        new LocationCharacter.AddBehaviorsDelegate(SandBoxManager.Instance.AgentBehaviorManager.AddFixedCharacterBehaviors),
-                        "sp_notable",
-                        true,
+                location.AddCharacter(
+                    new LocationCharacter(
+                        agentData, new LocationCharacter.AddBehaviorsDelegate(
+                            SandBoxManager.Instance.AgentBehaviorManager.AddFixedCharacterBehaviors
+                            ),
+                        "sp_notable", true,
                         LocationCharacter.CharacterRelations.Neutral,
                         actionSetAndMonster.Item1,
                         !settlement.IsVillage,
-                        false,
-                        null,
-                        false,
-                        false,
-                        true));
-                }
+                        false, null, false, false, true
+                    )
+                );
             }
-
-
+        }
 
         public override void SyncData(IDataStore dataStore)
         {
 
         }
 
+        private void CleanupBuggedWanderers()
+        {
+            var s = WanderersSettings.Instance;
+            int cleaned = 0;
 
+            // Get all wanderers with clans but no parties
+            var buggedWanderers = Hero.AllAliveHeroes
+                .Where(h => h.IsWanderer
+                            && h.Clan != null
+                            && h.Clan != Clan.PlayerClan
+                            && h.PartyBelongedTo == null
+                            && h.GovernorOf == null)
+                .ToList();
+
+            foreach (var hero in buggedWanderers)
+            {
+                if (s.Debug)
+                {
+                    InformationManager.DisplayMessage(
+                        new InformationMessage($"[WIP] Removing {hero.Name} from {hero.Clan.Name}")
+                    );
+                }
+
+                if (hero.CompanionOf != null) hero.CompanionOf = null;
+                hero.Clan = null;
+                cleaned++;
+            }
+
+            InformationManager.DisplayMessage(
+                new InformationMessage(
+                    new TextObject("{=wp_cleanup_done}Cleaned {COUNT} bugged wanderers.")
+                        .SetTextVariable("COUNT", cleaned)
+                        .ToString()
+                )
+            );
+        }
     }
 }
