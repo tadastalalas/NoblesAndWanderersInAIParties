@@ -15,6 +15,7 @@ using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 using TaleWorlds.ObjectSystem;
+using MathF = TaleWorlds.Library.MathF;
 
 namespace WanderersInParties
 {
@@ -29,9 +30,9 @@ namespace WanderersInParties
         public WanderersInPartiesBehavior()
         {
             // Bind the MCM button to our method
-            WanderersSettings.Instance.RefreshWanderers = RefreshAllTavernWanderers;
-            WanderersSettings.Instance.ClearWanderers = ClearExcessWanderers;
-            WanderersSettings.Instance.CleanupBuggedWanderers = CleanupBuggedWanderers;
+            MCMSettings.Instance.RefreshWanderers = RefreshAllTavernWanderers;
+            MCMSettings.Instance.ClearWanderers = ClearExcessWanderers;
+            MCMSettings.Instance.CleanupBuggedWanderers = CleanupBuggedWanderers;
         }
 
         public override void RegisterEvents()
@@ -57,7 +58,7 @@ namespace WanderersInParties
 
         private void AddCompanionDialogOptions(CampaignGameStarter game)
         {
-            var s = WanderersSettings.Instance;
+            var s = MCMSettings.Instance;
             if (s.EnableMakeFamilyDialogues)
             {
                 var family = "none";
@@ -239,7 +240,7 @@ namespace WanderersInParties
 
         private void AddNobleDialogOptions(CampaignGameStarter game)
         {
-            var s = WanderersSettings.Instance;
+            var s = MCMSettings.Instance;
             if (s == null) return;
             if (!s.EnableSpeakNobleDialogue) return;
             // 1) Root ask if you can speak with other hero
@@ -374,7 +375,6 @@ namespace WanderersInParties
                         locationOfCharacter.RemoveCharacter(hero);
                     }
                 }
-
             }
         }
 
@@ -384,8 +384,7 @@ namespace WanderersInParties
         {
             try
             {
-
-                var s = WanderersSettings.Instance;
+                var s = MCMSettings.Instance;
                 if (!s.TavernSpawn || settlement == null) return;
                 if (settlement.IsUnderSiege) return;
 
@@ -398,8 +397,6 @@ namespace WanderersInParties
                     new InformationMessage($"[WIP] Error in DailyTickSettleemntEvent: {e.Message}")
                 );
             }
-
-
         }
 
         private void OnGameLoadedEvent(CampaignGameStarter starter)
@@ -407,7 +404,7 @@ namespace WanderersInParties
             try
             {
 
-                var s = WanderersSettings.Instance;
+                var s = MCMSettings.Instance;
                 if (!s.TavernSpawn) return;
                 var towns = Town.AllTowns.ToList();
                 foreach (var town in towns)
@@ -430,7 +427,7 @@ namespace WanderersInParties
             {
                 //heroes, lords only
                 if (hero == null || hero.Clan == null || !hero.IsLord || hero.IsHumanPlayerCharacter || hero.Clan == Clan.PlayerClan) return;
-                var s = WanderersSettings.Instance;
+                var s = MCMSettings.Instance;
 
                 // Only clan leaders (for recruit)
                 if (hero == hero.Clan.Leader && s.RecruitmentProbability > 0)
@@ -473,7 +470,7 @@ namespace WanderersInParties
             try
             {
                 if (clan == null || clan == Clan.PlayerClan || clan.IsBanditFaction) return;
-                var settings = WanderersSettings.Instance;
+                var settings = MCMSettings.Instance;
                 //nobles in parties
                 //leave
                 if (settings.NoblesParty)
@@ -708,7 +705,7 @@ namespace WanderersInParties
                 if (victim == null || !victim.IsLord) return;
 
                 var destroyedClan = victim.Clan;
-                var settings = WanderersSettings.Instance;
+                var settings = MCMSettings.Instance;
 
                 if (destroyedClan == null || destroyedClan == Clan.PlayerClan || destroyedClan.Leader != victim || settings == null) return;
 
@@ -760,7 +757,7 @@ namespace WanderersInParties
 
         private void TryRecruitFromSettlement(Clan clan, IEnumerable<Hero> wanderers)
         {
-            var settings = WanderersSettings.Instance;
+            var settings = MCMSettings.Instance;
 
             if (settings.RecruitmentProbability <= 0 || settings.MaxWanderersClan <= 0)
                 return;
@@ -824,7 +821,7 @@ namespace WanderersInParties
 
         private void WandererJoin(Hero wanderer, Clan newClan)
         {
-            var settings = WanderersSettings.Instance;
+            var settings = MCMSettings.Instance;
 
             if (settings == null)
                 return;
@@ -983,7 +980,7 @@ namespace WanderersInParties
 
         public static void CleanupHeroRoles(Hero hero)
         {
-            var settings = WanderersSettings.Instance;
+            var settings = MCMSettings.Instance;
 
             // Store info before cleanup for the message
             string wandererName = hero?.Name?.ToString();
@@ -1045,7 +1042,7 @@ namespace WanderersInParties
         // Eligible noble
         private bool EligibleNoble(Hero hero)
         {
-            var s = WanderersSettings.Instance;
+            var s = MCMSettings.Instance;
             if (hero.IsPregnant && !s.NoblesPartyPregnant) return false;
             if (hero.Age < s.NoblesPartyAge) return false;
 
@@ -1059,7 +1056,7 @@ namespace WanderersInParties
         // Eligible wanderer
         private bool EligibleWanderer(Hero hero, Clan clan)
         {
-            var s = WanderersSettings.Instance;
+            var s = MCMSettings.Instance;
             if (hero.IsPregnant && !s.PartyPregnant) return false;
             if (hero.Age < s.PartyAge) return false;
 
@@ -1111,7 +1108,7 @@ namespace WanderersInParties
             }
             if (emptySlots.Count == 0) return;
 
-            var s = WanderersSettings.Instance;
+            var s = MCMSettings.Instance;
             // 2) Pick one at random
             int slotIndex = emptySlots[MBRandom.RandomInt(emptySlots.Count)];
             if (MBRandom.RandomFloat >= s.BuyChancePerPiece) return;
@@ -1182,7 +1179,7 @@ namespace WanderersInParties
 
             if (filled.Count == 0) return;
 
-            var s = WanderersSettings.Instance;
+            var s = MCMSettings.Instance;
             // Pick a random slot
             int slotIndex = filled[MBRandom.RandomInt(filled.Count)];
             if (MBRandom.RandomFloat < s.UpgradeChancePerPiece)
@@ -1217,7 +1214,7 @@ namespace WanderersInParties
                     desiredClass = oldItem.Item.WeaponComponent.PrimaryWeapon.WeaponClass;
             }
 
-            var s = WanderersSettings.Instance;
+            var s = MCMSettings.Instance;
             //max and min value of item
             int minValue = (int)(leaderGold * s.MinValue);
             int maxValue = (int)(leaderGold * s.MaxValue);            // Keep only those that actually fit into our slot
@@ -1262,11 +1259,11 @@ namespace WanderersInParties
 
         public static void GiveTroopKit(Hero wanderer, Clan clan)
         {
-            var s = WanderersSettings.Instance;
-            if (s == null) return;
+            var settings = MCMSettings.Instance;
+            if (settings == null) return;
             var donors = CharacterObject.All.Where(c=> c.IsSoldier && c.Culture == clan.Culture && c.Tier == GetHeroTier(wanderer.CharacterObject)).ToList();
             if(donors.Count == 0) return;
-            if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"first donor: {donors.FirstOrDefault().Name}, level: {donors.FirstOrDefault().Level}"));
+            if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"first donor: {donors.FirstOrDefault().Name}, level: {donors.FirstOrDefault().Level}"));
             // 2) Pick a random donor
             var donor = donors[MBRandom.RandomInt(donors.Count)];
 
@@ -1354,7 +1351,7 @@ namespace WanderersInParties
         {
             try
             {
-                var s = WanderersSettings.Instance;
+                var s = MCMSettings.Instance;
                 int minWant = s.MinTavernWanderers;
                 int maxWant = s.MaxTavernWanderers;
 
@@ -1434,7 +1431,7 @@ namespace WanderersInParties
 
         private void RefreshAllTavernWanderers()
         {
-            var s = WanderersSettings.Instance;
+            var s = MCMSettings.Instance;
             int totalCleared = 0, totalSpawned = 0;
 
             foreach (var town in Town.AllTowns)
@@ -1465,7 +1462,7 @@ namespace WanderersInParties
 
         private void ClearExcessWanderers()
         {
-            var s = WanderersSettings.Instance;
+            var s = MCMSettings.Instance;
 
             // 1) Gather the pool to count
             var all = Hero.AllAliveHeroes
@@ -1535,9 +1532,9 @@ namespace WanderersInParties
 
         private void AddOtherPartiesHeroesFromSettlement(Settlement settlement)
         {
-            var s = WanderersSettings.Instance;
+            var settings = MCMSettings.Instance;
 
-            if (s.Debug) InformationManager.DisplayMessage(new InformationMessage("AddFrom Fired"));
+            if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage("AddFrom Fired"));
 
             if (settlement == null) return;
             var parties = settlement.Parties;
@@ -1560,7 +1557,7 @@ namespace WanderersInParties
 
                     var actionSetAndMonster = GetActionSetAndMonster(hero.CharacterObject);
                     if (actionSetAndMonster == null) continue;
-                    if (s.Debug) InformationManager.DisplayMessage(new InformationMessage("actionSetAndMonster is alright"));
+                    if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage("actionSetAndMonster is alright"));
                     IFaction mapFaction = hero.MapFaction;
                     uint color1 = (mapFaction != null) ? mapFaction.Color : 4291609515U;
                     uint color2 = color1;
@@ -1581,13 +1578,13 @@ namespace WanderersInParties
                     }
                     else if (settlement.IsVillage) location = LocationComplex.Current.GetLocationWithId("village_center");
                     else location = LocationComplex.Current.GetLocationWithId("center");
-                    if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"{hero.Name} check locations in {settlement.Name}"));
+                    if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"{hero.Name} check locations in {settlement.Name}"));
                     if (location == null) continue;
 
                     // Avoid creating obvious duplicates by skipping if hero already in the location characters (best-effort)
                     // Unfortunately Location API for enumerating characters is internal in some versions; skip this if unsafe.
                     // You can add dedupe checks here later if you see duplication.
-                    if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"added {hero.Name} to {settlement.Name}"));
+                    if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"added {hero.Name} to {settlement.Name}"));
                     location.AddCharacter(new LocationCharacter(
                         agentData,
                         new LocationCharacter.AddBehaviorsDelegate(SandBoxManager.Instance.AgentBehaviorManager.AddFixedCharacterBehaviors),
@@ -1609,7 +1606,7 @@ namespace WanderersInParties
 
         private void AddOtherPartiesHeroesToSettlement(MobileParty party, Settlement settlement)
         {
-            var s = WanderersSettings.Instance;
+            var settings = MCMSettings.Instance;
 
             Hero leaderHero = party.LeaderHero;
             if (leaderHero == null || leaderHero == Hero.MainHero || party == null)
@@ -1660,7 +1657,7 @@ namespace WanderersInParties
                 // Avoid creating obvious duplicates by skipping if hero already in the location characters (best-effort)
                 // Unfortunately Location API for enumerating characters is internal in some versions; skip this if unsafe.
                 // You can add dedupe checks here later if you see duplication.
-                if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"added {hero.Name} to {settlement.Name}"));
+                if (settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"added {hero.Name} to {settlement.Name}"));
 
                 location.AddCharacter(
                     new LocationCharacter(
@@ -1684,7 +1681,7 @@ namespace WanderersInParties
 
         private void CleanupBuggedWanderers()
         {
-            var s = WanderersSettings.Instance;
+            var settings = MCMSettings.Instance;
             int cleaned = 0;
 
             // Get all wanderers with clans but no parties
@@ -1698,7 +1695,7 @@ namespace WanderersInParties
 
             foreach (var hero in buggedWanderers)
             {
-                if (s.Debug)
+                if (settings.Debug)
                 {
                     InformationManager.DisplayMessage(
                         new InformationMessage($"[WIP] Removing {hero.Name} from {hero.Clan.Name}")
