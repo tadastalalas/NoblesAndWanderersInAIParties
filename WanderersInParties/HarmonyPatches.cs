@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using Helpers;
 using System;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
@@ -78,7 +79,6 @@ namespace WanderersInParties.Patches
         }
     }
 
-    [HarmonyPatch(typeof(LordConversationsCampaignBehavior))]
     static class LiberateWanderersPatches
     {
         // Extend the “known hero” condition to also include any freed wanderer‐companion
@@ -90,7 +90,7 @@ namespace WanderersInParties.Patches
             {
                 var hero = Hero.OneToOneConversationHero;
                 if (hero != null
-                    && Campaign.Current.CurrentConversationContext == ConversationContext.FreedHero
+                    && Campaign.Current.CurrentConversationContext == ConversationContext.FreeOrCapturePrisonerHero
                     && !Campaign.Current.ConversationManager.CurrentConversationIsFirst
                     // here we accept either lords OR any companion/wanderer
                     && (hero.Occupation == Occupation.Lord || hero.Occupation == Occupation.Wanderer))
@@ -109,7 +109,7 @@ namespace WanderersInParties.Patches
             {
                 var hero = Hero.OneToOneConversationHero;
                 if (hero != null
-                    && Campaign.Current.CurrentConversationContext == ConversationContext.FreedHero
+                    && Campaign.Current.CurrentConversationContext == ConversationContext.FreeOrCapturePrisonerHero
                     && Campaign.Current.ConversationManager.CurrentConversationIsFirst
                     && (hero.Occupation == Occupation.Lord || hero.Occupation == Occupation.Wanderer))
                 {
@@ -298,7 +298,9 @@ namespace WanderersInParties.Patches
                 }
             }
             __result = hero;
-            if (s.Debug && hero != null && hero.IsWanderer) InformationManager.DisplayMessage(new InformationMessage($"New leader is : {hero.Name}"));
+
+            if (s.Debug && hero != null && hero.IsWanderer)
+                InformationManager.DisplayMessage(new InformationMessage($"New leader is : {hero.Name}"));
 
             return false;
         }
@@ -310,18 +312,20 @@ namespace WanderersInParties.Patches
     }
 
     //Player Transfer Wanderers
-    [HarmonyPatch(typeof(PartyScreenManager), nameof(PartyScreenManager.ClanManageTroopAndPrisonerTransferableDelegate))]
+    [HarmonyPatch(typeof(PartyScreenHelper), nameof(PartyScreenHelper.ClanManageTroopAndPrisonerTransferableDelegate))]
     static class ClanManageTroopAndPrisonerTransferableDelegate_Postfix
     {
         [HarmonyPostfix]
         static void Postfix(CharacterObject character, PartyScreenLogic.TroopType type, PartyScreenLogic.PartyRosterSide side, PartyBase LeftOwnerParty, ref bool __result)
         {
             var s = MCMSettings.Instance;
-            if (__result == true || !s.CompanionTransfer || !character.IsHero || character.HeroObject.IsPartyLeader) return;
+            if (!__result && s.CompanionTransfer && character.IsHero && !character.HeroObject.IsPartyLeader)
+            {
+                __result = true;
 
-            
-            __result = true;
-            if (s.Debug) InformationManager.DisplayMessage(new InformationMessage($"Transfer for {character.Name} is:{__result}"));
+                if (s.Debug)
+                    InformationManager.DisplayMessage(new InformationMessage($"Transfer for {character.Name} is: {__result}"));
+            }
         }
     }
 }

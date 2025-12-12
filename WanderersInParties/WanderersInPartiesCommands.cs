@@ -2,6 +2,7 @@
 using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Library;
+using WanderersInParties.Core;
 
 namespace WanderersInParties
 {
