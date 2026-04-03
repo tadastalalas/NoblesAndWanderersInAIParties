@@ -93,7 +93,7 @@ namespace WanderersInParties.Services
                     spawned = SpawnMissingWanderers(settlement, minWant - count);
                 }
 
-                if (_settings.Debug)
+                if (_settings.Debug && spawned > 0)
                 {
                     InformationManager.DisplayMessage(
                         new InformationMessage($"Tavern in {settlement.Name}: Spawned {spawned}")
@@ -161,7 +161,15 @@ namespace WanderersInParties.Services
             var wandererTemplate = SelectRandomWandererTemplate();
 
             if (wandererTemplate == null)
+            {
+                if (_settings.Debug)
+                {
+                    InformationManager.DisplayMessage(
+                        new InformationMessage($"[WIP] No wanderer template found!")
+                    );
+                }
                 return;
+            }
 
             var hero = HeroCreator.CreateSpecialHero(
                 wandererTemplate,
@@ -174,6 +182,8 @@ namespace WanderersInParties.Services
                 )
             );
 
+            hero.SetNewOccupation(Occupation.Wanderer);
+
             hero.ChangeState(Hero.CharacterStates.Active);
             EnterSettlementAction.ApplyForCharacterOnly(hero, settlement);
         }
@@ -182,14 +192,11 @@ namespace WanderersInParties.Services
         {
             var templates = new List<CharacterObject>();
 
-            foreach (var culture in _cultures)
+            foreach (var character in MBObjectManager.Instance.GetObjectTypeList<CharacterObject>())
             {
-                foreach (var character in culture.NotableTemplates)
+                if (character.IsTemplate && character.Occupation == Occupation.Wanderer)
                 {
-                    if (character.Occupation == Occupation.Wanderer)
-                    {
-                        templates.Add(character);
-                    }
+                    templates.Add(character);
                 }
             }
 

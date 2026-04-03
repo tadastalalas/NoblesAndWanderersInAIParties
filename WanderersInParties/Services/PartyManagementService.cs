@@ -45,15 +45,14 @@ namespace WanderersInParties.Services
             if (wanderer.Clan != clan)
             {
                 wanderer.Clan = clan;
-                wanderer.CompanionOf = clan;
                 wanderer.UpdateHomeSettlement();
             }
         }
 
         private void RevertClanAssignment(Hero wanderer, Clan originalClan, Clan originalCompanionOf)
         {
+            wanderer.CompanionOf = null;
             wanderer.Clan = originalClan;
-            wanderer.CompanionOf = originalCompanionOf;
 
             if (_settings.Debug)
             {

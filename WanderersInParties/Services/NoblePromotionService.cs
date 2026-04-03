@@ -118,6 +118,9 @@ namespace WanderersInParties.Services
                 if (MBRandom.RandomFloat >= _settings.NoblesPartyChance)
                     continue;
 
+                if (IsOnlyNobleInSettlement(noble))
+                    continue;
+
                 _partyManagement.AssignWandererToParty(noble, noble.Clan);
 
                 if (noble.PartyBelongedTo == null)
@@ -125,10 +128,34 @@ namespace WanderersInParties.Services
             }
         }
 
+        private bool IsOnlyNobleInSettlement(Hero noble)
+        {
+            var settlement = noble.CurrentSettlement;
+
+            if (settlement == null)
+                return false;
+
+            if (!settlement.IsTown && !settlement.IsCastle)
+                return false;
+
+            int otherNoblesInSettlement = settlement.HeroesWithoutParty
+                .Count(h => h != noble
+                    && h.Clan == noble.Clan
+                    && h.IsAlive
+                    && h.IsLord
+                    && h.CharacterObject.Occupation == Occupation.Lord
+                    && h.GovernorOf == null);
+
+            return otherNoblesInSettlement == 0;
+        }
+
         public void ProcessWandererPromotions(Clan clan)
         {
             var wanderers = clan.Heroes
-                .Where(h => h.IsWanderer && !h.Clan.Leader.IsHumanPlayerCharacter && h.IsAlive)
+                .Where(h => h.IsAlive
+                    && h.HeroState == Hero.CharacterStates.Active
+                    && h.CharacterObject.Occupation == Occupation.Wanderer)
+                .Distinct()
                 .ToList();
 
             if (wanderers.Count == 0)
@@ -141,13 +168,6 @@ namespace WanderersInParties.Services
             var nobles = clan.Heroes.Where(h => !h.IsChild && h.IsAlive && h.IsLord).ToList();
             int noblesCount = nobles.Count;
             int noblesLimit = _settings.NoblesPerClan + (_settings.NoblesPerClanTier * clan.Tier);
-
-            if (_settings.Debug)
-            {
-                InformationManager.DisplayMessage(
-                    new InformationMessage($"Wanderers in {clan.Name} amount: {current}")
-                );
-            }
 
             foreach (var wanderer in wanderers)
             {
@@ -173,6 +193,15 @@ namespace WanderersInParties.Services
 
                 TryRejoinParty(wanderer);
                 RemoveIneligibleWandererFromParty(wanderer);
+            }
+
+            if (_settings.Debug)
+            {
+                var remainingWanderers = clan.Heroes
+                    .Count(h => h.IsWanderer && h.IsAlive && h.CharacterObject.Occupation == Occupation.Wanderer);
+                InformationManager.DisplayMessage(
+                    new InformationMessage($"Wanderers in {clan.Name}: {remainingWanderers}")
+                );
             }
         }
 

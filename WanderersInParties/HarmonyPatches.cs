@@ -69,9 +69,9 @@ namespace WanderersInParties.Patches
         [HarmonyPrefix]
         static bool Prefix(CampaignGameStarter starter)
         {
-            var s = MCMSettings.Instance;
+            var settings = MCMSettings.Instance;
             // if tavern spawns are *enabled*, skip the vanilla spawn
-            if (s != null && s.TavernSpawn && s.MinTavernWanderers <= s.MaxTavernWanderers)
+            if (settings != null && settings.TavernSpawn && settings.MinTavernWanderers <= settings.MaxTavernWanderers)
                 return false;
 
             // otherwise, let the original Bannerlord code run

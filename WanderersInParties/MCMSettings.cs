@@ -20,9 +20,9 @@ namespace WanderersInParties
         [SettingPropertyFloatingInteger(
             "{=WP_MCM_RECRUIT}Recruitment Probability", 0f, 1f, "#0%",
             Order = 0, RequireRestart = false,
-            HintText = "{=WP_MCM_RECRUIT_HINT}Chance each wanderer joins when lord enters a settlement. (Default: 0.25)")]
+            HintText = "{=WP_MCM_RECRUIT_HINT}Chance each wanderer joins when lord enters a settlement. (Default: 0.10)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General", GroupOrder = 0)]
-        public float RecruitmentProbability { get; set; } = 0.25f;
+        public float RecruitmentProbability { get; set; } = 0.10f;
 
         [SettingPropertyBool(
             "{=WP_MCM_RECRUIT_MESSAGE}Show Recruitment Messages",
@@ -32,7 +32,7 @@ namespace WanderersInParties
         public bool ShowRecruitmentMessages { get; set; } = true;
 
         [SettingPropertyBool(
-            "{=WP_MCM_RECRUIT_CULTURE}Recruit Same Culture?",
+            "{=WP_MCM_RECRUIT_CULTURE}Recruit Same Culture",
             Order = 2, RequireRestart = false,
             HintText = "{=WP_MCM_RECRUIT_CULTURE_HINT}Should clans recruit wanderers with the same culture? (Default: false)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General", GroupOrder = 0)]
@@ -59,15 +59,8 @@ namespace WanderersInParties
         [SettingPropertyGroup("{=MCM_GENERAL}General", GroupOrder = 0)]
         public int MaxWanderersClanTier { get; set; } = 2;
 
-        [SettingPropertyBool(
-            "{=WP_MCM_TROOP}Give Troop Equipment On Join?",
-            Order = 6, RequireRestart = false,
-            HintText = "{=WP_MCM_TROOP_HINT}Should wanderer get troop equipment upon joining? (Random troop from party leader's culture with same tier) (Default: false)")]
-        [SettingPropertyGroup("{=MCM_GENERAL}General", GroupOrder = 0)]
-        public bool TroopKit { get; set; } = false;
-
         [SettingPropertyInteger(
-            "{=WP_MCM_PARTY_WHICH}Which Party To Join?", 0, 4,
+            "{=WP_MCM_PARTY_WHICH}Which Party To Join", 0, 4,
             Order = 7, RequireRestart = false,
             HintText = "{=WP_MCM_PARTY_WHICH_HINT}0 = random, 1 = lowest troops, 2 = lowest heroes, 3 = clan leader, 4 = best relation (Default: 0)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General", GroupOrder = 0)]
@@ -81,14 +74,14 @@ namespace WanderersInParties
         public int WanderersLimitPerParty { get; set; } = 20;
 
         [SettingPropertyBool(
-            "{=WP_MCM_LEAD_PARTY}Wanderers Can Lead Parties?",
+            "{=WP_MCM_LEAD_PARTY}Wanderers Can Lead Parties",
             Order = 9, RequireRestart = false,
             HintText = "{=WP_MCM_LEAD_PARTY_HINT}If true, wanderers can lead parties. (Default: false)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General", GroupOrder = 0)]
         public bool LeadParty { get; set; } = false;
 
         [SettingPropertyBool(
-            "{=WP_MCM_FIRE_NO_PARTY}Fire If No Party Available?",
+            "{=WP_MCM_FIRE_NO_PARTY}Fire If No Party Available",
             Order = 10, RequireRestart = false,
             HintText = "{=WP_MCM_FIRE_NO_PARTY_HINT}Fire wanderers if they can't rejoin because no party was found. (Default: false)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General", GroupOrder = 0)]
@@ -99,9 +92,9 @@ namespace WanderersInParties
         [SettingPropertyInteger(
             "{=WP_MCM_AGE}Minimum Wanderer Age", 18, 127,
             Order = 0, RequireRestart = false,
-            HintText = "{=WP_MCM_AGE_HINT}Minimum age for wanderers to join parties. (Default: 22)")]
+            HintText = "{=WP_MCM_AGE_HINT}Minimum age for wanderers to join parties. (Default: 18)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_FILTERS}Eligibility Filters", GroupOrder = 1)]
-        public int PartyAge { get; set; } = 22;
+        public int PartyAge { get; set; } = 18;
 
         [SettingPropertyInteger(
             "{=WP_MCM_GENDER}Wanderer Gender Filter", 0, 2,
@@ -111,7 +104,7 @@ namespace WanderersInParties
         public int PartyGender { get; set; } = 0;
 
         [SettingPropertyBool(
-            "{=WP_MCM_PREGNANT}Allow Pregnant Wanderers?",
+            "{=WP_MCM_PREGNANT}Allow Pregnant Wanderers",
             Order = 2, RequireRestart = false,
             HintText = "{=WP_MCM_PREGNANT_HINT}Should pregnant wanderers be allowed in parties? (Default: false)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_FILTERS}Eligibility Filters", GroupOrder = 1)]
@@ -127,7 +120,7 @@ namespace WanderersInParties
         public float PromotionChance { get; set; } = 0.01f;
 
         [SettingPropertyBool(
-            "{=WP_MCM_CHANGE_NAME}Remove Nickname On Promotion?",
+            "{=WP_MCM_CHANGE_NAME}Remove Nickname On Promotion",
             Order = 1, RequireRestart = false,
             HintText = "{=WP_MCM_CHANGE_NAME_HINT}Should wanderers lose their nicknames when promoted? (Default: true)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_PROMOTION}Promotion & Firing", GroupOrder = 2)]
@@ -136,9 +129,9 @@ namespace WanderersInParties
         [SettingPropertyInteger(
             "{=WP_MCM_NOBLES_LIMIT}Max Nobles Per Clan", 0, 100,
             Order = 2, RequireRestart = false,
-            HintText = "{=WP_MCM_NOBLES_LIMIT_HINT}Maximum adult nobles per clan before stopping promotions. (Default: 10)")]
+            HintText = "{=WP_MCM_NOBLES_LIMIT_HINT}Maximum adult nobles per clan before stopping promotions. (Default: 14)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_PROMOTION}Promotion & Firing", GroupOrder = 2)]
-        public int NoblesPerClan { get; set; } = 10;
+        public int NoblesPerClan { get; set; } = 14;
 
         [SettingPropertyInteger(
             "{=WP_MCM_NOBLES_TIER_LIMIT}Max Nobles Bonus Per Tier", 0, 100,
@@ -148,18 +141,18 @@ namespace WanderersInParties
         public int NoblesPerClanTier { get; set; } = 1;
 
         [SettingPropertyBool(
-            "{=WP_MCM_NOBLE_SAVE}Promote To Save Clan?",
+            "{=WP_MCM_NOBLE_SAVE}Promote To Save Clan",
             Order = 4, RequireRestart = false,
-            HintText = "{=WP_MCM_NOBLE_SAVE_HINT}Should wanderers become nobles to save clan from destruction? (Default: true)")]
+            HintText = "{=WP_MCM_NOBLE_SAVE_HINT}Should wanderers become nobles to save clan from destruction? (Default: false)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_PROMOTION}Promotion & Firing", GroupOrder = 2)]
-        public bool SaveClan { get; set; } = true;
+        public bool SaveClan { get; set; } = false;
 
         [SettingPropertyFloatingInteger(
             "{=WP_MCM_FIRE}Firing Chance", 0f, 1f, "#0%",
             Order = 5, RequireRestart = false,
-            HintText = "{=WP_MCM_FIRE_HINT}Daily chance for a wanderer to be dismissed. (Default: 0.02)")]
+            HintText = "{=WP_MCM_FIRE_HINT}Daily chance for a wanderer to be dismissed. (Default: 0.01)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_PROMOTION}Promotion & Firing", GroupOrder = 2)]
-        public float FiringChance { get; set; } = 0.02f;
+        public float FiringChance { get; set; } = 0.01f;
 
         [SettingPropertyBool(
             "{=WP_MCM_FIRING_MESSAGE}Show Firing Messages",
@@ -170,44 +163,51 @@ namespace WanderersInParties
 
         // GENERAL / EQUIPMENT MANAGEMENT
 
+        [SettingPropertyBool(
+            "{=WP_MCM_TROOP}Give Troop Equipment On Join?",
+            Order = 0, RequireRestart = false,
+            HintText = "{=WP_MCM_TROOP_HINT}Should wanderer get troop equipment upon joining? (Random troop from party leader's culture with same tier) (Default: false)")]
+        [SettingPropertyGroup("{=MCM_GENERAL}General", GroupOrder = 0)]
+        public bool TroopKit { get; set; } = false;
+
         [SettingPropertyFloatingInteger(
             "{=WP_MCM_BUY}Buy Missing Equipment Chance", 0f, 1f, "#0%",
-            Order = 0, RequireRestart = false,
+            Order = 1, RequireRestart = false,
             HintText = "{=WP_MCM_BUY_HINT}Chance to purchase missing equipment when entering settlement. (Default: 0.2)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_EQUIPMENT}Equipment Management", GroupOrder = 3)]
         public float BuyChancePerPiece { get; set; } = 0.2f;
 
         [SettingPropertyFloatingInteger(
             "{=WP_MCM_UPGRADE}Upgrade Equipment Chance", 0f, 1f, "#0%",
-            Order = 1, RequireRestart = false,
+            Order = 2, RequireRestart = false,
             HintText = "{=WP_MCM_UPGRADE_HINT}Chance to upgrade equipment when entering settlement. (Default: 0.1)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_EQUIPMENT}Equipment Management", GroupOrder = 3)]
         public float UpgradeChancePerPiece { get; set; } = 0.1f;
 
         [SettingPropertyFloatingInteger(
             "{=WP_MCM_MIN_GOLD}Min Gold Percentage For Items", 0f, 1f, "#0%",
-            Order = 2, RequireRestart = false,
+            Order = 3, RequireRestart = false,
             HintText = "{=WP_MCM_MIN_GOLD_HINT}Minimum item value as % of lord's gold (lord gold × MinValue). (Default: 0.25)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_EQUIPMENT}Equipment Management", GroupOrder = 3)]
         public float MinValue { get; set; } = 0.25f;
 
         [SettingPropertyFloatingInteger(
             "{=WP_MCM_MAX_GOLD}Max Gold Percentage For Items", 0f, 1f, "#0%",
-            Order = 3, RequireRestart = false,
+            Order = 4, RequireRestart = false,
             HintText = "{=WP_MCM_MAX_GOLD_HINT}Maximum item value as % of lord's gold (lord gold × MaxValue). (Default: 0.25)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_EQUIPMENT}Equipment Management", GroupOrder = 3)]
         public float MaxValue { get; set; } = 0.25f;
 
         [SettingPropertyFloatingInteger(
             "{=WP_MCM_ITEM_COST}Item Cost Multiplier", 0f, 10f,
-            Order = 4, RequireRestart = false,
+            Order = 5, RequireRestart = false,
             HintText = "{=WP_MCM_ITEM_COST_HINT}Multiplier applied to item value when buying/upgrading. (Default: 1)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_EQUIPMENT}Equipment Management", GroupOrder = 3)]
         public float ItemCostMultiplier { get; set; } = 1f;
 
         [SettingPropertyBool(
-            "{=WP_MCM_CULTURE}Respect Culture For Equipment?",
-            Order = 5, RequireRestart = false,
+            "{=WP_MCM_CULTURE}Respect Culture For Equipment",
+            Order = 6, RequireRestart = false,
             HintText = "{=WP_MCM_CULTURE_HINT}Only buy/upgrade items from wanderer's culture. (Default: false)")]
         [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_EQUIPMENT}Equipment Management", GroupOrder = 3)]
         public bool RespectCulture { get; set; } = false;
@@ -224,11 +224,11 @@ namespace WanderersInParties
         public bool NoblesParty { get; set; } = true;
 
         [SettingPropertyBool(
-            "{=WP_MCM_NOBLES_CLANLEADER}Allow Clan Leaders?",
+            "{=WP_MCM_NOBLES_CLANLEADER}Allow Clan Leaders",
             Order = 1, RequireRestart = false,
-            HintText = "{=WP_MCM_NOBLES_CLANLEADER_HINT}Should clan leaders be allowed to join other parties? (Default: true)")]
+            HintText = "{=WP_MCM_NOBLES_CLANLEADER_HINT}Should clan leaders be allowed to join other parties? (Default: false)")]
         [SettingPropertyGroup("{=MCM_NOBLES_IN_PARTIES}Nobles In Parties", GroupOrder = 4)]
-        public bool NoblesPartyClanLeader { get; set; } = true;
+        public bool NoblesPartyClanLeader { get; set; } = false;
 
         [SettingPropertyBool(
             "{=WP_MCM_NOBLES_LIMIT}Join Before Party Limit?",
@@ -240,9 +240,9 @@ namespace WanderersInParties
         [SettingPropertyFloatingInteger(
             "{=WP_MCM_NOBLES_CHANCE}Noble Join Chance", 0f, 1f, "#0%",
             Order = 3, RequireRestart = false,
-            HintText = "{=WP_MCM_NOBLES_CHANCE_HINT}Daily chance for noble to join party. (Default: 0.1)")]
+            HintText = "{=WP_MCM_NOBLES_CHANCE_HINT}Daily chance for noble to join party. (Default: 0.02)")]
         [SettingPropertyGroup("{=MCM_NOBLES_IN_PARTIES}Nobles In Parties", GroupOrder = 4)]
-        public float NoblesPartyChance { get; set; } = 0.1f;
+        public float NoblesPartyChance { get; set; } = 0.02f;
 
         [SettingPropertyInteger(
             "{=WP_MCM_NOBLES_HEROES_LIMIT}Lords Limit Per Party (Nobles)", 0, 100,
@@ -291,9 +291,9 @@ namespace WanderersInParties
         [SettingPropertyFloatingInteger(
             "{=WP_MCM_NOBLES_LEAVE_CHANCE}Noble Leave Chance", 0f, 1f, "#0%",
             Order = 10, RequireRestart = false,
-            HintText = "{=WP_MCM_NOBLES_LEAVE_CHANCE_HINT}Daily chance for noble to leave party (when conditions met). (Default: 0.2)")]
+            HintText = "{=WP_MCM_NOBLES_LEAVE_CHANCE_HINT}Daily chance for noble to leave party (when conditions met). (Default: 0.01)")]
         [SettingPropertyGroup("{=MCM_NOBLES_IN_PARTIES}Nobles In Parties/{=MCM_NOBLES_LEAVE}Leave Settings", GroupOrder = 5)]
-        public float NoblesPartyLeaveChance { get; set; } = 0.2f;
+        public float NoblesPartyLeaveChance { get; set; } = 0.01f;
 
         // NOBLES IN PARTIES / ELIGIBILITY FILTERS
 
@@ -302,7 +302,7 @@ namespace WanderersInParties
             Order = 0, RequireRestart = false,
             HintText = "{=WP_MCM_NOBLES_AGE_HINT}Minimum age for nobles to join parties. (Default: 22)")]
         [SettingPropertyGroup("{=MCM_NOBLES_IN_PARTIES}Nobles In Parties/{=MCM_NOBLES_FILTERS}Eligibility Filters", GroupOrder = 6)]
-        public int NoblesPartyAge { get; set; } = 22;
+        public int NoblesPartyAge { get; set; } = 18;
 
         [SettingPropertyInteger(
             "{=WP_MCM_NOBLES_GENDER}Noble Gender Filter", 0, 2,
@@ -384,7 +384,7 @@ namespace WanderersInParties
         public float PlayerCostMultiplier { get; set; } = 1f;
 
         [SettingPropertyBool(
-            "{=WP_MCM_PLAYER_COMPANION_TRANSFER}Enable Companion Transfer?",
+            "{=WP_MCM_PLAYER_COMPANION_TRANSFER}Enable Companion Transfer",
             Order = 4, RequireRestart = false,
             HintText = "{=WP_MCM_PLAYER_COMPANION_TRANSFER_HINT}Allow transferring heroes to other player clan parties. (Default: true)")]
         [SettingPropertyGroup("{=MCM_PLAYER}Player Settings", GroupOrder = 8)]
