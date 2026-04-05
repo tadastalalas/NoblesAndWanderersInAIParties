@@ -212,6 +212,11 @@ namespace WanderersInParties.Services
 
         private void PromoteWandererToNoble(Hero wanderer)
         {
+            // Clear CompanionOf before changing occupation to prevent save corruption
+            // on heroes that may have had CompanionOf set by older versions of the mod
+            if (wanderer.CompanionOf != null)
+                wanderer.CompanionOf = null;
+
             if (_settings.ChangeName)
             {
                 wanderer.SetName(wanderer.FirstName, wanderer.FirstName);
@@ -316,6 +321,10 @@ namespace WanderersInParties.Services
         private void ElevateBestWandererToClanLeader(System.Collections.Generic.List<Hero> wanderers, Clan clan)
         {
             var bestWanderer = wanderers.OrderByDescending(h => h.Level).First();
+
+            // Clear CompanionOf before occupation change - same safety guard as PromoteWandererToNoble
+            if (bestWanderer.CompanionOf != null)
+                bestWanderer.CompanionOf = null;
 
             if (_settings.ChangeName)
             {
