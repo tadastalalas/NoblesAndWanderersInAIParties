@@ -4,6 +4,7 @@ using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 using WanderersInParties.Core;
+using WanderersInParties.Patches;
 
 namespace WanderersInParties
 {
@@ -15,6 +16,7 @@ namespace WanderersInParties
             base.OnSubModuleLoad();
             _harmony = new Harmony("WanderersInPartiesHarmonyPatch");
             _harmony.PatchAll();
+            BESICompatibilityPatch.TryApply(_harmony);
         }
 
         protected override void OnSubModuleUnloaded()

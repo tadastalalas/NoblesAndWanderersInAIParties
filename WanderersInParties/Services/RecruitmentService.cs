@@ -79,7 +79,7 @@ namespace WanderersInParties.Services
         {
             InformationManager.DisplayMessage(
                 new InformationMessage(
-                    new TextObject("{=wp_recruit_message}{LORD} hired {WANDERER}")
+                    new TextObject("{=wp_recruit_message}{LORD} hired {WANDERER}.")
                         .SetTextVariable("LORD", lord.Name)
                         .SetTextVariable("WANDERER", wanderer.Name)
                         .ToString()

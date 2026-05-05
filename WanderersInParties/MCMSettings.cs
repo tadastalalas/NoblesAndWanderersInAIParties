@@ -343,10 +343,17 @@ namespace WanderersInParties
         [SettingPropertyGroup("{=MCM_TAVERN_SPAWNS}Tavern Spawns", GroupOrder = 7)]
         public int MaxTavernWanderers { get; set; } = 12;
 
+        [SettingPropertyBool(
+            "{=WP_MCM_TAVERN_CULTURE}Spawn Culture-Matched Wanderers",
+            Order = 3, RequireRestart = false,
+            HintText = "{=WP_MCM_TAVERN_CULTURE_HINT}Wanderers spawned in towns will match that town's culture. Applies to both mod-spawned tavern wanderers and vanilla-spawned wanderers. Falls back to any culture if no matching template exists. (Default: true)")]
+        [SettingPropertyGroup("{=MCM_TAVERN_SPAWNS}Tavern Spawns", GroupOrder = 7)]
+        public bool TavernCultureMatch { get; set; } = true;
+
         [SettingPropertyButton(
             "{=WP_MCM_REFRESH_TAVERN}Refresh All Taverns Now",
             Content = "{=WP_MCM_REFRESH_TAVERN}Refresh Taverns",
-            Order = 3, RequireRestart = false,
+            Order = 4, RequireRestart = false,
             HintText = "{=WP_MCM_REFRESH_TAVERN_HINT}Immediately refresh wanderers in all taverns.")]
         [SettingPropertyGroup("{=MCM_TAVERN_SPAWNS}Tavern Spawns", GroupOrder = 7)]
         public Action? RefreshWanderers { get; set; }
@@ -446,15 +453,6 @@ namespace WanderersInParties
             HintText = "{=WP_MCM_CLEAN_HINT}Remove excess wanderers down to MaxTotalWanderers limit.")]
         [SettingPropertyGroup("{=MCM_CLEANUP}Cleanup Tools", GroupOrder = 10)]
         public Action? ClearWanderers { get; set; }
-
-        [SettingPropertyButton(
-            "{=WP_MCM_CLEANUP_BUGGED}Cleanup Bugged Wanderers",
-            Content = "{=WP_MCM_CLEANUP_BUGGED}Fix Bugged Wanderers",
-            RequireRestart = false,
-            Order = 4,
-            HintText = "{=WP_MCM_CLEANUP_BUGGED_HINT}Fix wanderers with clan but not in clan roster (encyclopedia bug).")]
-        [SettingPropertyGroup("{=MCM_CLEANUP}Cleanup Tools", GroupOrder = 10)]
-        public Action? CleanupBuggedWanderers { get; set; }
 
         // ============================================================
         // DEBUG

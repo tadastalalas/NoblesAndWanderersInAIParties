@@ -22,44 +22,22 @@ namespace WanderersInParties.Services
 
         public void AssignWandererToParty(Hero wanderer, Clan clan)
         {
-            var originalClan = wanderer.Clan;
-            var originalCompanionOf = wanderer.CompanionOf;
+            if (wanderer.IsWanderer)
+                wanderer.CompanionOf = clan;
 
-            AssignToClan(wanderer, clan);
+            wanderer.UpdateHomeSettlement();
 
             var targetParty = _partySelector.SelectBestPartyForHero(wanderer, clan);
 
             if (targetParty == null)
             {
-                RevertClanAssignment(wanderer, originalClan, originalCompanionOf);
+                wanderer.CompanionOf = null;
                 HandleNoPartyAvailable(wanderer);
                 return;
             }
 
             AddHeroToParty(wanderer, targetParty);
             TryPromoteToPartyLeader(wanderer, targetParty);
-        }
-
-        private void AssignToClan(Hero wanderer, Clan clan)
-        {
-            if (wanderer.Clan != clan)
-            {
-                wanderer.Clan = clan;
-                wanderer.UpdateHomeSettlement();
-            }
-        }
-
-        private void RevertClanAssignment(Hero wanderer, Clan originalClan, Clan originalCompanionOf)
-        {
-            wanderer.CompanionOf = null;
-            wanderer.Clan = originalClan;
-
-            if (_settings.Debug)
-            {
-                InformationManager.DisplayMessage(
-                    new InformationMessage($"[WIP] No party found for {wanderer.Name}, reverting clan assignment")
-                );
-            }
         }
 
         private void HandleNoPartyAvailable(Hero wanderer)
@@ -72,6 +50,12 @@ namespace WanderersInParties.Services
 
         private void AddHeroToParty(Hero wanderer, MobileParty party)
         {
+            MobileParty partyBelongedTo = wanderer.PartyBelongedTo;
+            if (partyBelongedTo != null)
+            {
+                partyBelongedTo.MemberRoster.AddToCounts(wanderer.CharacterObject, -1, false, 0, 0, true, -1);
+            }
+
             if (!party.MemberRoster.Contains(wanderer.CharacterObject))
             {
                 party.AddElementToMemberRoster(wanderer.CharacterObject, 1);
@@ -79,7 +63,7 @@ namespace WanderersInParties.Services
                 if (_settings.Debug)
                 {
                     InformationManager.DisplayMessage(
-                        new InformationMessage($"{wanderer.Name} joined the: {party.Name}")
+                        new InformationMessage($"{wanderer.Name} joined the: {party.Name} party.")
                     );
                 }
             }

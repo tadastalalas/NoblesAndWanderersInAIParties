@@ -15,12 +15,10 @@ namespace WanderersInParties.Services
     public class TavernManagementService
     {
         private readonly MCMSettings _settings;
-        private readonly MBReadOnlyList<CultureObject> _cultures;
 
         public TavernManagementService(MCMSettings settings)
         {
             _settings = settings;
-            _cultures = MBObjectManager.Instance.GetObjectTypeList<CultureObject>();
         }
 
         public void OnDailyTickSettlement(Settlement settlement)
@@ -158,7 +156,11 @@ namespace WanderersInParties.Services
 
         private void CreateAndPlaceWanderer(Settlement settlement)
         {
-            var wandererTemplate = SelectRandomWandererTemplate();
+            CultureObject? preferredCulture = _settings.TavernCultureMatch
+                ? settlement.Culture
+                : null;
+
+            var wandererTemplate = SelectRandomWandererTemplate(preferredCulture);
 
             if (wandererTemplate == null)
             {
@@ -171,9 +173,14 @@ namespace WanderersInParties.Services
                 return;
             }
 
+            var bornSettlement =
+                Town.AllTowns.GetRandomElementWithPredicate(
+                    t => t.Culture == wandererTemplate.Culture)?.Settlement
+                ?? settlement;
+
             var hero = HeroCreator.CreateSpecialHero(
                 wandererTemplate,
-                settlement,
+                bornSettlement,
                 null,
                 null,
                 MBRandom.RandomInt(
@@ -183,25 +190,30 @@ namespace WanderersInParties.Services
             );
 
             hero.SetNewOccupation(Occupation.Wanderer);
-
             hero.ChangeState(Hero.CharacterStates.Active);
             EnterSettlementAction.ApplyForCharacterOnly(hero, settlement);
         }
 
-        private CharacterObject? SelectRandomWandererTemplate()
+        private CharacterObject? SelectRandomWandererTemplate(CultureObject? preferredCulture)
         {
-            var templates = new List<CharacterObject>();
+            var allTemplates = new List<CharacterObject>();
+            var cultureTemplates = new List<CharacterObject>();
 
             foreach (var character in MBObjectManager.Instance.GetObjectTypeList<CharacterObject>())
             {
-                if (character.IsTemplate && character.Occupation == Occupation.Wanderer)
-                {
-                    templates.Add(character);
-                }
+                if (!character.IsTemplate || character.Occupation != Occupation.Wanderer)
+                    continue;
+
+                allTemplates.Add(character);
+
+                if (preferredCulture != null && character.Culture == preferredCulture)
+                    cultureTemplates.Add(character);
             }
 
-            return templates.Count > 0 
-                ? templates[MBRandom.RandomInt(templates.Count)] 
+            var pool = cultureTemplates.Count > 0 ? cultureTemplates : allTemplates;
+
+            return pool.Count > 0
+                ? pool[MBRandom.RandomInt(pool.Count)]
                 : null;
         }
 

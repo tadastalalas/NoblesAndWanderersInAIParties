@@ -14,12 +14,10 @@ namespace WanderersInParties.Services
     public class EquipmentService
     {
         private readonly MCMSettings _settings;
-        private readonly MBReadOnlyList<ItemObject> _allItems;
 
         public EquipmentService(MCMSettings settings)
         {
             _settings = settings;
-            _allItems = MBObjectManager.Instance.GetObjectTypeList<ItemObject>();
         }
 
         public void TryUpgradeCompanionsInSettlement(Clan clan, Settlement settlement, MobileParty party)
@@ -95,18 +93,25 @@ namespace WanderersInParties.Services
             var leader = wanderer.Clan.Leader;
             int minValue = (int)(leader.Gold * _settings.MinValue);
             int maxValue = (int)(leader.Gold * _settings.MaxValue);
+            bool respectCulture = _settings.RespectCulture;
+            var heroCulture = wanderer.Culture;
 
-            var candidates = _allItems
-                .Where(item => Equipment.IsItemFitsToSlot(slot, item))
-                .Where(item => !_settings.RespectCulture || item.Culture == wanderer.Culture)
-                .Where(item => item.Value >= minValue && item.Value <= maxValue)
-                .Where(item => IsValidHorseIfNeeded(slot, item))
-                .Where(item => settlement.ItemRoster.GetItemNumber(item) > 0)
-                .Select(item => new EquipmentElement(item))
-                .ToList();
+            var candidates = new List<EquipmentElement>();
+            foreach (var rosterElement in settlement.ItemRoster)
+            {
+                if (rosterElement.Amount <= 0) continue;
+                var item = rosterElement.EquipmentElement.Item;
+                if (item == null) continue;
+                if (!Equipment.IsItemFitsToSlot(slot, item)) continue;
+                if (respectCulture && item.Culture != heroCulture) continue;
+                if (item.Value < minValue || item.Value > maxValue) continue;
+                if (!IsValidHorseIfNeeded(slot, item)) continue;
 
-            return candidates.Count > 0 
-                ? candidates[MBRandom.RandomInt(candidates.Count)] 
+                candidates.Add(new EquipmentElement(item));
+            }
+
+            return candidates.Count > 0
+                ? candidates[MBRandom.RandomInt(candidates.Count)]
                 : default;
         }
 
@@ -181,26 +186,37 @@ namespace WanderersInParties.Services
             var leader = wanderer.Clan.Leader;
             int minValue = (int)(leader.Gold * _settings.MinValue);
             int maxValue = (int)(leader.Gold * _settings.MaxValue);
+            bool respectCulture = _settings.RespectCulture;
+            var heroCulture = wanderer.Culture;
+            var settlement = wanderer.CurrentSettlement;
+            if (settlement == null)
+                return default;
 
             WeaponClass? desiredWeaponClass = GetWeaponClass(oldItem, slot);
+            int oldValue = oldItem.ItemValue;
 
-            var candidates = _allItems
-                .Where(item => Equipment.IsItemFitsToSlot(slot, item))
-                .Where(item => wanderer.CurrentSettlement?.ItemRoster.GetItemNumber(item) > 0)
-                .Where(item => !_settings.RespectCulture || item.Culture == wanderer.Culture)
-                .Where(item => IsValidHorseIfNeeded(slot, item))
-                .Where(item => MatchesWeaponClass(item, slot, desiredWeaponClass))
-                .Select(item => new EquipmentElement(item))
-                .Where(elem => !elem.IsEmpty 
-                    && elem.ItemValue > oldItem.ItemValue 
-                    && elem.ItemValue >= minValue 
-                    && elem.ItemValue <= maxValue)
-                .OrderBy(elem => elem.ItemValue)
-                .ToList();
+            var candidates = new List<EquipmentElement>();
+            foreach (var rosterElement in settlement.ItemRoster)
+            {
+                if (rosterElement.Amount <= 0) continue;
+                var item = rosterElement.EquipmentElement.Item;
+                if (item == null) continue;
+                if (!Equipment.IsItemFitsToSlot(slot, item)) continue;
+                if (respectCulture && item.Culture != heroCulture) continue;
+                if (!IsValidHorseIfNeeded(slot, item)) continue;
+                if (!MatchesWeaponClass(item, slot, desiredWeaponClass)) continue;
+                if (item.Value <= oldValue || item.Value < minValue || item.Value > maxValue) continue;
 
-            return candidates.Count > 0 
-                ? candidates[MBRandom.RandomInt(candidates.Count)] 
-                : default;
+                candidates.Add(new EquipmentElement(item));
+            }
+
+            if (candidates.Count == 0)
+                return default;
+
+            // Preserve previous behavior: random pick among qualifying upgrades.
+            // (The earlier OrderBy was followed by a random index, so the order
+            //  was effectively unused.)
+            return candidates[MBRandom.RandomInt(candidates.Count)];
         }
 
         private WeaponClass? GetWeaponClass(EquipmentElement item, EquipmentIndex slot)

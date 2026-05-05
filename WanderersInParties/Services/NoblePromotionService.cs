@@ -6,6 +6,7 @@ using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using WanderersInParties.Core;
+using WanderersInParties.Utilities;
 
 namespace WanderersInParties.Services
 {
@@ -53,7 +54,7 @@ namespace WanderersInParties.Services
                     && h.PartyBelongedToAsPrisoner == null 
                     && h.Age > Campaign.Current.Models.AgeModel.HeroComesOfAge 
                     && h.CharacterObject.Occupation == Occupation.Lord)
-                .Where(n => !IsEligibleNoble(n))
+                .Where(n => !EligibilityChecker.IsEligibleNoble(n, _settings))
                 .ToList();
 
             foreach (var noble in ineligibleNobles)
@@ -105,7 +106,7 @@ namespace WanderersInParties.Services
                     && h.PartyBelongedToAsPrisoner == null 
                     && h.Age > Campaign.Current.Models.AgeModel.HeroComesOfAge 
                     && h.CharacterObject.Occupation == Occupation.Lord)
-                .Where(h => IsEligibleNoble(h))
+                .Where(h => EligibilityChecker.IsEligibleNoble(h, _settings))
                 .OrderByDescending(n => n.GetTraitLevel(DefaultTraits.SergeantCommandSkills))
                 .ThenByDescending(n => n.Age)
                 .ToList();
@@ -124,7 +125,7 @@ namespace WanderersInParties.Services
                 _partyManagement.AssignWandererToParty(noble, noble.Clan);
 
                 if (noble.PartyBelongedTo == null)
-                    break;
+                    continue;
             }
         }
 
@@ -151,7 +152,7 @@ namespace WanderersInParties.Services
 
         public void ProcessWandererPromotions(Clan clan)
         {
-            var wanderers = clan.Heroes
+            var wanderers = clan.Companions
                 .Where(h => h.IsAlive
                     && h.HeroState == Hero.CharacterStates.Active
                     && h.CharacterObject.Occupation == Occupation.Wanderer)
@@ -197,10 +198,8 @@ namespace WanderersInParties.Services
 
             if (_settings.Debug)
             {
-                var remainingWanderers = clan.Heroes
-                    .Count(h => h.IsWanderer && h.IsAlive && h.CharacterObject.Occupation == Occupation.Wanderer);
                 InformationManager.DisplayMessage(
-                    new InformationMessage($"Wanderers in {clan.Name}: {remainingWanderers}")
+                    new InformationMessage($"Wanderers in {clan.Name}: {clan.Companions.Count(h => h.IsWanderer && h.IsAlive)}")
                 );
             }
         }
@@ -212,15 +211,13 @@ namespace WanderersInParties.Services
 
         private void PromoteWandererToNoble(Hero wanderer)
         {
-            // Clear CompanionOf before changing occupation to prevent save corruption
-            // on heroes that may have had CompanionOf set by older versions of the mod
-            if (wanderer.CompanionOf != null)
-                wanderer.CompanionOf = null;
+            var clan = wanderer.Clan;
+
+            wanderer.CompanionOf = null;
+            wanderer.Clan = clan;
 
             if (_settings.ChangeName)
-            {
                 wanderer.SetName(wanderer.FirstName, wanderer.FirstName);
-            }
 
             wanderer.SetNewOccupation(Occupation.Lord);
             _equipmentService.GiveNobleKit(wanderer);
@@ -235,7 +232,7 @@ namespace WanderersInParties.Services
 
         private bool ShouldFireWanderer(Hero wanderer)
         {
-            return (MBRandom.RandomFloat < _settings.FiringChance || !IsEligibleWanderer(wanderer)) 
+            return (MBRandom.RandomFloat < _settings.FiringChance || !EligibilityChecker.IsEligibleWanderer(wanderer, wanderer.Clan, _settings))
                 && CanTransferHero(wanderer);
         }
 
@@ -247,7 +244,7 @@ namespace WanderersInParties.Services
             if (wanderer.HeroState != Hero.CharacterStates.Active)
                 return;
 
-            if (!wanderer.IsWanderer || !IsEligibleWanderer(wanderer))
+            if (!wanderer.IsWanderer || !EligibilityChecker.IsEligibleWanderer(wanderer, wanderer.Clan, _settings))
                 return;
 
             if (_settings.Debug)
@@ -265,7 +262,7 @@ namespace WanderersInParties.Services
             if (wanderer.PartyBelongedTo == null)
                 return;
 
-            if (wanderer.IsWanderer && IsEligibleWanderer(wanderer))
+            if (wanderer.IsWanderer && EligibilityChecker.IsEligibleWanderer(wanderer, wanderer.Clan, _settings))
                 return;
 
             var party = wanderer.PartyBelongedTo;
@@ -321,15 +318,13 @@ namespace WanderersInParties.Services
         private void ElevateBestWandererToClanLeader(System.Collections.Generic.List<Hero> wanderers, Clan clan)
         {
             var bestWanderer = wanderers.OrderByDescending(h => h.Level).First();
+            var savedClan = bestWanderer.Clan;
 
-            // Clear CompanionOf before occupation change - same safety guard as PromoteWandererToNoble
-            if (bestWanderer.CompanionOf != null)
-                bestWanderer.CompanionOf = null;
+            bestWanderer.CompanionOf = null;
+            bestWanderer.Clan = savedClan;
 
             if (_settings.ChangeName)
-            {
                 bestWanderer.SetName(bestWanderer.FirstName, bestWanderer.FirstName);
-            }
 
             bestWanderer.SetNewOccupation(Occupation.Lord);
             _equipmentService.GiveNobleKit(bestWanderer);
@@ -338,47 +333,9 @@ namespace WanderersInParties.Services
             if (_settings.Debug)
             {
                 InformationManager.DisplayMessage(
-                    new InformationMessage($"{bestWanderer.Name} elevated to lead {clan.Name}")
+                    new InformationMessage($"{bestWanderer.Name} elevated to lead {clan.Name}.")
                 );
             }
-        }
-
-        // Helper methods
-        private bool IsEligibleNoble(Hero hero)
-        {
-            if (hero.IsPregnant && !_settings.NoblesPartyPregnant)
-                return false;
-
-            if (hero.Age < _settings.NoblesPartyAge)
-                return false;
-
-            if (hero.IsFemale && _settings.NoblesPartyGender == 1)
-                return false;
-
-            if (!hero.IsFemale && _settings.NoblesPartyGender == 2)
-                return false;
-
-            return true;
-        }
-
-        private bool IsEligibleWanderer(Hero hero)
-        {
-            if (hero.IsPregnant && !_settings.PartyPregnant)
-                return false;
-
-            if (hero.Age < _settings.PartyAge)
-                return false;
-
-            if (hero.IsFemale && _settings.PartyGender == 1)
-                return false;
-
-            if (!hero.IsFemale && _settings.PartyGender == 2)
-                return false;
-
-            if (_settings.SameCulture && hero.Clan != null && hero.Culture != hero.Clan.Culture)
-                return false;
-
-            return true;
         }
 
         private void RemoveNobleFromParty(Hero noble)

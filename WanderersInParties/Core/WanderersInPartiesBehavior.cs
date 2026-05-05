@@ -45,7 +45,6 @@ namespace WanderersInParties.Core
             // Bind MCM buttons
             _settings.RefreshWanderers = _tavernManagement.RefreshAllTavernWanderers;
             _settings.ClearWanderers = _tavernManagement.ClearExcessWanderers;
-            _settings.CleanupBuggedWanderers = () => HeroCleanupUtility.CleanupBuggedWanderers(_settings);
         }
 
         public override void RegisterEvents()

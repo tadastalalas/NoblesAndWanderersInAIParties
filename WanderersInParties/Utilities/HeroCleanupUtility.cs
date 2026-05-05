@@ -93,44 +93,5 @@ namespace WanderersInParties.Utilities
                 )
             );
         }
-
-        public static void CleanupBuggedWanderers(MCMSettings settings)
-        {
-            int cleaned = 0;
-
-            var buggedWanderers = Hero.AllAliveHeroes
-                .Where(h => h.IsWanderer
-                    && h.Clan != null
-                    && h.Clan != Clan.PlayerClan
-                    && h.PartyBelongedTo == null
-                    && h.GovernorOf == null)
-                .ToList();
-
-            foreach (var hero in buggedWanderers)
-            {
-                if (settings.Debug)
-                {
-                    InformationManager.DisplayMessage(
-                        new InformationMessage($"[WIP] Removing {hero.Name} from {hero.Clan.Name}")
-                    );
-                }
-
-                if (hero.CompanionOf != null)
-                {
-                    hero.CompanionOf = null;
-                }
-
-                hero.Clan = null;
-                cleaned++;
-            }
-
-            InformationManager.DisplayMessage(
-                new InformationMessage(
-                    new TextObject("{=wp_cleanup_done}Cleaned {COUNT} bugged wanderers.")
-                        .SetTextVariable("COUNT", cleaned)
-                        .ToString()
-                )
-            );
-        }
     }
 }
