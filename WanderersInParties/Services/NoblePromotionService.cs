@@ -1,8 +1,11 @@
 using System;
 using System.Linq;
+using Helpers;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
+using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using WanderersInParties.Core;
@@ -61,11 +64,7 @@ namespace WanderersInParties.Services
             foreach (var noble in ineligibleNobles)
             {
                 RemoveNobleFromParty(noble);
-
-                if (noble.IsWanderer)
-                {
-                    RemoveFromClan(noble);
-                }
+                RemoveFromClan(noble);
             }
         }
 
@@ -342,18 +341,22 @@ namespace WanderersInParties.Services
         private void RemoveNobleFromParty(Hero noble)
         {
             var party = noble.PartyBelongedTo;
+            if (party == null) return;
+            if (!party.IsActive) return;
 
-            if (party != null && party.IsActive)
-            {
-                party.MemberRoster.RemoveTroop(noble.CharacterObject);
+            var destination = noble.HomeSettlement
+                ?? noble.Clan?.HomeSettlement
+                ?? SettlementHelper.FindNearestSettlementToMobileParty(party, MobileParty.NavigationType.All, s => s.IsTown && s.MapFaction == noble.MapFaction && !s.IsUnderSiege);
 
-                if (_settings.Debug)
-                {
-                    InformationManager.DisplayMessage(
-                        new InformationMessage($"{noble.Name} removed from {party.Name}")
-                    );
-                }
-            }
+            if (destination == null)
+                destination = SettlementHelper.FindNearestSettlementToMobileParty(party, MobileParty.NavigationType.All, s => s.IsTown && !s.IsUnderSiege);
+
+            party.MemberRoster.RemoveTroop(noble.CharacterObject);
+            if (destination != null)
+                EnterSettlementAction.ApplyForCharacterOnly(noble, destination);
+
+            if (_settings.Debug) InformationManager.DisplayMessage(new InformationMessage($"{noble.Name} removed from {party.Name} and sent to {destination?.Name}."));
+            
         }
 
         private void RemoveFromClan(Hero hero)

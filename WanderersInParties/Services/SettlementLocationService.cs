@@ -90,30 +90,22 @@ namespace WanderersInParties.Services
 
         private void AddOtherPartiesHeroesFromSettlement(Settlement settlement)
         {
-            if (_settings.Debug)
-            {
-                InformationManager.DisplayMessage(
-                    new InformationMessage("AddOtherPartiesHeroes fired")
-                );
-            }
+            if (_settings.Debug) InformationManager.DisplayMessage(new InformationMessage("AddOtherPartiesHeroes fired"));
 
-            if (settlement == null)
-                return;
+            if (settlement == null) return;
 
             foreach (var party in settlement.Parties)
             {
-                if (party == MobileParty.MainParty)
-                    continue;
-
+                if (party == MobileParty.MainParty) continue;
+                if (party.IsGarrison || party.IsMilitia || party.IsVillager || party.IsCaravan || party.IsBandit) continue;
+                if (party.MapFaction != null && settlement.MapFaction != null && party.MapFaction.IsAtWarWith(settlement.MapFaction)) continue;
                 AddPartyHeroesToLocation(party, settlement);
             }
         }
 
         private void AddOtherPartiesHeroesToSettlement(MobileParty party, Settlement settlement)
         {
-            if (party?.LeaderHero == null || party.LeaderHero == Hero.MainHero || settlement == null)
-                return;
-
+            if (party?.LeaderHero == null || party.LeaderHero == Hero.MainHero || settlement == null) return;
             AddPartyHeroesToLocation(party, settlement);
         }
 

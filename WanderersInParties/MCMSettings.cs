@@ -342,7 +342,7 @@ namespace WanderersInParties
         public int MaxCompanionsTier { get; set; } = 1;
 
         [SettingPropertyFloatingInteger(
-            "{=WP_MCM_PLAYER_COST}Wanderer Recruitment Cost Multiplier", 0f, 100f,
+            "{=WP_MCM_PLAYER_COST}Wanderer Recruitment Cost Multiplier", 0f, 10f,
             Order = 3, RequireRestart = false,
             HintText = "{=WP_MCM_PLAYER_COST_HINT}Multiplier for wanderer recruitment cost. (Default: 1)")]
         [SettingPropertyGroup("{=MCM_PLAYER}Player Settings", GroupOrder = 8)]

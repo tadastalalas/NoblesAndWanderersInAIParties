@@ -46,16 +46,14 @@ namespace WanderersInParties.Utilities
             MobileParty party = hero.PartyBelongedTo;
 
             if (party.Army?.LeaderParty == party)
-            {
                 DisbandArmyAction.ApplyByUnknownReason(party.Army);
-            }
-
             party.Army = null;
 
             if (party.Party.IsActive && party.Party.LeaderHero == hero)
             {
-                DisbandPartyAction.StartDisband(party);
-                party.Party.SetCustomOwner(null);
+                if (party.CurrentSettlement != null)
+                    LeaveSettlementAction.ApplyForParty(party);
+
                 DestroyPartyAction.Apply(null, party);
             }
             else if (party.IsActive)

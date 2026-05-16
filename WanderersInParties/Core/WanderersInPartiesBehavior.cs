@@ -72,7 +72,7 @@ namespace WanderersInParties.Core
 
             try
             {
-                if (hero == hero.Clan.Leader && _settings.RecruitmentProbability > 0)
+                if (hero == hero.Clan.Leader && _settings.RecruitmentProbability > 0 && !IsHostileOrRaiding(party, settlement))
                 {
                     var wanderers = settlement.HeroesWithoutParty
                         .Where(h => h.IsWanderer
@@ -177,26 +177,17 @@ namespace WanderersInParties.Core
         {
             if (settlement == null || party == null) return true;
 
-            // Hostile faction check
             var partyFaction = party.MapFaction;
             var settlementFaction = settlement.MapFaction;
-            if (partyFaction != null && settlementFaction != null
-                && partyFaction.IsAtWarWith(settlementFaction))
-            {
+            if (partyFaction != null && settlementFaction != null && partyFaction.IsAtWarWith(settlementFaction))
                 return true;
-            }
 
-            // Raid state check
             if (settlement.IsVillage)
             {
                 var state = settlement.Village.VillageState;
-                if (state == Village.VillageStates.BeingRaided
-                    || state == Village.VillageStates.Looted)
-                {
+                if (state == Village.VillageStates.BeingRaided || state == Village.VillageStates.Looted)
                     return true;
-                }
             }
-
             return false;
         }
 
