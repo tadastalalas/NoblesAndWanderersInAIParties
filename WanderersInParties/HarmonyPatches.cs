@@ -17,20 +17,16 @@ namespace WanderersInParties.Patches
     [HarmonyPatch(typeof(DefaultClanTierModel), nameof(DefaultClanTierModel.GetCompanionLimit))]
     static class CompanionLimitPatch
     {
-        // Postfix on the *public* method
         static void Postfix(Clan clan, ref int __result)
         {
             var s = MCMSettings.Instance;
             if (s == null) return;
             if (!s.EnableCompanions) return;
 
-            // 1) Compute what vanilla would have given *before* perk bonuses:
             int vanillaBase = clan.Tier + 3;
 
-            // 2) Isolate the amount added by perks:
             int perkBonus = __result - vanillaBase;
 
-            // 3) Compute your mod’s base + tier bonus:
             int newBase = vanillaBase;
             if (s.MaxCompanions >= 0)
                 newBase = s.MaxCompanions;
@@ -39,7 +35,6 @@ namespace WanderersInParties.Patches
 
             if (newBase == 0) __result = newBase;
             else __result = newBase + perkBonus;
-            // 4) Recombine: new base + original perk bonus
         }
     }
 
@@ -65,23 +60,19 @@ namespace WanderersInParties.Patches
     [HarmonyPatch(typeof(CompanionsCampaignBehavior), "OnNewGameCreated")]
     static class CompanionsCampaignBehaviorNewGameCreatedPatch
     {
-        // We're prefixing the *private* method OnNewGameCreated(CampaignGameStarter)
         [HarmonyPrefix]
         static bool Prefix(CampaignGameStarter starter)
         {
             var settings = MCMSettings.Instance;
-            // if tavern spawns are *enabled*, skip the vanilla spawn
             if (settings != null && settings.TavernSpawn && settings.MinTavernWanderers <= settings.MaxTavernWanderers)
                 return false;
 
-            // otherwise, let the original Bannerlord code run
             return true;
         }
     }
 
     static class LiberateWanderersPatches
     {
-        // Extend the “known hero” condition to also include any freed wanderer‐companion
         [HarmonyPostfix]
         [HarmonyPatch("conversation_liberate_known_hero_on_condition")]
         static void KnownHero_Postfix(ref bool __result)
@@ -92,7 +83,6 @@ namespace WanderersInParties.Patches
                 if (hero != null
                     && Campaign.Current.CurrentConversationContext == ConversationContext.FreeOrCapturePrisonerHero
                     && !Campaign.Current.ConversationManager.CurrentConversationIsFirst
-                    // here we accept either lords OR any companion/wanderer
                     && (hero.Occupation == Occupation.Lord || hero.Occupation == Occupation.Wanderer))
                 {
                     __result = true;
@@ -100,7 +90,6 @@ namespace WanderersInParties.Patches
             }
         }
 
-        // Same for the “unmet hero” variation
         [HarmonyPostfix]
         [HarmonyPatch("conversation_liberate_unmet_hero_on_condition")]
         static void UnmetHero_Postfix(ref bool __result)
@@ -118,7 +107,6 @@ namespace WanderersInParties.Patches
             }
         }
 
-        //Can't recruit wanderers with clan
         [HarmonyPostfix]
         [HarmonyPatch("conversation_hero_hire_on_condition")]
         static void HireHero_Postfix(ref bool __result)
@@ -136,87 +124,66 @@ namespace WanderersInParties.Patches
         }
     }
 
-
-    //Tick errors
-
-    // Catch & swallow any exception in AiVisitSettlementBehavior.AiHourlyTick
     [HarmonyPatch(typeof(AiVisitSettlementBehavior), "AiHourlyTick")]
     static class AiVisitSettlementBehavior_Finalizer
     {
         [HarmonyFinalizer]
         static Exception Finalizer(Exception __exception, MobileParty mobileParty)
         {
-            if (__exception != null)
+            if (__exception == null || mobileParty == null)
+                return null;
+
+            var s = MCMSettings.Instance;
+            if (s.Debug == true)
+                InformationManager.DisplayMessage(
+                    new InformationMessage($"[WIP] Skipped AiVisitSettlementBehavior for {mobileParty.Name} from {mobileParty?.ActualClan?.Name}: {__exception.Message}", Colors.Red)
+                );
+
+            if (mobileParty.Army != null && mobileParty.Army.LeaderParty == mobileParty)
+                DisbandArmyAction.ApplyByUnknownReason(mobileParty.Army);
+            mobileParty.Army = null;
+
+            if (mobileParty.Party.IsActive)
             {
-                var s = MCMSettings.Instance;
-                if (s == null) return null;
-                MobileParty party = mobileParty;
-
-                var name = party?.Name?.ToString() ?? "unknown party";
-
-                if (s.Debug)
-                    InformationManager.DisplayMessage(
-                        new InformationMessage($"[WIP] Skipped AiVisitSettlementBehavior for {name} from {party?.ActualClan?.Name}: {__exception.Message}, disbanding party/removing hero from party", Colors.Red)
-                    );
-
-                    if (party.Army != null && party.Army.LeaderParty == party)
-                    {
-                        DisbandArmyAction.ApplyByUnknownReason(party.Army);
-                    }
-                    party.Army = null;
-
-                    if (party.Party.IsActive)
-                    {
-                        DisbandPartyAction.StartDisband(party);
-                        party.Party.SetCustomOwner(null);
-                        DestroyPartyAction.Apply(null, party); // test
-                    }
-                
+                DisbandPartyAction.StartDisband(mobileParty);
+                mobileParty.Party.SetCustomOwner(null);
+                DestroyPartyAction.Apply(null, mobileParty);
             }
-            // returning null swallows the exception
+
             return null;
         }
     }
 
-    // Catch & swallow any exception in AiPartyThinkBehavior.PartyHourlyAiTick
     [HarmonyPatch(typeof(AiPartyThinkBehavior), "PartyHourlyAiTick")]
     static class AiPartyThinkBehavior_Finalizer
     {
         [HarmonyFinalizer]
         static Exception Finalizer(Exception __exception, MobileParty mobileParty)
         {
-            if (__exception != null)
-            {
-                var s = MCMSettings.Instance;
-                if(s == null) return null;
-                MobileParty party = mobileParty;
+            if (__exception == null || mobileParty == null)
+                return null;
 
-                var name = party?.Name?.ToString() ?? "unknown party";
-
-                if(s.Debug)
+            var s = MCMSettings.Instance;
+            if (s?.Debug == true)
                 InformationManager.DisplayMessage(
-                    new InformationMessage($"[WIP] Skipped PartyHourlyAiTick for {name} from {party?.ActualClan?.Name}: {__exception.Message}, disbanding party/removing hero from party", Colors.Red)
+                    new InformationMessage($"[WIP] Skipped PartyHourlyAiTick for {mobileParty.Name} from {mobileParty.ActualClan?.Name}: {__exception.Message}", Colors.Red)
                 );
 
-                if (party.Army != null && party.Army.LeaderParty == party)
-                {
-                    DisbandArmyAction.ApplyByUnknownReason(party.Army);
-                }
-                party.Army = null;
+            if (mobileParty.Army != null && mobileParty.Army.LeaderParty == mobileParty)
+                DisbandArmyAction.ApplyByUnknownReason(mobileParty.Army);
+            mobileParty.Army = null;
 
-                if (party.Party.IsActive)
-                {
-                    DisbandPartyAction.StartDisband(party);
-                    party.Party.SetCustomOwner(null);
-                    DestroyPartyAction.Apply(null, party); // test
-                }
-
+            if (mobileParty.Party.IsActive)
+            {
+                DisbandPartyAction.StartDisband(mobileParty);
+                mobileParty.Party.SetCustomOwner(null);
+                DestroyPartyAction.Apply(null, mobileParty);
             }
+
             return null;
         }
     }
 
-    // Catch & swallow any exception in MapEventSide.HandleMapEventEndForPartyInternal
     [HarmonyPatch(typeof(MapEventSide), "HandleMapEventEndForPartyInternal")]
     static class HandleMapEventEndForPartyInternal_Finalizer
     {
@@ -239,7 +206,6 @@ namespace WanderersInParties.Patches
         }
     }
 
-    // Player Hire Cost
     [HarmonyPatch(typeof(DefaultCompanionHiringPriceCalculationModel), nameof(DefaultCompanionHiringPriceCalculationModel.GetCompanionHiringPrice))]
     static class GetCompanionHiringPrice_Postfix
     {
@@ -247,7 +213,7 @@ namespace WanderersInParties.Patches
         static void Postfix(Hero companion, ref int __result)
         {
             var s = MCMSettings.Instance;
-            if (__result == 0 || s.PlayerCostMultiplier <= 0) return;
+            if (s == null || __result == 0 || s.PlayerCostMultiplier <= 0) return;
 
             __result = (int)(__result * s.PlayerCostMultiplier);
         }
@@ -256,7 +222,6 @@ namespace WanderersInParties.Patches
     [HarmonyPatch(typeof(HeroSpawnCampaignBehavior), "GetBestAvailableCommander")]
     static class WandererLeadParty_GetBestAvailableCommanderPatch
     {
-        // We're prefixing the *private* method OnNewGameCreated(CampaignGameStarter)
         [HarmonyPrefix]
         static bool Prefix(Clan clan, ref Hero __result)
         {
@@ -277,16 +242,13 @@ namespace WanderersInParties.Patches
                     }
                 }
             }
-            if (hero != null)
-            {
-                __result = hero;
-                if (s.Debug && hero.IsWanderer) InformationManager.DisplayMessage(new InformationMessage($"New leader is : {hero.Name}"));
-            }
             if (clan != Clan.PlayerClan)
             {
                 foreach (Hero hero3 in clan.Heroes)
                 {
-                    if (hero3.IsActive && hero3.IsAlive && hero3.PartyBelongedTo == null && hero3.PartyBelongedToAsPrisoner == null && hero3.Age > (float)Campaign.Current.Models.AgeModel.HeroComesOfAge && (hero3.CharacterObject.Occupation == Occupation.Lord || hero3.CharacterObject.Occupation == Occupation.Wanderer))
+                    if (hero3.IsActive && hero3.IsAlive && hero3.PartyBelongedTo == null
+                        && hero3.PartyBelongedToAsPrisoner == null && hero3.Age > (float)Campaign.Current.Models.AgeModel.HeroComesOfAge
+                        && (hero3.CharacterObject.Occupation == Occupation.Lord || hero3.CharacterObject.Occupation == Occupation.Wanderer))
                     {
                         float heroPartyCommandScore2 = GetHeroPartyCommandScore(hero3);
                         if (heroPartyCommandScore2 > num)
@@ -297,9 +259,11 @@ namespace WanderersInParties.Patches
                     }
                 }
             }
+            if (hero == null) return true;
+
             __result = hero;
 
-            if (s.Debug && hero != null && hero.IsWanderer)
+            if (s.Debug && hero.IsWanderer)
                 InformationManager.DisplayMessage(new InformationMessage($"New leader is : {hero.Name}"));
 
             return false;
@@ -311,7 +275,6 @@ namespace WanderersInParties.Patches
         }
     }
 
-    //Player Transfer Wanderers
     [HarmonyPatch(typeof(PartyScreenHelper), nameof(PartyScreenHelper.ClanManageTroopAndPrisonerTransferableDelegate))]
     static class ClanManageTroopAndPrisonerTransferableDelegate_Postfix
     {
@@ -319,7 +282,7 @@ namespace WanderersInParties.Patches
         static void Postfix(CharacterObject character, PartyScreenLogic.TroopType type, PartyScreenLogic.PartyRosterSide side, PartyBase LeftOwnerParty, ref bool __result)
         {
             var s = MCMSettings.Instance;
-            if (!__result && s.CompanionTransfer && character.IsHero && !character.HeroObject.IsPartyLeader)
+            if (s != null && !__result && s.CompanionTransfer && character.IsHero && !character.HeroObject.IsPartyLeader)
             {
                 __result = true;
 

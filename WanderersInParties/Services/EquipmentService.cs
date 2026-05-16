@@ -50,42 +50,17 @@ namespace WanderersInParties.Services
             var equipment = wanderer.BattleEquipment;
             var emptySlots = FindEmptyEquipmentSlots(equipment, wanderer);
 
-            if (emptySlots.Count == 0)
-                return;
-
-            if (MBRandom.RandomFloat >= _settings.BuyChancePerPiece)
-                return;
-
-            int slotIndex = emptySlots[MBRandom.RandomInt(emptySlots.Count)];
-            var equipmentSlot = (EquipmentIndex)slotIndex;
-
-            var chosenItem = SelectItemToBuy(equipmentSlot, wanderer, settlement);
-
-            if (CanPurchaseItem(chosenItem, wanderer.Clan.Leader))
+            foreach (var slotIndex in emptySlots)
             {
-                PurchaseAndEquipItem(chosenItem, equipmentSlot, equipment, wanderer);
-            }
-        }
-
-        private List<int> FindEmptyEquipmentSlots(Equipment equipment, Hero wanderer)
-        {
-            var emptySlots = new List<int>();
-
-            for (int i = 0; i < Equipment.EquipmentSlotLength; i++)
-            {
-                if (!equipment[i].IsEmpty)
+                if (MBRandom.RandomFloat >= _settings.BuyChancePerPiece)
                     continue;
 
-                var slot = (EquipmentIndex)i;
+                var equipmentSlot = (EquipmentIndex)slotIndex;
+                var chosenItem = SelectItemToBuy(equipmentSlot, wanderer, settlement);
 
-                // Skip horse harness if no mount
-                if (slot == EquipmentIndex.HorseHarness && !wanderer.CharacterObject.HasMount())
-                    continue;
-
-                emptySlots.Add(i);
+                if (CanPurchaseItem(chosenItem, wanderer.Clan.Leader))
+                    PurchaseAndEquipItem(chosenItem, equipmentSlot, equipment, wanderer);
             }
-
-            return emptySlots;
         }
 
         private EquipmentElement SelectItemToBuy(EquipmentIndex slot, Hero wanderer, Settlement settlement)
@@ -104,7 +79,7 @@ namespace WanderersInParties.Services
                 if (item == null) continue;
                 if (!Equipment.IsItemFitsToSlot(slot, item)) continue;
                 if (respectCulture && item.Culture != heroCulture) continue;
-                if (item.Value < minValue || item.Value > maxValue) continue;
+                if (rosterElement.EquipmentElement.ItemValue < minValue || rosterElement.EquipmentElement.ItemValue > maxValue) continue;
                 if (!IsValidHorseIfNeeded(slot, item)) continue;
 
                 candidates.Add(new EquipmentElement(item));
@@ -124,6 +99,26 @@ namespace WanderersInParties.Services
             return horseComponent != null && horseComponent.IsMount;
         }
 
+        private List<int> FindEmptyEquipmentSlots(Equipment equipment, Hero wanderer)
+        {
+            var emptySlots = new List<int>();
+
+            for (int i = 0; i < Equipment.EquipmentSlotLength; i++)
+            {
+                if (!equipment[i].IsEmpty)
+                    continue;
+
+                var slot = (EquipmentIndex)i;
+
+                if (slot == EquipmentIndex.HorseHarness && !wanderer.CharacterObject.HasMount())
+                    continue;
+
+                emptySlots.Add(i);
+            }
+
+            return emptySlots;
+        }
+
         private bool CanPurchaseItem(EquipmentElement item, Hero leader)
         {
             return !item.IsEmpty && leader.Gold >= (item.ItemValue * _settings.ItemCostMultiplier);
@@ -133,6 +128,7 @@ namespace WanderersInParties.Services
         {
             var leader = wanderer.Clan.Leader;
             leader.Gold -= (int)(item.ItemValue * _settings.ItemCostMultiplier);
+            wanderer.CurrentSettlement?.ItemRoster.AddToCounts(item.Item, -1);
             equipment.AddEquipmentToSlotWithoutAgent(slot, item);
 
             if (_settings.Debug)
@@ -148,21 +144,17 @@ namespace WanderersInParties.Services
             var equipment = wanderer.BattleEquipment;
             var filledSlots = FindFilledEquipmentSlots(equipment);
 
-            if (filledSlots.Count == 0)
-                return;
-
-            if (MBRandom.RandomFloat >= _settings.UpgradeChancePerPiece)
-                return;
-
-            int slotIndex = filledSlots[MBRandom.RandomInt(filledSlots.Count)];
-            var equipmentSlot = (EquipmentIndex)slotIndex;
-            var oldItem = equipment[slotIndex];
-
-            var betterItem = FindBetterEquipment(oldItem, equipmentSlot, wanderer);
-
-            if (CanPurchaseItem(betterItem, wanderer.Clan.Leader))
+            foreach (var slotIndex in filledSlots)
             {
-                PurchaseAndEquipUpgrade(betterItem, equipmentSlot, oldItem, equipment, wanderer);
+                if (MBRandom.RandomFloat >= _settings.UpgradeChancePerPiece)
+                    continue;
+
+                var equipmentSlot = (EquipmentIndex)slotIndex;
+                var oldItem = equipment[slotIndex];
+                var betterItem = FindBetterEquipment(oldItem, equipmentSlot, wanderer);
+
+                if (CanPurchaseItem(betterItem, wanderer.Clan.Leader))
+                    PurchaseAndEquipUpgrade(betterItem, equipmentSlot, oldItem, equipment, wanderer);
             }
         }
 
@@ -205,7 +197,7 @@ namespace WanderersInParties.Services
                 if (respectCulture && item.Culture != heroCulture) continue;
                 if (!IsValidHorseIfNeeded(slot, item)) continue;
                 if (!MatchesWeaponClass(item, slot, desiredWeaponClass)) continue;
-                if (item.Value <= oldValue || item.Value < minValue || item.Value > maxValue) continue;
+                if (rosterElement.EquipmentElement.ItemValue <= oldValue || rosterElement.EquipmentElement.ItemValue < minValue || rosterElement.EquipmentElement.ItemValue > maxValue) continue;
 
                 candidates.Add(new EquipmentElement(item));
             }
@@ -213,9 +205,6 @@ namespace WanderersInParties.Services
             if (candidates.Count == 0)
                 return default;
 
-            // Preserve previous behavior: random pick among qualifying upgrades.
-            // (The earlier OrderBy was followed by a random index, so the order
-            //  was effectively unused.)
             return candidates[MBRandom.RandomInt(candidates.Count)];
         }
 
@@ -248,6 +237,7 @@ namespace WanderersInParties.Services
         {
             var leader = wanderer.Clan.Leader;
             leader.Gold -= (int)(newItem.ItemValue * _settings.ItemCostMultiplier);
+            wanderer.CurrentSettlement?.ItemRoster.AddToCounts(newItem.Item, -1);
             equipment.AddEquipmentToSlotWithoutAgent(slot, newItem);
 
             if (_settings.Debug)
@@ -304,7 +294,6 @@ namespace WanderersInParties.Services
         {
             bool IsEligibleDonor(Hero h) => h.IsLord && h != newLord && !h.IsChild;
 
-            // Priority 1: Same clan, same gender
             var donors = newLord.Clan.Heroes
                 .Where(IsEligibleDonor)
                 .Where(h => h.IsFemale == newLord.IsFemale)
@@ -313,12 +302,10 @@ namespace WanderersInParties.Services
             if (donors.Count > 0)
                 return donors[MBRandom.RandomInt(donors.Count)];
 
-            // Priority 2: Same clan, any gender
             donors = newLord.Clan.Heroes.Where(IsEligibleDonor).ToList();
             if (donors.Count > 0)
                 return donors[MBRandom.RandomInt(donors.Count)];
 
-            // Priority 3: Same kingdom, same gender
             if (newLord.Clan.Kingdom != null)
             {
                 donors = newLord.Clan.Kingdom.Heroes
@@ -329,13 +316,11 @@ namespace WanderersInParties.Services
                 if (donors.Count > 0)
                     return donors[MBRandom.RandomInt(donors.Count)];
 
-                // Priority 4: Same kingdom, any gender
                 donors = newLord.Clan.Kingdom.Heroes.Where(IsEligibleDonor).ToList();
                 if (donors.Count > 0)
                     return donors[MBRandom.RandomInt(donors.Count)];
             }
 
-            // Priority 5: Any alive lord
             donors = Hero.AllAliveHeroes.Where(IsEligibleDonor).ToList();
             return donors.Count > 0 ? donors[MBRandom.RandomInt(donors.Count)] : null;
         }

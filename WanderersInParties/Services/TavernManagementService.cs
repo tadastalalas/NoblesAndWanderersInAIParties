@@ -276,7 +276,7 @@ namespace WanderersInParties.Services
                 return;
             }
 
-            IEnumerable<Hero> removalPool = _settings.AllWanderers
+            IEnumerable<Hero> removalPool = _settings.AllClans
                 ? allWanderers
                 : allWanderers.Where(h => h.Clan == null);
 

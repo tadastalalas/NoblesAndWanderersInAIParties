@@ -10,13 +10,7 @@ namespace WanderersInParties.Utilities
             if (hero.IsPregnant && !settings.PartyPregnant)
                 return false;
 
-            if (hero.Age < settings.PartyAge)
-                return false;
-
-            if (hero.IsFemale && settings.PartyGender == 1)
-                return false;
-
-            if (!hero.IsFemale && settings.PartyGender == 2)
+            if (hero.IsChild)
                 return false;
 
             if (settings.SameCulture && clan != null && hero.Culture != clan.Culture)
@@ -30,13 +24,7 @@ namespace WanderersInParties.Utilities
             if (hero.IsPregnant && !settings.NoblesPartyPregnant)
                 return false;
 
-            if (hero.Age < settings.NoblesPartyAge)
-                return false;
-
-            if (hero.IsFemale && settings.NoblesPartyGender == 1)
-                return false;
-
-            if (!hero.IsFemale && settings.NoblesPartyGender == 2)
+            if (hero.IsChild)
                 return false;
 
             return true;

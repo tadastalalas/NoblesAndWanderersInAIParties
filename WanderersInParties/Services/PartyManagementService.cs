@@ -71,7 +71,7 @@ namespace WanderersInParties.Services
 
         private void TryPromoteToPartyLeader(Hero wanderer, MobileParty party)
         {
-            if (_settings.NoblesPartySwap == 0 || party.LeaderHero.IsClanLeader)
+            if (_settings.NoblesPartySwap == 0 || party.LeaderHero == null || party.LeaderHero.IsClanLeader)
                 return;
 
             bool canLead = wanderer.IsLord || (_settings.LeadParty && wanderer.IsWanderer);

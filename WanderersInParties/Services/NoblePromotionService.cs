@@ -37,7 +37,8 @@ namespace WanderersInParties.Services
                 RemoveNoblesToMeetPartyLimit(clan, partyLimit, currentPartyCount);
             }
 
-            if (currentPartyCount >= partyLimit || _settings.NoblesPartyLimit)
+            int updatedPartyCount = clan.WarPartyComponents.Count;
+            if (updatedPartyCount >= partyLimit || _settings.NoblesPartyLimit)
             {
                 AssignNoblesToParties(clan);
             }
@@ -70,7 +71,7 @@ namespace WanderersInParties.Services
 
         private void RemoveNoblesToMeetPartyLimit(Clan clan, int partyLimit, int currentPartyCount)
         {
-            if (currentPartyCount >= partyLimit)
+            if (currentPartyCount >= partyLimit && _settings.NoblesPartyLeave != 3)
                 return;
 
             var noblesInParties = GetNoblesInParties(clan);

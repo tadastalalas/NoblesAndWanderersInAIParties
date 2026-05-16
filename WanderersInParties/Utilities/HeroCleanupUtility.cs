@@ -11,7 +11,7 @@ namespace WanderersInParties.Utilities
 {
     public static class HeroCleanupUtility
     {
-        public static void CleanupHeroRoles(Hero hero, MCMSettings settings)
+        public static void CleanupHeroRoles(Hero hero, MCMSettings settings, Settlement settlement)
         {
             string wandererName = hero?.Name?.ToString();
             string clanName = hero?.Clan?.Name?.ToString();
@@ -26,7 +26,7 @@ namespace WanderersInParties.Utilities
                 && !string.IsNullOrEmpty(wandererName) 
                 && !string.IsNullOrEmpty(clanName))
             {
-                ShowFiringMessage(clanName, wandererName);
+                ShowFiringMessage(clanName, wandererName, settlement);
             }
         }
 
@@ -82,13 +82,17 @@ namespace WanderersInParties.Utilities
             hero.Clan = null;
         }
 
-        private static void ShowFiringMessage(string clanName, string wandererName)
+        private static void ShowFiringMessage(string clanName, string wandererName, Settlement settlement)
         {
+            TextObject noSettlementText = new TextObject("an unknown location");
+            Settlement currentSettlement = settlement;
+
             InformationManager.DisplayMessage(
                 new InformationMessage(
-                    new TextObject("{=wp_firing_message}{CLAN} fired {WANDERER}")
+                    new TextObject("{=wp_firing_message}{CLAN} fired {WANDERER} in {SETTLEMENT}.")
                         .SetTextVariable("CLAN", clanName)
                         .SetTextVariable("WANDERER", wandererName)
+                        .SetTextVariable("SETTLEMENT", currentSettlement != null ? currentSettlement.Name : noSettlementText)
                         .ToString()
                 )
             );

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
@@ -24,7 +25,7 @@ namespace WanderersInParties.Services
             _equipmentService = equipmentService;
         }
 
-        public void TryRecruitWanderersForClan(Clan clan, IEnumerable<Hero> availableWanderers)
+        public void TryRecruitWanderersForClan(Clan clan, IEnumerable<Hero> availableWanderers, Settlement settlement)
         {
             if (!CanRecruitForClan(clan))
                 return;
@@ -38,7 +39,7 @@ namespace WanderersInParties.Services
 
                 if (ShouldRecruitWanderer(wanderer, recruitmentContext))
                 {
-                    RecruitWanderer(wanderer, clan, recruitmentContext);
+                    RecruitWanderer(wanderer, clan, recruitmentContext, settlement);
                 }
             }
         }
@@ -55,7 +56,7 @@ namespace WanderersInParties.Services
                 && context.CanAffordWanderer(wanderer);
         }
 
-        private void RecruitWanderer(Hero wanderer, Clan clan, RecruitmentContext context)
+        private void RecruitWanderer(Hero wanderer, Clan clan, RecruitmentContext context, Settlement settlement)
         {
             int cost = context.CalculateRecruitmentCost(wanderer);
             clan.Leader.Gold -= cost;
@@ -71,17 +72,21 @@ namespace WanderersInParties.Services
 
             if (_settings.ShowRecruitmentMessages)
             {
-                ShowRecruitmentMessage(clan.Leader, wanderer);
+                ShowRecruitmentMessage(clan.Leader, wanderer, settlement);
             }
         }
 
-        private void ShowRecruitmentMessage(Hero lord, Hero wanderer)
+        private void ShowRecruitmentMessage(Hero lord, Hero wanderer, Settlement settlement)
         {
+            TextObject noSettlementText = new TextObject("an unknown location");
+            Settlement currentSettlement = settlement;
+
             InformationManager.DisplayMessage(
                 new InformationMessage(
-                    new TextObject("{=wp_recruit_message}{LORD} hired {WANDERER}.")
+                    new TextObject("{=wp_recruit_message}{LORD} hired {WANDERER} in {SETTLEMENT}.")
                         .SetTextVariable("LORD", lord.Name)
                         .SetTextVariable("WANDERER", wanderer.Name)
+                        .SetTextVariable("SETTLEMENT", currentSettlement != null ? currentSettlement.Name : noSettlementText)
                         .ToString()
                 )
             );

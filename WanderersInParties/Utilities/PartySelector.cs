@@ -39,25 +39,11 @@ namespace WanderersInParties.Utilities
 
         private List<MobileParty> GetEligibleParties(Hero hero, Clan clan)
         {
-            int heroLimit = GetHeroLimitForType(hero);
-
             return Campaign.Current.MobileParties
                 .Where(p => p.IsActive 
                     && p.IsLordParty 
-                    && p.LeaderHero?.Clan == clan
-                    && p.MemberRoster.TotalHeroes < heroLimit)
+                    && p.LeaderHero?.Clan == clan)
                 .ToList();
-        }
-
-        private int GetHeroLimitForType(Hero hero)
-        {
-            if (hero.IsWanderer)
-                return _settings.WanderersLimitPerParty;
-            
-            if (hero.IsLord)
-                return _settings.LordsLimitPerParty;
-
-            return int.MaxValue;
         }
 
         private MobileParty SelectByPreference(Hero hero, List<MobileParty> parties)

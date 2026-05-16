@@ -66,13 +66,6 @@ namespace WanderersInParties
         [SettingPropertyGroup("{=MCM_GENERAL}General", GroupOrder = 0)]
         public int WhichParty { get; set; } = 0;
 
-        [SettingPropertyInteger(
-            "{=WP_MCM_HEROES_LIMIT}Wanderers Limit Per Party", 0, 100,
-            Order = 8, RequireRestart = false,
-            HintText = "{=WP_MCM_HEROES_LIMIT_HINT}Maximum heroes per party for wanderers. (Default: 20)")]
-        [SettingPropertyGroup("{=MCM_GENERAL}General", GroupOrder = 0)]
-        public int WanderersLimitPerParty { get; set; } = 20;
-
         [SettingPropertyBool(
             "{=WP_MCM_LEAD_PARTY}Wanderers Can Lead Parties",
             Order = 9, RequireRestart = false,
@@ -88,20 +81,6 @@ namespace WanderersInParties
         public bool FireNoParty { get; set; } = false;
 
         // GENERAL / WANDERER ELIGIBILITY FILTERS
-
-        [SettingPropertyInteger(
-            "{=WP_MCM_AGE}Minimum Wanderer Age", 18, 127,
-            Order = 0, RequireRestart = false,
-            HintText = "{=WP_MCM_AGE_HINT}Minimum age for wanderers to join parties. (Default: 18)")]
-        [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_FILTERS}Eligibility Filters", GroupOrder = 1)]
-        public int PartyAge { get; set; } = 18;
-
-        [SettingPropertyInteger(
-            "{=WP_MCM_GENDER}Wanderer Gender Filter", 0, 2,
-            Order = 1, RequireRestart = false,
-            HintText = "{=WP_MCM_GENDER_HINT}0 = all, 1 = male only, 2 = female only (Default: 0)")]
-        [SettingPropertyGroup("{=MCM_GENERAL}General/{=MCM_FILTERS}Eligibility Filters", GroupOrder = 1)]
-        public int PartyGender { get; set; } = 0;
 
         [SettingPropertyBool(
             "{=WP_MCM_PREGNANT}Allow Pregnant Wanderers",
@@ -245,13 +224,6 @@ namespace WanderersInParties
         public float NoblesPartyChance { get; set; } = 0.02f;
 
         [SettingPropertyInteger(
-            "{=WP_MCM_NOBLES_HEROES_LIMIT}Lords Limit Per Party (Nobles)", 0, 100,
-            Order = 4, RequireRestart = false,
-            HintText = "{=WP_MCM_NOBLES_HEROES_LIMIT_HINT}Maximum heroes per party for nobles. (Default: 20)")]
-        [SettingPropertyGroup("{=MCM_NOBLES_IN_PARTIES}Nobles In Parties", GroupOrder = 4)]
-        public int LordsLimitPerParty { get; set; } = 20;
-
-        [SettingPropertyInteger(
             "{=WP_MCM_NOBLES_PARTY_WHICH}Which Party To Join?", 0, 4,
             Order = 5, RequireRestart = false,
             HintText = "{=WP_MCM_NOBLES_PARTY_WHICH_HINT}0 = random, 1 = lowest troops, 2 = lowest heroes, 3 = clan leader, 4 = best relation (Default: 0)")]
@@ -296,20 +268,6 @@ namespace WanderersInParties
         public float NoblesPartyLeaveChance { get; set; } = 0.01f;
 
         // NOBLES IN PARTIES / ELIGIBILITY FILTERS
-
-        [SettingPropertyInteger(
-            "{=WP_MCM_NOBLES_AGE}Minimum Noble Age", 18, 127,
-            Order = 0, RequireRestart = false,
-            HintText = "{=WP_MCM_NOBLES_AGE_HINT}Minimum age for nobles to join parties. (Default: 22)")]
-        [SettingPropertyGroup("{=MCM_NOBLES_IN_PARTIES}Nobles In Parties/{=MCM_NOBLES_FILTERS}Eligibility Filters", GroupOrder = 6)]
-        public int NoblesPartyAge { get; set; } = 18;
-
-        [SettingPropertyInteger(
-            "{=WP_MCM_NOBLES_GENDER}Noble Gender Filter", 0, 2,
-            Order = 1, RequireRestart = false,
-            HintText = "{=WP_MCM_NOBLES_GENDER_HINT}0 = all, 1 = male only, 2 = female only (Default: 0)")]
-        [SettingPropertyGroup("{=MCM_NOBLES_IN_PARTIES}Nobles In Parties/{=MCM_NOBLES_FILTERS}Eligibility Filters", GroupOrder = 6)]
-        public int NoblesPartyGender { get; set; } = 0;
 
         [SettingPropertyBool(
             "{=WP_MCM_NOBLES_PREGNANT}Allow Pregnant Nobles?",
@@ -421,6 +379,17 @@ namespace WanderersInParties
         public bool EnableSpeakNobleDialogue { get; set; } = true;
 
         // ============================================================
+        // COMPATIBILITIES
+        // ============================================================
+
+        [SettingPropertyBool(
+            "{=WP_MCM_COMPAT_BE_INNS}Recruit 'BE - SI' Village Wanderers",
+            Order = 0, RequireRestart = false,
+            HintText = "{=WP_MCM_COMPAT_BE_INNS_HINT}If 'Bannerlord Expanded - Settlement Interactions' mod is installed, AI lords entering a village will try to recruit wanderers spawned in that village by 'BE - SI' mod. (Default: true)")]
+        [SettingPropertyGroup("{=MCM_COMPATIBILITIES}Compatibilities", GroupOrder = 10)]
+        public bool RecruitBEVillageWanderers { get; set; } = true;
+
+        // ============================================================
         // CLEANUP TOOLS
         // ============================================================
 
@@ -428,21 +397,21 @@ namespace WanderersInParties
             "{=WP_MCM_MAX_CLEAN}Max Total Wanderers", 0, 1000,
             Order = 0, RequireRestart = false,
             HintText = "{=WP_MCM_MAX_CLEAN_HINT}Maximum total wanderers allowed (for cleanup tools). (Default: 200)")]
-        [SettingPropertyGroup("{=MCM_CLEANUP}Cleanup Tools", GroupOrder = 10)]
+        [SettingPropertyGroup("{=MCM_CLEANUP}Cleanup Tools", GroupOrder = 11)]
         public int MaxTotalWanderers { get; set; } = 200;
 
         [SettingPropertyBool(
             "{=WP_MCM_CLEAN_REMOVE}Include Clan Wanderers In Cleanup?",
             Order = 1, RequireRestart = false,
             HintText = "{=WP_MCM_CLEAN_REMOVE_HINT}If true, 'Clear Wanderers' also removes clan wanderers. (Default: false)")]
-        [SettingPropertyGroup("{=MCM_CLEANUP}Cleanup Tools", GroupOrder = 10)]
+        [SettingPropertyGroup("{=MCM_CLEANUP}Cleanup Tools", GroupOrder = 11)]
         public bool AllWanderers { get; set; } = false;
 
         [SettingPropertyBool(
             "{=WP_MCM_CLEAN_CLAN}Count Clan Wanderers In Total?",
             Order = 2, RequireRestart = false,
             HintText = "{=WP_MCM_CLEAN_CLAN_HINT}If true, clan wanderers count toward MaxTotalWanderers. (Default: false)")]
-        [SettingPropertyGroup("{=MCM_CLEANUP}Cleanup Tools", GroupOrder = 10)]
+        [SettingPropertyGroup("{=MCM_CLEANUP}Cleanup Tools", GroupOrder = 11)]
         public bool AllClans { get; set; } = false;
 
         [SettingPropertyButton(
@@ -451,7 +420,7 @@ namespace WanderersInParties
             RequireRestart = false,
             Order = 3,
             HintText = "{=WP_MCM_CLEAN_HINT}Remove excess wanderers down to MaxTotalWanderers limit.")]
-        [SettingPropertyGroup("{=MCM_CLEANUP}Cleanup Tools", GroupOrder = 10)]
+        [SettingPropertyGroup("{=MCM_CLEANUP}Cleanup Tools", GroupOrder = 11)]
         public Action? ClearWanderers { get; set; }
 
         // ============================================================
@@ -462,7 +431,7 @@ namespace WanderersInParties
             "{=MCM_DEBUG}Enable Debug Messages",
             Order = 0, RequireRestart = false,
             HintText = "{=WP_MCM_DEBUG_HINT}Show debug information in game. (Default: false)")]
-        [SettingPropertyGroup("{=MCM_DEBUG}Debug", GroupOrder = 11)]
+        [SettingPropertyGroup("{=MCM_DEBUG}Debug", GroupOrder = 12)]
         public bool Debug { get; set; } = false;
     }
 }
