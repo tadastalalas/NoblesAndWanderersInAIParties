@@ -11,7 +11,8 @@ Nobles and Wanderers in AI Parties: workspace instructions. They override the gl
   the enums in `Data\` (PartyMode, GenderFilter, LeaveMode, SwapMode); enum values = MCM dropdown index, append only.
   The Refresh All Taverns Now / Clear Excess Wanderers buttons exist only with MCM.
 - Gameplay numbers live in `Core\Balance.cs` (partial, one nested class per area); vanilla ids in `Core\VanillaIds.cs`.
-- Original author: cezary-1. Repo: github.com/cezary-1/Wanderers-In-AI-Parties-And-Nobles-.
+- Original author: cezary-1 (remote `cezary-1`: github.com/cezary-1/Wanderers-In-AI-Parties-And-Nobles-).
+  Own repo (remote `origin`, private): github.com/tadastalalas/NoblesAndWanderersInAIParties.
 - Saves data: SyncData keys `WIP_PendingCleanup`, `wip_EmployedDeadWanderers` (main behavior),
   `wip_followplayer_heroes` (FollowPlayerBehavior).
 - Kept exceptions (released, never change):
