@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Deutsch" />
+	</tags>
+	<strings>
+		<string id="WP_WANDERERS_IN_PARTIES" text="Adlige und Wanderer in KI-Trupps" />
+		<string id="MCM_GENERAL" text="KI-Wanderer" />
+		<string id="MCM_FILTERS" text="Auswahlfilter" />
+		<string id="MCM_PROMOTION" text="Beförderung &amp; Entlassung" />
+		<string id="MCM_EQUIPMENT" text="Ausrüstung" />
+		<string id="MCM_AI_ROLES" text="KI-Truppenrollen" />
+		<string id="MCM_NOBLES_IN_PARTIES" text="KI-Adlige" />
+		<string id="MCM_NOBLES_LEAVE" text="Verlassen" />
+		<string id="MCM_NOBLES_FILTERS" text="Auswahlfilter" />
+		<string id="MCM_TAVERN_SPAWNS" text="Tavernen-Spawns" />
+		<string id="MCM_PLAYER" text="Spieler" />
+		<string id="MCM_DIALOGUES" text="Dialoge" />
+		<string id="MCM_XP" text="Heldenerfahrung" />
+		<string id="MCM_WANDERER_DEV" text="Wanderer-Entwicklung" />
+		<string id="MCM_COMPATIBILITIES" text="Kompatibilität" />
+		<string id="MCM_CLEANUP" text="Aufräumwerkzeuge" />
+		<string id="WP_MCM_MODE_RANDOM" text="Zufällig" />
+		<string id="WP_MCM_MODE_LOW_TROOPS" text="Wenigste Truppen" />
+		<string id="WP_MCM_MODE_LOW_HEROES" text="Wenigste Helden" />
+		<string id="WP_MCM_MODE_CLAN_LEADER" text="Trupp des Clanoberhaupts" />
+		<string id="WP_MCM_MODE_RELATION" text="Beste Beziehung" />
+		<string id="WP_MCM_MODE_HIRING_PARTY" text="Anwerbender Trupp" />
+		<string id="WP_MCM_GENDER_ANY" text="Beliebig" />
+		<string id="WP_MCM_GENDER_MALE" text="Nur Männer" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Nur Frauen" />
+		<string id="WP_MCM_LEAVE_NEVER" text="Nie" />
+		<string id="WP_MCM_LEAVE_NO_FREE" text="Keine freien Adligen zum Anführen" />
+		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="Keine freien Adligen oder besserer Kandidat" />
+		<string id="WP_MCM_LEAVE_ALWAYS" text="Immer (zufällig)" />
+		<string id="WP_MCM_SWAP_NEVER" text="Nie" />
+		<string id="WP_MCM_SWAP_CMD_AGE" text="Befehlsgewalt → Alter" />
+		<string id="WP_MCM_SWAP_AGE_CMD" text="Alter → Befehlsgewalt" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="Nur Clanoberhäupter werben an" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Nur Clanoberhäupter werben Wanderer an; andere Lords nie. (Standard: Aus)" />
+		<string id="WP_MCM_RECRUIT" text="Anwerbechance" />
+		<string id="WP_MCM_RECRUIT_HINT" text="Chance je Wanderer, angeworben zu werden, wenn ein Lord die Siedlung betritt. (Standard: 15 %)" />
+		<string id="WP_MCM_COST" text="Anwerbekosten-Multiplikator" />
+		<string id="WP_MCM_COST_HINT" text="Multiplikator auf (Stufe × Ausrüstungswert), wenn ein Lord einen Wanderer anwirbt. (Standard: 1.0)" />
+		<string id="WP_MCM_RECRUIT_CULTURE" text="Nur gleiche Kultur anwerben" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Clans werben nur Wanderer ihrer eigenen Kultur an. (Standard: Aus)" />
+		<string id="WP_MCM_RECRUIT_MESSAGE" text="Anwerbemeldungen anzeigen" />
+		<string id="WP_MCM_RECRUIT_MESSAGE_HINT" text="Zeigt eine Meldung an, wenn ein Lord einen Wanderer anwirbt. (Standard: An)" />
+		<string id="WP_MCM_MAX_AI" text="Max. Wanderer pro Clan" />
+		<string id="WP_MCM_MAX_AI_HINT" text="Grundanzahl an Wanderern, die ein KI-Clan behalten darf. Überzählige Wanderer werden täglich entlassen. (Standard: 2)" />
+		<string id="WP_MCM_MAX_AI_BONUS" text="Max. Wanderer-Bonus pro Clanstufe" />
+		<string id="WP_MCM_MAX_AI_BONUS_HINT" text="Zusätzliche Wanderer-Plätze pro Clanstufe, zum Grundwert addiert. (Standard: 2)" />
+		<string id="WP_MCM_PARTY_WHICH" text="Welchem Trupp beitreten" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="Welchem Clantrupp ein Wanderer beitritt. Anwerbender Trupp: Er tritt dem Trupp des Lords bei, der ihn angeworben hat (keine Anwerbung, wenn dieser Trupp voll ist). Ein angeworbener Wanderer, der seinen Trupp verloren hat, tritt dem nächsten Clantrupp bei, der in seine Siedlung kommt. (Standard: Anwerbender Trupp)" />
+		<string id="WP_MCM_FIRE_NO_PARTY" text="Entlassen, wenn kein Trupp verfügbar" />
+		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Wanderer, die keinen Clantrupp zum Beitreten finden, werden entlassen, statt zu warten. (Standard: Aus)" />
+		<string id="WP_MCM_PREGNANT" text="Schwangere Wanderer erlauben" />
+		<string id="WP_MCM_PREGNANT_HINT" text="Schwangere Wanderer dürfen Trupps beitreten und darin bleiben. (Standard: Aus)" />
+		<string id="WP_MCM_GENDER" text="Zulässiges Geschlecht der Wanderer" />
+		<string id="WP_MCM_GENDER_HINT" text="Legt fest, welche Wanderer KI-Clans anwerben und in Trupps behalten. (Standard: Beliebig)" />
+		<string id="WP_MCM_PROMOTE" text="Beförderungschance" />
+		<string id="WP_MCM_PROMOTE_HINT" text="Tägliche Chance, dass ein Clan-Wanderer zum Adligen dieses Clans erhoben wird. (Standard: 2 %)" />
+		<string id="WP_MCM_PROMOTE_CULTURE" text="Nur gleiche Kultur befördern" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="Clans befördern nur Wanderer, deren Kultur der des Clans entspricht. (Standard: Aus)" />
+		<string id="WP_MCM_CHANGE_NAME" text="Beinamen bei Beförderung entfernen" />
+		<string id="WP_MCM_CHANGE_NAME_HINT" text="Beförderte Wanderer legen ihren Beinamen ab (z. B. 'der Schnelle'). (Standard: An)" />
+		<string id="WP_MCM_NOBLES_LIMIT" text="Max. Adlige pro Clan" />
+		<string id="WP_MCM_NOBLES_LIMIT_HINT" text="Beförderungen enden, sobald der Clan so viele erwachsene Adlige hat. (Standard: 14)" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT" text="Max. Adligen-Bonus pro Clanstufe" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT_HINT" text="Zusätzliche Adligen-Plätze pro Clanstufe, zum Grundwert addiert. (Standard: 2)" />
+		<string id="WP_MCM_NOBLE_SAVE" text="Befördern, um Clan zu retten" />
+		<string id="WP_MCM_NOBLE_SAVE_HINT" text="Stirbt der letzte Adlige eines Clans, wird sein bester Wanderer neues Clanoberhaupt, statt dass der Clan untergeht. (Standard: Aus)" />
+		<string id="WP_MCM_FIRE" text="Entlassungschance" />
+		<string id="WP_MCM_FIRE_HINT" text="Tägliche Chance, dass ein Clan-Wanderer entlassen wird und in eine Taverne zurückkehrt. (Standard: 1 %)" />
+		<string id="WP_MCM_FIRING_MESSAGE" text="Entlassungsmeldungen anzeigen" />
+		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Zeigt eine Meldung an, wenn ein Clan einen Wanderer entlässt. (Standard: An)" />
+		<string id="WP_MCM_TROOP" text="Truppenausrüstung beim Beitritt" />
+		<string id="WP_MCM_TROOP_HINT" text="Beim Beitritt erhält der Wanderer die Ausrüstung einer zufälligen Truppe gleicher Stufe aus der Kultur des Truppführers. (Standard: Aus)" />
+		<string id="WP_MCM_BUY" text="Chance, fehlende Ausrüstung zu kaufen" />
+		<string id="WP_MCM_BUY_HINT" text="Chance je leerem Platz, einen Gegenstand zu kaufen, wenn der Trupp eine Siedlung betritt. (Standard: 20 %)" />
+		<string id="WP_MCM_UPGRADE" text="Chance, Ausrüstung aufzuwerten" />
+		<string id="WP_MCM_UPGRADE_HINT" text="Chance je belegtem Platz, einen Gegenstand aufzuwerten, wenn der Trupp eine Siedlung betritt. (Standard: 10 %)" />
+		<string id="WP_MCM_MIN_GOLD" text="Min. Gegenstandspreis (% des Lord-Goldes)" />
+		<string id="WP_MCM_MIN_GOLD_HINT" text="Billigster berücksichtigter Gegenstand, als Anteil am Gold des Lords. (Standard: 2 %)" />
+		<string id="WP_MCM_MAX_GOLD" text="Max. Gegenstandspreis (% des Lord-Goldes)" />
+		<string id="WP_MCM_MAX_GOLD_HINT" text="Teuerster berücksichtigter Gegenstand, als Anteil am Gold des Lords. Muss über Min liegen, sonst wird nichts gekauft. (Standard: 25 %)" />
+		<string id="WP_MCM_ITEM_COST" text="Gegenstandskosten-Multiplikator" />
+		<string id="WP_MCM_ITEM_COST_HINT" text="Multiplikator auf den Gegenstandswert beim Kaufen oder Aufwerten. (Standard: 1.0)" />
+		<string id="WP_MCM_CULTURE" text="Nur Ausrüstung passender Kultur" />
+		<string id="WP_MCM_CULTURE_HINT" text="Nur Gegenstände der Kultur des Wanderers kaufen oder aufwerten. (Standard: Aus)" />
+		<string id="WP_MCM_AI_ROLES" text="KI-Truppenrollen aktivieren" />
+		<string id="WP_MCM_AI_ROLES_HINT" text="KI-Trupps vergeben Kundschafter/Wundarzt/Ingenieur/Quartiermeister an den fähigsten Helden statt an den Anführer. (Standard: An)" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Beim Beitritt eines Helden zuweisen" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="Rollen sofort neu bewerten, wenn ein Held einem Trupp beitritt. (Standard: An)" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL" text="Neuzuweisungsintervall (Tage)" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL_HINT" text="Rollen alle N Tage neu bewerten. 0 = nur beim Beitritt. (Standard: 1)" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="Mindestfertigkeit für Rolle" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="Ein Held braucht mindestens so viel in der passenden Fertigkeit, um dem Anführer die Rolle abzunehmen. (Standard: 0)" />
+		<string id="WP_MCM_AI_ROLES_NOBLES" text="Adlige können Rollen übernehmen" />
+		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Aus = nur Wanderer kommen für Rollen in Frage. (Standard: An)" />
+		<string id="WP_MCM_AI_ROLES_HIRE" text="Wanderer bevorzugen, die eine Rolle füllen" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Beim Anwerben wählen Lords zuerst Wanderer, die für eine Rolle fähiger sind als jeder in ihrem Trupp, in dieser Reihenfolge: Wundarzt, Quartiermeister, Kundschafter, Ingenieur. Erfordert KI-Truppenrollen aktivieren. (Standard: An)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT" text="Anwerbechance-Multiplikator für Rollen-Wanderer" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT_HINT" text="Die Anwerbechance wird hiermit multipliziert für einen Wanderer, der eine Rolle füllen würde. (Standard: 2.0)" />
+		<string id="WP_MCM_NOBLES" text="Adlige in Trupps aktivieren" />
+		<string id="WP_MCM_NOBLES_HINT" text="Untätige Clan-Adlige treten den Trupps ihres Clans als Gefährten bei. (Standard: An)" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Auch unter dem Trupplimit beitreten" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Adlige treten Trupps bei, auch wenn der Clan noch weitere Trupps aufstellen könnte. Aus = nur wenn das Trupplimit des Clans erreicht ist. (Standard: Aus)" />
+		<string id="WP_MCM_NOBLES_CHANCE" text="Beitrittschance" />
+		<string id="WP_MCM_NOBLES_CHANCE_HINT" text="Tägliche Chance, dass ein untätiger Adliger einem Trupp beitritt. Nicht genutzt bei Anwerbender Trupp. (Standard: 2 %)" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Max. Adlige pro Trupp" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Höchstzahl an Adligen (ohne Anführer) in einem Trupp. 0 = unbegrenzt. (Standard: 0)" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="Welchem Trupp beitreten" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Welchem Clantrupp ein Adliger beitritt. Anwerbender Trupp: Ein untätiger Adliger tritt dem Clantrupp bei, der in seine Siedlung kommt und ihn aufnimmt. (Standard: Anwerbender Trupp)" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE" text="Beitrittschance bei Besuch" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE_HINT" text="Chance, dass ein untätiger Adliger einem Clantrupp beitritt, der seine Siedlung betritt. Genutzt bei Anwerbender Trupp. (Standard: 50 %)" />
+		<string id="WP_MCM_NOBLES_SWAP" text="Führungswechsel" />
+		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Wann ein beitretender Adliger die Truppführung übernimmt, anhand der spieleigenen Befehlswertung. Ältere Spielstände: diese Option erneut auswählen. (Standard: Befehlsgewalt → Alter)" />
+		<string id="WIP_n5Hd2Lp" text="Adlige streifen durch die Straßen" />
+		<string id="WIP_q8Zr3Mv" text="Einige Lords, die eine Stadt besuchen, gehen tagsüber durch das Stadtzentrum, statt im Bergfried zu warten. Statthalter, Stadtbesitzer und Herrscher bleiben auf ihren Posten. (Standard: An)" />
+		<string id="WIP_b3Tx9Kw" text="Streifchance der Adligen" />
+		<string id="WIP_y6Gm4Rd" text="Tägliche Chance je besuchendem Lord, durch die Straßen zu gehen. (Standard: 25 %)" />
+		<string id="WIP_c7Jp2Nf" text="Max. streifende Adlige pro Stadt" />
+		<string id="WIP_v4Ls8Qe" text="Höchstzahl an Lords, die gleichzeitig durch die Straßen einer Stadt gehen. (Standard: 3)" />
+		<string id="WP_MCM_NOBLES_LEAVE" text="Trupp verlassen, wenn" />
+		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Wann ein Adliger in einem Trupp diesen verlässt, damit der Clan einen neuen Trupp aufstellen kann. Nur geprüft, solange der Clan unter seinem Trupplimit ist; das Spiel erstellt den Trupp am nächsten Tag. (Standard: Keine freien Adligen oder besserer Kandidat)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Verlassen ab Truppgröße erwägen" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="Verlassen erst erwägen, wenn der Trupp mindestens so voll ist. 0 % = Größe ignorieren. (Standard: 0 %)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE" text="Verlassenschance" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE_HINT" text="Tägliche Chance zu gehen, sobald die obigen Bedingungen erfüllt sind. (Standard: 1 %)" />
+		<string id="WP_MCM_NOBLES_PREGNANT" text="Schwangere Adlige erlauben" />
+		<string id="WP_MCM_NOBLES_PREGNANT_HINT" text="Schwangere Adlige dürfen Trupps beitreten und darin bleiben. (Standard: Aus)" />
+		<string id="WP_MCM_NOBLES_GENDER" text="Zulässiges Geschlecht der Adligen" />
+		<string id="WP_MCM_NOBLES_GENDER_HINT" text="Legt fest, welche Adligen Trupps beitreten. (Standard: Beliebig)" />
+		<string id="WP_MCM_TAVERN_ENABLE" text="Tavernen-Spawns aktivieren" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="Tägliches Auffüllen/Kürzen der Wanderer in jeder Stadttaverne. (Standard: An)" />
+		<string id="WP_MCM_MIN_TAVERN" text="Min. Wanderer pro Taverne" />
+		<string id="WP_MCM_MIN_TAVERN_HINT" text="Tavernen unter diesem Wert werden täglich aufgefüllt. Muss ≤ Max sein, sonst wird nichts erzeugt. (Standard: 3)" />
+		<string id="WP_MCM_MAX_TAVERN" text="Max. Wanderer pro Taverne" />
+		<string id="WP_MCM_MAX_TAVERN_HINT" text="Aus Tavernen über diesem Wert werden überzählige Wanderer täglich entfernt. (Standard: 6)" />
+		<string id="WP_MCM_TAVERN_CULTURE" text="Kulturpassende Spawns" />
+		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="Erzeugte Wanderer passen zur Kultur der Stadt. Gilt für Mod- und Vanilla-Spawns; ohne passende Vorlage wird eine beliebige Kultur genommen. (Standard: An)" />
+		<string id="WP_MCM_TAVERN_UNIQUE" text="Nur einzigartige Wanderer" />
+		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="Nie einen Wanderer erzeugen, dessen Vorlage bereits einen lebenden Helden hat (verhindert Duplikate). Ohne freie Vorlage wird nichts erzeugt. (Standard: Aus)" />
+		<string id="WP_MCM_REFRESH_TAVERN" text="Alle Tavernen jetzt aktualisieren" />
+		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="Aktualisieren" />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Wendet die Min/Max-Grenzen sofort auf jede Taverne an." />
+		<string id="WIP_Rt4vN8q" text="Wanderer streifen durch die Straßen" />
+		<string id="WIP_h2KcW7s" text="Anwerbbare Wanderer gehen tagsüber durch das Stadtzentrum und kehren nachts oder bei starkem Regen und Schneesturm in die Taverne zurück. (Standard: An)" />
+		<string id="WIP_q7Lm2Xa" text="Getroffene Wanderer behalten" />
+		<string id="WIP_Z9dk4Rf" text="Wanderer, die du getroffen hast, werden nie entfernt: weder durch das tägliche Vanilla-Aufräumen noch durch die Max-Kürzung der Taverne oder Überzählige Wanderer entfernen. (Standard: An)" />
+		<string id="WIP_c3Vt8Hn" text="Wanderer-Beständigkeit" />
+		<string id="WIP_P5wq1Ld" text="Wanderer werden nie grundlos entfernt: keine zufälligen Entfernungen, keine Max-Kürzung, keine täglichen Spawns, und tote Wanderer behalten ihren Enzyklopädie-Eintrag. Tavernen werden bei einem neuen Spiel gefüllt und danach einmal im Jahr am ersten Sommertag aufgefüllt. Aus = tägliches Auffüllen und Kürzen. (Standard: An)" />
+		<string id="WIP_k8Yr2Ms" text="Jährlich neue Wanderer" />
+		<string id="WIP_T4gx9Bz" text="Höchstzahl an Wanderern, die am ersten Sommertag weltweit hinzukommen. Städte unter Min erhalten sie zuerst, dann Städte unter Max. Erfordert Wanderer-Beständigkeit. (Standard: 5)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Gefährtenlimit überschreiben" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Die beiden Werte unten statt des Vanilla-Gefährtenlimits verwenden. (Standard: An)" />
+		<string id="WP_MCM_PLAYER_MAX" text="Grundzahl max. Gefährten" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="Gefährtenplätze bei Clanstufe 0. (Vanilla &amp; Standard: 3)" />
+		<string id="WP_MCM_PLAYER_TIER" text="Bonus-Gefährten pro Clanstufe" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="Zusätzliche Gefährtenplätze pro Clanstufe. (Vanilla &amp; Standard: 1)" />
+		<string id="WP_MCM_PLAYER_COST" text="Anwerbekosten-Multiplikator" />
+		<string id="WP_MCM_PLAYER_COST_HINT" text="Multiplikator auf den Preis, den du für das Anwerben von Wanderern zahlst. (Standard: 1.0)" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Heldentransfer zwischen Clantrupps erlauben" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Gefährten und Familie über den Truppbildschirm zwischen den Trupps und Garnisonen deines Clans verschieben. (Standard: An)" />
+		<string id="WIP_k9Wd5Hm" text="Gefolge betritt die Fürstenhalle" />
+		<string id="WIP_g2Rv7Xt" text="Clan-Lords und Gefährten, die dir folgen, kommen auch mit in die Fürstenhalle. Aus der Arena bleiben sie weiterhin fern. (Standard: An)" />
+		<string id="WP_MCM_DIAL_FAMILY" text="Dialog 'In Familie aufnehmen'" />
+		<string id="WP_MCM_DIAL_FAMILY_HINT" text="Fügt einen Dialog hinzu, um einen Gefährten in deine Familie aufzunehmen. Wirkt nach dem Neuladen des Spielstands. (Standard: An)" />
+		<string id="WP_MCM_DIAL_NOBLE" text="Dialog 'In den Adelsstand erheben'" />
+		<string id="WP_MCM_DIAL_NOBLE_HINT" text="Fügt einen Dialog hinzu, um einen Gefährten in den Adelsstand zu erheben. Wirkt nach dem Neuladen des Spielstands. (Standard: An)" />
+		<string id="WP_MCM_XP_ENABLE" text="Helden-EP-Multiplikatoren aktivieren" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="Skaliert alle Fertigkeits-EP, die Helden erhalten (Schlachten, Belagerungen, Turniere, Verstecke, simulierte Schlachten und nicht-kämpferische Fertigkeiten), je Kategorie unten. (Standard: Aus)" />
+		<string id="WP_MCM_XP_PLAYER" text="Spieler" />
+		<string id="WP_MCM_XP_PLAYER_HINT" text="EP-Multiplikator für deinen eigenen Charakter. (Standard: 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="Gefährten des Spielerclans" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="EP-Multiplikator für Wanderer in deinem Clan. (Standard: 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES" text="Adlige des Spielerclans" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="EP-Multiplikator für Familienmitglieder und Adlige in deinem Clan. (Standard: 1.0)" />
+		<string id="WP_MCM_XP_AI_LORDS" text="KI-Lords" />
+		<string id="WP_MCM_XP_AI_LORDS_HINT" text="EP-Multiplikator für Adlige der Königreichsclans. (Standard: 1.0)" />
+		<string id="WP_MCM_XP_AI_WANDERERS" text="KI-Wanderer" />
+		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="EP-Multiplikator für Wanderer, die von KI-Königreichsclans angeworben wurden. (Standard: 1.0)" />
+		<string id="WP_MCM_XP_MERCENARIES" text="Söldner &amp; kleinere Fraktionen" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="EP-Multiplikator für Lords und Wanderer von Söldner- / Kleinfraktionsclans. (Standard: 1.0)" />
+		<string id="WP_MCM_DEV_ENABLE" text="Wanderer-Entwicklung aktivieren" />
+		<string id="WP_MCM_DEV_ENABLE_HINT" text="Beim Erzeugen werden die vorhandenen Vorlagen-Fertigkeiten eines Wanderers gestärkt (ein Heiler bleibt Heiler) und passende Fokuspunkte, Attribute und Stufe abgeleitet. (Standard: An)" />
+		<string id="WP_MCM_DEV_MIN_AGE" text="Min. Alter" />
+		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="Jüngere Wanderer werden neu in den Bereich gewürfelt. (Standard: 22)" />
+		<string id="WP_MCM_DEV_MAX_AGE" text="Max. Alter" />
+		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="Ältere Wanderer werden neu in den Bereich gewürfelt. (Standard: 38)" />
+		<string id="WP_MCM_DEV_PRIMARY" text="Bonus Hauptfertigkeiten (%)" />
+		<string id="WP_MCM_DEV_PRIMARY_HINT" text="Bonus auf die 2 stärksten Vorlagen-Fertigkeiten des Wanderers. (Standard: 30)" />
+		<string id="WP_MCM_DEV_SECONDARY" text="Bonus Nebenfertigkeiten (%)" />
+		<string id="WP_MCM_DEV_SECONDARY_HINT" text="Bonus auf die nächsten 3 stärksten Vorlagen-Fertigkeiten. (Standard: 15)" />
+		<string id="WP_MCM_DEV_CAP" text="Fertigkeitsobergrenze" />
+		<string id="WP_MCM_DEV_CAP_HINT" text="Boni heben eine Fertigkeit nie über diesen Wert. (Standard: 200)" />
+		<string id="WP_MCM_DEV_AGE_SCALING" text="Altersskalierung" />
+		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="Der Bonus steigt mit dem Alter: Min. Alter erhält den halben Bonus, Max. Alter den vollen Bonus. (Standard: An)" />
+		<string id="WP_MCM_DEV_AUTO_ATTR" text="Fokus, Attribute &amp; Stufe anpassen" />
+		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="Erhöht Fokuspunkte und Attribute, damit jede Fertigkeit innerhalb ihres Lernlimits liegt, und berechnet die Stufe aus den Fertigkeiten neu. Senkt nie Vanilla-Werte. (Standard: An)" />
+		<string id="WP_MCM_COMPAT_BE_INNS" text="Dorf-Wanderer aus 'BE – Settlement Interactions' anwerben" />
+		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="Ist Bannerlord Expanded – Settlement Interactions installiert, können KI-Lords, die ein Dorf betreten, die dort erzeugten Wanderer anwerben. (Standard: An)" />
+		<string id="WP_MCM_MAX_CLEAN" text="Max. Wanderer insgesamt" />
+		<string id="WP_MCM_MAX_CLEAN_HINT" text="Zielwert für die Schaltfläche 'Überzählige Wanderer entfernen'. (Standard: 200)" />
+		<string id="WP_MCM_CLEAN_CLAN" text="Clan-Wanderer mitzählen" />
+		<string id="WP_MCM_CLEAN_CLAN_HINT" text="Bereits von KI-Clans angeworbene Wanderer zählen zum obigen Limit. (Standard: Aus)" />
+		<string id="WP_MCM_CLEAN" text="Überzählige Wanderer entfernen" />
+		<string id="WP_MCM_CLEAN_BTN" text="Entfernen" />
+		<string id="WP_MCM_CLEAN_HINT" text="Entfernt nicht angeworbene Wanderer, bis die Gesamtzahl höchstens dem obigen Limit entspricht." />
+		<string id="WIP_t4Hn8Qe" text="Technische Einstellungen" />
+		<string id="WIP_L2xw9Pk" text="Protokollierung zur Fehlersuche" />
+		<string id="WIP_s7Gd3Vy" text="Schreibt die Mod-Aktivität in eine Logdatei im Ordner logs der Mod (nur Englisch). (Standard: Aus)" />
+		<string id="wp_recruit_message" text="{LORD} hat {WANDERER} in {SETTLEMENT} angeworben." />
+		<string id="WIP_e5Kq1Zm" text="einem unbekannten Ort" />
+		<string id="wp_firing_message" text="{CLAN} hat {WANDERER} entlassen." />
+		<string id="wp_refresh_done" text="{CLEAR} Wanderer entfernt und {SPAWN} in allen Städten erzeugt." />
+		<string id="wp_excess_wanderers" text="Keine überzähligen Wanderer zu entfernen ({COUNT}/{MAX})." />
+		<string id="wp_clear_done" text="{REMOVE} Wanderer entfernt ({MAX} behalten)." />
+		<string id="wp_family_root" text="Ich möchte Euch in meine Familie aufnehmen." />
+		<string id="wp_family_menu_npc" text="Sehr wohl – wie soll ich Eurer Familie angehören?" />
+		<string id="wp_family_as_parent" text="...als mein Elternteil." />
+		<string id="wp_family_as_sibling" text="...als mein Geschwister." />
+		<string id="wp_family_as_child" text="...als mein Kind." />
+		<string id="wp_family_cancel" text="Ach, vergesst es." />
+		<string id="wp_family_sibling_error" text="Nicht möglich, keiner der beiden Helden hat Eltern." />
+		<string id="wp_family_confirm" text="Ich bin dankbar, ein Mitglied Eurer Familie geworden zu sein." />
+		<string id="wp_comp_promote_root" text="Ich möchte Euch in den Adelsstand erheben." />
+		<string id="wp_promote_npc" text="Seid Ihr sicher, mein Herr?" />
+		<string id="wp_promote_confirm" text="Erhebt Euch – von nun an seid Ihr ein Adliger meines Reiches!" />
+		<string id="wp_promote_cancel" text="Bei näherer Überlegung, vergesst es." />
+		<string id="wp_promote_done" text="Danke, mein Herr, ich werde Euch nicht enttäuschen." />
+		<string id="wp_other_hero_root" text="Ich möchte mit einem anderen Mitglied Eures Trupps sprechen." />
+		<string id="wp_other_hero_menu_npc" text="Sehr wohl – mit wem möchtet Ihr sprechen?" />
+		<string id="WIP_Fq3kT9z" text="Folge mir" />
+		<string id="WIP_mL7xP2c" text="Dieser Held begleitet dich durch Stadt-, Burg- und Dorfszenen (Straßen und Taverne)." />
+		<string id="WP_TOOLTIP_ROLES" text="Rollen" />
+	</strings>
+</base>

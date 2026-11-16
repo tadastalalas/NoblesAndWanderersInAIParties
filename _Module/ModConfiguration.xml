@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModConfiguration>
+    <!-- AI Wanderers -->
+    <AiWanderers>
+        <OnlyClanLeadersCanHireWanderers>false</OnlyClanLeadersCanHireWanderers>
+        <RecruitmentProbability>0.15</RecruitmentProbability>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <CostMultiplier>1.0</CostMultiplier>  <!-- 0 to 10 -->
+        <SameCulture>false</SameCulture>
+        <ShowRecruitmentMessages>true</ShowRecruitmentMessages>
+        <MaxWanderersClan>2</MaxWanderersClan>  <!-- 0 to 100 -->
+        <MaxWanderersClanTier>2</MaxWanderersClanTier>  <!-- 0 to 100 -->
+        <WhichParty>HiringParty</WhichParty>  <!-- Random | FewestTroops | FewestHeroes | ClanLeaderParty | BestRelation | HiringParty -->
+        <FireNoParty>false</FireNoParty>
+    </AiWanderers>
+    <!-- AI Wanderers / Eligibility Filters -->
+    <AiWanderersFilters>
+        <PartyPregnant>false</PartyPregnant>
+        <PartyGenderWanderer>Any</PartyGenderWanderer>  <!-- Any | MaleOnly | FemaleOnly -->
+    </AiWanderersFilters>
+    <!-- AI Wanderers / Promotion & Firing -->
+    <AiWanderersPromotion>
+        <PromotionChance>0.02</PromotionChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <PromoteSameCulture>false</PromoteSameCulture>
+        <ChangeName>true</ChangeName>
+        <NoblesPerClan>14</NoblesPerClan>  <!-- 0 to 100 -->
+        <NoblesPerClanTier>2</NoblesPerClanTier>  <!-- 0 to 100 -->
+        <SaveClan>false</SaveClan>
+        <FiringChance>0.01</FiringChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <ShowFiringMessages>true</ShowFiringMessages>
+    </AiWanderersPromotion>
+    <!-- AI Wanderers / Equipment -->
+    <AiWanderersEquipment>
+        <TroopKit>false</TroopKit>
+        <BuyChancePerPiece>0.2</BuyChancePerPiece>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <UpgradeChancePerPiece>0.1</UpgradeChancePerPiece>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <MinValue>0.02</MinValue>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <MaxValue>0.25</MaxValue>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <ItemCostMultiplier>1.0</ItemCostMultiplier>  <!-- 0 to 10 -->
+        <RespectCulture>false</RespectCulture>
+    </AiWanderersEquipment>
+    <!-- AI Party Roles -->
+    <AiPartyRoles>
+        <EnableAiPartyRoles>true</EnableAiPartyRoles>
+        <AiRolesAssignOnJoin>true</AiRolesAssignOnJoin>
+        <AiRolesReassignIntervalDays>1</AiRolesReassignIntervalDays>  <!-- 0 to 30 -->
+        <AiRolesMinSkill>0</AiRolesMinSkill>  <!-- 0 to 300 -->
+        <AiRolesAllowNobles>true</AiRolesAllowNobles>
+        <PreferRoleWanderers>true</PreferRoleWanderers>
+        <RoleHireChanceMultiplier>2.0</RoleHireChanceMultiplier>  <!-- 1 to 5 -->
+    </AiPartyRoles>
+    <!-- AI Nobles -->
+    <AiNobles>
+        <NoblesParty>true</NoblesParty>
+        <NoblesPartyLimit>false</NoblesPartyLimit>
+        <NoblesPartyChance>0.02</NoblesPartyChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <NoblesMaxPerParty>0</NoblesMaxPerParty>  <!-- 0 to 20 -->
+        <NoblesWhichParty>HiringParty</NoblesWhichParty>  <!-- Random | FewestTroops | FewestHeroes | ClanLeaderParty | BestRelation | HiringParty -->
+        <NoblesVisitJoinChance>0.5</NoblesVisitJoinChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <NoblesPartySwap>CommandThenAge</NoblesPartySwap>  <!-- Never | CommandThenAge | AgeThenCommand -->
+        <NoblesRoamTownCenter>true</NoblesRoamTownCenter>
+        <NobleRoamChance>0.25</NobleRoamChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <MaxRoamingNobles>3</MaxRoamingNobles>  <!-- 1 to 20 -->
+    </AiNobles>
+    <!-- AI Nobles / Leave Settings -->
+    <AiNoblesLeave>
+        <NoblesPartyLeave>NoFreeNoblesOrBetterCandidate</NoblesPartyLeave>  <!-- Never | NoFreeNobles | NoFreeNoblesOrBetterCandidate | Always -->
+        <NoblesPartyLeaveConsider>0.0</NoblesPartyLeaveConsider>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <NoblesPartyLeaveChance>0.01</NoblesPartyLeaveChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
+    </AiNoblesLeave>
+    <!-- AI Nobles / Eligibility Filters -->
+    <AiNoblesFilters>
+        <NoblesPartyPregnant>false</NoblesPartyPregnant>
+        <PartyGenderNoble>Any</PartyGenderNoble>  <!-- Any | MaleOnly | FemaleOnly -->
+    </AiNoblesFilters>
+    <!-- Tavern Spawns -->
+    <TavernSpawns>
+        <TavernSpawn>true</TavernSpawn>
+        <MinTavernWanderers>3</MinTavernWanderers>  <!-- 0 to 100 -->
+        <MaxTavernWanderers>6</MaxTavernWanderers>  <!-- 0 to 200 -->
+        <TavernCultureMatch>true</TavernCultureMatch>
+        <TavernUniqueWanderers>false</TavernUniqueWanderers>
+        <WanderersRoamTownCenter>true</WanderersRoamTownCenter>
+        <KeepMetWanderers>true</KeepMetWanderers>
+        <WandererContinuity>true</WandererContinuity>
+        <YearlyNewWanderers>5</YearlyNewWanderers>  <!-- 0 to 100 -->
+    </TavernSpawns>
+    <!-- Player -->
+    <Player>
+        <EnableCompanions>true</EnableCompanions>
+        <MaxCompanions>3</MaxCompanions>  <!-- 0 to 100 -->
+        <MaxCompanionsTier>1</MaxCompanionsTier>  <!-- 0 to 100 -->
+        <PlayerCostMultiplier>1.0</PlayerCostMultiplier>  <!-- 0 to 10 -->
+        <CompanionTransfer>true</CompanionTransfer>
+        <FollowersEnterLordsHall>true</FollowersEnterLordsHall>
+    </Player>
+    <!-- Player / Dialogues -->
+    <PlayerDialogues>
+        <EnableMakeFamilyDialogues>true</EnableMakeFamilyDialogues>
+        <EnableMakeNobleDialogue>true</EnableMakeNobleDialogue>
+    </PlayerDialogues>
+    <!-- Hero Experience -->
+    <HeroExperience>
+        <EnableHeroXpMultipliers>false</EnableHeroXpMultipliers>
+        <XpPlayer>1.0</XpPlayer>  <!-- 0.1 to 10 -->
+        <XpPlayerClanCompanions>1.0</XpPlayerClanCompanions>  <!-- 0.1 to 10 -->
+        <XpPlayerClanNobles>1.0</XpPlayerClanNobles>  <!-- 0.1 to 10 -->
+        <XpAiLords>1.0</XpAiLords>  <!-- 0.1 to 10 -->
+        <XpAiWanderers>1.0</XpAiWanderers>  <!-- 0.1 to 10 -->
+        <XpMercenaries>1.0</XpMercenaries>  <!-- 0.1 to 10 -->
+    </HeroExperience>
+    <!-- Wanderer Development -->
+    <WandererDevelopment>
+        <EnableWandererDevelopment>true</EnableWandererDevelopment>
+        <WandererMinAge>22</WandererMinAge>  <!-- 18 to 60 -->
+        <WandererMaxAge>38</WandererMaxAge>  <!-- 18 to 60 -->
+        <WandererPrimarySkillBonus>30</WandererPrimarySkillBonus>  <!-- 0 to 100 -->
+        <WandererSecondarySkillBonus>15</WandererSecondarySkillBonus>  <!-- 0 to 100 -->
+        <WandererSkillCap>200</WandererSkillCap>  <!-- 50 to 300 -->
+        <WandererAgeScaling>true</WandererAgeScaling>
+        <WandererAutoAttributes>true</WandererAutoAttributes>
+    </WandererDevelopment>
+    <!-- Compatibility -->
+    <Compatibility>
+        <RecruitBEVillageWanderers>true</RecruitBEVillageWanderers>
+    </Compatibility>
+    <!-- Cleanup Tools -->
+    <CleanupTools>
+        <MaxTotalWanderers>200</MaxTotalWanderers>  <!-- 0 to 1000 -->
+        <AllClans>false</AllClans>
+    </CleanupTools>
+    <!-- Technical settings -->
+    <TechnicalSettings>
+        <LoggingEnabled>false</LoggingEnabled>
+    </TechnicalSettings>
+</ModConfiguration>

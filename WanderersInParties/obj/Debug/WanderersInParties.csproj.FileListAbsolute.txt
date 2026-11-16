@@ -1,7 +1,0 @@
-D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\Debug\WanderersInParties.csproj.AssemblyReference.cache
-D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\Debug\WanderersInParties.csproj.CoreCompileInputs.cache
-E:\Mount.and.Blade.II.Bannerlord.v1.2.10.42197-P2P\Modules\WanderersInParties\bin\Win64_Shipping_Client\WanderersInParties.dll
-D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\Debug\WanderersInParties.Properties.Resources.resources
-D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\Debug\WanderersInParties.csproj.GenerateResource.cache
-D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\Debug\WanderersInParties.dll
-D:\Modding\Bannerlord\My Mod Creation\OtherDevelopersRepos\Wanderers-In-AI-Parties-And-Nobles-\WanderersInParties\obj\Debug\WanderersInParties.pdb

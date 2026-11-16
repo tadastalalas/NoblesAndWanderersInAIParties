@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="繁體中文" />
+	</tags>
+	<strings>
+		<string id="WP_WANDERERS_IN_PARTIES" text="AI 隊伍中的貴族與流浪者" />
+		<string id="MCM_GENERAL" text="AI 流浪者" />
+		<string id="MCM_FILTERS" text="資格篩選" />
+		<string id="MCM_PROMOTION" text="晉升與解雇" />
+		<string id="MCM_EQUIPMENT" text="裝備" />
+		<string id="MCM_AI_ROLES" text="AI 隊伍職務" />
+		<string id="MCM_NOBLES_IN_PARTIES" text="AI 貴族" />
+		<string id="MCM_NOBLES_LEAVE" text="離開設定" />
+		<string id="MCM_NOBLES_FILTERS" text="資格篩選" />
+		<string id="MCM_TAVERN_SPAWNS" text="酒館生成" />
+		<string id="MCM_PLAYER" text="玩家" />
+		<string id="MCM_DIALOGUES" text="對話" />
+		<string id="MCM_XP" text="英雄經驗" />
+		<string id="MCM_WANDERER_DEV" text="流浪者養成" />
+		<string id="MCM_COMPATIBILITIES" text="相容性" />
+		<string id="MCM_CLEANUP" text="清理工具" />
+		<string id="WP_MCM_MODE_RANDOM" text="隨機" />
+		<string id="WP_MCM_MODE_LOW_TROOPS" text="兵力最少" />
+		<string id="WP_MCM_MODE_LOW_HEROES" text="英雄最少" />
+		<string id="WP_MCM_MODE_CLAN_LEADER" text="家族領袖的隊伍" />
+		<string id="WP_MCM_MODE_RELATION" text="關係最佳" />
+		<string id="WP_MCM_MODE_HIRING_PARTY" text="招募者的隊伍" />
+		<string id="WP_MCM_GENDER_ANY" text="不限" />
+		<string id="WP_MCM_GENDER_MALE" text="僅男性" />
+		<string id="WP_MCM_GENDER_FEMALE" text="僅女性" />
+		<string id="WP_MCM_LEAVE_NEVER" text="永不" />
+		<string id="WP_MCM_LEAVE_NO_FREE" text="無空閒貴族可帶隊" />
+		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="無空閒貴族或有更適合人選" />
+		<string id="WP_MCM_LEAVE_ALWAYS" text="總是（隨機）" />
+		<string id="WP_MCM_SWAP_NEVER" text="永不" />
+		<string id="WP_MCM_SWAP_CMD_AGE" text="指揮→年齡" />
+		<string id="WP_MCM_SWAP_AGE_CMD" text="年齡→指揮" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="僅家族領袖可招募" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="只有家族領袖會招募流浪者，其他領主一律不招募。[ 預設：停用 ]" />
+		<string id="WP_MCM_RECRUIT" text="招募機率" />
+		<string id="WP_MCM_RECRUIT_HINT" text="領主進入定居點時，每位流浪者被招募的機率。[ 預設：15% ]" />
+		<string id="WP_MCM_COST" text="招募費用倍率" />
+		<string id="WP_MCM_COST_HINT" text="領主招募流浪者時，對（等級 × 裝備價值）套用的倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_RECRUIT_CULTURE" text="僅招募同文化流浪者" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="家族只招募與自己同文化的流浪者。[ 預設：停用 ]" />
+		<string id="WP_MCM_RECRUIT_MESSAGE" text="顯示招募訊息" />
+		<string id="WP_MCM_RECRUIT_MESSAGE_HINT" text="領主招募流浪者時顯示一則訊息。[ 預設：啟用 ]" />
+		<string id="WP_MCM_MAX_AI" text="每個家族流浪者上限" />
+		<string id="WP_MCM_MAX_AI_HINT" text="AI 家族基礎可留用的流浪者數量，超出的流浪者每日會被解雇。[ 預設：2 ]" />
+		<string id="WP_MCM_MAX_AI_BONUS" text="每階家族額外流浪者上限" />
+		<string id="WP_MCM_MAX_AI_BONUS_HINT" text="家族每提升一階，在基礎值之上額外增加的流浪者名額。[ 預設：2 ]" />
+		<string id="WP_MCM_PARTY_WHICH" text="加入哪支隊伍" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="流浪者加入哪支家族隊伍。招募者的隊伍：加入招募他的領主的隊伍（該隊伍已滿則不會招募）。失去隊伍的已招募流浪者會加入下一支來到其所在定居點的家族隊伍。[ 預設：招募者的隊伍 ]" />
+		<string id="WP_MCM_FIRE_NO_PARTY" text="無隊可加入時解雇" />
+		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="找不到任何可加入的家族隊伍的流浪者會被直接解雇，而不是繼續等待。[ 預設：停用 ]" />
+		<string id="WP_MCM_PREGNANT" text="允許懷孕的流浪者" />
+		<string id="WP_MCM_PREGNANT_HINT" text="懷孕的流浪者可以加入並留在隊伍中。[ 預設：停用 ]" />
+		<string id="WP_MCM_GENDER" text="可招募流浪者性別" />
+		<string id="WP_MCM_GENDER_HINT" text="限制 AI 家族招募並留在隊伍中的流浪者性別。[ 預設：不限 ]" />
+		<string id="WP_MCM_PROMOTE" text="晉升機率" />
+		<string id="WP_MCM_PROMOTE_HINT" text="家族流浪者每日獲封為該家族貴族的機率。[ 預設：2% ]" />
+		<string id="WP_MCM_PROMOTE_CULTURE" text="僅晉升同文化流浪者" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="家族只晉升文化與家族相同的流浪者。[ 預設：停用 ]" />
+		<string id="WP_MCM_CHANGE_NAME" text="晉升時移除綽號" />
+		<string id="WP_MCM_CHANGE_NAME_HINT" text="晉升的流浪者會去掉綽號（例如「迅捷者」）。[ 預設：啟用 ]" />
+		<string id="WP_MCM_NOBLES_LIMIT" text="每個家族貴族上限" />
+		<string id="WP_MCM_NOBLES_LIMIT_HINT" text="家族的成年貴族達到此數量後，停止晉升。[ 預設：14 ]" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT" text="每階家族額外貴族上限" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT_HINT" text="家族每提升一階，在基礎值之上額外增加的貴族名額。[ 預設：2 ]" />
+		<string id="WP_MCM_NOBLE_SAVE" text="晉升以拯救家族" />
+		<string id="WP_MCM_NOBLE_SAVE_HINT" text="家族最後一名貴族死亡時，其最優秀的流浪者會成為新的家族領袖，家族不會因此覆滅。[ 預設：停用 ]" />
+		<string id="WP_MCM_FIRE" text="解雇機率" />
+		<string id="WP_MCM_FIRE_HINT" text="家族流浪者每日被解雇並回到酒館的機率。[ 預設：1% ]" />
+		<string id="WP_MCM_FIRING_MESSAGE" text="顯示解雇訊息" />
+		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="家族解雇流浪者時顯示一則訊息。[ 預設：啟用 ]" />
+		<string id="WP_MCM_TROOP" text="加入時給予士兵裝備" />
+		<string id="WP_MCM_TROOP_HINT" text="流浪者加入時，獲得與隊長文化相同、同階的隨機士兵裝備。[ 預設：停用 ]" />
+		<string id="WP_MCM_BUY" text="補購缺失裝備機率" />
+		<string id="WP_MCM_BUY_HINT" text="隊伍進入定居點時，每個空裝備欄購買物品的機率。[ 預設：20% ]" />
+		<string id="WP_MCM_UPGRADE" text="升級裝備機率" />
+		<string id="WP_MCM_UPGRADE_HINT" text="隊伍進入定居點時，每個已裝備欄位升級物品的機率。[ 預設：10% ]" />
+		<string id="WP_MCM_MIN_GOLD" text="最低物品價格（佔領主金錢百分比）" />
+		<string id="WP_MCM_MIN_GOLD_HINT" text="納入考慮的最便宜物品，以領主金錢的比例表示。[ 預設：2% ]" />
+		<string id="WP_MCM_MAX_GOLD" text="最高物品價格（佔領主金錢百分比）" />
+		<string id="WP_MCM_MAX_GOLD_HINT" text="納入考慮的最貴物品，以領主金錢的比例表示。必須高於最低值，否則什麼都不會買。[ 預設：25% ]" />
+		<string id="WP_MCM_ITEM_COST" text="物品花費倍率" />
+		<string id="WP_MCM_ITEM_COST_HINT" text="購買或升級時對物品價值套用的倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_CULTURE" text="僅限同文化裝備" />
+		<string id="WP_MCM_CULTURE_HINT" text="只購買或升級屬於流浪者所屬文化的物品。[ 預設：停用 ]" />
+		<string id="WP_MCM_AI_ROLES" text="啟用 AI 隊伍職務" />
+		<string id="WP_MCM_AI_ROLES_HINT" text="AI 隊伍會把斥候／外科醫生／工程師／軍需官交給技能最好的英雄，而不是隊長。[ 預設：啟用 ]" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="英雄加入時分配" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="英雄加入隊伍時，立即重新評估職務。[ 預設：啟用 ]" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL" text="重新分配間隔（天）" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL_HINT" text="每隔 N 天重新評估職務。0 表示只在加入時評估。[ 預設：1 ]" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="擔任職務的最低技能" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="英雄的相關技能至少要達到此值，才能從隊長手中接任職務。[ 預設：0 ]" />
+		<string id="WP_MCM_AI_ROLES_NOBLES" text="貴族可擔任職務" />
+		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="停用則只有流浪者會被考慮擔任職務。[ 預設：啟用 ]" />
+		<string id="WP_MCM_AI_ROLES_HIRE" text="優先招募可擔任職務的流浪者" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="招募時，領主優先挑選在某項職務上比其隊伍中任何人都更熟練的流浪者，順序為：外科醫生、軍需官、斥候、工程師。需要「啟用 AI 隊伍職務」。[ 預設：啟用 ]" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT" text="職務流浪者招募機率倍率" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT_HINT" text="可擔任職務的流浪者，其「招募機率」乘以此值。[ 預設：2.0 ]" />
+		<string id="WP_MCM_NOBLES" text="啟用貴族加入隊伍" />
+		<string id="WP_MCM_NOBLES_HINT" text="閒置的家族貴族會以同伴身分加入家族隊伍。[ 預設：啟用 ]" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="未達隊伍上限也加入" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="即使家族還能組建更多隊伍，貴族仍會加入隊伍。停用則只在家族達到隊伍上限時才加入。[ 預設：停用 ]" />
+		<string id="WP_MCM_NOBLES_CHANCE" text="加入機率" />
+		<string id="WP_MCM_NOBLES_CHANCE_HINT" text="閒置貴族每日加入隊伍的機率。選擇「招募者的隊伍」時不使用。[ 預設：2% ]" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY" text="每支隊伍貴族上限" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="單一隊伍可容納的非隊長貴族數量上限。0 表示不限。[ 預設：0 ]" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="加入哪支隊伍" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="貴族加入哪支家族隊伍。招募者的隊伍：閒置貴族加入來到其所在定居點並接納他的家族隊伍。[ 預設：招募者的隊伍 ]" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE" text="來訪時加入機率" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE_HINT" text="閒置貴族加入進入其所在定居點的家族隊伍的機率。用於「招募者的隊伍」。[ 預設：50% ]" />
+		<string id="WP_MCM_NOBLES_SWAP" text="更換隊長" />
+		<string id="WP_MCM_NOBLES_SWAP_HINT" text="加入的貴族接任隊長時，採用遊戲本身的隊伍指揮分數判斷。舊存檔請重新選一次此選項。[ 預設：指揮→年齡 ]" />
+		<string id="WIP_n5Hd2Lp" text="貴族在城鎮街道漫步" />
+		<string id="WIP_q8Zr3Mv" text="部分到訪城鎮的領主白天會在城鎮中心走動，而不是在城堡主樓中等待。總督、城鎮擁有者和統治者會留在崗位上。[ 預設：啟用 ]" />
+		<string id="WIP_b3Tx9Kw" text="貴族漫步機率" />
+		<string id="WIP_y6Gm4Rd" text="每名到訪領主每日上街走動的機率。[ 預設：25% ]" />
+		<string id="WIP_c7Jp2Nf" text="每座城鎮漫步貴族上限" />
+		<string id="WIP_v4Ls8Qe" text="同時在一座城鎮街道上走動的領主上限。[ 預設：3 ]" />
+		<string id="WP_MCM_NOBLES_LEAVE" text="離開隊伍的時機" />
+		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="隨隊的貴族在何時離開隊伍，好讓家族組建新隊伍。僅在家族低於隊伍上限時檢查，遊戲會在隔天生成該隊伍。[ 預設：無空閒貴族或有更適合人選 ]" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="隊伍達此規模時考慮離開" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="隊伍至少達到這個滿員程度才會考慮離開。0% 表示不看規模。[ 預設：0% ]" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE" text="離開機率" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE_HINT" text="滿足上述條件後，每日離開的機率。[ 預設：1% ]" />
+		<string id="WP_MCM_NOBLES_PREGNANT" text="允許懷孕的貴族" />
+		<string id="WP_MCM_NOBLES_PREGNANT_HINT" text="懷孕的貴族可以加入並留在隊伍中。[ 預設：停用 ]" />
+		<string id="WP_MCM_NOBLES_GENDER" text="可加入貴族性別" />
+		<string id="WP_MCM_NOBLES_GENDER_HINT" text="限制可加入隊伍的貴族性別。[ 預設：不限 ]" />
+		<string id="WP_MCM_TAVERN_ENABLE" text="啟用酒館生成" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="每日補足或削減各城鎮酒館中的流浪者。[ 預設：啟用 ]" />
+		<string id="WP_MCM_MIN_TAVERN" text="每間酒館最少流浪者" />
+		<string id="WP_MCM_MIN_TAVERN_HINT" text="低於此數量的酒館每日會補足。不可大於最大值，否則跳過生成。[ 預設：3 ]" />
+		<string id="WP_MCM_MAX_TAVERN" text="每間酒館最多流浪者" />
+		<string id="WP_MCM_MAX_TAVERN_HINT" text="高於此數量的酒館每日會移除多餘的流浪者。[ 預設：6 ]" />
+		<string id="WP_MCM_TAVERN_CULTURE" text="依文化生成" />
+		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="生成的流浪者與城鎮文化相符。對本模組與原版的生成都適用，若沒有符合的模板，則改用任意文化。[ 預設：啟用 ]" />
+		<string id="WP_MCM_TAVERN_UNIQUE" text="僅限不重複流浪者" />
+		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="不會生成模板已有在世英雄的流浪者（避免重複）。若沒有空閒模板，則跳過生成。[ 預設：停用 ]" />
+		<string id="WP_MCM_REFRESH_TAVERN" text="立即刷新所有酒館" />
+		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="刷新" />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="立即對每間酒館套用最少與最多的限制。" />
+		<string id="WIP_Rt4vN8q" text="流浪者在城鎮街道漫步" />
+		<string id="WIP_h2KcW7s" text="可招募的流浪者白天在城鎮中心走動，夜間或遇到大雨和暴風雪時返回酒館。[ 預設：啟用 ]" />
+		<string id="WIP_q7Lm2Xa" text="保留已結識的流浪者" />
+		<string id="WIP_Z9dk4Rf" text="你結識過的流浪者絕不會被移除：不受原版每日清理、酒館上限削減或「清除多餘流浪者」影響。[ 預設：啟用 ]" />
+		<string id="WIP_c3Vt8Hn" text="流浪者延續" />
+		<string id="WIP_P5wq1Ld" text="流浪者絕不會無故被移除：沒有隨機移除、沒有上限削減、沒有每日生成，死亡的流浪者保留其百科全書條目。新遊戲時填滿酒館，之後每年夏季第一天補充一次。停用則每日補足與削減。[ 預設：啟用 ]" />
+		<string id="WIP_k8Yr2Ms" text="每年新增流浪者" />
+		<string id="WIP_T4gx9Bz" text="夏季第一天在全世界新增的流浪者上限。低於最少數量的城鎮優先獲得，然後是低於最多數量的城鎮。需要「流浪者延續」。[ 預設：5 ]" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="覆寫同伴上限" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="以下面兩個數值取代原版的同伴上限。[ 預設：啟用 ]" />
+		<string id="WP_MCM_PLAYER_MAX" text="基礎同伴上限" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="家族階級 0 時的同伴名額。[ 預設：3（與原版相同） ]" />
+		<string id="WP_MCM_PLAYER_TIER" text="每階家族額外同伴" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="家族每提升一階額外增加的同伴名額。[ 預設：1（與原版相同） ]" />
+		<string id="WP_MCM_PLAYER_COST" text="招募費用倍率" />
+		<string id="WP_MCM_PLAYER_COST_HINT" text="你招募流浪者時所付價格的倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="允許在家族隊伍間調動英雄" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="可在隊伍畫面中，把同伴與家人在你的家族隊伍與駐軍之間調動。[ 預設：啟用 ]" />
+		<string id="WIP_k9Wd5Hm" text="隨從進入領主大廳" />
+		<string id="WIP_g2Rv7Xt" text="跟隨你的家族領主和同伴也會進入領主大廳。他們仍不會進入競技場。[ 預設：啟用 ]" />
+		<string id="WP_MCM_DIAL_FAMILY" text="「收為家人」對話" />
+		<string id="WP_MCM_DIAL_FAMILY_HINT" text="新增一段對話，可將同伴收為家人。重新載入存檔後生效。[ 預設：啟用 ]" />
+		<string id="WP_MCM_DIAL_NOBLE" text="「冊封貴族」對話" />
+		<string id="WP_MCM_DIAL_NOBLE_HINT" text="新增一段對話，可冊封同伴為貴族。重新載入存檔後生效。[ 預設：啟用 ]" />
+		<string id="WP_MCM_XP_ENABLE" text="啟用英雄經驗倍率" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="依下方各類別，調整英雄獲得的所有技能經驗（戰鬥、圍城、比武、藏身處、模擬戰鬥與非戰鬥技能）。[ 預設：停用 ]" />
+		<string id="WP_MCM_XP_PLAYER" text="玩家" />
+		<string id="WP_MCM_XP_PLAYER_HINT" text="你自己角色的經驗倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="玩家家族同伴" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="你家族中流浪者的經驗倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES" text="玩家家族貴族" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="你家族中家人與貴族的經驗倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_XP_AI_LORDS" text="AI 領主" />
+		<string id="WP_MCM_XP_AI_LORDS_HINT" text="王國家族貴族的經驗倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_XP_AI_WANDERERS" text="AI 流浪者" />
+		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="被 AI 王國家族招募的流浪者的經驗倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_XP_MERCENARIES" text="僱傭兵與小型勢力" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="僱傭兵與小型勢力家族的領主和流浪者的經驗倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_DEV_ENABLE" text="啟用流浪者養成" />
+		<string id="WP_MCM_DEV_ENABLE_HINT" text="生成時強化流浪者模板原有的技能（醫者仍是醫者），並推算出相應的專精、屬性與等級。[ 預設：啟用 ]" />
+		<string id="WP_MCM_DEV_MIN_AGE" text="最小年齡" />
+		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="年齡低於此值的流浪者會被重新抽選到範圍內。[ 預設：22 ]" />
+		<string id="WP_MCM_DEV_MAX_AGE" text="最大年齡" />
+		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="年齡高於此值的流浪者會被重新抽選到範圍內。[ 預設：38 ]" />
+		<string id="WP_MCM_DEV_PRIMARY" text="主要技能加成（%）" />
+		<string id="WP_MCM_DEV_PRIMARY_HINT" text="套用於流浪者模板中最強的 2 項技能的加成。[ 預設：30 ]" />
+		<string id="WP_MCM_DEV_SECONDARY" text="次要技能加成（%）" />
+		<string id="WP_MCM_DEV_SECONDARY_HINT" text="套用於接下來最強的 3 項技能的加成。[ 預設：15 ]" />
+		<string id="WP_MCM_DEV_CAP" text="技能上限" />
+		<string id="WP_MCM_DEV_CAP_HINT" text="加成不會讓任何技能超過此值。[ 預設：200 ]" />
+		<string id="WP_MCM_DEV_AGE_SCALING" text="依年齡調整" />
+		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="加成隨年齡調整：最小年齡只得一半加成，最大年齡得滿額加成。[ 預設：啟用 ]" />
+		<string id="WP_MCM_DEV_AUTO_ATTR" text="配合專精、屬性與等級" />
+		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="提高專精點與屬性，使每項技能都在其學習上限之內，並依技能重新計算等級。不會降低原版數值。[ 預設：啟用 ]" />
+		<string id="WP_MCM_COMPAT_BE_INNS" text="招募 BE – Settlement Interactions 的村莊流浪者" />
+		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="若已安裝 Bannerlord Expanded – Settlement Interactions，進入村莊的 AI 領主可招募該模組在村莊生成的流浪者。[ 預設：啟用 ]" />
+		<string id="WP_MCM_MAX_CLEAN" text="流浪者總數上限" />
+		<string id="WP_MCM_MAX_CLEAN_HINT" text="「清除多餘流浪者」按鈕的目標數量。[ 預設：200 ]" />
+		<string id="WP_MCM_CLEAN_CLAN" text="計入家族流浪者" />
+		<string id="WP_MCM_CLEAN_CLAN_HINT" text="已被 AI 家族招募的流浪者也計入上述上限。[ 預設：停用 ]" />
+		<string id="WP_MCM_CLEAN" text="清除多餘流浪者" />
+		<string id="WP_MCM_CLEAN_BTN" text="清除" />
+		<string id="WP_MCM_CLEAN_HINT" text="移除未被招募的流浪者，直到總數不超過上述上限。" />
+		<string id="WIP_t4Hn8Qe" text="技術設定" />
+		<string id="WIP_L2xw9Pk" text="除錯日誌" />
+		<string id="WIP_s7Gd3Vy" text="將模組活動寫入模組 logs 資料夾中的日誌檔（僅英文）。[ 預設：停用 ]" />
+		<string id="wp_recruit_message" text="{LORD}在{SETTLEMENT}招募了{WANDERER}。" />
+		<string id="WIP_e5Kq1Zm" text="未知地點" />
+		<string id="wp_firing_message" text="{CLAN}解雇了{WANDERER}。" />
+		<string id="wp_refresh_done" text="已清理{CLEAR}名流浪者，並在所有城鎮生成{SPAWN}名新流浪者。" />
+		<string id="wp_excess_wanderers" text="沒有多餘的流浪者可清理（{COUNT}/{MAX}）。" />
+		<string id="wp_clear_done" text="已清理{REMOVE}名流浪者（保留{MAX}名）。" />
+		<string id="wp_family_root" text="我想讓你成為我的正式家族成員。" />
+		<string id="wp_family_menu_npc" text="很好——我該以什麼樣的身份加入你的家族？" />
+		<string id="wp_family_as_parent" text="……作為我的父母。" />
+		<string id="wp_family_as_sibling" text="……作為我的兄弟姊妹。" />
+		<string id="wp_family_as_child" text="……作為我的子女。" />
+		<string id="wp_family_cancel" text="其實，當我沒說吧。" />
+		<string id="wp_family_sibling_error" text="不行，雙方都沒有父母。" />
+		<string id="wp_family_confirm" text="我很感激能成為你的家族成員。" />
+		<string id="wp_comp_promote_root" text="我要冊封你為貴族。" />
+		<string id="wp_promote_npc" text="您確定嗎，我的領主？" />
+		<string id="wp_promote_confirm" text="起來吧——從今往後，你就是我領地的貴族！" />
+		<string id="wp_promote_cancel" text="再想想，還是算了。" />
+		<string id="wp_promote_done" text="謝謝您，我的領主，我不會讓您失望的。" />
+		<string id="wp_other_hero_root" text="我想和你隊伍裡的其他成員說話。" />
+		<string id="wp_other_hero_menu_npc" text="很好——您想和誰交談？" />
+		<string id="WIP_Fq3kT9z" text="跟我來" />
+		<string id="WIP_mL7xP2c" text="這名英雄會陪你走過城鎮、城堡和村莊場景（街道和酒館）。" />
+		<string id="WP_TOOLTIP_ROLES" text="職務" />
+	</strings>
+</base>

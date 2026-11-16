@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="한국어" />
+	</tags>
+	<strings>
+		<string id="WP_WANDERERS_IN_PARTIES" text="AI 부대의 귀족과 방랑자" />
+		<string id="MCM_GENERAL" text="AI 방랑자" />
+		<string id="MCM_FILTERS" text="자격 조건" />
+		<string id="MCM_PROMOTION" text="승격 및 해고" />
+		<string id="MCM_EQUIPMENT" text="장비" />
+		<string id="MCM_AI_ROLES" text="AI 부대 역할" />
+		<string id="MCM_NOBLES_IN_PARTIES" text="AI 귀족" />
+		<string id="MCM_NOBLES_LEAVE" text="이탈 설정" />
+		<string id="MCM_NOBLES_FILTERS" text="자격 조건" />
+		<string id="MCM_TAVERN_SPAWNS" text="선술집 생성" />
+		<string id="MCM_PLAYER" text="플레이어" />
+		<string id="MCM_DIALOGUES" text="대화" />
+		<string id="MCM_XP" text="영웅 경험치" />
+		<string id="MCM_WANDERER_DEV" text="방랑자 성장" />
+		<string id="MCM_COMPATIBILITIES" text="호환성" />
+		<string id="MCM_CLEANUP" text="정리 도구" />
+		<string id="WP_MCM_MODE_RANDOM" text="무작위" />
+		<string id="WP_MCM_MODE_LOW_TROOPS" text="병력이 가장 적은 부대" />
+		<string id="WP_MCM_MODE_LOW_HEROES" text="영웅이 가장 적은 부대" />
+		<string id="WP_MCM_MODE_CLAN_LEADER" text="가문 수장의 부대" />
+		<string id="WP_MCM_MODE_RELATION" text="관계가 가장 좋은 부대" />
+		<string id="WP_MCM_MODE_HIRING_PARTY" text="고용한 부대" />
+		<string id="WP_MCM_GENDER_ANY" text="제한 없음" />
+		<string id="WP_MCM_GENDER_MALE" text="남성만" />
+		<string id="WP_MCM_GENDER_FEMALE" text="여성만" />
+		<string id="WP_MCM_LEAVE_NEVER" text="안 함" />
+		<string id="WP_MCM_LEAVE_NO_FREE" text="부대를 이끌 귀족이 없을 때" />
+		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="이끌 귀족이 없거나 더 나은 후보가 있을 때" />
+		<string id="WP_MCM_LEAVE_ALWAYS" text="항상 (무작위)" />
+		<string id="WP_MCM_SWAP_NEVER" text="안 함" />
+		<string id="WP_MCM_SWAP_CMD_AGE" text="지휘력 → 나이" />
+		<string id="WP_MCM_SWAP_AGE_CMD" text="나이 → 지휘력" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="가문 수장만 고용 가능" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="가문 수장만 방랑자를 고용하며, 다른 영주는 고용하지 않습니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_RECRUIT" text="고용 확률" />
+		<string id="WP_MCM_RECRUIT_HINT" text="영주가 정착지에 들어올 때 각 방랑자가 고용될 확률입니다. (기본값: 15%)" />
+		<string id="WP_MCM_COST" text="고용 비용 배율" />
+		<string id="WP_MCM_COST_HINT" text="영주가 방랑자를 고용할 때 (레벨 × 장비 가치)에 적용되는 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_RECRUIT_CULTURE" text="같은 문화만 고용" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="가문은 자신과 같은 문화의 방랑자만 고용합니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_RECRUIT_MESSAGE" text="고용 메시지 표시" />
+		<string id="WP_MCM_RECRUIT_MESSAGE_HINT" text="영주가 방랑자를 고용하면 메시지를 표시합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_MAX_AI" text="가문당 최대 방랑자 수" />
+		<string id="WP_MCM_MAX_AI_HINT" text="AI 가문이 보유할 수 있는 방랑자의 기본 수입니다. 초과한 방랑자는 매일 해고됩니다. (기본값: 2)" />
+		<string id="WP_MCM_MAX_AI_BONUS" text="가문 등급당 추가 방랑자 수" />
+		<string id="WP_MCM_MAX_AI_BONUS_HINT" text="가문 등급마다 기본값에 더해지는 추가 방랑자 슬롯입니다. (기본값: 2)" />
+		<string id="WP_MCM_PARTY_WHICH" text="합류할 부대" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="방랑자가 합류할 가문 부대입니다. 고용한 부대: 자신을 고용한 영주의 부대에 합류합니다(그 부대가 가득 찼다면 고용되지 않음). 부대를 잃은 고용된 방랑자는 자신이 있는 정착지에 다음으로 오는 가문 부대에 합류합니다. (기본값: 고용한 부대)" />
+		<string id="WP_MCM_FIRE_NO_PARTY" text="합류할 부대가 없으면 해고" />
+		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="합류할 가문 부대를 찾지 못한 방랑자는 기다리지 않고 해고됩니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_PREGNANT" text="임신한 방랑자 허용" />
+		<string id="WP_MCM_PREGNANT_HINT" text="임신한 방랑자도 부대에 합류하고 머물 수 있습니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_GENDER" text="대상 방랑자 성별" />
+		<string id="WP_MCM_GENDER_HINT" text="AI 가문이 고용하고 부대에 두는 방랑자를 제한합니다. (기본값: 제한 없음)" />
+		<string id="WP_MCM_PROMOTE" text="승격 확률" />
+		<string id="WP_MCM_PROMOTE_HINT" text="가문의 방랑자가 그 가문의 귀족이 될 일일 확률입니다. (기본값: 2%)" />
+		<string id="WP_MCM_PROMOTE_CULTURE" text="같은 문화만 승격" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="가문은 가문과 문화가 같은 방랑자만 승격시킵니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_CHANGE_NAME" text="승격 시 별명 제거" />
+		<string id="WP_MCM_CHANGE_NAME_HINT" text="승격된 방랑자는 별명(예: '날쌘')을 잃습니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_NOBLES_LIMIT" text="가문당 최대 귀족 수" />
+		<string id="WP_MCM_NOBLES_LIMIT_HINT" text="가문의 성인 귀족이 이 수에 도달하면 승격이 중단됩니다. (기본값: 14)" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT" text="가문 등급당 추가 귀족 수" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT_HINT" text="가문 등급마다 기본값에 더해지는 추가 귀족 슬롯입니다. (기본값: 2)" />
+		<string id="WP_MCM_NOBLE_SAVE" text="승격으로 가문 존속" />
+		<string id="WP_MCM_NOBLE_SAVE_HINT" text="가문의 마지막 귀족이 사망하면 가문이 멸망하는 대신 가장 뛰어난 방랑자가 새 가문 수장이 됩니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_FIRE" text="해고 확률" />
+		<string id="WP_MCM_FIRE_HINT" text="가문의 방랑자가 해고되어 선술집으로 돌아갈 일일 확률입니다. (기본값: 1%)" />
+		<string id="WP_MCM_FIRING_MESSAGE" text="해고 메시지 표시" />
+		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="가문이 방랑자를 해고하면 메시지를 표시합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_TROOP" text="합류 시 병사 장비 지급" />
+		<string id="WP_MCM_TROOP_HINT" text="합류 시 방랑자는 부대장 문화의 같은 등급 병사 중 무작위로 고른 병사의 장비를 받습니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_BUY" text="부족한 장비 구매 확률" />
+		<string id="WP_MCM_BUY_HINT" text="부대가 정착지에 들어갈 때 빈 슬롯마다 아이템을 구매할 확률입니다. (기본값: 20%)" />
+		<string id="WP_MCM_UPGRADE" text="장비 업그레이드 확률" />
+		<string id="WP_MCM_UPGRADE_HINT" text="부대가 정착지에 들어갈 때 장착된 슬롯마다 아이템을 업그레이드할 확률입니다. (기본값: 10%)" />
+		<string id="WP_MCM_MIN_GOLD" text="최소 아이템 가격 (영주 소지금의 %)" />
+		<string id="WP_MCM_MIN_GOLD_HINT" text="고려할 가장 저렴한 아이템 가격으로, 영주 소지금에 대한 비율입니다. (기본값: 2%)" />
+		<string id="WP_MCM_MAX_GOLD" text="최대 아이템 가격 (영주 소지금의 %)" />
+		<string id="WP_MCM_MAX_GOLD_HINT" text="고려할 가장 비싼 아이템 가격으로, 영주 소지금에 대한 비율입니다. 최소값보다 커야 하며, 그렇지 않으면 아무것도 구매하지 않습니다. (기본값: 25%)" />
+		<string id="WP_MCM_ITEM_COST" text="아이템 비용 배율" />
+		<string id="WP_MCM_ITEM_COST_HINT" text="구매 또는 업그레이드 시 아이템 가치에 적용되는 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_CULTURE" text="문화에 맞는 장비만" />
+		<string id="WP_MCM_CULTURE_HINT" text="방랑자의 문화에 속하는 아이템만 구매하거나 업그레이드합니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_AI_ROLES" text="AI 부대 역할 활성화" />
+		<string id="WP_MCM_AI_ROLES_HINT" text="AI 부대가 정찰병/군의관/공병/병참장교 역할을 부대장 대신 해당 기술이 가장 높은 영웅에게 맡깁니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="영웅 합류 시 배정" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="영웅이 부대에 합류하면 즉시 역할을 재평가합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL" text="재배정 간격 (일)" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL_HINT" text="N일마다 역할을 재평가합니다. 0 = 합류 시에만. (기본값: 1)" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="역할 최소 기술" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="부대장에게서 역할을 넘겨받으려면 영웅의 관련 기술이 최소 이 값 이상이어야 합니다. (기본값: 0)" />
+		<string id="WP_MCM_AI_ROLES_NOBLES" text="귀족도 역할 담당 가능" />
+		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="꺼짐 = 방랑자만 역할 후보로 고려합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_AI_ROLES_HIRE" text="역할을 맡을 방랑자 우선" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="고용 시 영주는 부대의 누구보다 해당 역할 기술이 높은 방랑자를 군의관, 병참장교, 정찰병, 공병 순서로 먼저 고릅니다. 'AI 부대 역할 활성화'가 필요합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT" text="역할 방랑자 고용 확률 배율" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT_HINT" text="역할을 맡을 방랑자는 고용 확률에 이 값을 곱합니다. (기본값: 2.0)" />
+		<string id="WP_MCM_NOBLES" text="부대 내 귀족 활성화" />
+		<string id="WP_MCM_NOBLES_HINT" text="할 일 없는 가문 귀족이 동료로서 가문 부대에 합류합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="부대 한도 미만이어도 합류" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="가문이 아직 부대를 더 편성할 수 있어도 귀족이 부대에 합류합니다. 꺼짐 = 가문의 부대 한도에 도달했을 때만. (기본값: 꺼짐)" />
+		<string id="WP_MCM_NOBLES_CHANCE" text="합류 확률" />
+		<string id="WP_MCM_NOBLES_CHANCE_HINT" text="할 일 없는 귀족이 부대에 합류할 일일 확률입니다. '고용한 부대'에서는 사용되지 않습니다. (기본값: 2%)" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY" text="부대당 최대 귀족 수" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="한 부대에 있을 수 있는 부대장 외 귀족의 최대 수입니다. 0 = 무제한. (기본값: 0)" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="합류할 부대" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="귀족이 합류할 가문 부대입니다. 고용한 부대: 할 일 없는 귀족은 자신이 있는 정착지에 와서 받아 주는 가문 부대에 합류합니다. (기본값: 고용한 부대)" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE" text="방문 시 합류 확률" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE_HINT" text="할 일 없는 귀족이 자신이 있는 정착지에 들어온 가문 부대에 합류할 확률입니다. '고용한 부대'와 함께 사용됩니다. (기본값: 50%)" />
+		<string id="WP_MCM_NOBLES_SWAP" text="지휘권 교체" />
+		<string id="WP_MCM_NOBLES_SWAP_HINT" text="합류한 귀족이 부대 지휘권을 넘겨받는 조건이며, 게임 자체의 부대 지휘 점수를 사용합니다. 이전 세이브: 이 옵션을 다시 선택하세요. (기본값: 지휘력 → 나이)" />
+		<string id="WIP_n5Hd2Lp" text="귀족이 도시 거리를 돌아다님" />
+		<string id="WIP_q8Zr3Mv" text="도시를 방문한 일부 영주는 성채에서 기다리는 대신 낮 동안 도심을 돌아다닙니다. 총독, 도시 소유자, 통치자는 자리를 지킵니다. (기본값: 켜짐)" />
+		<string id="WIP_b3Tx9Kw" text="귀족 배회 확률" />
+		<string id="WIP_y6Gm4Rd" text="방문 중인 각 영주가 거리를 돌아다닐 일일 확률입니다. (기본값: 25%)" />
+		<string id="WIP_c7Jp2Nf" text="도시당 최대 배회 귀족 수" />
+		<string id="WIP_v4Ls8Qe" text="한 번에 도시 거리를 돌아다니는 영주의 최대 수입니다. (기본값: 3)" />
+		<string id="WP_MCM_NOBLES_LEAVE" text="부대 이탈 조건" />
+		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="부대에 있는 귀족이 가문이 새 부대를 편성할 수 있도록 부대를 떠나는 조건입니다. 가문이 부대 한도 미만일 때만 확인하며, 부대는 다음 날 게임이 생성합니다. (기본값: 이끌 귀족이 없거나 더 나은 후보가 있을 때)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="이탈을 고려할 부대 규모" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="부대가 최소 이 비율만큼 찼을 때만 이탈을 고려합니다. 0% = 규모 무시. (기본값: 0%)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE" text="이탈 확률" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE_HINT" text="위 조건이 충족되면 이탈할 일일 확률입니다. (기본값: 1%)" />
+		<string id="WP_MCM_NOBLES_PREGNANT" text="임신한 귀족 허용" />
+		<string id="WP_MCM_NOBLES_PREGNANT_HINT" text="임신한 귀족도 부대에 합류하고 머물 수 있습니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_NOBLES_GENDER" text="대상 귀족 성별" />
+		<string id="WP_MCM_NOBLES_GENDER_HINT" text="부대에 합류할 귀족을 제한합니다. (기본값: 제한 없음)" />
+		<string id="WP_MCM_TAVERN_ENABLE" text="선술집 생성 활성화" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="모든 도시 선술집의 방랑자를 매일 보충/감축합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_MIN_TAVERN" text="선술집당 최소 방랑자 수" />
+		<string id="WP_MCM_MIN_TAVERN_HINT" text="이 수보다 적은 선술집은 매일 보충됩니다. 최대값 이하여야 하며, 그렇지 않으면 생성을 건너뜁니다. (기본값: 3)" />
+		<string id="WP_MCM_MAX_TAVERN" text="선술집당 최대 방랑자 수" />
+		<string id="WP_MCM_MAX_TAVERN_HINT" text="이 수를 넘는 선술집은 초과한 방랑자가 매일 제거됩니다. (기본값: 6)" />
+		<string id="WP_MCM_TAVERN_CULTURE" text="문화에 맞는 생성" />
+		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="생성되는 방랑자가 도시의 문화와 일치합니다. 모드와 바닐라 생성 모두에 적용되며, 일치하는 템플릿이 없으면 아무 문화나 사용합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_TAVERN_UNIQUE" text="고유한 방랑자만" />
+		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="템플릿에 이미 살아 있는 영웅이 있는 방랑자는 생성하지 않습니다(중복 방지). 사용 가능한 템플릿이 없으면 생성을 건너뜁니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_REFRESH_TAVERN" text="지금 모든 선술집 새로 고침" />
+		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="새로 고침" />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="최소/최대 한도를 모든 선술집에 즉시 적용합니다." />
+		<string id="WIP_Rt4vN8q" text="방랑자가 도시 거리를 돌아다님" />
+		<string id="WIP_h2KcW7s" text="고용 가능한 방랑자는 낮 동안 도심을 돌아다니다가 밤이나 폭우, 눈보라 때는 선술집으로 돌아갑니다. (기본값: 켜짐)" />
+		<string id="WIP_q7Lm2Xa" text="만난 방랑자 유지" />
+		<string id="WIP_Z9dk4Rf" text="만난 적이 있는 방랑자는 바닐라의 일일 정리, 선술집 최대 수 감축, '초과 방랑자 제거' 중 어떤 것으로도 제거되지 않습니다. (기본값: 켜짐)" />
+		<string id="WIP_c3Vt8Hn" text="방랑자 연속성" />
+		<string id="WIP_P5wq1Ld" text="방랑자가 이유 없이 제거되지 않습니다: 무작위 제거, 최대 수 감축, 일일 생성이 없으며, 사망한 방랑자도 백과사전 항목이 유지됩니다. 선술집은 새 게임 시작 시 채워지고, 이후 매년 여름 첫날에 한 번 보충됩니다. 꺼짐 = 매일 보충 및 감축. (기본값: 켜짐)" />
+		<string id="WIP_k8Yr2Ms" text="매년 새 방랑자" />
+		<string id="WIP_T4gx9Bz" text="여름 첫날 전 세계에 추가되는 방랑자의 최대 수입니다. 최소값 미만인 도시가 먼저 받고, 그다음 최대값 미만인 도시가 받습니다. '방랑자 연속성'이 필요합니다. (기본값: 5)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="동료 한도 덮어쓰기" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="바닐라 동료 한도 대신 아래 두 값을 사용합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_PLAYER_MAX" text="기본 최대 동료 수" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="가문 등급 0에서의 동료 슬롯입니다. (바닐라 &amp; 기본값: 3)" />
+		<string id="WP_MCM_PLAYER_TIER" text="가문 등급당 추가 동료" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="가문 등급마다 추가되는 동료 슬롯입니다. (바닐라 &amp; 기본값: 1)" />
+		<string id="WP_MCM_PLAYER_COST" text="고용 비용 배율" />
+		<string id="WP_MCM_PLAYER_COST_HINT" text="방랑자를 고용할 때 지불하는 가격의 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="가문 부대 간 영웅 이동 허용" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="부대 화면에서 동료와 가족을 가문의 부대와 수비대 사이로 이동할 수 있습니다. (기본값: 켜짐)" />
+		<string id="WIP_k9Wd5Hm" text="수행원도 영주의 전당에 입장" />
+		<string id="WIP_g2Rv7Xt" text="당신을 따르는 가문 영주와 동료도 영주의 전당에 들어옵니다. 투기장에는 여전히 들어오지 않습니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_DIAL_FAMILY" text="'가족으로 삼기' 대화" />
+		<string id="WP_MCM_DIAL_FAMILY_HINT" text="동료를 가족으로 맞아들이는 대화를 추가합니다. 세이브를 다시 불러온 후 적용됩니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_DIAL_NOBLE" text="'귀족으로 삼기' 대화" />
+		<string id="WP_MCM_DIAL_NOBLE_HINT" text="동료를 귀족으로 서임하는 대화를 추가합니다. 세이브를 다시 불러온 후 적용됩니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_XP_ENABLE" text="영웅 경험치 배율 활성화" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="영웅이 얻는 모든 기술 경험치(전투, 공성전, 토너먼트, 은신처, 자동 전투, 비전투 기술)를 아래 분류별로 조정합니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_XP_PLAYER" text="플레이어" />
+		<string id="WP_MCM_XP_PLAYER_HINT" text="자신의 캐릭터 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="플레이어 가문 동료" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="자신의 가문에 있는 방랑자의 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES" text="플레이어 가문 귀족" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="자신의 가문에 있는 가족과 귀족의 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_XP_AI_LORDS" text="AI 영주" />
+		<string id="WP_MCM_XP_AI_LORDS_HINT" text="왕국 가문 귀족의 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_XP_AI_WANDERERS" text="AI 방랑자" />
+		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="AI 왕국 가문에 고용된 방랑자의 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_XP_MERCENARIES" text="용병 &amp; 소규모 세력" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="용병/소규모 세력 가문의 영주와 방랑자의 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_DEV_ENABLE" text="방랑자 성장 활성화" />
+		<string id="WP_MCM_DEV_ENABLE_HINT" text="생성 시 방랑자 템플릿의 기존 기술을 강화하고(치료사는 치료사로 유지) 그에 맞는 집중, 속성, 레벨을 산출합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_DEV_MIN_AGE" text="최소 나이" />
+		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="이보다 어린 방랑자는 범위 안에서 나이가 다시 정해집니다. (기본값: 22)" />
+		<string id="WP_MCM_DEV_MAX_AGE" text="최대 나이" />
+		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="이보다 나이가 많은 방랑자는 범위 안에서 나이가 다시 정해집니다. (기본값: 38)" />
+		<string id="WP_MCM_DEV_PRIMARY" text="주요 기술 보너스 (%)" />
+		<string id="WP_MCM_DEV_PRIMARY_HINT" text="방랑자 템플릿에서 가장 높은 기술 2개에 적용되는 보너스입니다. (기본값: 30)" />
+		<string id="WP_MCM_DEV_SECONDARY" text="보조 기술 보너스 (%)" />
+		<string id="WP_MCM_DEV_SECONDARY_HINT" text="그다음으로 높은 템플릿 기술 3개에 적용되는 보너스입니다. (기본값: 15)" />
+		<string id="WP_MCM_DEV_CAP" text="기술 상한" />
+		<string id="WP_MCM_DEV_CAP_HINT" text="보너스로 인해 기술이 이 값을 넘지 않습니다. (기본값: 200)" />
+		<string id="WP_MCM_DEV_AGE_SCALING" text="나이에 따른 조정" />
+		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="보너스가 나이에 따라 달라집니다: 최소 나이는 보너스의 절반, 최대 나이는 보너스 전체를 받습니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_DEV_AUTO_ATTR" text="집중, 속성 &amp; 레벨 맞추기" />
+		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="각 기술이 학습 한계 안에 있도록 집중 포인트와 속성을 올리고, 기술을 바탕으로 레벨을 다시 계산합니다. 바닐라 값을 낮추지 않습니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_COMPAT_BE_INNS" text="'BE – Settlement Interactions' 마을 방랑자 고용" />
+		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="Bannerlord Expanded – Settlement Interactions가 설치되어 있으면 마을에 들어간 AI 영주가 그곳에 생성된 방랑자를 고용할 수 있습니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_MAX_CLEAN" text="최대 방랑자 총수" />
+		<string id="WP_MCM_MAX_CLEAN_HINT" text="'초과 방랑자 제거' 버튼의 목표값입니다. (기본값: 200)" />
+		<string id="WP_MCM_CLEAN_CLAN" text="가문 방랑자 포함" />
+		<string id="WP_MCM_CLEAN_CLAN_HINT" text="AI 가문에 이미 고용된 방랑자도 위 한도에 포함합니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_CLEAN" text="초과 방랑자 제거" />
+		<string id="WP_MCM_CLEAN_BTN" text="제거" />
+		<string id="WP_MCM_CLEAN_HINT" text="총수가 위 한도 이하가 될 때까지 고용되지 않은 방랑자를 제거합니다." />
+		<string id="WIP_t4Hn8Qe" text="기술 설정" />
+		<string id="WIP_L2xw9Pk" text="디버깅용 로그" />
+		<string id="WIP_s7Gd3Vy" text="모드 활동을 모드의 logs 폴더에 있는 로그 파일에 기록합니다(영어만). (기본값: 꺼짐)" />
+		<string id="wp_recruit_message" text="{LORD}이(가) {SETTLEMENT}에서 {WANDERER}을(를) 고용했습니다." />
+		<string id="WIP_e5Kq1Zm" text="알 수 없는 장소" />
+		<string id="wp_firing_message" text="{CLAN}이(가) {WANDERER}을(를) 해고했습니다." />
+		<string id="wp_refresh_done" text="모든 도시에서 방랑자 {CLEAR}명을 제거하고 {SPAWN}명을 생성했습니다." />
+		<string id="wp_excess_wanderers" text="제거할 초과 방랑자가 없습니다 ({COUNT}/{MAX})." />
+		<string id="wp_clear_done" text="방랑자 {REMOVE}명을 제거했습니다 ({MAX}명 유지)." />
+		<string id="wp_family_root" text="그대를 내 가족으로 맞이하고 싶소." />
+		<string id="wp_family_menu_npc" text="좋습니다. 어떤 관계로 가족이 될까요?" />
+		<string id="wp_family_as_parent" text="...내 부모로서." />
+		<string id="wp_family_as_sibling" text="...내 형제자매로서." />
+		<string id="wp_family_as_child" text="...내 자식으로서." />
+		<string id="wp_family_cancel" text="아니, 됐소." />
+		<string id="wp_family_sibling_error" text="불가능합니다. 두 영웅 모두 부모가 없습니다." />
+		<string id="wp_family_confirm" text="당신의 가족이 될 수 있어 감사할 따름입니다" />
+		<string id="wp_comp_promote_root" text="그대를 귀족으로 삼고 싶소." />
+		<string id="wp_promote_npc" text="확실하십니까, 영주님?" />
+		<string id="wp_promote_confirm" text="일어나라. 이제부터 그대는 내 영토의 귀족이다!" />
+		<string id="wp_promote_cancel" text="다시 생각해 보니, 됐소." />
+		<string id="wp_promote_done" text="감사합니다, 영주님. 실망시키지 않겠습니다." />
+		<string id="wp_other_hero_root" text="그대 부대의 다른 사람과 이야기하고 싶소." />
+		<string id="wp_other_hero_menu_npc" text="좋습니다. 누구와 이야기하시겠습니까?" />
+		<string id="WIP_Fq3kT9z" text="따라오시오" />
+		<string id="WIP_mL7xP2c" text="이 영웅은 도시, 성, 마을 장면(거리와 선술집)에서 당신과 함께 걷습니다." />
+		<string id="WP_TOOLTIP_ROLES" text="역할" />
+	</strings>
+</base>
