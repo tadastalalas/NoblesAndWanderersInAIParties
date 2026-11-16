@@ -1,0 +1,16 @@
+namespace WanderersInParties.Core;
+
+internal static partial class Balance
+{
+    internal static class Dialogs
+    {
+        // Conversation line priorities: higher shows first among lines on the same input token (vanilla default is 100).
+        internal const int DefaultPriority = 100;
+        internal const int FamilyAsParentPriority = 90;
+        internal const int FamilyAsSiblingPriority = 80;
+        internal const int FamilyAsChildPriority = 70;
+        internal const int FamilyCancelPriority = 60;
+        internal const int PromoteRootPriority = 50;
+        internal const int PromoteMenuPriority = 40;
+    }
+}

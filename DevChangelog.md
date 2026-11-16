@@ -1,0 +1,47 @@
+## WIP v1.5.7.0
+- Migrated the mod to the standard project layout (multi-version SDK build, optional MCM, logging, localization). No gameplay change intended.
+  - Save-compat: none. SyncData keys and behavior class names unchanged; only namespaces moved (data-store id = type name).
+- Project
+  - `WanderersInParties.csproj`: `Bannerlord.BuildResourcesLite.Sdk`, netstandard2.0, Version `1.5.7.0`, ModuleName "Nobles and Wanderers in AI Parties", game HintPaths and legacy properties removed.
+  - Packages: `Bannerlord.ModuleLoader.Injector` added; `Lib.Harmony` 2.4.3 → 2.4.2 (compile only); `Bannerlord.MCM` and `Bannerlord.UIExtenderEx` compile only; `Harmony.Extensions` removed (unused); `BUTR.Harmony.Analyzer` kept.
+  - `_Module\SubModule.xml`: tokens, Module Loader entry, Harmony + UIExtenderEx required, MCM optional (`LoadBeforeThis`).
+  - Builds for 1.5.7, 1.4.8, 1.4.7 from one code base (all patch targets, patch param names, `___` fields and reflection strings checked against 1.5.7 source; War Sails role APIs and SandBox/ViewModel patch targets found by name in the 1.4.7/1.4.8 reference assemblies).
+  - One `#if`: `HeroDeveloper.CheckLevel(bool)` is private in 1.5.7. `Patches\WandererDeveloper.RebuildDevelopment` calls it directly under `LOWER_THAN_1_5` (unchanged) and through a cached `AccessTools.MethodDelegate` in the `#else` branch (1.5.7); missing method → logged once, level rebuild skipped. Bound against the shipped 1.5.7 `TaleWorlds.CampaignSystem.dll` (private, non-virtual, open delegate OK). Rest of the 1.5.7 path checked: `CreateSpecialHero` → `InitializeHeroFromSettings` still runs `InitializeHeroDeveloper` before the Postfix; level table (62 levels), `SetInitialLevelFromSkills` formula (-2000 + Σ 2·skill^2.2), learning limit ((avg attr − 1)·10 + focus·30), `MaxFocusPerSkill` 5, `MaxAttribute` 10 all match `Balance.WandererDevelopment`.
+  - Clan screen XPath in `UI\ClanMembersFollowTogglePrefab.cs` checked against the 1.5.7 `SandBox\GUI\Prefabs\Clan\ClanMembers.xml`: matches exactly one node (pregnancy icon); brushes `SPOptions.Checkbox.Empty.Button`, `SPOptions.Checkbox.Full.Button`, `Clan.Stat.Name.Text` exist.
+- Layout (namespace = folder, file-scoped)
+  - `Core\WanderersInPartiesBehavior.cs`, `Services\*`, `Dialog\*`, `Utilities\*` → `Behaviors\`.
+  - `Compatibility\*` → `Compat\`.
+  - Root `MCMSettings.cs` → `Data\MCMSettings.cs` (internal, Id/FolderName/FormatType and property names unchanged).
+  - New: `Core\ModInfo.cs`, `Core\ModSettings.cs`, `Core\Texts.cs`, `Core\VanillaIds.cs`, `Core\Balance*.cs` (areas AiPartyRoles, CompanionLimit, Companions, Dialogs, Equipment, InnWanderers, PartyTooltip, SettlementLocation, VanillaScores, WandererDevelopment), `Data\ModConfiguration.cs`, `Data\PartyMode.cs`, `Data\GenderFilter.cs`, `Data\LeaveMode.cs`, `Data\SwapMode.cs`, `Diagnostics\WipLog.cs`.
+  - `_Module\WIP_Changelog.txt` → `_Module\Changelog.txt`.
+  - Repo flattened like the other mods: everything from the `WanderersInParties\` subfolder moved to the git root next to `WanderersInParties.sln` (sln path updated); repo folder renamed to `NoblesAndWanderersInAIParties` and moved to `My Mod Creation\`, so the shared `..\supported-game-versions.txt` and `..\Build-AllVersions.ps1` apply. The repo-local `supported-game-versions.txt`, the old committed `obj\` and the root `.gitignore` (merged into the moved one, plus `/BLSource`) were removed. csproj name and ModuleId unchanged.
+- Patches split to one file per vanilla class, one class per target, plain `Prefix`/`Postfix` names, no attribute-style methods
+  - `HarmonyPatches.cs`, `VanillaCompanionCulturePatch.cs`, old `CompanionsCampaignBehaviorPatch.cs` → `Patches\CompanionsCampaignBehaviorPatch.cs` (DesiredTotalCompanionCount, OnNewGameCreated, InitializeCompanionTemplateList, TryKillCompanion, TrySpawnNewCompanion, SwapCompanions, CreateCompanionAndAddToSettlement, OnHeroKilled, WeeklyTick).
+  - `LiberateWanderersPatches` → `Patches\LordConversationsCampaignBehaviorPatch.cs` (3 classes).
+  - `ClanMemberRolesCampaignBehaviorUpdateAccompanyingCharactersPatch.cs` + AddClanMembers class → `Patches\ClanMemberRolesCampaignBehaviorPatch.cs`.
+  - Hero.CanBecomePrisoner → `Patches\HeroPatch.cs`; OnPartyDisbanded → `Patches\DisbandPartyCampaignBehaviorPatch.cs`; transfer delegates → `Patches\PartyScreenHelperPatch.cs`; GetCompanionLimit → `Patches\DefaultClanTierModelPatch.cs`; GetCompanionHiringPrice → `Patches\DefaultCompanionHiringPriceCalculationModelPatch.cs`.
+  - `HeroXpMultiplierPatch.cs` → `Patches\DefaultGenericXpModelPatch.cs`; `WandererDevelopmentPatch.cs` → `Patches\HeroCreatorPatch.cs` + helper `Patches\WandererDeveloper.cs`; `PartyRolesTooltipPatch.cs` → `Patches\TooltipRefresherCollectionPatch.cs`.
+  - The two `OnNewGameCreated` prefixes were merged into one class (Prefix + Postfix).
+  - Restored the 3 early "run vanilla" checks in the `OnNewGameCreated` prefix (TavernSpawn off, Min > Max, Max ≤ 0). The uncommitted v1.8.0 code had lost them to a placeholder comment, which made the prefix always skip vanilla's new-game wanderer spawn.
+  - `Compat\InnWanderersBehaviorPatch.cs` and `Patches\TooltipRefresherCollectionPatch.cs` were rebuilt from the earlier session's reads (the originals were never committed). Diff against your own copy if you have one.
+- Settings
+  - MCM optional: MCMv5 loaded → MCM only (live); otherwise `Modules\WanderersInParties\ModConfiguration.xml` (cached, written/repaired/clamped on `ModSettings.Reload()` in `SubModule.OnGameStart`).
+  - All code reads `ModSettings.X`; the `MCMSettings` constructor parameters on services, handlers and checkers were removed.
+  - Dropdowns map to `PartyMode`, `GenderFilter`, `LeaveMode`, `SwapMode` (values = dropdown index).
+  - `Debug` replaced by `LoggingEnabled` ("Logging for debugging", group "Technical settings", GroupOrder 14). Old saved MCM value for `Debug` is ignored.
+  - Refresh/Clear buttons wired with `ModSettings.SetMcmButtons` (MCM only).
+  - Without MCM, patches now use the XML values instead of doing nothing.
+- Texts
+  - Every user-facing string goes through `Core\Texts.cs`; 231 ids in `_Module\ModuleData\Languages\std_module_strings_xml.xml` + 12 translations (BR, CNs, CNt, DE, FR, IT, JP, KO, PL, RU, SP, TR; AI translated).
+  - New ids: `WIP_t4Hn8Qe` (Technical settings), `WIP_L2xw9Pk` (Logging for debugging), `WIP_s7Gd3Vy` (its hint), `WIP_e5Kq1Zm` (an unknown location).
+  - CNs/CNt merged with Cartoonist's hand translation (pack for v1.7.2: `std_module_strings_CNs.xml` / `_CNt.xml`): 196 rows taken as is, 23 rewritten in his style ("[ 预设：X ]" / "[ 預設：X ]", 队伍, 招募) — 12 ids missing in the pack, 4 rows whose English changed after 1.7.2 (`WP_WANDERERS_IN_PARTIES`, `WP_MCM_PARTY_WHICH_HINT`, `WP_MCM_NOBLES_PARTY_WHICH_HINT`, `WP_MCM_NOBLES_CHANCE_HINT`; "Hiring Party" = 招募者的队伍/隊伍), plus defaults fixed: `WP_MCM_RECRUIT_HINT` 15%, `WP_MCM_PROMOTE_HINT` 2%, `WP_MCM_MAX_TAVERN_HINT` 6, `WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT` and `WP_MCM_TAVERN_UNIQUE_HINT` Off. 12 short titles without his version kept from the AI translation. Obsolete `WP_MCM_DEBUG`, `WP_MCM_DEBUG_HINT`, `MCM_DEBUG` dropped. File names and `language_data.xml` unchanged; ids, order, `{TOKENS}` and numbers verified against English.
+  - Vanilla role ids `92M0Pb5T`, `QBPrRdQJ`, `7h6cXdW7`, `redwEIlW`, `aBAPCS3y`, `MxSalCZz` kept from the old code; only `QBPrRdQJ` was found in the 1.5.7 source.
+- Logging
+  - `Diagnostics\WipLog.cs` writes to `Modules\WanderersInParties\logs\`. On-screen debug messages became debug log lines; caught exceptions are now always logged as errors.
+- Code style
+  - No `var`; LINQ removed from hot paths (hand-written stable sorts keep the same order and random calls); literals moved to `Balance` / `VanillaIds`; behaviors `public sealed`, everything else `internal`.
+  - LINQ kept in dialog handlers and the MCM button code (not hot paths).
+- Test
+  - Delete `bin\` and `obj\`, then run `..\Build-AllVersions.ps1` from the repo folder.
+  - With MCM and without MCM (xml created, edited, broken, out of range).
+  - Old save loads; new game fills taverns; AI hiring, promotion, party roles + tooltip, Follow Me toggle, BE-SI village wanderers.

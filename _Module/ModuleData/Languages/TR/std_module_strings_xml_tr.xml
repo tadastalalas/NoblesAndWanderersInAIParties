@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Türkçe" />
+	</tags>
+	<strings>
+		<string id="WP_WANDERERS_IN_PARTIES" text="Yapay Zekâ Gruplarında Soylular ve Gezginler" />
+		<string id="MCM_GENERAL" text="YZ Gezginleri" />
+		<string id="MCM_FILTERS" text="Uygunluk Filtreleri" />
+		<string id="MCM_PROMOTION" text="Terfi ve İşten Çıkarma" />
+		<string id="MCM_EQUIPMENT" text="Teçhizat" />
+		<string id="MCM_AI_ROLES" text="YZ Grup Rolleri" />
+		<string id="MCM_NOBLES_IN_PARTIES" text="YZ Soyluları" />
+		<string id="MCM_NOBLES_LEAVE" text="Ayrılma Ayarları" />
+		<string id="MCM_NOBLES_FILTERS" text="Uygunluk Filtreleri" />
+		<string id="MCM_TAVERN_SPAWNS" text="Tavernada Belirme" />
+		<string id="MCM_PLAYER" text="Oyuncu" />
+		<string id="MCM_DIALOGUES" text="Diyaloglar" />
+		<string id="MCM_XP" text="Kahraman Deneyimi" />
+		<string id="MCM_WANDERER_DEV" text="Gezgin Gelişimi" />
+		<string id="MCM_COMPATIBILITIES" text="Uyumluluk" />
+		<string id="MCM_CLEANUP" text="Temizlik Araçları" />
+		<string id="WP_MCM_MODE_RANDOM" text="Rastgele" />
+		<string id="WP_MCM_MODE_LOW_TROOPS" text="En Az Asker" />
+		<string id="WP_MCM_MODE_LOW_HEROES" text="En Az Kahraman" />
+		<string id="WP_MCM_MODE_CLAN_LEADER" text="Klan Liderinin Grubu" />
+		<string id="WP_MCM_MODE_RELATION" text="En İyi İlişki" />
+		<string id="WP_MCM_MODE_HIRING_PARTY" text="İşe Alan Grup" />
+		<string id="WP_MCM_GENDER_ANY" text="Herhangi" />
+		<string id="WP_MCM_GENDER_MALE" text="Yalnızca Erkek" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Yalnızca Kadın" />
+		<string id="WP_MCM_LEAVE_NEVER" text="Asla" />
+		<string id="WP_MCM_LEAVE_NO_FREE" text="Komuta Edecek Boşta Soylu Yok" />
+		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="Boşta Soylu Yok veya Daha İyi Aday Var" />
+		<string id="WP_MCM_LEAVE_ALWAYS" text="Her Zaman (Rastgele)" />
+		<string id="WP_MCM_SWAP_NEVER" text="Asla" />
+		<string id="WP_MCM_SWAP_CMD_AGE" text="Komuta → Yaş" />
+		<string id="WP_MCM_SWAP_AGE_CMD" text="Yaş → Komuta" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="Yalnızca Klan Liderleri İşe Alır" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Gezginleri yalnızca klan liderleri işe alır; diğer lordlar asla almaz. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_RECRUIT" text="İşe Alma Şansı" />
+		<string id="WP_MCM_RECRUIT_HINT" text="Bir lord yerleşim yerine girdiğinde her gezginin işe alınma şansı. (Varsayılan: %15)" />
+		<string id="WP_MCM_COST" text="İşe Alma Maliyeti Çarpanı" />
+		<string id="WP_MCM_COST_HINT" text="Bir lord gezgin işe aldığında (seviye × teçhizat değeri) üzerine uygulanan çarpan. (Varsayılan: 1.0)" />
+		<string id="WP_MCM_RECRUIT_CULTURE" text="Yalnızca Aynı Kültürden İşe Al" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Klanlar yalnızca kendi kültürlerinden gezginleri işe alır. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_RECRUIT_MESSAGE" text="İşe Alma Mesajlarını Göster" />
+		<string id="WP_MCM_RECRUIT_MESSAGE_HINT" text="Bir lord gezgin işe aldığında mesaj gösterir. (Varsayılan: Açık)" />
+		<string id="WP_MCM_MAX_AI" text="Klan Başına Azami Gezgin" />
+		<string id="WP_MCM_MAX_AI_HINT" text="Bir YZ klanının tutabileceği temel gezgin sayısı. Fazla gezginler her gün işten çıkarılır. (Varsayılan: 2)" />
+		<string id="WP_MCM_MAX_AI_BONUS" text="Klan Kademesi Başına Ek Gezgin" />
+		<string id="WP_MCM_MAX_AI_BONUS_HINT" text="Her klan kademesi için temel değere eklenen ek gezgin yeri. (Varsayılan: 2)" />
+		<string id="WP_MCM_PARTY_WHICH" text="Hangi Gruba Katılsın" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="Gezginin hangi klan grubuna katılacağı. İşe Alan Grup: gezgin, onu işe alan lordun grubuna katılır (o grup doluysa işe alınmaz). Grubunu kaybeden işe alınmış bir gezgin, bulunduğu yerleşim yerine gelen ilk klan grubuna katılır. (Varsayılan: İşe Alan Grup)" />
+		<string id="WP_MCM_FIRE_NO_PARTY" text="Uygun Grup Yoksa İşten Çıkar" />
+		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Katılacak hiçbir klan grubu bulamayan gezginler beklemek yerine işten çıkarılır. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_PREGNANT" text="Hamile Gezginlere İzin Ver" />
+		<string id="WP_MCM_PREGNANT_HINT" text="Hamile gezginler gruplara katılabilir ve gruplarda kalabilir. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_GENDER" text="Uygun Gezgin Cinsiyeti" />
+		<string id="WP_MCM_GENDER_HINT" text="YZ klanlarının hangi gezginleri işe alıp gruplarında tutacağını sınırlar. (Varsayılan: Herhangi)" />
+		<string id="WP_MCM_PROMOTE" text="Terfi Şansı" />
+		<string id="WP_MCM_PROMOTE_HINT" text="Bir klan gezgininin o klanın soylusu yapılması için günlük şans. (Varsayılan: %2)" />
+		<string id="WP_MCM_PROMOTE_CULTURE" text="Yalnızca Aynı Kültürü Terfi Ettir" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="Klanlar yalnızca kültürü klanınkiyle eşleşen gezginleri terfi ettirir. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_CHANGE_NAME" text="Terfide Lakabı Kaldır" />
+		<string id="WP_MCM_CHANGE_NAME_HINT" text="Terfi eden gezginler lakaplarını bırakır (ör. 'Çevik'). (Varsayılan: Açık)" />
+		<string id="WP_MCM_NOBLES_LIMIT" text="Klan Başına Azami Soylu" />
+		<string id="WP_MCM_NOBLES_LIMIT_HINT" text="Klanda bu sayıda yetişkin soylu olduğunda terfiler durur. (Varsayılan: 14)" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT" text="Klan Kademesi Başına Ek Soylu" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT_HINT" text="Her klan kademesi için temel değere eklenen ek soylu yeri. (Varsayılan: 2)" />
+		<string id="WP_MCM_NOBLE_SAVE" text="Klanı Kurtarmak İçin Terfi" />
+		<string id="WP_MCM_NOBLE_SAVE_HINT" text="Bir klanın son soylusu öldüğünde, klan yok olmak yerine en iyi gezgini yeni klan lideri olur. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_FIRE" text="İşten Çıkarma Şansı" />
+		<string id="WP_MCM_FIRE_HINT" text="Bir klan gezgininin işten çıkarılıp bir tavernaya dönmesi için günlük şans. (Varsayılan: %1)" />
+		<string id="WP_MCM_FIRING_MESSAGE" text="İşten Çıkarma Mesajlarını Göster" />
+		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Bir klan bir gezgini işten çıkardığında mesaj gösterir. (Varsayılan: Açık)" />
+		<string id="WP_MCM_TROOP" text="Katılınca Asker Teçhizatı Ver" />
+		<string id="WP_MCM_TROOP_HINT" text="Katıldığında gezgin, grup liderinin kültüründen aynı kademedeki rastgele bir askerin teçhizatını alır. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_BUY" text="Eksik Teçhizat Satın Alma Şansı" />
+		<string id="WP_MCM_BUY_HINT" text="Grup bir yerleşim yerine girdiğinde her boş yuva için eşya satın alma şansı. (Varsayılan: %20)" />
+		<string id="WP_MCM_UPGRADE" text="Teçhizat Yükseltme Şansı" />
+		<string id="WP_MCM_UPGRADE_HINT" text="Grup bir yerleşim yerine girdiğinde her dolu yuva için eşyayı yükseltme şansı. (Varsayılan: %10)" />
+		<string id="WP_MCM_MIN_GOLD" text="Asgari Eşya Fiyatı (Lordun Altınının %'si)" />
+		<string id="WP_MCM_MIN_GOLD_HINT" text="Dikkate alınan en ucuz eşya, lordun altınına oranla. (Varsayılan: %2)" />
+		<string id="WP_MCM_MAX_GOLD" text="Azami Eşya Fiyatı (Lordun Altınının %'si)" />
+		<string id="WP_MCM_MAX_GOLD_HINT" text="Dikkate alınan en pahalı eşya, lordun altınına oranla. Asgari değerden yüksek olmalıdır, yoksa hiçbir şey alınmaz. (Varsayılan: %25)" />
+		<string id="WP_MCM_ITEM_COST" text="Eşya Maliyeti Çarpanı" />
+		<string id="WP_MCM_ITEM_COST_HINT" text="Satın alırken veya yükseltirken eşya değerine uygulanan çarpan. (Varsayılan: 1.0)" />
+		<string id="WP_MCM_CULTURE" text="Yalnızca Kültüre Uygun Teçhizat" />
+		<string id="WP_MCM_CULTURE_HINT" text="Yalnızca gezginin kültürüne ait eşyaları satın alır veya yükseltir. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_AI_ROLES" text="YZ Grup Rollerini Etkinleştir" />
+		<string id="WP_MCM_AI_ROLES_HINT" text="YZ grupları İzci/Cerrah/Mühendis/Levazım Subayı rollerini lider yerine o yetenekte en iyi kahramana verir. (Varsayılan: Açık)" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Kahraman Katılınca Ata" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="Bir kahraman gruba katıldığında rolleri hemen yeniden değerlendirir. (Varsayılan: Açık)" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL" text="Yeniden Atama Aralığı (Gün)" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL_HINT" text="Rolleri her N günde bir yeniden değerlendirir. 0 = yalnızca katılımda. (Varsayılan: 1)" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="Rol İçin Asgari Yetenek" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="Bir kahramanın rolü liderden alabilmesi için ilgili yetenekte en az bu değere sahip olması gerekir. (Varsayılan: 0)" />
+		<string id="WP_MCM_AI_ROLES_NOBLES" text="Soylular Rol Alabilir" />
+		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Kapalı = roller için yalnızca gezginler dikkate alınır. (Varsayılan: Açık)" />
+		<string id="WP_MCM_AI_ROLES_HIRE" text="Rol Dolduracak Gezginleri Tercih Et" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="İşe alırken lordlar önce bir rolde grubundaki herkesten daha yetenekli gezginleri şu sırayla seçer: Cerrah, Levazım Subayı, İzci, Mühendis. 'YZ Grup Rollerini Etkinleştir' gerekir. (Varsayılan: Açık)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT" text="Rol Gezgini İşe Alma Şansı Çarpanı" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT_HINT" text="Bir rolü dolduracak gezgin için İşe Alma Şansı bu değerle çarpılır. (Varsayılan: 2.0)" />
+		<string id="WP_MCM_NOBLES" text="Gruplarda Soyluları Etkinleştir" />
+		<string id="WP_MCM_NOBLES_HINT" text="Boştaki klan soyluları, klanlarının gruplarına yoldaş olarak katılır. (Varsayılan: Açık)" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Grup Sınırının Altında da Katıl" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Soylular, klan daha fazla grup çıkarabilecekken bile gruplara katılır. Kapalı = yalnızca klanın grup sınırına ulaşıldığında. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_NOBLES_CHANCE" text="Katılma Şansı" />
+		<string id="WP_MCM_NOBLES_CHANCE_HINT" text="Boştaki bir soylunun bir gruba katılması için günlük şans. İşe Alan Grup ile kullanılmaz. (Varsayılan: %2)" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Grup Başına Azami Soylu" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Tek bir grupta bulunabilecek, lider olmayan azami soylu sayısı. 0 = sınırsız. (Varsayılan: 0)" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="Hangi Gruba Katılsın" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Soylunun hangi klan grubuna katılacağı. İşe Alan Grup: boştaki soylu, bulunduğu yerleşim yerine gelip onu kabul eden klan grubuna katılır. (Varsayılan: İşe Alan Grup)" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE" text="Ziyarette Katılma Şansı" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE_HINT" text="Boştaki bir soylunun, bulunduğu yerleşim yerine giren bir klan grubuna katılma şansı. İşe Alan Grup ile kullanılır. (Varsayılan: %50)" />
+		<string id="WP_MCM_NOBLES_SWAP" text="Liderlik Değişimi" />
+		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Katılan bir soylunun, oyunun kendi grup komuta puanına göre grubun liderliğini ne zaman devralacağı. Eski kayıtlar: bu seçeneği yeniden seçin. (Varsayılan: Komuta → Yaş)" />
+		<string id="WIP_n5Hd2Lp" text="Soylular Şehir Sokaklarında Dolaşır" />
+		<string id="WIP_q8Zr3Mv" text="Şehri ziyaret eden bazı lordlar, iç kalede beklemek yerine gündüz şehir merkezinde dolaşır. Vali, şehrin sahibi ve hükümdar görev yerlerinde kalır. (Varsayılan: Açık)" />
+		<string id="WIP_b3Tx9Kw" text="Soylu Dolaşma Şansı" />
+		<string id="WIP_y6Gm4Rd" text="Ziyaretteki her lordun sokaklarda dolaşması için günlük şans. (Varsayılan: %25)" />
+		<string id="WIP_c7Jp2Nf" text="Şehir Başına Azami Dolaşan Soylu" />
+		<string id="WIP_v4Ls8Qe" text="Bir şehrin sokaklarında aynı anda dolaşabilecek azami lord sayısı. (Varsayılan: 3)" />
+		<string id="WP_MCM_NOBLES_LEAVE" text="Gruptan Ayrılma Koşulu" />
+		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Bir grupta bulunan soylunun, klanın yeni bir grup çıkarabilmesi için gruptan ne zaman ayrılacağı. Yalnızca klan grup sınırının altındayken kontrol edilir; oyun grubu ertesi gün oluşturur. (Varsayılan: Boşta Soylu Yok veya Daha İyi Aday Var)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Ayrılma İçin Grup Doluluğu" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="Ayrılma yalnızca grup en az bu oranda dolu olduğunda düşünülür. %0 = boyutu yok say. (Varsayılan: %0)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE" text="Ayrılma Şansı" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE_HINT" text="Yukarıdaki koşullar sağlandığında ayrılmak için günlük şans. (Varsayılan: %1)" />
+		<string id="WP_MCM_NOBLES_PREGNANT" text="Hamile Soylulara İzin Ver" />
+		<string id="WP_MCM_NOBLES_PREGNANT_HINT" text="Hamile soylular gruplara katılabilir ve gruplarda kalabilir. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_NOBLES_GENDER" text="Uygun Soylu Cinsiyeti" />
+		<string id="WP_MCM_NOBLES_GENDER_HINT" text="Hangi soyluların gruplara katılacağını sınırlar. (Varsayılan: Herhangi)" />
+		<string id="WP_MCM_TAVERN_ENABLE" text="Tavernada Belirmeyi Etkinleştir" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="Her şehir tavernasındaki gezgin sayısını her gün tamamlar / azaltır. (Varsayılan: Açık)" />
+		<string id="WP_MCM_MIN_TAVERN" text="Taverna Başına Asgari Gezgin" />
+		<string id="WP_MCM_MIN_TAVERN_HINT" text="Bu sayının altındaki tavernalar her gün tamamlanır. Azami değere eşit veya küçük (≤) olmalıdır, yoksa belirme atlanır. (Varsayılan: 3)" />
+		<string id="WP_MCM_MAX_TAVERN" text="Taverna Başına Azami Gezgin" />
+		<string id="WP_MCM_MAX_TAVERN_HINT" text="Bu sayının üzerindeki tavernalardan fazla gezginler her gün kaldırılır. (Varsayılan: 6)" />
+		<string id="WP_MCM_TAVERN_CULTURE" text="Kültüre Uygun Belirme" />
+		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="Beliren gezginler şehrin kültürüne uyar. Hem modun hem de oyunun kendi belirmelerine uygulanır; uygun şablon yoksa herhangi bir kültür kullanılır. (Varsayılan: Açık)" />
+		<string id="WP_MCM_TAVERN_UNIQUE" text="Yalnızca Benzersiz Gezginler" />
+		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="Şablonunun zaten yaşayan bir kahramanı olan gezgini asla oluşturmaz (kopyaları önler). Boş şablon yoksa belirme atlanır. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_REFRESH_TAVERN" text="Tüm Tavernaları Şimdi Yenile" />
+		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="Yenile" />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Asgari/Azami sınırlarını tüm tavernalara hemen uygular." />
+		<string id="WIP_Rt4vN8q" text="Gezginler Şehir Sokaklarında Dolaşır" />
+		<string id="WIP_h2KcW7s" text="İşe alınabilir gezginler gündüz şehir merkezinde dolaşır; gece, sağanak yağmurda ve tipide tavernaya döner. (Varsayılan: Açık)" />
+		<string id="WIP_q7Lm2Xa" text="Tanışılan Gezginleri Koru" />
+		<string id="WIP_Z9dk4Rf" text="Tanıştığınız gezginler asla kaldırılmaz: ne oyunun günlük temizliğiyle, ne taverna azami kırpmasıyla, ne de 'Fazla Gezginleri Temizle' ile. (Varsayılan: Açık)" />
+		<string id="WIP_c3Vt8Hn" text="Gezgin Sürekliliği" />
+		<string id="WIP_P5wq1Ld" text="Gezginler asla sebepsiz kaldırılmaz: rastgele kaldırma, azami kırpma ve günlük belirme olmaz; ölen gezginler ansiklopedideki kayıtlarını korur. Tavernalar yeni oyunda doldurulur, ardından yılda bir kez, yazın ilk günü tamamlanır. Kapalı = günlük tamamlama ve kırpma. (Varsayılan: Açık)" />
+		<string id="WIP_k8Yr2Ms" text="Yıllık Yeni Gezginler" />
+		<string id="WIP_T4gx9Bz" text="Yazın ilk günü dünya genelinde eklenecek azami gezgin sayısı. Önce asgarinin altındaki şehirler, sonra azaminin altındakiler alır. 'Gezgin Sürekliliği' gerekir. (Varsayılan: 5)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Yoldaş Sınırını Değiştir" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Oyunun yoldaş sınırı yerine aşağıdaki iki değeri kullanır. (Varsayılan: Açık)" />
+		<string id="WP_MCM_PLAYER_MAX" text="Temel Azami Yoldaş" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="Klan kademesi 0'da yoldaş yeri. (Oyunda ve Varsayılan: 3)" />
+		<string id="WP_MCM_PLAYER_TIER" text="Klan Kademesi Başına Ek Yoldaş" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="Her klan kademesi için ek yoldaş yeri. (Oyunda ve Varsayılan: 1)" />
+		<string id="WP_MCM_PLAYER_COST" text="İşe Alma Maliyeti Çarpanı" />
+		<string id="WP_MCM_PLAYER_COST_HINT" text="Gezginleri işe almak için ödediğiniz fiyata uygulanan çarpan. (Varsayılan: 1.0)" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Klan Grupları Arasında Kahraman Aktarımı" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Yoldaşları ve aile üyelerini grup ekranından klanınızın grupları ve garnizonları arasında taşıyın. (Varsayılan: Açık)" />
+		<string id="WIP_k9Wd5Hm" text="Takipçiler Lordun Salonuna Girer" />
+		<string id="WIP_g2Rv7Xt" text="Sizi takip eden klan lordları ve yoldaşlar da lordun salonuna girer. Arenaya yine girmezler. (Varsayılan: Açık)" />
+		<string id="WP_MCM_DIAL_FAMILY" text="'Aileye Kat' Diyaloğu" />
+		<string id="WP_MCM_DIAL_FAMILY_HINT" text="Bir yoldaşı ailenize katmak için bir diyalog ekler. Kaydı yeniden yükledikten sonra etkili olur. (Varsayılan: Açık)" />
+		<string id="WP_MCM_DIAL_NOBLE" text="'Soylu Yap' Diyaloğu" />
+		<string id="WP_MCM_DIAL_NOBLE_HINT" text="Bir yoldaşı soylu yapmak için bir diyalog ekler. Kaydı yeniden yükledikten sonra etkili olur. (Varsayılan: Açık)" />
+		<string id="WP_MCM_XP_ENABLE" text="Kahraman Deneyim Çarpanlarını Etkinleştir" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="Kahramanların kazandığı tüm yetenek deneyimini (savaşlar, kuşatmalar, turnuvalar, sığınaklar, simüle edilen savaşlar ve savaş dışı yetenekler) aşağıdaki kategorilere göre ölçekler. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_XP_PLAYER" text="Oyuncu" />
+		<string id="WP_MCM_XP_PLAYER_HINT" text="Kendi karakteriniz için deneyim çarpanı. (Varsayılan: 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="Oyuncu Klanı Yoldaşları" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="Klanınızdaki gezginler için deneyim çarpanı. (Varsayılan: 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES" text="Oyuncu Klanı Soyluları" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="Klanınızdaki aile üyeleri ve soylular için deneyim çarpanı. (Varsayılan: 1.0)" />
+		<string id="WP_MCM_XP_AI_LORDS" text="YZ Lordları" />
+		<string id="WP_MCM_XP_AI_LORDS_HINT" text="Krallık klanlarının soyluları için deneyim çarpanı. (Varsayılan: 1.0)" />
+		<string id="WP_MCM_XP_AI_WANDERERS" text="YZ Gezginleri" />
+		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="YZ krallık klanlarınca işe alınan gezginler için deneyim çarpanı. (Varsayılan: 1.0)" />
+		<string id="WP_MCM_XP_MERCENARIES" text="Paralı Askerler ve Küçük Hizipler" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="Paralı asker / küçük hizip klanlarının lordları ve gezginleri için deneyim çarpanı. (Varsayılan: 1.0)" />
+		<string id="WP_MCM_DEV_ENABLE" text="Gezgin Gelişimini Etkinleştir" />
+		<string id="WP_MCM_DEV_ENABLE_HINT" text="Belirdiğinde gezginin mevcut şablon yeteneklerini güçlendirir (bir şifacı şifacı kalır) ve buna uygun odak, nitelik ve seviye belirler. (Varsayılan: Açık)" />
+		<string id="WP_MCM_DEV_MIN_AGE" text="Asgari Yaş" />
+		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="Bundan genç gezginlerin yaşı aralık içinde yeniden belirlenir. (Varsayılan: 22)" />
+		<string id="WP_MCM_DEV_MAX_AGE" text="Azami Yaş" />
+		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="Bundan yaşlı gezginlerin yaşı aralık içinde yeniden belirlenir. (Varsayılan: 38)" />
+		<string id="WP_MCM_DEV_PRIMARY" text="Birincil Yetenek Bonusu (%)" />
+		<string id="WP_MCM_DEV_PRIMARY_HINT" text="Gezginin en güçlü 2 şablon yeteneğine uygulanan bonus. (Varsayılan: 30)" />
+		<string id="WP_MCM_DEV_SECONDARY" text="İkincil Yetenek Bonusu (%)" />
+		<string id="WP_MCM_DEV_SECONDARY_HINT" text="Sonraki en güçlü 3 şablon yeteneğine uygulanan bonus. (Varsayılan: 15)" />
+		<string id="WP_MCM_DEV_CAP" text="Yetenek Sınırı" />
+		<string id="WP_MCM_DEV_CAP_HINT" text="Bonuslar bir yeteneği asla bu değerin üzerine çıkarmaz. (Varsayılan: 200)" />
+		<string id="WP_MCM_DEV_AGE_SCALING" text="Yaşa Göre Ölçekleme" />
+		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="Bonus yaşla ölçeklenir: Asgari Yaş bonusun yarısını, Azami Yaş tamamını alır. (Varsayılan: Açık)" />
+		<string id="WP_MCM_DEV_AUTO_ATTR" text="Odak, Nitelik ve Seviyeyi Eşle" />
+		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="Her yetenek öğrenme sınırı içinde kalsın diye odak puanlarını ve nitelikleri artırır, seviyeyi yeteneklerden yeniden hesaplar. Oyunun değerlerini asla düşürmez. (Varsayılan: Açık)" />
+		<string id="WP_MCM_COMPAT_BE_INNS" text="'BE – Settlement Interactions' Köy Gezginlerini İşe Al" />
+		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="Bannerlord Expanded – Settlement Interactions kuruluysa, bir köye giren YZ lordları orada beliren gezginleri işe alabilir. (Varsayılan: Açık)" />
+		<string id="WP_MCM_MAX_CLEAN" text="Azami Toplam Gezgin" />
+		<string id="WP_MCM_MAX_CLEAN_HINT" text="'Fazla Gezginleri Temizle' düğmesinin hedefi. (Varsayılan: 200)" />
+		<string id="WP_MCM_CLEAN_CLAN" text="Klan Gezginlerini Say" />
+		<string id="WP_MCM_CLEAN_CLAN_HINT" text="YZ klanlarınca zaten işe alınmış gezginler yukarıdaki sınıra dahil edilir. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_CLEAN" text="Fazla Gezginleri Temizle" />
+		<string id="WP_MCM_CLEAN_BTN" text="Temizle" />
+		<string id="WP_MCM_CLEAN_HINT" text="Toplam, yukarıdaki sınıra eşit veya altında olana dek işe alınmamış gezginleri kaldırır." />
+		<string id="WIP_t4Hn8Qe" text="Teknik ayarlar" />
+		<string id="WIP_L2xw9Pk" text="Hata ayıklama için günlük kaydı" />
+		<string id="WIP_s7Gd3Vy" text="Mod etkinliğini modun logs klasöründeki bir günlük dosyasına yazar (yalnızca İngilizce). (Varsayılan: Kapalı)" />
+		<string id="wp_recruit_message" text="{LORD}, {WANDERER} adlı gezgini işe aldı ({SETTLEMENT})." />
+		<string id="WIP_e5Kq1Zm" text="bilinmeyen bir yer" />
+		<string id="wp_firing_message" text="{CLAN}, {WANDERER} adlı gezgini işten çıkardı." />
+		<string id="wp_refresh_done" text="Tüm şehirlerde {CLEAR} gezgin temizlendi ve {SPAWN} gezgin oluşturuldu." />
+		<string id="wp_excess_wanderers" text="Temizlenecek fazla gezgin yok ({COUNT}/{MAX})." />
+		<string id="wp_clear_done" text="{REMOVE} gezgin temizlendi ({MAX} korundu)." />
+		<string id="wp_family_root" text="Seni aileme katmak istiyorum." />
+		<string id="wp_family_menu_npc" text="Pekâlâ, ailene nasıl katılayım?" />
+		<string id="wp_family_as_parent" text="...ebeveynim olarak." />
+		<string id="wp_family_as_sibling" text="...kardeşim olarak." />
+		<string id="wp_family_as_child" text="...çocuğum olarak." />
+		<string id="wp_family_cancel" text="Aslında, boş ver." />
+		<string id="wp_family_sibling_error" text="Olmaz, iki kahramanın da ebeveyni yok." />
+		<string id="wp_family_confirm" text="Ailenin bir üyesi olduğum için minnettarım" />
+		<string id="wp_comp_promote_root" text="Soylu yapılmanı istiyorum." />
+		<string id="wp_promote_npc" text="Emin misiniz, lordum?" />
+		<string id="wp_promote_confirm" text="Ayağa kalk - bundan böyle diyarımın bir soylususun!" />
+		<string id="wp_promote_cancel" text="Bir daha düşündüm de, boş ver." />
+		<string id="wp_promote_done" text="Teşekkürler lordum, sizi hayal kırıklığına uğratmayacağım." />
+		<string id="wp_other_hero_root" text="Grubundaki başka biriyle konuşmak istiyorum." />
+		<string id="wp_other_hero_menu_npc" text="Pekâlâ, kiminle konuşmak istersin?" />
+		<string id="WIP_Fq3kT9z" text="Beni Takip Et" />
+		<string id="WIP_mL7xP2c" text="Bu kahraman şehir, kale ve köy sahnelerinde (sokaklar ve taverna) sizinle birlikte yürür." />
+		<string id="WP_TOOLTIP_ROLES" text="Roller" />
+	</strings>
+</base>

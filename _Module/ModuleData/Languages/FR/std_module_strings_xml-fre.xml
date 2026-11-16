@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="FranÃ§ais" />
+	</tags>
+	<strings>
+		<string id="WP_WANDERERS_IN_PARTIES" text="Nobles et vagabonds dans les groupes IA" />
+		<string id="MCM_GENERAL" text="Vagabonds IA" />
+		<string id="MCM_FILTERS" text="Filtres d'éligibilité" />
+		<string id="MCM_PROMOTION" text="Promotion &amp; renvoi" />
+		<string id="MCM_EQUIPMENT" text="Équipement" />
+		<string id="MCM_AI_ROLES" text="Rôles des groupes IA" />
+		<string id="MCM_NOBLES_IN_PARTIES" text="Nobles IA" />
+		<string id="MCM_NOBLES_LEAVE" text="Départ" />
+		<string id="MCM_NOBLES_FILTERS" text="Filtres d'éligibilité" />
+		<string id="MCM_TAVERN_SPAWNS" text="Apparitions en taverne" />
+		<string id="MCM_PLAYER" text="Joueur" />
+		<string id="MCM_DIALOGUES" text="Dialogues" />
+		<string id="MCM_XP" text="Expérience des héros" />
+		<string id="MCM_WANDERER_DEV" text="Développement des vagabonds" />
+		<string id="MCM_COMPATIBILITIES" text="Compatibilité" />
+		<string id="MCM_CLEANUP" text="Outils de nettoyage" />
+		<string id="WP_MCM_MODE_RANDOM" text="Aléatoire" />
+		<string id="WP_MCM_MODE_LOW_TROOPS" text="Le moins de troupes" />
+		<string id="WP_MCM_MODE_LOW_HEROES" text="Le moins de héros" />
+		<string id="WP_MCM_MODE_CLAN_LEADER" text="Groupe du chef de clan" />
+		<string id="WP_MCM_MODE_RELATION" text="Meilleure relation" />
+		<string id="WP_MCM_MODE_HIRING_PARTY" text="Groupe recruteur" />
+		<string id="WP_MCM_GENDER_ANY" text="Tous" />
+		<string id="WP_MCM_GENDER_MALE" text="Hommes uniquement" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Femmes uniquement" />
+		<string id="WP_MCM_LEAVE_NEVER" text="Jamais" />
+		<string id="WP_MCM_LEAVE_NO_FREE" text="Aucun noble libre pour mener" />
+		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="Aucun noble libre ou meilleur candidat" />
+		<string id="WP_MCM_LEAVE_ALWAYS" text="Toujours (aléatoire)" />
+		<string id="WP_MCM_SWAP_NEVER" text="Jamais" />
+		<string id="WP_MCM_SWAP_CMD_AGE" text="Commandement → Âge" />
+		<string id="WP_MCM_SWAP_AGE_CMD" text="Âge → Commandement" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="Seuls les chefs de clan recrutent" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Seuls les chefs de clan recrutent des vagabonds ; les autres seigneurs jamais. (Par défaut : désactivé)" />
+		<string id="WP_MCM_RECRUIT" text="Chance de recrutement" />
+		<string id="WP_MCM_RECRUIT_HINT" text="Chance pour chaque vagabond d'être recruté quand un seigneur entre dans la colonie. (Par défaut : 15 %)" />
+		<string id="WP_MCM_COST" text="Multiplicateur du coût de recrutement" />
+		<string id="WP_MCM_COST_HINT" text="Multiplicateur appliqué à (niveau × valeur de l'équipement) quand un seigneur recrute un vagabond. (Par défaut : 1.0)" />
+		<string id="WP_MCM_RECRUIT_CULTURE" text="Recruter la même culture uniquement" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Les clans ne recrutent que des vagabonds de leur propre culture. (Par défaut : désactivé)" />
+		<string id="WP_MCM_RECRUIT_MESSAGE" text="Afficher les messages de recrutement" />
+		<string id="WP_MCM_RECRUIT_MESSAGE_HINT" text="Affiche un message quand un seigneur recrute un vagabond. (Par défaut : activé)" />
+		<string id="WP_MCM_MAX_AI" text="Vagabonds max par clan" />
+		<string id="WP_MCM_MAX_AI_HINT" text="Nombre de base de vagabonds qu'un clan IA peut garder. Les vagabonds en trop sont renvoyés chaque jour. (Par défaut : 2)" />
+		<string id="WP_MCM_MAX_AI_BONUS" text="Bonus de vagabonds max par rang de clan" />
+		<string id="WP_MCM_MAX_AI_BONUS_HINT" text="Places de vagabond supplémentaires par rang de clan, ajoutées à la valeur de base. (Par défaut : 2)" />
+		<string id="WP_MCM_PARTY_WHICH" text="Groupe à rejoindre" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="Quel groupe du clan un vagabond rejoint. Groupe recruteur : il rejoint le groupe du seigneur qui l'a recruté (pas de recrutement si ce groupe est plein). Un vagabond recruté qui a perdu son groupe rejoint le prochain groupe du clan qui vient dans sa colonie. (Par défaut : Groupe recruteur)" />
+		<string id="WP_MCM_FIRE_NO_PARTY" text="Renvoyer si aucun groupe disponible" />
+		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Les vagabonds qui ne trouvent aucun groupe du clan à rejoindre sont renvoyés au lieu d'attendre. (Par défaut : désactivé)" />
+		<string id="WP_MCM_PREGNANT" text="Autoriser les vagabondes enceintes" />
+		<string id="WP_MCM_PREGNANT_HINT" text="Les vagabondes enceintes peuvent rejoindre des groupes et y rester. (Par défaut : désactivé)" />
+		<string id="WP_MCM_GENDER" text="Sexe des vagabonds éligibles" />
+		<string id="WP_MCM_GENDER_HINT" text="Limite les vagabonds que les clans IA recrutent et gardent dans leurs groupes. (Par défaut : Tous)" />
+		<string id="WP_MCM_PROMOTE" text="Chance de promotion" />
+		<string id="WP_MCM_PROMOTE_HINT" text="Chance quotidienne qu'un vagabond du clan devienne noble de ce clan. (Par défaut : 2 %)" />
+		<string id="WP_MCM_PROMOTE_CULTURE" text="Promouvoir la même culture uniquement" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="Les clans ne promeuvent que les vagabonds dont la culture correspond à celle du clan. (Par défaut : désactivé)" />
+		<string id="WP_MCM_CHANGE_NAME" text="Retirer le surnom à la promotion" />
+		<string id="WP_MCM_CHANGE_NAME_HINT" text="Les vagabonds promus perdent leur surnom (p. ex. 'le Rapide'). (Par défaut : activé)" />
+		<string id="WP_MCM_NOBLES_LIMIT" text="Nobles max par clan" />
+		<string id="WP_MCM_NOBLES_LIMIT_HINT" text="Les promotions cessent dès que le clan compte ce nombre de nobles adultes. (Par défaut : 14)" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT" text="Bonus de nobles max par rang de clan" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT_HINT" text="Places de noble supplémentaires par rang de clan, ajoutées à la valeur de base. (Par défaut : 2)" />
+		<string id="WP_MCM_NOBLE_SAVE" text="Promouvoir pour sauver le clan" />
+		<string id="WP_MCM_NOBLE_SAVE_HINT" text="Quand le dernier noble d'un clan meurt, son meilleur vagabond devient le nouveau chef de clan au lieu que le clan soit détruit. (Par défaut : désactivé)" />
+		<string id="WP_MCM_FIRE" text="Chance de renvoi" />
+		<string id="WP_MCM_FIRE_HINT" text="Chance quotidienne qu'un vagabond du clan soit renvoyé et retourne dans une taverne. (Par défaut : 1 %)" />
+		<string id="WP_MCM_FIRING_MESSAGE" text="Afficher les messages de renvoi" />
+		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Affiche un message quand un clan renvoie un vagabond. (Par défaut : activé)" />
+		<string id="WP_MCM_TROOP" text="Équipement de troupe à l'arrivée" />
+		<string id="WP_MCM_TROOP_HINT" text="En rejoignant le groupe, le vagabond reçoit l'équipement d'une troupe aléatoire de même rang issue de la culture du chef de groupe. (Par défaut : désactivé)" />
+		<string id="WP_MCM_BUY" text="Chance d'acheter l'équipement manquant" />
+		<string id="WP_MCM_BUY_HINT" text="Chance par emplacement vide d'acheter un objet quand le groupe entre dans une colonie. (Par défaut : 20 %)" />
+		<string id="WP_MCM_UPGRADE" text="Chance d'améliorer l'équipement" />
+		<string id="WP_MCM_UPGRADE_HINT" text="Chance par emplacement équipé d'améliorer un objet quand le groupe entre dans une colonie. (Par défaut : 10 %)" />
+		<string id="WP_MCM_MIN_GOLD" text="Prix min d'un objet (% de l'or du seigneur)" />
+		<string id="WP_MCM_MIN_GOLD_HINT" text="Objet le moins cher pris en compte, en part de l'or du seigneur. (Par défaut : 2 %)" />
+		<string id="WP_MCM_MAX_GOLD" text="Prix max d'un objet (% de l'or du seigneur)" />
+		<string id="WP_MCM_MAX_GOLD_HINT" text="Objet le plus cher pris en compte, en part de l'or du seigneur. Doit être supérieur au min, sinon rien n'est acheté. (Par défaut : 25 %)" />
+		<string id="WP_MCM_ITEM_COST" text="Multiplicateur du coût des objets" />
+		<string id="WP_MCM_ITEM_COST_HINT" text="Multiplicateur appliqué à la valeur des objets lors d'un achat ou d'une amélioration. (Par défaut : 1.0)" />
+		<string id="WP_MCM_CULTURE" text="Équipement de la même culture uniquement" />
+		<string id="WP_MCM_CULTURE_HINT" text="N'acheter ou n'améliorer que des objets de la culture du vagabond. (Par défaut : désactivé)" />
+		<string id="WP_MCM_AI_ROLES" text="Activer les rôles des groupes IA" />
+		<string id="WP_MCM_AI_ROLES_HINT" text="Les groupes IA attribuent Éclaireur/Chirurgien/Ingénieur/Intendant au héros le plus compétent au lieu du chef. (Par défaut : activé)" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Attribuer quand un héros arrive" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="Réévalue immédiatement les rôles quand un héros rejoint un groupe. (Par défaut : activé)" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL" text="Intervalle de réattribution (jours)" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL_HINT" text="Réévalue les rôles tous les N jours. 0 = seulement à l'arrivée. (Par défaut : 1)" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="Compétence minimale pour un rôle" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="Un héros doit avoir au moins ce niveau dans la compétence concernée pour prendre le rôle au chef. (Par défaut : 0)" />
+		<string id="WP_MCM_AI_ROLES_NOBLES" text="Les nobles peuvent tenir des rôles" />
+		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Désactivé = seuls les vagabonds sont pris en compte pour les rôles. (Par défaut : activé)" />
+		<string id="WP_MCM_AI_ROLES_HIRE" text="Préférer les vagabonds qui remplissent un rôle" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Lors du recrutement, les seigneurs choisissent d'abord les vagabonds plus compétents pour un rôle que quiconque dans leur groupe, dans cet ordre : Chirurgien, Intendant, Éclaireur, Ingénieur. Nécessite Activer les rôles des groupes IA. (Par défaut : activé)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT" text="Multiplicateur de recrutement des vagabonds à rôle" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT_HINT" text="La chance de recrutement est multipliée par cette valeur pour un vagabond qui remplirait un rôle. (Par défaut : 2.0)" />
+		<string id="WP_MCM_NOBLES" text="Activer les nobles dans les groupes" />
+		<string id="WP_MCM_NOBLES_HINT" text="Les nobles inactifs d'un clan rejoignent les groupes de leur clan comme compagnons. (Par défaut : activé)" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Rejoindre même sous la limite de groupes" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Les nobles rejoignent des groupes même si le clan pourrait encore lever d'autres groupes. Désactivé = seulement quand la limite de groupes du clan est atteinte. (Par défaut : désactivé)" />
+		<string id="WP_MCM_NOBLES_CHANCE" text="Chance de rejoindre" />
+		<string id="WP_MCM_NOBLES_CHANCE_HINT" text="Chance quotidienne qu'un noble inactif rejoigne un groupe. Non utilisé avec Groupe recruteur. (Par défaut : 2 %)" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Nobles max par groupe" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Nombre maximal de nobles (hors chef) dans un même groupe. 0 = illimité. (Par défaut : 0)" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="Groupe à rejoindre" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Quel groupe du clan un noble rejoint. Groupe recruteur : un noble inactif rejoint le groupe du clan qui vient dans sa colonie et l'accueille. (Par défaut : Groupe recruteur)" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE" text="Chance de rejoindre lors d'une visite" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE_HINT" text="Chance qu'un noble inactif rejoigne un groupe du clan qui entre dans sa colonie. Utilisé avec Groupe recruteur. (Par défaut : 50 %)" />
+		<string id="WP_MCM_NOBLES_SWAP" text="Changement de chef" />
+		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Quand un noble qui arrive prend la tête du groupe, selon le score de commandement du jeu. Anciennes sauvegardes : resélectionnez cette option. (Par défaut : Commandement → Âge)" />
+		<string id="WIP_n5Hd2Lp" text="Les nobles flânent dans les rues" />
+		<string id="WIP_q8Zr3Mv" text="Certains seigneurs en visite dans une ville se promènent au centre-ville pendant la journée au lieu d'attendre dans le donjon. Le gouverneur, le propriétaire de la ville et le souverain restent à leur poste. (Par défaut : activé)" />
+		<string id="WIP_b3Tx9Kw" text="Chance de flânerie des nobles" />
+		<string id="WIP_y6Gm4Rd" text="Chance quotidienne pour chaque seigneur en visite de se promener dans les rues. (Par défaut : 25 %)" />
+		<string id="WIP_c7Jp2Nf" text="Nobles flâneurs max par ville" />
+		<string id="WIP_v4Ls8Qe" text="Nombre maximal de seigneurs se promenant en même temps dans les rues d'une ville. (Par défaut : 3)" />
+		<string id="WP_MCM_NOBLES_LEAVE" text="Quitter le groupe quand" />
+		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Quand un noble présent dans un groupe le quitte pour que le clan puisse lever un nouveau groupe. Vérifié seulement tant que le clan est sous sa limite de groupes ; le jeu crée le groupe le lendemain. (Par défaut : Aucun noble libre ou meilleur candidat)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Envisager le départ à partir de la taille" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="N'envisager le départ que si le groupe est au moins rempli à ce point. 0 % = ignorer la taille. (Par défaut : 0 %)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE" text="Chance de départ" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE_HINT" text="Chance quotidienne de partir une fois les conditions ci-dessus remplies. (Par défaut : 1 %)" />
+		<string id="WP_MCM_NOBLES_PREGNANT" text="Autoriser les nobles enceintes" />
+		<string id="WP_MCM_NOBLES_PREGNANT_HINT" text="Les nobles enceintes peuvent rejoindre des groupes et y rester. (Par défaut : désactivé)" />
+		<string id="WP_MCM_NOBLES_GENDER" text="Sexe des nobles éligibles" />
+		<string id="WP_MCM_NOBLES_GENDER_HINT" text="Limite les nobles qui rejoignent des groupes. (Par défaut : Tous)" />
+		<string id="WP_MCM_TAVERN_ENABLE" text="Activer les apparitions en taverne" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="Complète / réduit chaque jour les vagabonds dans chaque taverne de ville. (Par défaut : activé)" />
+		<string id="WP_MCM_MIN_TAVERN" text="Vagabonds min par taverne" />
+		<string id="WP_MCM_MIN_TAVERN_HINT" text="Les tavernes en dessous de cette valeur sont complétées chaque jour. Doit être ≤ Max, sinon aucune apparition. (Par défaut : 3)" />
+		<string id="WP_MCM_MAX_TAVERN" text="Vagabonds max par taverne" />
+		<string id="WP_MCM_MAX_TAVERN_HINT" text="Les vagabonds en trop sont retirés chaque jour des tavernes au-dessus de cette valeur. (Par défaut : 6)" />
+		<string id="WP_MCM_TAVERN_CULTURE" text="Apparitions selon la culture" />
+		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="Les vagabonds qui apparaissent correspondent à la culture de la ville. S'applique aux apparitions du mod et du jeu de base ; à défaut de modèle correspondant, n'importe quelle culture est utilisée. (Par défaut : activé)" />
+		<string id="WP_MCM_TAVERN_UNIQUE" text="Vagabonds uniques seulement" />
+		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="Ne fait jamais apparaître un vagabond dont le modèle a déjà un héros vivant (évite les doublons). Aucune apparition s'il n'y a pas de modèle libre. (Par défaut : désactivé)" />
+		<string id="WP_MCM_REFRESH_TAVERN" text="Actualiser toutes les tavernes" />
+		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="Actualiser" />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Applique immédiatement les limites Min/Max à chaque taverne." />
+		<string id="WIP_Rt4vN8q" text="Les vagabonds flânent dans les rues" />
+		<string id="WIP_h2KcW7s" text="Les vagabonds recrutables se promènent au centre-ville pendant la journée et retournent à la taverne la nuit ou par forte pluie et blizzard. (Par défaut : activé)" />
+		<string id="WIP_q7Lm2Xa" text="Garder les vagabonds rencontrés" />
+		<string id="WIP_Z9dk4Rf" text="Les vagabonds que vous avez rencontrés ne sont jamais retirés : ni par le nettoyage quotidien du jeu de base, ni par la réduction Max des tavernes, ni par Retirer les vagabonds en trop. (Par défaut : activé)" />
+		<string id="WIP_c3Vt8Hn" text="Continuité des vagabonds" />
+		<string id="WIP_P5wq1Ld" text="Les vagabonds ne sont jamais retirés sans raison : pas de retraits aléatoires, pas de réduction Max, pas d'apparitions quotidiennes, et les vagabonds morts gardent leur entrée dans l'encyclopédie. Les tavernes sont remplies en début de partie, puis complétées une fois par an au premier jour de l'été. Désactivé = complément et réduction quotidiens. (Par défaut : activé)" />
+		<string id="WIP_k8Yr2Ms" text="Nouveaux vagabonds annuels" />
+		<string id="WIP_T4gx9Bz" text="Nombre maximal de vagabonds ajoutés dans le monde au premier jour de l'été. Les villes sous Min sont servies en premier, puis celles sous Max. Nécessite Continuité des vagabonds. (Par défaut : 5)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Remplacer la limite de compagnons" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Utilise les deux valeurs ci-dessous au lieu de la limite de compagnons du jeu de base. (Par défaut : activé)" />
+		<string id="WP_MCM_PLAYER_MAX" text="Compagnons max de base" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="Places de compagnon au rang de clan 0. (Jeu de base &amp; par défaut : 3)" />
+		<string id="WP_MCM_PLAYER_TIER" text="Compagnons bonus par rang de clan" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="Places de compagnon supplémentaires par rang de clan. (Jeu de base &amp; par défaut : 1)" />
+		<string id="WP_MCM_PLAYER_COST" text="Multiplicateur du coût de recrutement" />
+		<string id="WP_MCM_PLAYER_COST_HINT" text="Multiplicateur du prix que vous payez pour recruter des vagabonds. (Par défaut : 1.0)" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Transfert de héros entre groupes du clan" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Déplacez compagnons et famille entre les groupes et garnisons de votre clan depuis l'écran du groupe. (Par défaut : activé)" />
+		<string id="WIP_k9Wd5Hm" text="La suite entre dans la salle du seigneur" />
+		<string id="WIP_g2Rv7Xt" text="Les seigneurs du clan et les compagnons qui vous suivent entrent aussi dans la salle du seigneur. Ils restent toujours hors de l'arène. (Par défaut : activé)" />
+		<string id="WP_MCM_DIAL_FAMILY" text="Dialogue 'Adopter dans la famille'" />
+		<string id="WP_MCM_DIAL_FAMILY_HINT" text="Ajoute un dialogue pour adopter un compagnon dans votre famille. Prend effet après avoir rechargé la sauvegarde. (Par défaut : activé)" />
+		<string id="WP_MCM_DIAL_NOBLE" text="Dialogue 'Anoblir'" />
+		<string id="WP_MCM_DIAL_NOBLE_HINT" text="Ajoute un dialogue pour anoblir un compagnon. Prend effet après avoir rechargé la sauvegarde. (Par défaut : activé)" />
+		<string id="WP_MCM_XP_ENABLE" text="Activer les multiplicateurs d'XP des héros" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="Ajuste toute l'XP de compétence gagnée par les héros (batailles, sièges, tournois, repaires, batailles simulées et compétences hors combat) selon les catégories ci-dessous. (Par défaut : désactivé)" />
+		<string id="WP_MCM_XP_PLAYER" text="Joueur" />
+		<string id="WP_MCM_XP_PLAYER_HINT" text="Multiplicateur d'XP pour votre propre personnage. (Par défaut : 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="Compagnons du clan du joueur" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="Multiplicateur d'XP pour les vagabonds de votre clan. (Par défaut : 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES" text="Nobles du clan du joueur" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="Multiplicateur d'XP pour les membres de la famille et les nobles de votre clan. (Par défaut : 1.0)" />
+		<string id="WP_MCM_XP_AI_LORDS" text="Seigneurs IA" />
+		<string id="WP_MCM_XP_AI_LORDS_HINT" text="Multiplicateur d'XP pour les nobles des clans des royaumes. (Par défaut : 1.0)" />
+		<string id="WP_MCM_XP_AI_WANDERERS" text="Vagabonds IA" />
+		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="Multiplicateur d'XP pour les vagabonds recrutés par les clans IA des royaumes. (Par défaut : 1.0)" />
+		<string id="WP_MCM_XP_MERCENARIES" text="Mercenaires &amp; factions mineures" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="Multiplicateur d'XP pour les seigneurs et vagabonds des clans mercenaires / de factions mineures. (Par défaut : 1.0)" />
+		<string id="WP_MCM_DEV_ENABLE" text="Activer le développement des vagabonds" />
+		<string id="WP_MCM_DEV_ENABLE_HINT" text="À l'apparition, renforce les compétences existantes du modèle d'un vagabond (un guérisseur reste guérisseur) et en déduit focus, attributs et niveau correspondants. (Par défaut : activé)" />
+		<string id="WP_MCM_DEV_MIN_AGE" text="Âge min" />
+		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="Les vagabonds plus jeunes reçoivent un nouvel âge tiré dans la plage. (Par défaut : 22)" />
+		<string id="WP_MCM_DEV_MAX_AGE" text="Âge max" />
+		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="Les vagabonds plus âgés reçoivent un nouvel âge tiré dans la plage. (Par défaut : 38)" />
+		<string id="WP_MCM_DEV_PRIMARY" text="Bonus des compétences principales (%)" />
+		<string id="WP_MCM_DEV_PRIMARY_HINT" text="Bonus appliqué aux 2 meilleures compétences du modèle du vagabond. (Par défaut : 30)" />
+		<string id="WP_MCM_DEV_SECONDARY" text="Bonus des compétences secondaires (%)" />
+		<string id="WP_MCM_DEV_SECONDARY_HINT" text="Bonus appliqué aux 3 meilleures compétences suivantes du modèle. (Par défaut : 15)" />
+		<string id="WP_MCM_DEV_CAP" text="Plafond de compétence" />
+		<string id="WP_MCM_DEV_CAP_HINT" text="Les bonus ne font jamais dépasser cette valeur à une compétence. (Par défaut : 200)" />
+		<string id="WP_MCM_DEV_AGE_SCALING" text="Ajustement selon l'âge" />
+		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="Le bonus augmente avec l'âge : l'âge min reçoit la moitié du bonus, l'âge max le bonus complet. (Par défaut : activé)" />
+		<string id="WP_MCM_DEV_AUTO_ATTR" text="Ajuster focus, attributs &amp; niveau" />
+		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="Augmente les points de focus et les attributs pour que chaque compétence reste dans sa limite d'apprentissage, et recalcule le niveau à partir des compétences. Ne baisse jamais les valeurs du jeu de base. (Par défaut : activé)" />
+		<string id="WP_MCM_COMPAT_BE_INNS" text="Recruter les vagabonds de village de 'BE – Settlement Interactions'" />
+		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="Si Bannerlord Expanded – Settlement Interactions est installé, les seigneurs IA qui entrent dans un village peuvent recruter les vagabonds qu'il y fait apparaître. (Par défaut : activé)" />
+		<string id="WP_MCM_MAX_CLEAN" text="Vagabonds max au total" />
+		<string id="WP_MCM_MAX_CLEAN_HINT" text="Cible du bouton 'Retirer les vagabonds en trop'. (Par défaut : 200)" />
+		<string id="WP_MCM_CLEAN_CLAN" text="Compter les vagabonds des clans" />
+		<string id="WP_MCM_CLEAN_CLAN_HINT" text="Les vagabonds déjà recrutés par les clans IA comptent dans la limite ci-dessus. (Par défaut : désactivé)" />
+		<string id="WP_MCM_CLEAN" text="Retirer les vagabonds en trop" />
+		<string id="WP_MCM_CLEAN_BTN" text="Retirer" />
+		<string id="WP_MCM_CLEAN_HINT" text="Retire les vagabonds non recrutés jusqu'à ce que le total soit égal ou inférieur à la limite ci-dessus." />
+		<string id="WIP_t4Hn8Qe" text="Paramètres techniques" />
+		<string id="WIP_L2xw9Pk" text="Journalisation pour le débogage" />
+		<string id="WIP_s7Gd3Vy" text="Enregistre l'activité du mod dans un fichier journal du dossier logs du mod (en anglais uniquement). (Par défaut : désactivé)" />
+		<string id="wp_recruit_message" text="{LORD} a recruté {WANDERER} à {SETTLEMENT}." />
+		<string id="WIP_e5Kq1Zm" text="un endroit inconnu" />
+		<string id="wp_firing_message" text="{CLAN} a renvoyé {WANDERER}." />
+		<string id="wp_refresh_done" text="{CLEAR} vagabonds retirés et {SPAWN} apparus dans toutes les villes." />
+		<string id="wp_excess_wanderers" text="Aucun vagabond en trop à retirer ({COUNT}/{MAX})." />
+		<string id="wp_clear_done" text="{REMOVE} vagabonds retirés ({MAX} conservés)." />
+		<string id="wp_family_root" text="Je veux que vous fassiez partie de ma famille." />
+		<string id="wp_family_menu_npc" text="Très bien – comment dois-je rejoindre votre famille ?" />
+		<string id="wp_family_as_parent" text="...en tant que parent." />
+		<string id="wp_family_as_sibling" text="...en tant que frère ou sœur." />
+		<string id="wp_family_as_child" text="...en tant qu'enfant." />
+		<string id="wp_family_cancel" text="En fait, peu importe." />
+		<string id="wp_family_sibling_error" text="Impossible, aucun des deux héros n'a de parents." />
+		<string id="wp_family_confirm" text="Je suis reconnaissant d'être devenu membre de votre famille." />
+		<string id="wp_comp_promote_root" text="Je veux faire de vous un noble." />
+		<string id="wp_promote_npc" text="En êtes-vous sûr, monseigneur ?" />
+		<string id="wp_promote_confirm" text="Relevez-vous – désormais, vous êtes un noble de mon royaume !" />
+		<string id="wp_promote_cancel" text="Réflexion faite, peu importe." />
+		<string id="wp_promote_done" text="Merci, monseigneur, je ne vous décevrai pas." />
+		<string id="wp_other_hero_root" text="Je veux parler à un autre membre de votre groupe." />
+		<string id="wp_other_hero_menu_npc" text="Très bien – à qui voulez-vous parler ?" />
+		<string id="WIP_Fq3kT9z" text="Suivez-moi" />
+		<string id="WIP_mL7xP2c" text="Ce héros vous accompagne dans les scènes de ville, de château et de village (rues et taverne)." />
+		<string id="WP_TOOLTIP_ROLES" text="Rôles" />
+	</strings>
+</base>

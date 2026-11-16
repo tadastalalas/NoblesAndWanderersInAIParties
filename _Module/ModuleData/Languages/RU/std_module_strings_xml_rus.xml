@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Русский" />
+	</tags>
+	<strings>
+		<string id="WP_WANDERERS_IN_PARTIES" text="Знать и странники в отрядах ИИ" />
+		<string id="MCM_GENERAL" text="Странники ИИ" />
+		<string id="MCM_FILTERS" text="Фильтры отбора" />
+		<string id="MCM_PROMOTION" text="Возвышение и увольнение" />
+		<string id="MCM_EQUIPMENT" text="Снаряжение" />
+		<string id="MCM_AI_ROLES" text="Роли в отрядах ИИ" />
+		<string id="MCM_NOBLES_IN_PARTIES" text="Знать ИИ" />
+		<string id="MCM_NOBLES_LEAVE" text="Уход из отряда" />
+		<string id="MCM_NOBLES_FILTERS" text="Фильтры отбора" />
+		<string id="MCM_TAVERN_SPAWNS" text="Появление в тавернах" />
+		<string id="MCM_PLAYER" text="Игрок" />
+		<string id="MCM_DIALOGUES" text="Диалоги" />
+		<string id="MCM_XP" text="Опыт героев" />
+		<string id="MCM_WANDERER_DEV" text="Развитие странников" />
+		<string id="MCM_COMPATIBILITIES" text="Совместимость" />
+		<string id="MCM_CLEANUP" text="Инструменты очистки" />
+		<string id="WP_MCM_MODE_RANDOM" text="Случайно" />
+		<string id="WP_MCM_MODE_LOW_TROOPS" text="Меньше всего воинов" />
+		<string id="WP_MCM_MODE_LOW_HEROES" text="Меньше всего героев" />
+		<string id="WP_MCM_MODE_CLAN_LEADER" text="Отряд главы клана" />
+		<string id="WP_MCM_MODE_RELATION" text="Лучшие отношения" />
+		<string id="WP_MCM_MODE_HIRING_PARTY" text="Нанявший отряд" />
+		<string id="WP_MCM_GENDER_ANY" text="Любой" />
+		<string id="WP_MCM_GENDER_MALE" text="Только мужчины" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Только женщины" />
+		<string id="WP_MCM_LEAVE_NEVER" text="Никогда" />
+		<string id="WP_MCM_LEAVE_NO_FREE" text="Нет свободной знати для командования" />
+		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="Нет свободной знати или есть кандидат лучше" />
+		<string id="WP_MCM_LEAVE_ALWAYS" text="Всегда (случайно)" />
+		<string id="WP_MCM_SWAP_NEVER" text="Никогда" />
+		<string id="WP_MCM_SWAP_CMD_AGE" text="Командование → возраст" />
+		<string id="WP_MCM_SWAP_AGE_CMD" text="Возраст → командование" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="Нанимают только главы кланов" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Странников нанимают только главы кланов; другие лорды — никогда. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_RECRUIT" text="Шанс найма" />
+		<string id="WP_MCM_RECRUIT_HINT" text="Шанс для каждого странника быть нанятым, когда лорд входит в поселение. (По умолчанию: 15%)" />
+		<string id="WP_MCM_COST" text="Множитель стоимости найма" />
+		<string id="WP_MCM_COST_HINT" text="Множитель к (уровень × стоимость снаряжения), когда лорд нанимает странника. (По умолчанию: 1.0)" />
+		<string id="WP_MCM_RECRUIT_CULTURE" text="Нанимать только своей культуры" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Кланы нанимают только странников своей культуры. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_RECRUIT_MESSAGE" text="Сообщения о найме" />
+		<string id="WP_MCM_RECRUIT_MESSAGE_HINT" text="Выводить сообщение, когда лорд нанимает странника. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_MAX_AI" text="Макс. странников в клане" />
+		<string id="WP_MCM_MAX_AI_HINT" text="Базовое число странников, которых может держать клан ИИ. Лишние странники увольняются ежедневно. (По умолчанию: 2)" />
+		<string id="WP_MCM_MAX_AI_BONUS" text="Бонус к макс. странникам за уровень клана" />
+		<string id="WP_MCM_MAX_AI_BONUS_HINT" text="Дополнительные места для странников за каждый уровень клана, сверх базового значения. (По умолчанию: 2)" />
+		<string id="WP_MCM_PARTY_WHICH" text="В какой отряд вступать" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="В какой отряд клана вступает странник. «Нанявший отряд»: странник вступает в отряд нанявшего его лорда (найма не будет, если этот отряд полон). Нанятый странник, потерявший отряд, вступает в первый отряд клана, прибывший в его поселение. (По умолчанию: Нанявший отряд)" />
+		<string id="WP_MCM_FIRE_NO_PARTY" text="Увольнять, если нет отряда" />
+		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Странники, не нашедшие отряда клана, увольняются, а не ждут. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_PREGNANT" text="Разрешить беременных странниц" />
+		<string id="WP_MCM_PREGNANT_HINT" text="Беременные странницы могут вступать в отряды и оставаться в них. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_GENDER" text="Пол странников" />
+		<string id="WP_MCM_GENDER_HINT" text="Ограничивает, каких странников кланы ИИ нанимают и держат в отрядах. (По умолчанию: Любой)" />
+		<string id="WP_MCM_PROMOTE" text="Шанс возвышения" />
+		<string id="WP_MCM_PROMOTE_HINT" text="Ежедневный шанс, что странник клана станет дворянином этого клана. (По умолчанию: 2%)" />
+		<string id="WP_MCM_PROMOTE_CULTURE" text="Возвышать только своей культуры" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="Кланы возвышают только странников, чья культура совпадает с культурой клана. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_CHANGE_NAME" text="Убирать прозвище при возвышении" />
+		<string id="WP_MCM_CHANGE_NAME_HINT" text="Возвышенные странники теряют прозвище (например, «Быстрый»). (По умолчанию: вкл.)" />
+		<string id="WP_MCM_NOBLES_LIMIT" text="Макс. знати в клане" />
+		<string id="WP_MCM_NOBLES_LIMIT_HINT" text="Возвышение прекращается, когда в клане столько взрослых дворян. (По умолчанию: 14)" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT" text="Бонус к макс. знати за уровень клана" />
+		<string id="WP_MCM_NOBLES_TIER_LIMIT_HINT" text="Дополнительные места для знати за каждый уровень клана, сверх базового значения. (По умолчанию: 2)" />
+		<string id="WP_MCM_NOBLE_SAVE" text="Возвышение ради спасения клана" />
+		<string id="WP_MCM_NOBLE_SAVE_HINT" text="Когда умирает последний дворянин клана, лучший странник клана становится его новым главой, и клан не исчезает. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_FIRE" text="Шанс увольнения" />
+		<string id="WP_MCM_FIRE_HINT" text="Ежедневный шанс, что странник клана будет уволен и вернётся в таверну. (По умолчанию: 1%)" />
+		<string id="WP_MCM_FIRING_MESSAGE" text="Сообщения об увольнении" />
+		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Выводить сообщение, когда клан увольняет странника. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_TROOP" text="Снаряжение воина при вступлении" />
+		<string id="WP_MCM_TROOP_HINT" text="При вступлении странник получает снаряжение случайного воина того же уровня из культуры главы отряда. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_BUY" text="Шанс купить недостающее снаряжение" />
+		<string id="WP_MCM_BUY_HINT" text="Шанс для каждого пустого слота купить предмет, когда отряд входит в поселение. (По умолчанию: 20%)" />
+		<string id="WP_MCM_UPGRADE" text="Шанс улучшить снаряжение" />
+		<string id="WP_MCM_UPGRADE_HINT" text="Шанс для каждого занятого слота улучшить предмет, когда отряд входит в поселение. (По умолчанию: 10%)" />
+		<string id="WP_MCM_MIN_GOLD" text="Мин. цена предмета (% золота лорда)" />
+		<string id="WP_MCM_MIN_GOLD_HINT" text="Самый дешёвый рассматриваемый предмет, как доля золота лорда. (По умолчанию: 2%)" />
+		<string id="WP_MCM_MAX_GOLD" text="Макс. цена предмета (% золота лорда)" />
+		<string id="WP_MCM_MAX_GOLD_HINT" text="Самый дорогой рассматриваемый предмет, как доля золота лорда. Должно быть больше минимума, иначе ничего не покупается. (По умолчанию: 25%)" />
+		<string id="WP_MCM_ITEM_COST" text="Множитель стоимости предметов" />
+		<string id="WP_MCM_ITEM_COST_HINT" text="Множитель к стоимости предмета при покупке или улучшении. (По умолчанию: 1.0)" />
+		<string id="WP_MCM_CULTURE" text="Только снаряжение своей культуры" />
+		<string id="WP_MCM_CULTURE_HINT" text="Покупать или улучшать только предметы культуры странника. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_AI_ROLES" text="Включить роли в отрядах ИИ" />
+		<string id="WP_MCM_AI_ROLES_HINT" text="Отряды ИИ назначают разведчика, лекаря, инженера и интенданта из героев с лучшим навыком, а не главу отряда. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Назначать при вступлении героя" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="Сразу пересматривать роли, когда герой вступает в отряд. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL" text="Интервал переназначения (дни)" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL_HINT" text="Пересматривать роли каждые N дней. 0 = только при вступлении. (По умолчанию: 1)" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="Мин. навык для роли" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="Чтобы забрать роль у главы отряда, герою нужен хотя бы такой уровень соответствующего навыка. (По умолчанию: 0)" />
+		<string id="WP_MCM_AI_ROLES_NOBLES" text="Знать может занимать роли" />
+		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Выкл. = на роли рассматриваются только странники. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_AI_ROLES_HIRE" text="Предпочитать странников для ролей" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="При найме лорды сначала выбирают странников, превосходящих всех в своём отряде в навыке роли, в таком порядке: лекарь, интендант, разведчик, инженер. Требуется «Включить роли в отрядах ИИ». (По умолчанию: вкл.)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT" text="Множитель шанса найма для ролей" />
+		<string id="WP_MCM_AI_ROLES_HIRE_MULT_HINT" text="«Шанс найма» умножается на это значение для странника, который займёт роль. (По умолчанию: 2.0)" />
+		<string id="WP_MCM_NOBLES" text="Включить знать в отрядах" />
+		<string id="WP_MCM_NOBLES_HINT" text="Свободная знать клана вступает в отряды своего клана как спутники. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Вступать и ниже лимита отрядов" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Знать вступает в отряды, даже если клан ещё может выставить больше отрядов. Выкл. = только когда достигнут лимит отрядов клана. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_NOBLES_CHANCE" text="Шанс вступления" />
+		<string id="WP_MCM_NOBLES_CHANCE_HINT" text="Ежедневный шанс, что свободный дворянин вступит в отряд. Не используется с «Нанявший отряд». (По умолчанию: 2%)" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Макс. знати в отряде" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Максимум дворян (не считая главы) в одном отряде. 0 = без ограничений. (По умолчанию: 0)" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="В какой отряд вступать" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="В какой отряд клана вступает дворянин. «Нанявший отряд»: свободный дворянин вступает в отряд клана, который прибыл в его поселение и принял его. (По умолчанию: Нанявший отряд)" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE" text="Шанс вступления при визите" />
+		<string id="WP_MCM_NOBLES_VISIT_CHANCE_HINT" text="Шанс, что свободный дворянин вступит в отряд клана, вошедший в его поселение. Используется с «Нанявший отряд». (По умолчанию: 50%)" />
+		<string id="WP_MCM_NOBLES_SWAP" text="Смена командира" />
+		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Когда вступающий дворянин принимает командование отрядом, по собственной оценке командования из игры. Старые сохранения: выберите этот вариант заново. (По умолчанию: Командование → возраст)" />
+		<string id="WIP_n5Hd2Lp" text="Знать гуляет по улицам" />
+		<string id="WIP_q8Zr3Mv" text="Некоторые лорды, посещающие город, днём гуляют по центру города, а не ждут в замке. Наместник, владелец города и правитель остаются на своих местах. (По умолчанию: вкл.)" />
+		<string id="WIP_b3Tx9Kw" text="Шанс прогулки знати" />
+		<string id="WIP_y6Gm4Rd" text="Ежедневный шанс, что каждый гостящий лорд выйдет на улицы. (По умолчанию: 25%)" />
+		<string id="WIP_c7Jp2Nf" text="Макс. гуляющей знати в городе" />
+		<string id="WIP_v4Ls8Qe" text="Сколько лордов максимум одновременно гуляет по улицам города. (По умолчанию: 3)" />
+		<string id="WP_MCM_NOBLES_LEAVE" text="Покидать отряд, когда" />
+		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Когда дворянин в отряде покидает его, чтобы клан мог выставить новый отряд. Проверяется, только пока клан ниже лимита отрядов; игра создаёт отряд на следующий день. (По умолчанию: Нет свободной знати или есть кандидат лучше)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Заполненность отряда для ухода" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="Рассматривать уход, только когда отряд заполнен хотя бы на столько. 0% = не учитывать размер. (По умолчанию: 0%)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE" text="Шанс ухода" />
+		<string id="WP_MCM_NOBLES_LEAVE_CHANCE_HINT" text="Ежедневный шанс уйти, когда выполнены условия выше. (По умолчанию: 1%)" />
+		<string id="WP_MCM_NOBLES_PREGNANT" text="Разрешить беременных дворянок" />
+		<string id="WP_MCM_NOBLES_PREGNANT_HINT" text="Беременные дворянки могут вступать в отряды и оставаться в них. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_NOBLES_GENDER" text="Пол знати" />
+		<string id="WP_MCM_NOBLES_GENDER_HINT" text="Ограничивает, какие дворяне вступают в отряды. (По умолчанию: Любой)" />
+		<string id="WP_MCM_TAVERN_ENABLE" text="Включить появление в тавернах" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="Ежедневное пополнение / сокращение странников в каждой городской таверне. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_MIN_TAVERN" text="Мин. странников в таверне" />
+		<string id="WP_MCM_MIN_TAVERN_HINT" text="Таверны, где их меньше, пополняются ежедневно. Должно быть ≤ максимума, иначе появление пропускается. (По умолчанию: 3)" />
+		<string id="WP_MCM_MAX_TAVERN" text="Макс. странников в таверне" />
+		<string id="WP_MCM_MAX_TAVERN_HINT" text="В тавернах, где их больше, лишние странники удаляются ежедневно. (По умолчанию: 6)" />
+		<string id="WP_MCM_TAVERN_CULTURE" text="Появление по культуре" />
+		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="Появляющиеся странники соответствуют культуре города. Действует на появление от мода и от самой игры; если подходящего шаблона нет, берётся любая культура. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_TAVERN_UNIQUE" text="Только уникальные странники" />
+		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="Не создавать странника, если по его шаблону уже есть живой герой (без дубликатов). Если свободного шаблона нет, появление пропускается. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_REFRESH_TAVERN" text="Обновить все таверны сейчас" />
+		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="Обновить" />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Сразу применить лимиты мин./макс. ко всем тавернам." />
+		<string id="WIP_Rt4vN8q" text="Странники гуляют по улицам" />
+		<string id="WIP_h2KcW7s" text="Странники, доступные для найма, днём гуляют по центру города и возвращаются в таверну ночью, в сильный дождь и в метель. (По умолчанию: вкл.)" />
+		<string id="WIP_q7Lm2Xa" text="Сохранять знакомых странников" />
+		<string id="WIP_Z9dk4Rf" text="Странники, с которыми вы знакомы, никогда не удаляются: ни ежедневной очисткой игры, ни сокращением до максимума в таверне, ни кнопкой «Удалить лишних странников». (По умолчанию: вкл.)" />
+		<string id="WIP_c3Vt8Hn" text="Постоянство странников" />
+		<string id="WIP_P5wq1Ld" text="Странники не исчезают без причины: нет случайных удалений, сокращения до максимума и ежедневного появления, а погибшие странники остаются в энциклопедии. Таверны заполняются в новой игре, затем пополняются раз в год, в первый день лета. Выкл. = ежедневное пополнение и сокращение. (По умолчанию: вкл.)" />
+		<string id="WIP_k8Yr2Ms" text="Новые странники каждый год" />
+		<string id="WIP_T4gx9Bz" text="Сколько странников максимум добавляется по всему миру в первый день лета. Сначала их получают города ниже минимума, затем — ниже максимума. Требуется «Постоянство странников». (По умолчанию: 5)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Изменить лимит спутников" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Использовать два значения ниже вместо стандартного лимита спутников. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_PLAYER_MAX" text="Базовый макс. спутников" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="Места для спутников при уровне клана 0. (В игре и по умолчанию: 3)" />
+		<string id="WP_MCM_PLAYER_TIER" text="Бонус спутников за уровень клана" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="Дополнительные места для спутников за каждый уровень клана. (В игре и по умолчанию: 1)" />
+		<string id="WP_MCM_PLAYER_COST" text="Множитель стоимости найма" />
+		<string id="WP_MCM_PLAYER_COST_HINT" text="Множитель цены, которую вы платите за найм странников. (По умолчанию: 1.0)" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Передача героев между отрядами клана" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Перемещать спутников и родственников между отрядами и гарнизонами вашего клана через экран отряда. (По умолчанию: вкл.)" />
+		<string id="WIP_k9Wd5Hm" text="Сопровождающие входят в зал лорда" />
+		<string id="WIP_g2Rv7Xt" text="Лорды клана и спутники, следующие за вами, тоже входят в зал лорда. На арену они по-прежнему не идут. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_DIAL_FAMILY" text="Диалог «Принять в семью»" />
+		<string id="WP_MCM_DIAL_FAMILY_HINT" text="Добавляет диалог, чтобы принять спутника в вашу семью. Вступает в силу после перезагрузки сохранения. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_DIAL_NOBLE" text="Диалог «Возвести в знать»" />
+		<string id="WP_MCM_DIAL_NOBLE_HINT" text="Добавляет диалог, чтобы возвести спутника в дворянство. Вступает в силу после перезагрузки сохранения. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_XP_ENABLE" text="Включить множители опыта героев" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="Изменяет весь опыт навыков, получаемый героями (битвы, осады, турниры, убежища, автобои и небоевые навыки), по категориям ниже. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_XP_PLAYER" text="Игрок" />
+		<string id="WP_MCM_XP_PLAYER_HINT" text="Множитель опыта для вашего персонажа. (По умолчанию: 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="Спутники клана игрока" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="Множитель опыта для странников вашего клана. (По умолчанию: 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES" text="Знать клана игрока" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="Множитель опыта для членов семьи и знати вашего клана. (По умолчанию: 1.0)" />
+		<string id="WP_MCM_XP_AI_LORDS" text="Лорды ИИ" />
+		<string id="WP_MCM_XP_AI_LORDS_HINT" text="Множитель опыта для знати кланов королевств. (По умолчанию: 1.0)" />
+		<string id="WP_MCM_XP_AI_WANDERERS" text="Странники ИИ" />
+		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="Множитель опыта для странников, нанятых кланами королевств ИИ. (По умолчанию: 1.0)" />
+		<string id="WP_MCM_XP_MERCENARIES" text="Наёмники и малые фракции" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="Множитель опыта для лордов и странников кланов наёмников / малых фракций. (По умолчанию: 1.0)" />
+		<string id="WP_MCM_DEV_ENABLE" text="Включить развитие странников" />
+		<string id="WP_MCM_DEV_ENABLE_HINT" text="При появлении усиливает имеющиеся навыки шаблона странника (лекарь остаётся лекарем) и подбирает к ним фокус, характеристики и уровень. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_DEV_MIN_AGE" text="Мин. возраст" />
+		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="Странникам младше этого возраста возраст задаётся заново в пределах диапазона. (По умолчанию: 22)" />
+		<string id="WP_MCM_DEV_MAX_AGE" text="Макс. возраст" />
+		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="Странникам старше этого возраста возраст задаётся заново в пределах диапазона. (По умолчанию: 38)" />
+		<string id="WP_MCM_DEV_PRIMARY" text="Бонус к основным навыкам (%)" />
+		<string id="WP_MCM_DEV_PRIMARY_HINT" text="Бонус к 2 сильнейшим навыкам шаблона странника. (По умолчанию: 30)" />
+		<string id="WP_MCM_DEV_SECONDARY" text="Бонус к второстепенным навыкам (%)" />
+		<string id="WP_MCM_DEV_SECONDARY_HINT" text="Бонус к следующим 3 сильнейшим навыкам шаблона. (По умолчанию: 15)" />
+		<string id="WP_MCM_DEV_CAP" text="Предел навыка" />
+		<string id="WP_MCM_DEV_CAP_HINT" text="Бонусы никогда не поднимают навык выше этого значения. (По умолчанию: 200)" />
+		<string id="WP_MCM_DEV_AGE_SCALING" text="Зависимость от возраста" />
+		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="Бонус зависит от возраста: при мин. возрасте — половина бонуса, при макс. возрасте — полный бонус. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_DEV_AUTO_ATTR" text="Подбирать фокус, характеристики и уровень" />
+		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="Повышает очки фокуса и характеристики, чтобы каждый навык был в пределах своего лимита обучения, и пересчитывает уровень по навыкам. Никогда не снижает значения игры. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_COMPAT_BE_INNS" text="Нанимать деревенских странников из «BE – Settlement Interactions»" />
+		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="Если установлен Bannerlord Expanded – Settlement Interactions, лорды ИИ, входящие в деревню, могут нанимать появившихся там странников. (По умолчанию: вкл.)" />
+		<string id="WP_MCM_MAX_CLEAN" text="Макс. странников всего" />
+		<string id="WP_MCM_MAX_CLEAN_HINT" text="Цель для кнопки «Удалить лишних странников». (По умолчанию: 200)" />
+		<string id="WP_MCM_CLEAN_CLAN" text="Учитывать странников кланов" />
+		<string id="WP_MCM_CLEAN_CLAN_HINT" text="Странники, уже нанятые кланами ИИ, учитываются в лимите выше. (По умолчанию: выкл.)" />
+		<string id="WP_MCM_CLEAN" text="Удалить лишних странников" />
+		<string id="WP_MCM_CLEAN_BTN" text="Удалить" />
+		<string id="WP_MCM_CLEAN_HINT" text="Удалять ненанятых странников, пока их общее число не станет не больше лимита выше." />
+		<string id="WIP_t4Hn8Qe" text="Технические настройки" />
+		<string id="WIP_L2xw9Pk" text="Журнал для отладки" />
+		<string id="WIP_s7Gd3Vy" text="Записывает действия мода в файл журнала в папке logs мода (только на английском). (По умолчанию: выкл.)" />
+		<string id="wp_recruit_message" text="{LORD} нанимает {WANDERER} ({SETTLEMENT})." />
+		<string id="WIP_e5Kq1Zm" text="неизвестное место" />
+		<string id="wp_firing_message" text="{CLAN} увольняет {WANDERER}." />
+		<string id="wp_refresh_done" text="Во всех городах удалено странников: {CLEAR}, создано: {SPAWN}." />
+		<string id="wp_excess_wanderers" text="Нет лишних странников для удаления ({COUNT}/{MAX})." />
+		<string id="wp_clear_done" text="Удалено странников: {REMOVE} (оставлено {MAX})." />
+		<string id="wp_family_root" text="Я хочу сделать тебя частью моей семьи." />
+		<string id="wp_family_menu_npc" text="Хорошо. Кем я войду в твою семью?" />
+		<string id="wp_family_as_parent" text="...как мой родитель." />
+		<string id="wp_family_as_sibling" text="...как мой брат или сестра." />
+		<string id="wp_family_as_child" text="...как мой ребёнок." />
+		<string id="wp_family_cancel" text="Впрочем, неважно." />
+		<string id="wp_family_sibling_error" text="Невозможно: ни у одного из героев нет родителей." />
+		<string id="wp_family_confirm" text="Для меня честь стать членом твоей семьи" />
+		<string id="wp_comp_promote_root" text="Я хочу возвести тебя в дворянство." />
+		<string id="wp_promote_npc" text="Вы уверены, милорд?" />
+		<string id="wp_promote_confirm" text="Встань — отныне ты принадлежишь к знати моего королевства!" />
+		<string id="wp_promote_cancel" text="Пожалуй, не стоит." />
+		<string id="wp_promote_done" text="Благодарю, милорд, я вас не подведу." />
+		<string id="wp_other_hero_root" text="Я хочу поговорить с другим членом твоего отряда." />
+		<string id="wp_other_hero_menu_npc" text="Хорошо. С кем ты хочешь поговорить?" />
+		<string id="WIP_Fq3kT9z" text="Следуй за мной" />
+		<string id="WIP_mL7xP2c" text="Этот герой сопровождает вас в городе, замке и деревне (на улицах и в таверне)." />
+		<string id="WP_TOOLTIP_ROLES" text="Роли" />
+	</strings>
+</base>
