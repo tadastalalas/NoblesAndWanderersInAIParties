@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Em qual grupo do clã o andarilho entra. Grupo Contratante: ele entra no grupo do lorde que o contratou (não é contratado se esse grupo estiver cheio). Um andarilho contratado que perdeu seu grupo entra no próximo grupo do clã que chegar ao seu assentamento. (Padrão: Grupo Contratante)" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="Dispensar Se Não Houver Grupo" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Andarilhos que não encontram nenhum grupo do clã para entrar são dispensados em vez de esperar. (Padrão: Desligado)" />
+		<string id="WIP_s4Wn7Kp" text="Andarilhos Iniciais por Grupo" />
+		<string id="WIP_h2Tr9Qx" text="Só em campanhas novas. Cada grupo de lorde de um clã de reino da IA começa com este número de novos andarilhos, de graça, até o limite de andarilhos do clã. Clãs governantes e clãs de nível mais alto são preenchidos primeiro. Usa Contratar Só da Mesma Cultura e Gênero dos Andarilhos Elegíveis. 0 = desligado. (Padrão: 2)" />
+		<string id="WIP_c8Lp3Vd" text="Andarilhos Iniciais Só para Líderes de Clã" />
+		<string id="WIP_m5Jy6Bz" text="Só o grupo do próprio líder do clã recebe andarilhos iniciais. (Padrão: Desligado)" />
 		<string id="WP_MCM_PREGNANT" text="Permitir Andarilhas Grávidas" />
 		<string id="WP_MCM_PREGNANT_HINT" text="Andarilhas grávidas podem entrar e permanecer nos grupos. (Padrão: Desligado)" />
 		<string id="WP_MCM_GENDER" text="Gênero dos Andarilhos Elegíveis" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="Mostrar Mensagens de Dispensa" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Mostra uma mensagem quando um clã dispensa um andarilho. (Padrão: Ligado)" />
 		<string id="WP_MCM_TROOP" text="Dar Equipamento de Tropa ao Entrar" />
-		<string id="WP_MCM_TROOP_HINT" text="Ao entrar, o andarilho recebe o equipamento de uma tropa aleatória do mesmo nível da cultura do líder do grupo. (Padrão: Desligado)" />
+		<string id="WP_MCM_TROOP_HINT" text="Quando um clã da IA contrata um andarilho, o equipamento de batalha dele é trocado pelo de uma tropa de nível 3 a 5 da cultura do reino que combine com sua melhor perícia de arma e com a montaria (tropas mercenárias ou de facções menores se nenhuma servir). Arcos e bestas vêm com 2 pilhas de munição. Metade do valor do equipamento antigo vai para o líder do clã. Ligado, os andarilhos não compram equipamento faltante. (Padrão: Desligado)" />
 		<string id="WP_MCM_BUY" text="Chance de Comprar Equipamento Faltante" />
-		<string id="WP_MCM_BUY_HINT" text="Chance por espaço vazio de comprar um item quando o grupo entra em um assentamento. (Padrão: 20%)" />
+		<string id="WP_MCM_BUY_HINT" text="Chance por espaço vazio de comprar um item quando o grupo entra em um assentamento. Só equipamento que o andarilho consegue usar; arcos e bestas vêm com munição, cavalos só para cavaleiros. Não é usado com o equipamento de tropa ao entrar ligado. (Padrão: 20%)" />
 		<string id="WP_MCM_UPGRADE" text="Chance de Melhorar Equipamento" />
 		<string id="WP_MCM_UPGRADE_HINT" text="Chance por espaço equipado de melhorar um item quando o grupo entra em um assentamento. (Padrão: 10%)" />
 		<string id="WP_MCM_MIN_GOLD" text="Preço Mín. do Item (% do Ouro do Lorde)" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="Multiplicador do Custo dos Itens" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="Multiplicador aplicado ao valor do item ao comprar ou melhorar. (Padrão: 1.0)" />
 		<string id="WP_MCM_CULTURE" text="Só Equipamento da Mesma Cultura" />
-		<string id="WP_MCM_CULTURE_HINT" text="Só compra ou melhora itens da cultura do andarilho. (Padrão: Desligado)" />
+		<string id="WP_MCM_CULTURE_HINT" text="Só compra ou melhora itens da cultura do andarilho ou itens sem cultura. (Padrão: Ligado)" />
+		<string id="WIP_q7Hk2Nd" text="Troca Total de Equipamento na Promoção" />
+		<string id="WIP_v3Rm8Lc" text="Quando um andarilho vira lorde, todo o seu equipamento de batalha é trocado pelo de um lorde, e os espaços vazios do lorde também ficam vazios. Desligado: só os espaços preenchidos do lorde são copiados. Metade do valor do equipamento trocado vai para o novo lorde. (Padrão: Ligado)" />
+		<string id="WIP_d6Nw4Rk" text="Vestir Novos Andarilhos" />
+		<string id="WIP_k9Ds2Vy" text="Todo novo andarilho começa com um equipamento de tropa da própria cultura que combina com sua melhor perícia de arma e seu nível (nível 3-5; cavalo só se Montaria for maior que Atletismo). Só equipamento de batalha. Personagens de missão e de história mantêm o equipamento. Quando um clã da IA o contrata com Dar Equipamento de Tropa ao Entrar ligado, o equipamento só é trocado se a cultura do clã for diferente. (Padrão: Ligado)" />
 		<string id="WP_MCM_AI_ROLES" text="Ativar Funções nos Grupos da IA" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="Os grupos da IA atribuem Batedor/Cirurgião/Engenheiro/Intendente ao herói mais habilidoso em vez do líder. (Padrão: Ligado)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Atribuir Quando um Herói Entra" />

@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Gezginin hangi klan grubuna katılacağı. İşe Alan Grup: gezgin, onu işe alan lordun grubuna katılır (o grup doluysa işe alınmaz). Grubunu kaybeden işe alınmış bir gezgin, bulunduğu yerleşim yerine gelen ilk klan grubuna katılır. (Varsayılan: İşe Alan Grup)" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="Uygun Grup Yoksa İşten Çıkar" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Katılacak hiçbir klan grubu bulamayan gezginler beklemek yerine işten çıkarılır. (Varsayılan: Kapalı)" />
+		<string id="WIP_s4Wn7Kp" text="Grup Başına Başlangıç Gezginleri" />
+		<string id="WIP_h2Tr9Qx" text="Yalnızca yeni seferler. Bir YZ krallık klanının her lord grubu, klanın gezgin sınırına kadar, bu sayıda yeni gezginle ücretsiz başlar. Önce hükümdar klanlar ve daha yüksek kademeli klanlar doldurulur. Yalnızca Aynı Kültürden İşe Al ve Uygun Gezgin Cinsiyeti ayarlarını kullanır. 0 = kapalı. (Varsayılan: 2)" />
+		<string id="WIP_c8Lp3Vd" text="Başlangıç Gezginleri Yalnızca Klan Liderlerine" />
+		<string id="WIP_m5Jy6Bz" text="Yalnızca klan liderinin kendi grubu başlangıç gezginleri alır. (Varsayılan: Kapalı)" />
 		<string id="WP_MCM_PREGNANT" text="Hamile Gezginlere İzin Ver" />
 		<string id="WP_MCM_PREGNANT_HINT" text="Hamile gezginler gruplara katılabilir ve gruplarda kalabilir. (Varsayılan: Kapalı)" />
 		<string id="WP_MCM_GENDER" text="Uygun Gezgin Cinsiyeti" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="İşten Çıkarma Mesajlarını Göster" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Bir klan bir gezgini işten çıkardığında mesaj gösterir. (Varsayılan: Açık)" />
 		<string id="WP_MCM_TROOP" text="Katılınca Asker Teçhizatı Ver" />
-		<string id="WP_MCM_TROOP_HINT" text="Katıldığında gezgin, grup liderinin kültüründen aynı kademedeki rastgele bir askerin teçhizatını alır. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_TROOP_HINT" text="Bir yapay zekâ klanı bir gezgini işe aldığında, savaş teçhizatı krallığın kültüründen, en iyi silah becerisine ve biniciliğine uyan 3-5 kademe bir askerin teçhizatıyla değiştirilir (uygun asker yoksa paralı askerler veya küçük grup askerleri). Yaylar ve arbaletler 2 yığın mühimmatla gelir. Eski teçhizatın değerinin yarısı klan liderine gider. Açıkken gezginler eksik teçhizat satın almaz. (Varsayılan: Kapalı)" />
 		<string id="WP_MCM_BUY" text="Eksik Teçhizat Satın Alma Şansı" />
-		<string id="WP_MCM_BUY_HINT" text="Grup bir yerleşim yerine girdiğinde her boş yuva için eşya satın alma şansı. (Varsayılan: %20)" />
+		<string id="WP_MCM_BUY_HINT" text="Grup bir yerleşim yerine girdiğinde her boş yuva için eşya satın alma şansı. Yalnızca gezginin kullanabileceği teçhizat; yaylar ve arbaletler mühimmatla, atlar yalnızca biniciler için. Katılımda asker teçhizatı açıkken kullanılmaz. (Varsayılan: %20)" />
 		<string id="WP_MCM_UPGRADE" text="Teçhizat Yükseltme Şansı" />
 		<string id="WP_MCM_UPGRADE_HINT" text="Grup bir yerleşim yerine girdiğinde her dolu yuva için eşyayı yükseltme şansı. (Varsayılan: %10)" />
 		<string id="WP_MCM_MIN_GOLD" text="Asgari Eşya Fiyatı (Lordun Altınının %'si)" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="Eşya Maliyeti Çarpanı" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="Satın alırken veya yükseltirken eşya değerine uygulanan çarpan. (Varsayılan: 1.0)" />
 		<string id="WP_MCM_CULTURE" text="Yalnızca Kültüre Uygun Teçhizat" />
-		<string id="WP_MCM_CULTURE_HINT" text="Yalnızca gezginin kültürüne ait eşyaları satın alır veya yükseltir. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_CULTURE_HINT" text="Yalnızca gezginin kültürüne ait veya kültürü olmayan eşyaları satın alır veya yükseltir. (Varsayılan: Açık)" />
+		<string id="WIP_q7Hk2Nd" text="Terfide Teçhizatı Tamamen Değiştir" />
+		<string id="WIP_v3Rm8Lc" text="Bir gezgin lord olduğunda tüm savaş teçhizatı bir lordun teçhizatıyla değiştirilir ve lordun boş yuvaları da boşaltılır. Kapalı: yalnızca lordun dolu yuvaları kopyalanır. Değiştirilen teçhizatın değerinin yarısı yeni lorda gider. (Varsayılan: Açık)" />
+		<string id="WIP_d6Nw4Rk" text="Yeni Gezginleri Donat" />
+		<string id="WIP_k9Ds2Vy" text="Her yeni gezgin, en iyi silah becerisine ve seviyesine uyan kendi kültürünün asker teçhizatıyla başlar (kademe 3-5; at yalnızca Binicilik Atletizmden yüksekse). Yalnızca savaş teçhizatı. Görev ve hikâye karakterleri teçhizatlarını korur. Katılınca Asker Teçhizatı Ver açıkken bir yapay zekâ klanı onları tutarsa, teçhizat yalnızca klanın kültürü farklıysa değiştirilir. (Varsayılan: Açık)" />
 		<string id="WP_MCM_AI_ROLES" text="YZ Grup Rollerini Etkinleştir" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="YZ grupları İzci/Cerrah/Mühendis/Levazım Subayı rollerini lider yerine o yetenekte en iyi kahramana verir. (Varsayılan: Açık)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Kahraman Katılınca Ata" />

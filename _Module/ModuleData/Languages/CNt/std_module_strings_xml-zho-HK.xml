@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="流浪者加入哪支家族隊伍。招募者的隊伍：加入招募他的領主的隊伍（該隊伍已滿則不會招募）。失去隊伍的已招募流浪者會加入下一支來到其所在定居點的家族隊伍。[ 預設：招募者的隊伍 ]" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="無隊可加入時解雇" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="找不到任何可加入的家族隊伍的流浪者會被直接解雇，而不是繼續等待。[ 預設：停用 ]" />
+		<string id="WIP_s4Wn7Kp" text="每支隊伍的初始流浪者" />
+		<string id="WIP_h2Tr9Qx" text="僅限新戰役。AI 王國家族的每支領主隊伍開局免費獲得這麼多新流浪者，不超過家族的流浪者上限。統治家族和等級更高的家族優先。遵循「僅招募同文化流浪者」和「可招募流浪者性別」。0 = 關閉。[ 預設：2 ]" />
+		<string id="WIP_c8Lp3Vd" text="初始流浪者僅限家族首領" />
+		<string id="WIP_m5Jy6Bz" text="只有家族首領自己的隊伍獲得初始流浪者。[ 預設：停用 ]" />
 		<string id="WP_MCM_PREGNANT" text="允許懷孕的流浪者" />
 		<string id="WP_MCM_PREGNANT_HINT" text="懷孕的流浪者可以加入並留在隊伍中。[ 預設：停用 ]" />
 		<string id="WP_MCM_GENDER" text="可招募流浪者性別" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="顯示解雇訊息" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="家族解雇流浪者時顯示一則訊息。[ 預設：啟用 ]" />
 		<string id="WP_MCM_TROOP" text="加入時給予士兵裝備" />
-		<string id="WP_MCM_TROOP_HINT" text="流浪者加入時，獲得與隊長文化相同、同階的隨機士兵裝備。[ 預設：停用 ]" />
+		<string id="WP_MCM_TROOP_HINT" text="AI家族雇用流浪者時，其戰鬥裝備會被替換為王國文化中3至5階、符合其最高武器技能和騎術的士兵裝備（若沒有合適的，則使用傭兵或小派系士兵）。弓和弩附帶2組彈藥。舊裝備價值的一半歸家族首領所有。啟用時，流浪者不會購買缺少的裝備。[ 預設：停用 ]" />
 		<string id="WP_MCM_BUY" text="補購缺失裝備機率" />
-		<string id="WP_MCM_BUY_HINT" text="隊伍進入定居點時，每個空裝備欄購買物品的機率。[ 預設：20% ]" />
+		<string id="WP_MCM_BUY_HINT" text="隊伍進入定居點時，每個空裝備欄購買物品的機率。只購買流浪者能使用的裝備；弓和弩會連同彈藥一起購買，馬匹只給騎手。啟用加入時給予士兵裝備時不生效。[ 預設：20% ]" />
 		<string id="WP_MCM_UPGRADE" text="升級裝備機率" />
 		<string id="WP_MCM_UPGRADE_HINT" text="隊伍進入定居點時，每個已裝備欄位升級物品的機率。[ 預設：10% ]" />
 		<string id="WP_MCM_MIN_GOLD" text="最低物品價格（佔領主金錢百分比）" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="物品花費倍率" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="購買或升級時對物品價值套用的倍率。[ 預設：1.0 ]" />
 		<string id="WP_MCM_CULTURE" text="僅限同文化裝備" />
-		<string id="WP_MCM_CULTURE_HINT" text="只購買或升級屬於流浪者所屬文化的物品。[ 預設：停用 ]" />
+		<string id="WP_MCM_CULTURE_HINT" text="只購買或升級屬於流浪者所屬文化或無文化的物品。[ 預設：啟用 ]" />
+		<string id="WIP_q7Hk2Nd" text="晉升時完全替換裝備" />
+		<string id="WIP_v3Rm8Lc" text="流浪者成為領主時，其全部戰鬥裝備會被替換為某位領主的裝備，該領主空著的裝備欄也會被清空。停用：只複製該領主已裝備的欄位。被替換裝備價值的一半歸新領主所有。[ 預設：啟用 ]" />
+		<string id="WIP_d6Nw4Rk" text="為新流浪者配裝" />
+		<string id="WIP_k9Ds2Vy" text="每個新流浪者一開始就穿著本文化的士兵裝備，與其最高武器技能和等級相符（3-5階；只有騎術高於跑動時才有馬）。僅限戰鬥裝備。任務和劇情角色保留原有裝備。啟用「加入時給予士兵裝備」時，AI家族僱用他們後，只有家族文化不同才會更換裝備。[ 預設：啟用 ]" />
 		<string id="WP_MCM_AI_ROLES" text="啟用 AI 隊伍職務" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="AI 隊伍會把斥候／外科醫生／工程師／軍需官交給技能最好的英雄，而不是隊長。[ 預設：啟用 ]" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="英雄加入時分配" />

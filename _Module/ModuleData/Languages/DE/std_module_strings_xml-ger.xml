@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Welchem Clantrupp ein Wanderer beitritt. Anwerbender Trupp: Er tritt dem Trupp des Lords bei, der ihn angeworben hat (keine Anwerbung, wenn dieser Trupp voll ist). Ein angeworbener Wanderer, der seinen Trupp verloren hat, tritt dem nächsten Clantrupp bei, der in seine Siedlung kommt. (Standard: Anwerbender Trupp)" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="Entlassen, wenn kein Trupp verfügbar" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Wanderer, die keinen Clantrupp zum Beitreten finden, werden entlassen, statt zu warten. (Standard: Aus)" />
+		<string id="WIP_s4Wn7Kp" text="Start-Wanderer pro Trupp" />
+		<string id="WIP_h2Tr9Qx" text="Nur neue Kampagnen. Jeder Fürstentrupp eines KI-Königreichsclans beginnt kostenlos mit so vielen neuen Wanderern, bis zum Wandererlimit des Clans. Herrscherclans und Clans höherer Stufe werden zuerst gefüllt. Nutzt Nur gleiche Kultur anwerben und Zulässiges Geschlecht der Wanderer. 0 = aus. (Standard: 2)" />
+		<string id="WIP_c8Lp3Vd" text="Start-Wanderer nur für Clananführer" />
+		<string id="WIP_m5Jy6Bz" text="Nur der eigene Trupp des Clananführers erhält Start-Wanderer. (Standard: Aus)" />
 		<string id="WP_MCM_PREGNANT" text="Schwangere Wanderer erlauben" />
 		<string id="WP_MCM_PREGNANT_HINT" text="Schwangere Wanderer dürfen Trupps beitreten und darin bleiben. (Standard: Aus)" />
 		<string id="WP_MCM_GENDER" text="Zulässiges Geschlecht der Wanderer" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="Entlassungsmeldungen anzeigen" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Zeigt eine Meldung an, wenn ein Clan einen Wanderer entlässt. (Standard: An)" />
 		<string id="WP_MCM_TROOP" text="Truppenausrüstung beim Beitritt" />
-		<string id="WP_MCM_TROOP_HINT" text="Beim Beitritt erhält der Wanderer die Ausrüstung einer zufälligen Truppe gleicher Stufe aus der Kultur des Truppführers. (Standard: Aus)" />
+		<string id="WP_MCM_TROOP_HINT" text="Wenn ein KI-Clan einen Wanderer anheuert, wird seine Kampfausrüstung durch die Ausrüstung einer Truppe der Stufe 3-5 aus der Kultur des Königreichs ersetzt, die zu seiner besten Waffenfertigkeit und zum Reiten passt (Söldner- oder Kleinfraktionstruppen, wenn keine passt). Bögen und Armbrüste kommen mit 2 Munitionsstapeln. Die Hälfte des Werts der alten Ausrüstung geht an den Clanführer. Wenn an, kaufen Wanderer keine fehlende Ausrüstung. (Standard: Aus)" />
 		<string id="WP_MCM_BUY" text="Chance, fehlende Ausrüstung zu kaufen" />
-		<string id="WP_MCM_BUY_HINT" text="Chance je leerem Platz, einen Gegenstand zu kaufen, wenn der Trupp eine Siedlung betritt. (Standard: 20 %)" />
+		<string id="WP_MCM_BUY_HINT" text="Chance je leerem Platz, einen Gegenstand zu kaufen, wenn der Trupp eine Siedlung betritt. Nur Ausrüstung, die der Wanderer benutzen kann; Bögen und Armbrüste mit Munition, Pferde nur für Reiter. Nicht aktiv, solange Truppenausrüstung beim Beitritt an ist. (Standard: 20 %)" />
 		<string id="WP_MCM_UPGRADE" text="Chance, Ausrüstung aufzuwerten" />
 		<string id="WP_MCM_UPGRADE_HINT" text="Chance je belegtem Platz, einen Gegenstand aufzuwerten, wenn der Trupp eine Siedlung betritt. (Standard: 10 %)" />
 		<string id="WP_MCM_MIN_GOLD" text="Min. Gegenstandspreis (% des Lord-Goldes)" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="Gegenstandskosten-Multiplikator" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="Multiplikator auf den Gegenstandswert beim Kaufen oder Aufwerten. (Standard: 1.0)" />
 		<string id="WP_MCM_CULTURE" text="Nur Ausrüstung passender Kultur" />
-		<string id="WP_MCM_CULTURE_HINT" text="Nur Gegenstände der Kultur des Wanderers kaufen oder aufwerten. (Standard: Aus)" />
+		<string id="WP_MCM_CULTURE_HINT" text="Nur Gegenstände der Kultur des Wanderers oder ohne Kultur kaufen oder aufwerten. (Standard: An)" />
+		<string id="WIP_q7Hk2Nd" text="Komplette Ausrüstung bei Beförderung ersetzen" />
+		<string id="WIP_v3Rm8Lc" text="Wenn ein Wanderer zum Lord wird, wird seine gesamte Kampfausrüstung durch die eines Lords ersetzt; Plätze, die beim Lord leer sind, werden ebenfalls geleert. Aus: Nur die belegten Plätze des Lords werden kopiert. Die Hälfte des Werts der ersetzten Ausrüstung geht an den neuen Lord. (Standard: An)" />
+		<string id="WIP_d6Nw4Rk" text="Neue Wanderer ausrüsten" />
+		<string id="WIP_k9Ds2Vy" text="Jeder neue Wanderer beginnt mit einer Truppenausrüstung seiner eigenen Kultur, passend zu seiner besten Waffenfertigkeit und Stufe (Rang 3-5; ein Pferd nur, wenn Reiten höher als Athletik ist). Nur Kampfausrüstung. Quest- und Story-Figuren behalten ihre Ausrüstung. Wenn ein KI-Clan sie bei aktivierter Truppenausrüstung beim Beitritt anheuert, wird die Ausrüstung nur ersetzt, wenn die Kultur des Clans eine andere ist. (Standard: An)" />
 		<string id="WP_MCM_AI_ROLES" text="KI-Truppenrollen aktivieren" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="KI-Trupps vergeben Kundschafter/Wundarzt/Ingenieur/Quartiermeister an den fähigsten Helden statt an den Anführer. (Standard: An)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Beim Beitritt eines Helden zuweisen" />

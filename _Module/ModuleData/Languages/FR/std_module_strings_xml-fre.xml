@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Quel groupe du clan un vagabond rejoint. Groupe recruteur : il rejoint le groupe du seigneur qui l'a recruté (pas de recrutement si ce groupe est plein). Un vagabond recruté qui a perdu son groupe rejoint le prochain groupe du clan qui vient dans sa colonie. (Par défaut : Groupe recruteur)" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="Renvoyer si aucun groupe disponible" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Les vagabonds qui ne trouvent aucun groupe du clan à rejoindre sont renvoyés au lieu d'attendre. (Par défaut : désactivé)" />
+		<string id="WIP_s4Wn7Kp" text="Vagabonds de départ par groupe" />
+		<string id="WIP_h2Tr9Qx" text="Nouvelles campagnes uniquement. Chaque groupe de seigneur d'un clan de royaume IA commence avec ce nombre de nouveaux vagabonds, gratuitement, jusqu'à la limite de vagabonds du clan. Les clans régnants et les clans de rang supérieur sont servis en premier. Utilise Recruter la même culture uniquement et Sexe des vagabonds éligibles. 0 = désactivé. (Par défaut : 2)" />
+		<string id="WIP_c8Lp3Vd" text="Vagabonds de départ pour les chefs de clan uniquement" />
+		<string id="WIP_m5Jy6Bz" text="Seul le groupe du chef de clan reçoit des vagabonds de départ. (Par défaut : désactivé)" />
 		<string id="WP_MCM_PREGNANT" text="Autoriser les vagabondes enceintes" />
 		<string id="WP_MCM_PREGNANT_HINT" text="Les vagabondes enceintes peuvent rejoindre des groupes et y rester. (Par défaut : désactivé)" />
 		<string id="WP_MCM_GENDER" text="Sexe des vagabonds éligibles" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="Afficher les messages de renvoi" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Affiche un message quand un clan renvoie un vagabond. (Par défaut : activé)" />
 		<string id="WP_MCM_TROOP" text="Équipement de troupe à l'arrivée" />
-		<string id="WP_MCM_TROOP_HINT" text="En rejoignant le groupe, le vagabond reçoit l'équipement d'une troupe aléatoire de même rang issue de la culture du chef de groupe. (Par défaut : désactivé)" />
+		<string id="WP_MCM_TROOP_HINT" text="Quand un clan IA engage un vagabond, son équipement de combat est remplacé par celui d'une troupe de rang 3 à 5 de la culture du royaume qui correspond à sa meilleure compétence d'arme et à l'équitation (troupes mercenaires ou de factions mineures si aucune ne convient). Les arcs et arbalètes sont fournis avec 2 piles de munitions. La moitié de la valeur de l'ancien équipement va au chef du clan. Activé, les vagabonds n'achètent pas l'équipement manquant. (Par défaut : désactivé)" />
 		<string id="WP_MCM_BUY" text="Chance d'acheter l'équipement manquant" />
-		<string id="WP_MCM_BUY_HINT" text="Chance par emplacement vide d'acheter un objet quand le groupe entre dans une colonie. (Par défaut : 20 %)" />
+		<string id="WP_MCM_BUY_HINT" text="Chance par emplacement vide d'acheter un objet quand le groupe entre dans une colonie. Seulement l'équipement que le vagabond peut utiliser ; arcs et arbalètes avec munitions, chevaux seulement pour les cavaliers. Inutilisé quand l'équipement de troupe à l'arrivée est activé. (Par défaut : 20 %)" />
 		<string id="WP_MCM_UPGRADE" text="Chance d'améliorer l'équipement" />
 		<string id="WP_MCM_UPGRADE_HINT" text="Chance par emplacement équipé d'améliorer un objet quand le groupe entre dans une colonie. (Par défaut : 10 %)" />
 		<string id="WP_MCM_MIN_GOLD" text="Prix min d'un objet (% de l'or du seigneur)" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="Multiplicateur du coût des objets" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="Multiplicateur appliqué à la valeur des objets lors d'un achat ou d'une amélioration. (Par défaut : 1.0)" />
 		<string id="WP_MCM_CULTURE" text="Équipement de la même culture uniquement" />
-		<string id="WP_MCM_CULTURE_HINT" text="N'acheter ou n'améliorer que des objets de la culture du vagabond. (Par défaut : désactivé)" />
+		<string id="WP_MCM_CULTURE_HINT" text="N'acheter ou n'améliorer que des objets de la culture du vagabond ou sans culture. (Par défaut : activé)" />
+		<string id="WIP_q7Hk2Nd" text="Remplacement complet de l'équipement à la promotion" />
+		<string id="WIP_v3Rm8Lc" text="Quand un vagabond devient seigneur, tout son équipement de combat est remplacé par celui d'un seigneur, et les emplacements vides du seigneur sont aussi vidés. Désactivé : seuls les emplacements remplis du seigneur sont copiés. La moitié de la valeur de l'équipement remplacé va au nouveau seigneur. (Par défaut : activé)" />
+		<string id="WIP_d6Nw4Rk" text="Équiper les nouveaux vagabonds" />
+		<string id="WIP_k9Ds2Vy" text="Chaque nouveau vagabond commence avec un équipement de troupe de sa propre culture, adapté à sa meilleure compétence d'arme et à son niveau (rang 3-5 ; un cheval seulement si Équitation dépasse Athlétisme). Équipement de combat uniquement. Les personnages de quête et d'histoire gardent leur équipement. Quand un clan IA les engage avec Équipement de troupe à l'arrivée activé, l'équipement n'est remplacé que si la culture du clan est différente. (Par défaut : activé)" />
 		<string id="WP_MCM_AI_ROLES" text="Activer les rôles des groupes IA" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="Les groupes IA attribuent Éclaireur/Chirurgien/Ingénieur/Intendant au héros le plus compétent au lieu du chef. (Par défaut : activé)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Attribuer quand un héros arrive" />
