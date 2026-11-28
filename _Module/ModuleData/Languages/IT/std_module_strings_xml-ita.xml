@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="A quale gruppo del clan si unisce un vagabondo. Gruppo che assume: si unisce al gruppo del signore che lo ha assunto (nessuna assunzione se quel gruppo è pieno). Un vagabondo assunto che ha perso il suo gruppo si unisce al prossimo gruppo del clan che arriva nel suo insediamento. (Predefinito: Gruppo che assume)" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="Congeda se nessun gruppo disponibile" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="I vagabondi che non trovano alcun gruppo del clan a cui unirsi vengono congedati invece di aspettare. (Predefinito: Disattivato)" />
+		<string id="WIP_s4Wn7Kp" text="Vagabondi iniziali per gruppo" />
+		<string id="WIP_h2Tr9Qx" text="Solo nuove campagne. Ogni gruppo di un lord di un clan di regno IA inizia gratis con questo numero di nuovi vagabondi, fino al limite di vagabondi del clan. I clan regnanti e quelli di livello più alto vengono riempiti per primi. Usa Assumi solo stessa cultura e Sesso dei vagabondi idonei. 0 = disattivato. (Predefinito: 2)" />
+		<string id="WIP_c8Lp3Vd" text="Vagabondi iniziali solo per i capi clan" />
+		<string id="WIP_m5Jy6Bz" text="Solo il gruppo del capo clan riceve vagabondi iniziali. (Predefinito: Disattivato)" />
 		<string id="WP_MCM_PREGNANT" text="Consenti vagabonde incinte" />
 		<string id="WP_MCM_PREGNANT_HINT" text="Le vagabonde incinte possono unirsi ai gruppi e restarvi. (Predefinito: Disattivato)" />
 		<string id="WP_MCM_GENDER" text="Sesso dei vagabondi idonei" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="Mostra messaggi di congedo" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Mostra un messaggio quando un clan congeda un vagabondo. (Predefinito: Attivo)" />
 		<string id="WP_MCM_TROOP" text="Equipaggiamento da truppa all'ingresso" />
-		<string id="WP_MCM_TROOP_HINT" text="Unendosi al gruppo, il vagabondo riceve l'equipaggiamento di una truppa casuale dello stesso livello della cultura del capo del gruppo. (Predefinito: Disattivato)" />
+		<string id="WP_MCM_TROOP_HINT" text="Quando un clan dell'IA assume un vagabondo, il suo equipaggiamento da battaglia viene sostituito da quello di una truppa di livello 3-5 della cultura del regno adatta alla sua migliore abilità con le armi e all'equitazione (truppe mercenarie o di fazioni minori se nessuna è adatta). Archi e balestre hanno 2 pile di munizioni. Metà del valore del vecchio equipaggiamento va al capo del clan. Se attivo, i vagabondi non comprano l'equipaggiamento mancante. (Predefinito: Disattivato)" />
 		<string id="WP_MCM_BUY" text="Probabilità di comprare equipaggiamento mancante" />
-		<string id="WP_MCM_BUY_HINT" text="Probabilità per ogni slot vuoto di comprare un oggetto quando il gruppo entra in un insediamento. (Predefinito: 20%)" />
+		<string id="WP_MCM_BUY_HINT" text="Probabilità per ogni slot vuoto di comprare un oggetto quando il gruppo entra in un insediamento. Solo equipaggiamento che il vagabondo sa usare; archi e balestre con munizioni, cavalli solo per i cavalieri. Non usato se l'equipaggiamento da truppa all'ingresso è attivo. (Predefinito: 20%)" />
 		<string id="WP_MCM_UPGRADE" text="Probabilità di migliorare l'equipaggiamento" />
 		<string id="WP_MCM_UPGRADE_HINT" text="Probabilità per ogni slot equipaggiato di migliorare un oggetto quando il gruppo entra in un insediamento. (Predefinito: 10%)" />
 		<string id="WP_MCM_MIN_GOLD" text="Prezzo min oggetto (% dell'oro del signore)" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="Moltiplicatore costo oggetti" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="Moltiplicatore applicato al valore degli oggetti quando si compra o si migliora. (Predefinito: 1.0)" />
 		<string id="WP_MCM_CULTURE" text="Solo equipaggiamento della stessa cultura" />
-		<string id="WP_MCM_CULTURE_HINT" text="Compra o migliora solo oggetti della cultura del vagabondo. (Predefinito: Disattivato)" />
+		<string id="WP_MCM_CULTURE_HINT" text="Compra o migliora solo oggetti della cultura del vagabondo o senza cultura. (Predefinito: Attivo)" />
+		<string id="WIP_q7Hk2Nd" text="Sostituzione completa dell'equipaggiamento alla promozione" />
+		<string id="WIP_v3Rm8Lc" text="Quando un vagabondo diventa signore, tutto il suo equipaggiamento da battaglia viene sostituito da quello di un signore, e gli slot vuoti del signore vengono svuotati. Disattivato: vengono copiati solo gli slot pieni del signore. Metà del valore dell'equipaggiamento sostituito va al nuovo signore. (Predefinito: Attivo)" />
+		<string id="WIP_d6Nw4Rk" text="Equipaggia i nuovi vagabondi" />
+		<string id="WIP_k9Ds2Vy" text="Ogni nuovo vagabondo inizia con un equipaggiamento da truppa della propria cultura, adatto alla sua migliore abilità con le armi e al suo livello (grado 3-5; un cavallo solo se Equitazione supera Atletica). Solo equipaggiamento da battaglia. I personaggi di missioni e della storia mantengono il loro equipaggiamento. Quando un clan IA li assume con Equipaggiamento da truppa all'ingresso attivo, l'equipaggiamento viene sostituito solo se la cultura del clan è diversa. (Predefinito: Attivo)" />
 		<string id="WP_MCM_AI_ROLES" text="Attiva ruoli dei gruppi IA" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="I gruppi IA assegnano Esploratore/Chirurgo/Ingegnere/Quartiermastro all'eroe più abile invece che al capo. (Predefinito: Attivo)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Assegna quando un eroe si unisce" />

@@ -1,4 +1,28 @@
-﻿WIP v1.5.7.0 :
+﻿WIP v1.5.7.1 :
+- New feature: Starting Wanderers (AI Wanderers, new campaigns only).
+	- On a new campaign, each lord party of an AI kingdom clan starts with new wanderers, free (Starting Wanderers Per Party, default 2, 0 = off).
+	- The clan wanderer limit still applies; ruling clans and higher-tier clans are filled first, and the clan leader's party first within a clan.
+	- Uses Hire Same Culture Only, Eligible Wanderer Gender, Unique Wanderers Only and Give Troop Equipment On Join.
+	- New setting: Starting Wanderers Only For Clan Leaders (default Off).
+- New feature: Dress New Wanderers (AI Wanderers / Equipment, default On).
+	- Every new wanderer now starts in a tier 3 to 5 troop outfit of their own culture that fits their best weapon skill, with a horse only if their Riding is higher than their Athletics.
+	- Only battle gear changes; quest and story characters keep their gear. Wanderers already in your campaign keep theirs.
+	- Better gear makes them more expensive to hire.
+	- With Give Troop Equipment On Join, an AI clan of the same culture keeps that outfit; other clans replace it.
+- Fixed wanderers hired by AI clans getting random or incomplete gear with Give Troop Equipment On Join.
+	- Their whole battle gear is now replaced by the outfit of a tier 3 to 5 troop of the kingdom's culture that fits their best weapon skill. If no troop of that culture fits, mercenary and minor faction troops are used.
+	- Wanderers with higher Riding than Athletics get a horse; the others don't keep their old horse.
+	- Bows and crossbows come with 2 stacks of arrows or bolts; wanderers whose best skill is Throwing get 2 stacks of throwing weapons.
+	- Half of the old gear's value is paid to the clan leader.
+	- While it is on, wanderers no longer buy missing gear; upgrades still happen.
+- AI wanderers now only buy or upgrade gear they have the skill to use.
+	- Bows and crossbows are bought together with ammo, ammo only for a bow or crossbow they carry, and horses only for riders.
+- Culture-Matched Equipment Only is now on by default and also allows items without a culture. Existing MCM settings are kept.
+- New setting: Full Gear Replacement On Promotion (AI Wanderers / Equipment, default On).
+	- A promoted wanderer's whole battle gear is replaced by a lord's gear; when off, only the lord's filled slots are copied.
+	- Half of the replaced gear's value is paid to the new lord.
+
+WIP v1.5.7.0 :
 - Mod Configuration Menu is now optional.
 	- Without it, change the settings in Modules\WanderersInParties\ModConfiguration.xml. The file is read every time a campaign is started or loaded.
 	- Without it, the Refresh All Taverns Now and Clear Excess Wanderers buttons are not available.

@@ -9,7 +9,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: AI lords hire wanderers on settlement entry, daily noble/wanderer party upkeep, tavern spawns, family/noble/party-member dialogues, MCM cleanup buttons | gate: always (each part gated by its own setting)
+// WIP-FEATURE: AI lords hire wanderers on settlement entry, starting wanderers on a new campaign, daily noble/wanderer party upkeep, tavern spawns, family/noble/party-member dialogues, MCM cleanup buttons | gate: always (each part gated by its own setting)
 public class WanderersInPartiesBehavior : CampaignBehaviorBase
 {
     private readonly RecruitmentService _recruitmentService;
@@ -18,6 +18,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
     private readonly TavernManagementService _tavernManagement;
     private readonly NoblePromotionService _noblePromotionService;
     private readonly SettlementLocationService _settlementLocationService;
+    private readonly StartingWanderersService _startingWanderers;
 
     private readonly FamilyDialogHandler _familyDialog;
     private readonly NoblePromotionDialogHandler _nobleDialog;
@@ -38,6 +39,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         _tavernManagement = new TavernManagementService();
         _noblePromotionService = new NoblePromotionService(_partyManagementService, _equipmentService);
         _settlementLocationService = new SettlementLocationService();
+        _startingWanderers = new StartingWanderersService(_equipmentService);
 
         _familyDialog = new FamilyDialogHandler();
         _nobleDialog = new NoblePromotionDialogHandler();
@@ -59,6 +61,8 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         CampaignEvents.OnSettlementLeftEvent.AddNonSerializedListener(this, _settlementLocationService.OnSettlementLeft);
         CampaignEvents.BeforeHeroKilledEvent.AddNonSerializedListener(this, _noblePromotionService.OnBeforeHeroKilled);
         CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, _noblePromotionService.ProcessPendingCleanup);
+        CampaignEvents.OnNewGameCreatedEvent.AddNonSerializedListener(this, _startingWanderers.OnNewGameCreated);
+        CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, _startingWanderers.OnHourlyTick);
         CampaignEvents.GameMenuOpened.AddNonSerializedListener(this, _partyMemberDialog.OnGameMenuOpened);
     }
 

@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="放浪者が加入するクランの部隊。雇用した部隊: 雇った領主の部隊に加入します（その部隊が満員なら雇われません）。部隊を失った雇用済みの放浪者は、自分のいる拠点に次に来たクランの部隊に加入します。(デフォルト: 雇用した部隊)" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="加入できる部隊がなければ解雇" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="加入できるクランの部隊が見つからない放浪者は、待機せずに解雇されます。(デフォルト: 無効)" />
+		<string id="WIP_s4Wn7Kp" text="部隊ごとの初期放浪者" />
+		<string id="WIP_h2Tr9Qx" text="新規キャンペーンのみ。AI王国クランの各領主部隊は、クランの放浪者上限まで、この数の新しい放浪者を無料で連れて開始します。統治クランと上位ティアのクランが優先されます。「同じ文化のみ雇用」と「対象となる放浪者の性別」に従います。0 = 無効。(デフォルト: 2)" />
+		<string id="WIP_c8Lp3Vd" text="初期放浪者はクランリーダーのみ" />
+		<string id="WIP_m5Jy6Bz" text="クランリーダー自身の部隊だけが初期放浪者を得ます。(デフォルト: 無効)" />
 		<string id="WP_MCM_PREGNANT" text="妊娠中の放浪者を許可" />
 		<string id="WP_MCM_PREGNANT_HINT" text="妊娠中の放浪者も部隊に加入し、残ることができます。(デフォルト: 無効)" />
 		<string id="WP_MCM_GENDER" text="対象となる放浪者の性別" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="解雇メッセージを表示" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="クランが放浪者を解雇した時にメッセージを表示します。(デフォルト: 有効)" />
 		<string id="WP_MCM_TROOP" text="加入時に兵士の装備を支給" />
-		<string id="WP_MCM_TROOP_HINT" text="加入時、放浪者は部隊長の文化に属する同じティアの兵士からランダムに選ばれた装備を受け取ります。(デフォルト: 無効)" />
+		<string id="WP_MCM_TROOP_HINT" text="AIのクランが放浪者を雇うと、その戦闘装備は王国の文化に属するティア3～5の兵士の装備に置き換えられます。最も高い武器スキルと騎乗に合う兵士が選ばれます(合う兵士がいなければ傭兵や小勢力の兵士)。弓とクロスボウには矢弾2スタックが付きます。古い装備の価値の半分はクランリーダーに渡ります。有効な間、放浪者は不足している装備を購入しません。(デフォルト: 無効)" />
 		<string id="WP_MCM_BUY" text="不足装備の購入確率" />
-		<string id="WP_MCM_BUY_HINT" text="部隊が拠点に入った時に、空きスロットごとにアイテムを購入する確率。(デフォルト: 20%)" />
+		<string id="WP_MCM_BUY_HINT" text="部隊が拠点に入った時に、空きスロットごとにアイテムを購入する確率。放浪者が使える装備のみ購入し、弓とクロスボウは矢弾と一緒に、馬は騎乗する者にのみ購入します。加入時の兵士装備が有効な間は使用されません。(デフォルト: 20%)" />
 		<string id="WP_MCM_UPGRADE" text="装備のアップグレード確率" />
 		<string id="WP_MCM_UPGRADE_HINT" text="部隊が拠点に入った時に、装備済みスロットごとにアイテムをアップグレードする確率。(デフォルト: 10%)" />
 		<string id="WP_MCM_MIN_GOLD" text="最低アイテム価格（領主の所持金の%）" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="アイテム費用倍率" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="購入・アップグレード時にアイテムの価値に掛ける倍率。(デフォルト: 1.0)" />
 		<string id="WP_MCM_CULTURE" text="文化が一致する装備のみ" />
-		<string id="WP_MCM_CULTURE_HINT" text="放浪者の文化に属するアイテムのみを購入・アップグレードします。(デフォルト: 無効)" />
+		<string id="WP_MCM_CULTURE_HINT" text="放浪者の文化に属するアイテム、または文化のないアイテムのみを購入・アップグレードします。(デフォルト: 有効)" />
+		<string id="WIP_q7Hk2Nd" text="昇格時に装備を完全に置き換える" />
+		<string id="WIP_v3Rm8Lc" text="放浪者が領主になると、戦闘装備全体がある領主の装備に置き換えられ、その領主の空きスロットも空になります。無効: 領主の埋まっているスロットのみコピーします。置き換えた装備の価値の半分は新しい領主に渡ります。(デフォルト: 有効)" />
+		<string id="WIP_d6Nw4Rk" text="新しい放浪者に装備を着せる" />
+		<string id="WIP_k9Ds2Vy" text="新しい放浪者は全員、最も高い武器スキルとレベルに合った自文化の兵士装備で登場します（ティア3-5。乗馬が運動より高い場合のみ馬あり）。戦闘装備のみ。クエストやストーリーのキャラクターは装備を維持します。「加入時に兵士の装備を支給」が有効でAIクランが雇った場合、クランの文化が異なるときだけ装備を交換します。(デフォルト: 有効)" />
 		<string id="WP_MCM_AI_ROLES" text="AI部隊の役職を有効化" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="AI部隊は斥候/軍医/工兵/補給係を、部隊長ではなく最もスキルの高い英雄に任命します。(デフォルト: 有効)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="英雄の加入時に任命" />

@@ -41,6 +41,10 @@ internal static class ModSettings
 
     internal static bool FireNoParty => _useMcm ? McmFireNoParty() : _xml.AiWanderers.FireNoParty;
 
+    internal static int StartingWanderersPerParty => _useMcm ? McmStartingWanderersPerParty() : _xml.AiWanderers.StartingWanderersPerParty;
+
+    internal static bool StartingWanderersLeaderOnly => _useMcm ? McmStartingWanderersLeaderOnly() : _xml.AiWanderers.StartingWanderersLeaderOnly;
+
     internal static bool PartyPregnant => _useMcm ? McmPartyPregnant() : _xml.AiWanderersFilters.PartyPregnant;
 
     internal static GenderFilter PartyGenderWanderer => _useMcm ? McmPartyGenderWanderer() : _xml.AiWanderersFilters.PartyGenderWanderer;
@@ -74,6 +78,9 @@ internal static class ModSettings
     internal static float ItemCostMultiplier => _useMcm ? McmItemCostMultiplier() : _xml.AiWanderersEquipment.ItemCostMultiplier;
 
     internal static bool RespectCulture => _useMcm ? McmRespectCulture() : _xml.AiWanderersEquipment.RespectCulture;
+
+    internal static bool NobleKitFullReplace => _useMcm ? McmNobleKitFullReplace() : _xml.AiWanderersEquipment.NobleKitFullReplace;
+    internal static bool DressNewWanderers => _useMcm ? McmDressNewWanderers() : _xml.AiWanderersEquipment.DressNewWanderers;
 
     internal static bool EnableAiPartyRoles => _useMcm ? McmEnableAiPartyRoles() : _xml.AiPartyRoles.EnableAiPartyRoles;
 
@@ -276,6 +283,12 @@ internal static class ModSettings
     private static bool McmFireNoParty() => MCMSettings.Instance?.FireNoParty ?? ModConfiguration.FireNoPartyDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
+    private static int McmStartingWanderersPerParty() => MCMSettings.Instance?.StartingWanderersPerParty ?? ModConfiguration.StartingWanderersPerPartyDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmStartingWanderersLeaderOnly() => MCMSettings.Instance?.StartingWanderersLeaderOnly ?? ModConfiguration.StartingWanderersLeaderOnlyDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmPartyPregnant() => MCMSettings.Instance?.PartyPregnant ?? ModConfiguration.PartyPregnantDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -325,6 +338,11 @@ internal static class ModSettings
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmRespectCulture() => MCMSettings.Instance?.RespectCulture ?? ModConfiguration.RespectCultureDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmNobleKitFullReplace() => MCMSettings.Instance?.NobleKitFullReplace ?? ModConfiguration.NobleKitFullReplaceDefault;
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmDressNewWanderers() => MCMSettings.Instance?.DressNewWanderers ?? ModConfiguration.DressNewWanderersDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmEnableAiPartyRoles() => MCMSettings.Instance?.EnableAiPartyRoles ?? ModConfiguration.EnableAiPartyRolesDefault;

@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Which clan party a wanderer joins. Hiring Party: he joins the party of the lord who hired him (not hired if that party is full). A hired wanderer who lost his party joins the next clan party that comes to his settlement. (Default: Hiring Party)" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="Dismiss If No Party Available" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Wanderers that cannot find any clan party to join are dismissed instead of waiting. (Default: Off)" />
+		<string id="WIP_s4Wn7Kp" text="Starting Wanderers Per Party" />
+		<string id="WIP_h2Tr9Qx" text="New campaigns only. Each lord party of an AI kingdom clan starts with this many new wanderers, free, up to the clan's wanderer limit. Ruling clans and higher-tier clans are filled first. Uses Hire Same Culture Only and Eligible Wanderer Gender. 0 = off. (Default: 2)" />
+		<string id="WIP_c8Lp3Vd" text="Starting Wanderers Only For Clan Leaders" />
+		<string id="WIP_m5Jy6Bz" text="Only the clan leader's own party gets starting wanderers. (Default: Off)" />
 		<string id="WP_MCM_PREGNANT" text="Allow Pregnant Wanderers" />
 		<string id="WP_MCM_PREGNANT_HINT" text="Pregnant wanderers may join and stay in parties. (Default: Off)" />
 		<string id="WP_MCM_GENDER" text="Eligible Wanderer Gender" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="Show Dismissal Messages" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Log a message when a clan dismisses a wanderer. (Default: On)" />
 		<string id="WP_MCM_TROOP" text="Give Troop Equipment On Join" />
-		<string id="WP_MCM_TROOP_HINT" text="On joining, the wanderer receives the gear of a random same-tier troop from the party leader's culture. (Default: Off)" />
+		<string id="WP_MCM_TROOP_HINT" text="When an AI clan hires a wanderer, their battle gear is replaced by a tier 3-5 troop outfit of the kingdom's culture that fits their best weapon skill and riding (mercenary or minor faction troops if none fits). Bows and crossbows come with 2 ammo stacks. Half of the old gear's value goes to the clan leader. While on, wanderers don't buy missing gear. (Default: Off)" />
 		<string id="WP_MCM_BUY" text="Buy Missing Equipment Chance" />
-		<string id="WP_MCM_BUY_HINT" text="Chance per empty slot to buy an item when the party enters a settlement. (Default: 20%)" />
+		<string id="WP_MCM_BUY_HINT" text="Chance per empty slot to buy an item when the party enters a settlement. Only gear the wanderer can use; bows and crossbows come with ammo, horses only for riders. Not used while Give Troop Equipment On Join is on. (Default: 20%)" />
 		<string id="WP_MCM_UPGRADE" text="Upgrade Equipment Chance" />
 		<string id="WP_MCM_UPGRADE_HINT" text="Chance per equipped slot to upgrade an item when the party enters a settlement. (Default: 10%)" />
 		<string id="WP_MCM_MIN_GOLD" text="Min Item Price (% Of Lord's Gold)" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="Item Cost Multiplier" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="Multiplier applied to item value when buying or upgrading. (Default: 1.0)" />
 		<string id="WP_MCM_CULTURE" text="Culture-Matched Equipment Only" />
-		<string id="WP_MCM_CULTURE_HINT" text="Only buy or upgrade items belonging to the wanderer's culture. (Default: Off)" />
+		<string id="WP_MCM_CULTURE_HINT" text="Only buy or upgrade items of the wanderer's culture or items without a culture. (Default: On)" />
+		<string id="WIP_q7Hk2Nd" text="Full Gear Replacement On Promotion" />
+		<string id="WIP_v3Rm8Lc" text="When a wanderer becomes a lord, their whole battle gear is replaced by a lord's gear, and slots the lord has empty are emptied too. Off: only the lord's filled slots are copied. Half of the replaced gear's value goes to the new lord. (Default: On)" />
+		<string id="WIP_d6Nw4Rk" text="Dress New Wanderers" />
+		<string id="WIP_k9Ds2Vy" text="Every new wanderer starts in a troop outfit of their own culture that fits their best weapon skill and level (tier 3-5; a horse only if Riding is higher than Athletics). Battle gear only. Quest and story characters keep their gear. When an AI clan hires them with Give Troop Equipment On Join on, the outfit is replaced only if the clan's culture is different. (Default: On)" />
 		<string id="WP_MCM_AI_ROLES" text="Enable AI Party Roles" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="AI parties assign Scout/Surgeon/Engineer/Quartermaster to the best-skilled hero instead of the leader. (Default: On)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Assign When Hero Joins" />

@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Do której drużyny klanu dołącza wędrowiec. Drużyna zatrudniająca: dołącza do drużyny lorda, który go zatrudnił (nie zostaje zatrudniony, jeśli ta drużyna jest pełna). Zatrudniony wędrowiec, który stracił drużynę, dołącza do następnej drużyny klanu, która przybędzie do jego osady. (Domyślnie: Drużyna zatrudniająca)" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="Zwolnij, jeśli brak dostępnej drużyny" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Wędrowcy, którzy nie mogą znaleźć żadnej drużyny klanu, są zwalniani zamiast czekać. (Domyślnie: wył.)" />
+		<string id="WIP_s4Wn7Kp" text="Początkowi wędrowcy na drużynę" />
+		<string id="WIP_h2Tr9Qx" text="Tylko nowe kampanie. Każda drużyna lorda z klanu królestwa AI zaczyna z tyloma nowymi wędrowcami, za darmo, do limitu wędrowców klanu. Klany władców i klany wyższego poziomu są obsadzane najpierw. Uwzględnia Zatrudniaj tylko z tej samej kultury i Płeć wędrowców. 0 = wył. (Domyślnie: 2)" />
+		<string id="WIP_c8Lp3Vd" text="Początkowi wędrowcy tylko dla przywódców klanu" />
+		<string id="WIP_m5Jy6Bz" text="Tylko drużyna samego przywódcy klanu dostaje początkowych wędrowców. (Domyślnie: wył.)" />
 		<string id="WP_MCM_PREGNANT" text="Zezwalaj na ciężarne wędrowniczki" />
 		<string id="WP_MCM_PREGNANT_HINT" text="Ciężarne wędrowniczki mogą dołączać do drużyn i w nich pozostawać. (Domyślnie: wył.)" />
 		<string id="WP_MCM_GENDER" text="Płeć wędrowców" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="Pokazuj komunikaty o zwolnieniu" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Wyświetla komunikat, gdy klan zwolni wędrowca. (Domyślnie: wł.)" />
 		<string id="WP_MCM_TROOP" text="Ekwipunek żołnierza przy dołączeniu" />
-		<string id="WP_MCM_TROOP_HINT" text="Przy dołączeniu wędrowiec otrzymuje ekwipunek losowego żołnierza tego samego poziomu z kultury dowódcy drużyny. (Domyślnie: wył.)" />
+		<string id="WP_MCM_TROOP_HINT" text="Gdy klan SI zatrudni wędrowca, jego ekwipunek bojowy zostaje zastąpiony ekwipunkiem żołnierza poziomu 3-5 z kultury królestwa, pasującym do jego najlepszej umiejętności broni i jazdy konnej (najemnicy lub żołnierze pomniejszych frakcji, jeśli żaden nie pasuje). Łuki i kusze mają 2 stosy amunicji. Połowa wartości starego ekwipunku trafia do przywódcy klanu. Gdy wł., wędrowcy nie kupują brakującego ekwipunku. (Domyślnie: wył.)" />
 		<string id="WP_MCM_BUY" text="Szansa na zakup brakującego ekwipunku" />
-		<string id="WP_MCM_BUY_HINT" text="Szansa na zakup przedmiotu do każdego pustego miejsca, gdy drużyna wkracza do osady. (Domyślnie: 20%)" />
+		<string id="WP_MCM_BUY_HINT" text="Szansa na zakup przedmiotu do każdego pustego miejsca, gdy drużyna wkracza do osady. Tylko ekwipunek, którego wędrowiec może używać; łuki i kusze z amunicją, konie tylko dla jeźdźców. Nieużywane, gdy ekwipunek żołnierza przy dołączeniu jest wł. (Domyślnie: 20%)" />
 		<string id="WP_MCM_UPGRADE" text="Szansa na ulepszenie ekwipunku" />
 		<string id="WP_MCM_UPGRADE_HINT" text="Szansa na ulepszenie przedmiotu w każdym zajętym miejscu, gdy drużyna wkracza do osady. (Domyślnie: 10%)" />
 		<string id="WP_MCM_MIN_GOLD" text="Min. cena przedmiotu (% złota lorda)" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="Mnożnik kosztu przedmiotów" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="Mnożnik stosowany do wartości przedmiotu przy zakupie lub ulepszeniu. (Domyślnie: 1.0)" />
 		<string id="WP_MCM_CULTURE" text="Tylko ekwipunek zgodny z kulturą" />
-		<string id="WP_MCM_CULTURE_HINT" text="Kupuje lub ulepsza tylko przedmioty należące do kultury wędrowca. (Domyślnie: wył.)" />
+		<string id="WP_MCM_CULTURE_HINT" text="Kupuje lub ulepsza tylko przedmioty kultury wędrowca lub bez kultury. (Domyślnie: wł.)" />
+		<string id="WIP_q7Hk2Nd" text="Pełna wymiana ekwipunku przy awansie" />
+		<string id="WIP_v3Rm8Lc" text="Gdy wędrowiec zostaje lordem, cały jego ekwipunek bojowy zostaje zastąpiony ekwipunkiem lorda, a miejsca puste u lorda również zostają opróżnione. Wył.: kopiowane są tylko zajęte miejsca lorda. Połowa wartości wymienionego ekwipunku trafia do nowego lorda. (Domyślnie: wł.)" />
+		<string id="WIP_d6Nw4Rk" text="Ubieraj nowych wędrowców" />
+		<string id="WIP_k9Ds2Vy" text="Każdy nowy wędrowiec zaczyna w ekwipunku żołnierza własnej kultury, dopasowanym do jego najlepszej umiejętności bojowej i poziomu (poziom 3-5; koń tylko gdy Jazda konna jest wyższa niż Atletyka). Tylko ekwipunek bojowy. Postacie z zadań i fabuły zachowują swój ekwipunek. Gdy klan SI zatrudni ich przy włączonym Ekwipunku żołnierza przy dołączeniu, ekwipunek jest wymieniany tylko wtedy, gdy kultura klanu jest inna. (Domyślnie: wł.)" />
 		<string id="WP_MCM_AI_ROLES" text="Włącz role w drużynach AI" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="Drużyny AI przydzielają role zwiadowcy/chirurga/inżyniera/kwatermistrza bohaterowi z najwyższą umiejętnością zamiast dowódcy. (Domyślnie: wł.)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Przydzielaj po dołączeniu bohatera" />

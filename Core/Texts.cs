@@ -94,6 +94,10 @@ internal static class Texts
         public const string WhichPartyModeHint = "{=WP_MCM_PARTY_WHICH_HINT}Which clan party a wanderer joins. Hiring Party: he joins the party of the lord who hired him (not hired if that party is full). A hired wanderer who lost his party joins the next clan party that comes to his settlement. (Default: Hiring Party)";
         public const string FireNoParty = "{=WP_MCM_FIRE_NO_PARTY}Dismiss If No Party Available";
         public const string FireNoPartyHint = "{=WP_MCM_FIRE_NO_PARTY_HINT}Wanderers that cannot find any clan party to join are dismissed instead of waiting. (Default: Off)";
+        public const string StartingWanderersPerParty = "{=WIP_s4Wn7Kp}Starting Wanderers Per Party";
+        public const string StartingWanderersPerPartyHint = "{=WIP_h2Tr9Qx}New campaigns only. Each lord party of an AI kingdom clan starts with this many new wanderers, free, up to the clan's wanderer limit. Ruling clans and higher-tier clans are filled first. Uses Hire Same Culture Only and Eligible Wanderer Gender. 0 = off. (Default: 2)";
+        public const string StartingWanderersLeaderOnly = "{=WIP_c8Lp3Vd}Starting Wanderers Only For Clan Leaders";
+        public const string StartingWanderersLeaderOnlyHint = "{=WIP_m5Jy6Bz}Only the clan leader's own party gets starting wanderers. (Default: Off)";
         public const string PartyPregnant = "{=WP_MCM_PREGNANT}Allow Pregnant Wanderers";
         public const string PartyPregnantHint = "{=WP_MCM_PREGNANT_HINT}Pregnant wanderers may join and stay in parties. (Default: Off)";
         public const string PartyGenderWandererMode = "{=WP_MCM_GENDER}Eligible Wanderer Gender";
@@ -115,9 +119,9 @@ internal static class Texts
         public const string ShowFiringMessages = "{=WP_MCM_FIRING_MESSAGE}Show Dismissal Messages";
         public const string ShowFiringMessagesHint = "{=WP_MCM_FIRING_MESSAGE_HINT}Log a message when a clan dismisses a wanderer. (Default: On)";
         public const string TroopKit = "{=WP_MCM_TROOP}Give Troop Equipment On Join";
-        public const string TroopKitHint = "{=WP_MCM_TROOP_HINT}On joining, the wanderer receives the gear of a random same-tier troop from the party leader's culture. (Default: Off)";
+        public const string TroopKitHint = "{=WP_MCM_TROOP_HINT}When an AI clan hires a wanderer, their battle gear is replaced by a tier 3-5 troop outfit of the kingdom's culture that fits their best weapon skill and riding (mercenary or minor faction troops if none fits). Bows and crossbows come with 2 ammo stacks. Half of the old gear's value goes to the clan leader. While on, wanderers don't buy missing gear. (Default: Off)";
         public const string BuyChancePerPiece = "{=WP_MCM_BUY}Buy Missing Equipment Chance";
-        public const string BuyChancePerPieceHint = "{=WP_MCM_BUY_HINT}Chance per empty slot to buy an item when the party enters a settlement. (Default: 20%)";
+        public const string BuyChancePerPieceHint = "{=WP_MCM_BUY_HINT}Chance per empty slot to buy an item when the party enters a settlement. Only gear the wanderer can use; bows and crossbows come with ammo, horses only for riders. Not used while Give Troop Equipment On Join is on. (Default: 20%)";
         public const string UpgradeChancePerPiece = "{=WP_MCM_UPGRADE}Upgrade Equipment Chance";
         public const string UpgradeChancePerPieceHint = "{=WP_MCM_UPGRADE_HINT}Chance per equipped slot to upgrade an item when the party enters a settlement. (Default: 10%)";
         public const string MinValue = "{=WP_MCM_MIN_GOLD}Min Item Price (% Of Lord's Gold)";
@@ -127,7 +131,11 @@ internal static class Texts
         public const string ItemCostMultiplier = "{=WP_MCM_ITEM_COST}Item Cost Multiplier";
         public const string ItemCostMultiplierHint = "{=WP_MCM_ITEM_COST_HINT}Multiplier applied to item value when buying or upgrading. (Default: 1.0)";
         public const string RespectCulture = "{=WP_MCM_CULTURE}Culture-Matched Equipment Only";
-        public const string RespectCultureHint = "{=WP_MCM_CULTURE_HINT}Only buy or upgrade items belonging to the wanderer's culture. (Default: Off)";
+        public const string RespectCultureHint = "{=WP_MCM_CULTURE_HINT}Only buy or upgrade items of the wanderer's culture or items without a culture. (Default: On)";
+        public const string NobleKitFullReplace = "{=WIP_q7Hk2Nd}Full Gear Replacement On Promotion";
+        public const string NobleKitFullReplaceHint = "{=WIP_v3Rm8Lc}When a wanderer becomes a lord, their whole battle gear is replaced by a lord's gear, and slots the lord has empty are emptied too. Off: only the lord's filled slots are copied. Half of the replaced gear's value goes to the new lord. (Default: On)";
+        public const string DressNewWanderers = "{=WIP_d6Nw4Rk}Dress New Wanderers";
+        public const string DressNewWanderersHint = "{=WIP_k9Ds2Vy}Every new wanderer starts in a troop outfit of their own culture that fits their best weapon skill and level (tier 3-5; a horse only if Riding is higher than Athletics). Battle gear only. Quest and story characters keep their gear. When an AI clan hires them with Give Troop Equipment On Join on, the outfit is replaced only if the clan's culture is different. (Default: On)";
         public const string EnableAiPartyRoles = "{=WP_MCM_AI_ROLES}Enable AI Party Roles";
         public const string EnableAiPartyRolesHint = "{=WP_MCM_AI_ROLES_HINT}AI parties assign Scout/Surgeon/Engineer/Quartermaster to the best-skilled hero instead of the leader. (Default: On)";
         public const string AiRolesAssignOnJoin = "{=WP_MCM_AI_ROLES_ON_JOIN}Assign When Hero Joins";

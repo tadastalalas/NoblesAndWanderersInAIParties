@@ -89,6 +89,14 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public bool FireNoParty { get; set; } = ModConfiguration.FireNoPartyDefault;
 
+    [SettingPropertyInteger(Texts.Ids.StartingWanderersPerParty, ModConfiguration.StartingWanderersPerPartyMin, ModConfiguration.StartingWanderersPerPartyMax, WholeNumberFormat, Order = 9, RequireRestart = false, HintText = Texts.Ids.StartingWanderersPerPartyHint)]
+    [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
+    public int StartingWanderersPerParty { get; set; } = ModConfiguration.StartingWanderersPerPartyDefault;
+
+    [SettingPropertyBool(Texts.Ids.StartingWanderersLeaderOnly, Order = 10, RequireRestart = false, HintText = Texts.Ids.StartingWanderersLeaderOnlyHint)]
+    [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
+    public bool StartingWanderersLeaderOnly { get; set; } = ModConfiguration.StartingWanderersLeaderOnlyDefault;
+
     [SettingPropertyBool(Texts.Ids.PartyPregnant, Order = 0, RequireRestart = false, HintText = Texts.Ids.PartyPregnantHint)]
     [SettingPropertyGroup(GroupAiWanderersFilters, GroupOrder = 1)]
     public bool PartyPregnant { get; set; } = ModConfiguration.PartyPregnantDefault;
@@ -156,6 +164,14 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyBool(Texts.Ids.RespectCulture, Order = 6, RequireRestart = false, HintText = Texts.Ids.RespectCultureHint)]
     [SettingPropertyGroup(GroupAiWanderersEquipment, GroupOrder = 3)]
     public bool RespectCulture { get; set; } = ModConfiguration.RespectCultureDefault;
+
+    [SettingPropertyBool(Texts.Ids.NobleKitFullReplace, Order = 7, RequireRestart = false, HintText = Texts.Ids.NobleKitFullReplaceHint)]
+    [SettingPropertyGroup(GroupAiWanderersEquipment, GroupOrder = 3)]
+    public bool NobleKitFullReplace { get; set; } = ModConfiguration.NobleKitFullReplaceDefault;
+
+    [SettingPropertyBool(Texts.Ids.DressNewWanderers, Order = 8, RequireRestart = false, HintText = Texts.Ids.DressNewWanderersHint)]
+    [SettingPropertyGroup(GroupAiWanderersEquipment, GroupOrder = 3)]
+    public bool DressNewWanderers { get; set; } = ModConfiguration.DressNewWanderersDefault;
 
     [SettingPropertyBool(Texts.Ids.EnableAiPartyRoles, Order = 0, RequireRestart = false, HintText = Texts.Ids.EnableAiPartyRolesHint)]
     [SettingPropertyGroup(GroupAiPartyRoles, GroupOrder = 4)]

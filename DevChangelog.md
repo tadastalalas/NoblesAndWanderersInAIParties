@@ -1,3 +1,34 @@
+## WIP v1.5.7.1
+- Equipment rework (player report: troop kit gave random outfits, kept starting horses, left wanderers undergeared).
+  - Save-compat: none. No new SyncData; no retroactive change to already-hired wanderers.
+  - New `Behaviors\TroopKitBuilder.cs`: top weapon skill (1H, 2H, Polearm, Bow, Crossbow, Throwing; ties by that order), mounted = Riding > Athletics, target tier = ceil((level − 5) / 5) clamped to `Balance.Equipment.MinKitTier`..`MaxKitTier` (3..5).
+  - Donor pools in order (bandits never, heroes skipped): kingdom culture tree (`Kingdom.Culture ?? Clan.Culture`, from `BasicTroop` + `EliteBasicTroop`), same-culture `BasicMercenaryTroops` trees, other cultures' mercenary trees, same-culture minor-faction trees, other minor-faction trees. First pool with an outfit holding a usable top-skill weapon wins; fallback: kingdom pool, then all pools, without the top-skill rule; nothing → gear kept.
+  - Ranking: horse match > all items usable > tier distance > summed skill of the outfit's weapon skills > random.
+  - Weapon slots built from packages: launcher + `AmmoStacksPerLauncher` (2) ammo (ammo from other donor outfits if missing, launcher dropped if none), thrown × `ThrownStacksWhenMain` (2) when Throwing is top; top-skill packages first, then by skill. Armor and extra slot copied as is; horse + harness only if mounted and usable.
+  - `EquipmentService.GiveTroopKit`: full replacement; removed/changed items paid at `OldGearSaleRatio` (0.5) to `clan.Leader` via `ChangeHeroGold`. Hiring cost still uses the pre-kit gear.
+  - `GiveNobleKit`: new setting `NobleKitFullReplace` (default true; off = old overlay copy). Replaced items paid at 0.5 to the new lord in both modes.
+  - Buying skipped while `TroopKit` is on. Buy/upgrade: `GearRules.CanUse` (Difficulty ≤ skill); horse/harness only if mounted; ammo only with a matching launcher; launcher only with enough free weapon slots and stock to reach 2 ammo stacks (bought together, cheapest ammo).
+  - `RespectCulture`: neutral items (`Culture == null` or `CampaignData.CultureNeutral`) now match; default false → true (const + xml). MCM users keep their saved value.
+  - New `Behaviors\GearRules.cs` (shared item rules). `GetHeroTier` and `CopyEquipment` removed.
+  - Texts: `WP_MCM_TROOP_HINT`, `WP_MCM_BUY_HINT`, `WP_MCM_CULTURE_HINT` reworded; new `WIP_q7Hk2Nd` / `WIP_v3Rm8Lc` (label/hint), all 13 languages.
+  - All used members checked identical in the 1.4.8 and 1.5.7 sources; no `#if`.
+- Dress new wanderers (new feature): new wanderers get the troop kit of their own culture at creation.
+  - Save-compat: none. Nothing saved; wanderers created before keep their gear.
+  - `Patches\HeroCreatorPatch` Postfix (`CreateSpecialHero`): development first, then `WandererDresser.Dress` if `DressNewWanderers` (default true) and `ShouldDress`: `faction == null`, Occupation Wanderer, adult (`AgeModel.HeroComesOfAge`), template has `prebackstory` text (skips quest/story/lore templates). Covers vanilla, mod tavern refills, BE-SI village wanderers, starting wanderers and other mods' creators.
+  - New `Behaviors\WandererDresser.cs`: `TroopKitBuilder.Build(hero, hero.Culture)` (new culture overload; `Build(hero, clan)` → `KitCulture(clan)`), full replace of battle gear via `EquipmentService.ReplaceEquipment` (now internal), no gold. Then vanilla `companion_armor/weapon/horse` modifiers (ids in `VanillaIds`), for creators that skip `AdjustEquipments`. Civilian gear untouched.
+  - `GiveTroopKit` skips (no refund) when `KeepsCreationKit`: hero culture == `KitCulture(clan)` and battle items differ from every non-empty template battle set (no save data; a fired player companion with own gear counts as dressed).
+  - Hiring prices unchanged (vanilla price and `CalculateCost` now see the kit's value).
+  - Texts: new `WIP_d6Nw4Rk` / `WIP_k9Ds2Vy`, all 13 languages. `Hero.Template`, `BasicCharacterObject.BattleEquipments`, `EquipmentHelper.AssignHeroEquipmentFromEquipment` (copies into the hero's own sets) and the modifier ids checked identical in 1.4.8 and 1.5.7; no `#if`.
+- Starting wanderers (new feature): AI kingdom lord parties get free new wanderers on a new campaign.
+  - Save-compat: none. Nothing saved; the pending flag is in memory only (a save made before the first hourly tick skips the feature).
+  - New `Behaviors\StartingWanderersService.cs`: flag set in `OnNewGameCreated`, runs once on the first `HourlyTickEvent` (lord parties spawn later, in `HeroSpawnCampaignBehavior.OnNewGameCreatedPartialFollowUp`; `AssignSettlementToHeroOnGameStart` skips heroes already in a party).
+  - Clans: `Kingdom.All` (not eliminated) → clans not eliminated, not bandit/minor/mercenary, not the player clan. Order: `RulingClan`, then Tier desc, Renown desc. Parties: `WarPartyComponents`, active lord parties led by a clan member; leader's party first, then `TotalManCount` desc. Party size limit ignored.
+  - Per party `StartingWanderersPerParty` (0–20, default 2); stops for the clan at the hire cap (`MaxWanderersClan + Tier * MaxWanderersClanTier`, living wanderer companions) or when no template is left. `StartingWanderersLeaderOnly` (default false) keeps only the leader's party.
+  - Template: `SameCulture` → clan culture, else main-culture templates; falls back to all templates; `PartyGenderWanderer` and `TavernUniqueWanderers` filter. Added via `AddCompanionAction` + `AddHeroToPartyAction`; no gold cost.
+  - `TroopKit` on → `GiveTroopKit(…, payOldGear: false)` (new optional parameter, default true keeps the hire refund).
+  - New `Behaviors\WandererFactory.cs`: template selection (now with gender + main-culture options), hero creation and `GetAliveWandererTemplates` moved out of `TavernManagementService` (tavern behavior unchanged).
+  - Texts: new `WIP_s4Wn7Kp` / `WIP_h2Tr9Qx` / `WIP_c8Lp3Vd` / `WIP_m5Jy6Bz`, all 13 languages. All used members identical in 1.4.8 and 1.5.7; no `#if`.
+
 ## WIP v1.5.7.0
 - Migrated the mod to the standard project layout (multi-version SDK build, optional MCM, logging, localization). No gameplay change intended.
   - Save-compat: none. SyncData keys and behavior class names unchanged; only namespaces moved (data-store id = type name).

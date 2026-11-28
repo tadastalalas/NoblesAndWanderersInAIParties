@@ -23,6 +23,10 @@ public class ModConfiguration
     public const int MaxWanderersClanTierMax = 100;
     public const PartyMode WhichPartyDefault = PartyMode.HiringParty;
     public const bool FireNoPartyDefault = false;
+    public const int StartingWanderersPerPartyDefault = 2;
+    public const int StartingWanderersPerPartyMin = 0;
+    public const int StartingWanderersPerPartyMax = 20;
+    public const bool StartingWanderersLeaderOnlyDefault = false;
     public const bool PartyPregnantDefault = false;
     public const GenderFilter PartyGenderWandererDefault = GenderFilter.Any;
     public const float PromotionChanceDefault = 0.02f;
@@ -57,7 +61,9 @@ public class ModConfiguration
     public const float ItemCostMultiplierDefault = 1.0f;
     public const float ItemCostMultiplierMin = 0.0f;
     public const float ItemCostMultiplierMax = 10.0f;
-    public const bool RespectCultureDefault = false;
+    public const bool RespectCultureDefault = true;
+    public const bool NobleKitFullReplaceDefault = true;
+    public const bool DressNewWanderersDefault = true;
     public const bool EnableAiPartyRolesDefault = true;
     public const bool AiRolesAssignOnJoinDefault = true;
     public const int AiRolesReassignIntervalDaysDefault = 1;
@@ -213,6 +219,7 @@ public class ModConfiguration
         AiWanderers.MaxWanderersClan = Math.Min(Math.Max(AiWanderers.MaxWanderersClan, MaxWanderersClanMin), MaxWanderersClanMax);
         AiWanderers.MaxWanderersClanTier = Math.Min(Math.Max(AiWanderers.MaxWanderersClanTier, MaxWanderersClanTierMin), MaxWanderersClanTierMax);
         if (!Enum.IsDefined(typeof(PartyMode), AiWanderers.WhichParty)) AiWanderers.WhichParty = WhichPartyDefault;
+        AiWanderers.StartingWanderersPerParty = Math.Min(Math.Max(AiWanderers.StartingWanderersPerParty, StartingWanderersPerPartyMin), StartingWanderersPerPartyMax);
         if (!Enum.IsDefined(typeof(GenderFilter), AiWanderersFilters.PartyGenderWanderer)) AiWanderersFilters.PartyGenderWanderer = PartyGenderWandererDefault;
         AiWanderersPromotion.PromotionChance = ClampFloat(AiWanderersPromotion.PromotionChance, PromotionChanceMin, PromotionChanceMax, PromotionChanceDefault);
         AiWanderersPromotion.NoblesPerClan = Math.Min(Math.Max(AiWanderersPromotion.NoblesPerClan, NoblesPerClanMin), NoblesPerClanMax);
@@ -271,6 +278,8 @@ public class ModConfiguration
         public int MaxWanderersClanTier { get; set; } = MaxWanderersClanTierDefault;
         public PartyMode WhichParty { get; set; } = WhichPartyDefault;
         public bool FireNoParty { get; set; } = FireNoPartyDefault;
+        public int StartingWanderersPerParty { get; set; } = StartingWanderersPerPartyDefault;
+        public bool StartingWanderersLeaderOnly { get; set; } = StartingWanderersLeaderOnlyDefault;
     }
 
     public class AiWanderersFiltersSection
@@ -300,6 +309,8 @@ public class ModConfiguration
         public float MaxValue { get; set; } = MaxValueDefault;
         public float ItemCostMultiplier { get; set; } = ItemCostMultiplierDefault;
         public bool RespectCulture { get; set; } = RespectCultureDefault;
+        public bool NobleKitFullReplace { get; set; } = NobleKitFullReplaceDefault;
+        public bool DressNewWanderers { get; set; } = DressNewWanderersDefault;
     }
 
     public class AiPartyRolesSection

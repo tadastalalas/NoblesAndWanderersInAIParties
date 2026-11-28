@@ -1,14 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
-using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
-using TaleWorlds.ObjectSystem;
 using WanderersInParties.Core;
 using WanderersInParties.Diagnostics;
 
@@ -179,7 +176,7 @@ internal sealed class TavernManagementService
             ? settlement.Culture
             : null;
 
-        CharacterObject? wandererTemplate = SelectRandomWandererTemplate(preferredCulture);
+        CharacterObject? wandererTemplate = WandererFactory.SelectTemplate(preferredCulture, ModSettings.TavernUniqueWanderers);
 
         if (wandererTemplate == null)
         {
@@ -187,68 +184,12 @@ internal sealed class TavernManagementService
             return false;
         }
 
-        Settlement bornSettlement =
-            Town.AllTowns.GetRandomElementWithPredicate(
-                t => t.Culture == wandererTemplate.Culture)?.Settlement
-            ?? settlement;
-
-        Hero hero = HeroCreator.CreateSpecialHero(wandererTemplate, bornSettlement, null, null,
-            MBRandom.RandomInt(Campaign.Current.Models.AgeModel.HeroComesOfAge,
-                               Campaign.Current.Models.AgeModel.BecomeOldAge));
-
+        Hero? hero = WandererFactory.Create(wandererTemplate, settlement);
         if (hero == null)
             return false;
 
-        CompanionsCampaignBehavior vanilla = Campaign.Current.GetCampaignBehavior<CompanionsCampaignBehavior>();
-        if (vanilla != null)
-            Traverse.Create(vanilla).Method("AdjustEquipments", [typeof(Hero)]).GetValue(hero); // private in vanilla; same call the culture patch already uses
-
-        hero.SetNewOccupation(Occupation.Wanderer);
-        hero.ChangeState(Hero.CharacterStates.Active);
         EnterSettlementAction.ApplyForCharacterOnly(hero, settlement);
         return true;
-    }
-
-    private static CharacterObject? SelectRandomWandererTemplate(CultureObject? preferredCulture)
-    {
-        List<CharacterObject> allTemplates = [];
-        List<CharacterObject> cultureTemplates = [];
-        HashSet<CharacterObject> alive = ModSettings.TavernUniqueWanderers ? GetAliveWandererTemplates() : [];
-
-        foreach (CharacterObject character in MBObjectManager.Instance.GetObjectTypeList<CharacterObject>())
-        {
-            if (!character.IsTemplate || character.Occupation != Occupation.Wanderer || alive.Contains(character))
-                continue;
-
-            // Story/DLC templates (e.g. lore_companion_*) have no backstory texts → broken tavern dialog.
-            if (!GameTexts.TryGetText(VanillaIds.PreBackstoryText, out _, character.StringId))
-                continue;
-
-            allTemplates.Add(character);
-
-            if (preferredCulture != null && character.Culture == preferredCulture)
-                cultureTemplates.Add(character);
-        }
-
-        List<CharacterObject> pool = cultureTemplates.Count > 0 ? cultureTemplates : allTemplates;
-
-        return pool.Count > 0
-            ? pool[MBRandom.RandomInt(pool.Count)]
-            : null;
-    }
-
-    private static HashSet<CharacterObject> GetAliveWandererTemplates()
-    {
-        HashSet<CharacterObject> set = [];
-        MBReadOnlyList<Hero> heroes = Hero.AllAliveHeroes;
-        for (int i = 0; i < heroes.Count; i++)
-        {
-            // Promoted wanderers are Lords now but still hold the template — keep their face/name unique.
-            CharacterObject t = heroes[i].Template;
-            if (t != null && t.Occupation == Occupation.Wanderer)
-                set.Add(t);
-        }
-        return set;
     }
 
     public void RefreshAllTavernWanderers()

@@ -20,6 +20,11 @@ internal static class VanillaIds
     // GameTexts id: wanderer templates with a backstory have a "prebackstory" variation for their StringId.
     internal const string PreBackstoryText = "prebackstory";
 
+    // ItemModifier ids vanilla puts on new companions' gear (CompanionsCampaignBehavior.AdjustEquipmentModifiers).
+    internal const string CompanionArmorModifier = "companion_armor";
+    internal const string CompanionWeaponModifier = "companion_weapon";
+    internal const string CompanionHorseModifier = "companion_horse";
+
     // GameTexts ids for inquiry buttons.
     internal const string OkText = "str_ok";
     internal const string CancelText = "str_cancel";

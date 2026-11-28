@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="A qué grupo del clan se une un vagabundo. Grupo contratante: se une al grupo del señor que lo contrató (no se contrata si ese grupo está lleno). Un vagabundo contratado que perdió su grupo se une al siguiente grupo del clan que llegue a su asentamiento. (Predeterminado: Grupo contratante)" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="Despedir si no hay grupo disponible" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Los vagabundos que no encuentran ningún grupo del clan al que unirse son despedidos en lugar de esperar. (Predeterminado: Desactivado)" />
+		<string id="WIP_s4Wn7Kp" text="Vagabundos iniciales por grupo" />
+		<string id="WIP_h2Tr9Qx" text="Solo campañas nuevas. Cada grupo de señor de un clan de reino de la IA empieza gratis con esta cantidad de vagabundos nuevos, hasta el límite de vagabundos del clan. Los clanes gobernantes y los de mayor nivel se llenan primero. Usa Contratar solo de la misma cultura y Género de vagabundos elegibles. 0 = desactivado. (Predeterminado: 2)" />
+		<string id="WIP_c8Lp3Vd" text="Vagabundos iniciales solo para líderes de clan" />
+		<string id="WIP_m5Jy6Bz" text="Solo el grupo del propio líder del clan recibe vagabundos iniciales. (Predeterminado: Desactivado)" />
 		<string id="WP_MCM_PREGNANT" text="Permitir vagabundas embarazadas" />
 		<string id="WP_MCM_PREGNANT_HINT" text="Las vagabundas embarazadas pueden unirse a grupos y permanecer en ellos. (Predeterminado: Desactivado)" />
 		<string id="WP_MCM_GENDER" text="Género de vagabundos elegibles" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="Mostrar mensajes de despido" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Muestra un mensaje cuando un clan despide a un vagabundo. (Predeterminado: Activado)" />
 		<string id="WP_MCM_TROOP" text="Dar equipo de tropa al unirse" />
-		<string id="WP_MCM_TROOP_HINT" text="Al unirse, el vagabundo recibe el equipo de una tropa aleatoria del mismo nivel de la cultura del líder del grupo. (Predeterminado: Desactivado)" />
+		<string id="WP_MCM_TROOP_HINT" text="Cuando un clan de la IA contrata a un vagabundo, su equipo de batalla se sustituye por el de una tropa de nivel 3 a 5 de la cultura del reino que encaje con su mejor habilidad de armas y con la equitación (tropas mercenarias o de facciones menores si ninguna encaja). Los arcos y ballestas vienen con 2 montones de munición. La mitad del valor del equipo antiguo va al líder del clan. Activado, los vagabundos no compran el equipo que les falta. (Predeterminado: Desactivado)" />
 		<string id="WP_MCM_BUY" text="Probabilidad de comprar equipo faltante" />
-		<string id="WP_MCM_BUY_HINT" text="Probabilidad por cada espacio vacío de comprar un objeto cuando el grupo entra en un asentamiento. (Predeterminado: 20%)" />
+		<string id="WP_MCM_BUY_HINT" text="Probabilidad por cada espacio vacío de comprar un objeto cuando el grupo entra en un asentamiento. Solo equipo que el vagabundo puede usar; arcos y ballestas con munición, caballos solo para jinetes. No se usa con el equipo de tropa al unirse activado. (Predeterminado: 20%)" />
 		<string id="WP_MCM_UPGRADE" text="Probabilidad de mejorar el equipo" />
 		<string id="WP_MCM_UPGRADE_HINT" text="Probabilidad por cada espacio ocupado de mejorar un objeto cuando el grupo entra en un asentamiento. (Predeterminado: 10%)" />
 		<string id="WP_MCM_MIN_GOLD" text="Precio mín. de objeto (% del oro del señor)" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="Multiplicador del costo de objetos" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="Multiplicador aplicado al valor del objeto al comprar o mejorar. (Predeterminado: 1.0)" />
 		<string id="WP_MCM_CULTURE" text="Solo equipo de su cultura" />
-		<string id="WP_MCM_CULTURE_HINT" text="Solo compra o mejora objetos de la cultura del vagabundo. (Predeterminado: Desactivado)" />
+		<string id="WP_MCM_CULTURE_HINT" text="Solo compra o mejora objetos de la cultura del vagabundo o sin cultura. (Predeterminado: Activado)" />
+		<string id="WIP_q7Hk2Nd" text="Sustitución completa del equipo al ascender" />
+		<string id="WIP_v3Rm8Lc" text="Cuando un vagabundo se convierte en señor, todo su equipo de batalla se sustituye por el de un señor, y los espacios vacíos del señor también se vacían. Desactivado: solo se copian los espacios ocupados del señor. La mitad del valor del equipo sustituido va al nuevo señor. (Predeterminado: Activado)" />
+		<string id="WIP_d6Nw4Rk" text="Vestir a los nuevos vagabundos" />
+		<string id="WIP_k9Ds2Vy" text="Cada nuevo vagabundo empieza con un equipo de tropa de su propia cultura, acorde a su mejor habilidad de armas y a su nivel (rango 3-5; caballo solo si Equitación es mayor que Atletismo). Solo equipo de batalla. Los personajes de misiones y de la historia conservan su equipo. Cuando un clan de la IA los contrata con Dar equipo de tropa al unirse activado, el equipo solo se cambia si la cultura del clan es distinta. (Predeterminado: Activado)" />
 		<string id="WP_MCM_AI_ROLES" text="Activar roles en grupos de la IA" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="Los grupos de la IA asignan explorador/cirujano/ingeniero/intendente al héroe con mejor habilidad en lugar del líder. (Predeterminado: Activado)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Asignar cuando se une un héroe" />

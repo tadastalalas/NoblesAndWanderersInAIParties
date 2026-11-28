@@ -54,6 +54,10 @@
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="방랑자가 합류할 가문 부대입니다. 고용한 부대: 자신을 고용한 영주의 부대에 합류합니다(그 부대가 가득 찼다면 고용되지 않음). 부대를 잃은 고용된 방랑자는 자신이 있는 정착지에 다음으로 오는 가문 부대에 합류합니다. (기본값: 고용한 부대)" />
 		<string id="WP_MCM_FIRE_NO_PARTY" text="합류할 부대가 없으면 해고" />
 		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="합류할 가문 부대를 찾지 못한 방랑자는 기다리지 않고 해고됩니다. (기본값: 꺼짐)" />
+		<string id="WIP_s4Wn7Kp" text="부대당 시작 방랑자" />
+		<string id="WIP_h2Tr9Qx" text="새 캠페인 전용. AI 왕국 가문의 각 영주 부대는 가문의 방랑자 한도 안에서 이 수만큼의 새 방랑자를 무료로 데리고 시작합니다. 통치 가문과 등급이 높은 가문이 먼저 채워집니다. '같은 문화만 고용'과 '대상 방랑자 성별'을 따릅니다. 0 = 꺼짐. (기본값: 2)" />
+		<string id="WIP_c8Lp3Vd" text="가문 지도자만 시작 방랑자" />
+		<string id="WIP_m5Jy6Bz" text="가문 지도자 본인의 부대만 시작 방랑자를 받습니다. (기본값: 꺼짐)" />
 		<string id="WP_MCM_PREGNANT" text="임신한 방랑자 허용" />
 		<string id="WP_MCM_PREGNANT_HINT" text="임신한 방랑자도 부대에 합류하고 머물 수 있습니다. (기본값: 꺼짐)" />
 		<string id="WP_MCM_GENDER" text="대상 방랑자 성별" />
@@ -75,9 +79,9 @@
 		<string id="WP_MCM_FIRING_MESSAGE" text="해고 메시지 표시" />
 		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="가문이 방랑자를 해고하면 메시지를 표시합니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_TROOP" text="합류 시 병사 장비 지급" />
-		<string id="WP_MCM_TROOP_HINT" text="합류 시 방랑자는 부대장 문화의 같은 등급 병사 중 무작위로 고른 병사의 장비를 받습니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_TROOP_HINT" text="AI 가문이 방랑자를 고용하면 전투 장비가 왕국 문화의 3~5등급 병사 장비로 교체됩니다. 가장 높은 무기 기술과 승마에 맞는 병사가 선택됩니다(맞는 병사가 없으면 용병이나 소규모 세력 병사). 활과 석궁에는 탄약 2묶음이 함께 지급됩니다. 기존 장비 가치의 절반은 가문 지도자에게 갑니다. 켜져 있으면 방랑자는 부족한 장비를 구매하지 않습니다. (기본값: 꺼짐)" />
 		<string id="WP_MCM_BUY" text="부족한 장비 구매 확률" />
-		<string id="WP_MCM_BUY_HINT" text="부대가 정착지에 들어갈 때 빈 슬롯마다 아이템을 구매할 확률입니다. (기본값: 20%)" />
+		<string id="WP_MCM_BUY_HINT" text="부대가 정착지에 들어갈 때 빈 슬롯마다 아이템을 구매할 확률입니다. 방랑자가 사용할 수 있는 장비만 사며, 활과 석궁은 탄약과 함께, 말은 기수에게만 삽니다. 합류 시 병사 장비가 켜져 있으면 사용되지 않습니다. (기본값: 20%)" />
 		<string id="WP_MCM_UPGRADE" text="장비 업그레이드 확률" />
 		<string id="WP_MCM_UPGRADE_HINT" text="부대가 정착지에 들어갈 때 장착된 슬롯마다 아이템을 업그레이드할 확률입니다. (기본값: 10%)" />
 		<string id="WP_MCM_MIN_GOLD" text="최소 아이템 가격 (영주 소지금의 %)" />
@@ -87,7 +91,11 @@
 		<string id="WP_MCM_ITEM_COST" text="아이템 비용 배율" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="구매 또는 업그레이드 시 아이템 가치에 적용되는 배율입니다. (기본값: 1.0)" />
 		<string id="WP_MCM_CULTURE" text="문화에 맞는 장비만" />
-		<string id="WP_MCM_CULTURE_HINT" text="방랑자의 문화에 속하는 아이템만 구매하거나 업그레이드합니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_CULTURE_HINT" text="방랑자의 문화에 속하거나 문화가 없는 아이템만 구매하거나 업그레이드합니다. (기본값: 켜짐)" />
+		<string id="WIP_q7Hk2Nd" text="승진 시 장비 전체 교체" />
+		<string id="WIP_v3Rm8Lc" text="방랑자가 영주가 되면 전투 장비 전체가 한 영주의 장비로 교체되며, 그 영주의 빈 슬롯도 비워집니다. 꺼짐: 영주의 채워진 슬롯만 복사합니다. 교체된 장비 가치의 절반은 새 영주에게 갑니다. (기본값: 켜짐)" />
+		<string id="WIP_d6Nw4Rk" text="새 방랑자에게 장비 입히기" />
+		<string id="WIP_k9Ds2Vy" text="모든 새 방랑자는 가장 높은 무기 기술과 레벨에 맞는 자기 문화의 병사 장비를 입고 시작합니다(3-5티어, 승마가 운동보다 높을 때만 말 지급). 전투 장비만 해당합니다. 퀘스트 및 스토리 캐릭터는 장비를 유지합니다. 합류 시 병사 장비 지급이 켜진 상태로 AI 가문이 고용하면 가문의 문화가 다를 때만 장비를 교체합니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_AI_ROLES" text="AI 부대 역할 활성화" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="AI 부대가 정찰병/군의관/공병/병참장교 역할을 부대장 대신 해당 기술이 가장 높은 영웅에게 맡깁니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="영웅 합류 시 배정" />

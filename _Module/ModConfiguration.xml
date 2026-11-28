@@ -11,6 +11,8 @@
         <MaxWanderersClanTier>2</MaxWanderersClanTier>  <!-- 0 to 100 -->
         <WhichParty>HiringParty</WhichParty>  <!-- Random | FewestTroops | FewestHeroes | ClanLeaderParty | BestRelation | HiringParty -->
         <FireNoParty>false</FireNoParty>
+        <StartingWanderersPerParty>2</StartingWanderersPerParty>  <!-- 0 to 20, 0 = off -->
+        <StartingWanderersLeaderOnly>false</StartingWanderersLeaderOnly>
     </AiWanderers>
     <!-- AI Wanderers / Eligibility Filters -->
     <AiWanderersFilters>
@@ -36,7 +38,9 @@
         <MinValue>0.02</MinValue>  <!-- 0.0 to 1.0 = 0% to 100% -->
         <MaxValue>0.25</MaxValue>  <!-- 0.0 to 1.0 = 0% to 100% -->
         <ItemCostMultiplier>1.0</ItemCostMultiplier>  <!-- 0 to 10 -->
-        <RespectCulture>false</RespectCulture>
+        <RespectCulture>true</RespectCulture>
+        <NobleKitFullReplace>true</NobleKitFullReplace>
+        <DressNewWanderers>true</DressNewWanderers>
     </AiWanderersEquipment>
     <!-- AI Party Roles -->
     <AiPartyRoles>
