@@ -21,6 +21,7 @@
 - New setting: Full Gear Replacement On Promotion (AI Wanderers / Equipment, default On).
 	- A promoted wanderer's whole battle gear is replaced by a lord's gear; when off, only the lord's filled slots are copied.
 	- Half of the replaced gear's value is paid to the new lord.
+- Improved compatibility with mods that change hero XP, companion hiring price or companion limit.
 
 WIP v1.5.7.0 :
 - Mod Configuration Menu is now optional.

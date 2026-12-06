@@ -28,6 +28,15 @@
   - `TroopKit` on → `GiveTroopKit(…, payOldGear: false)` (new optional parameter, default true keeps the hire refund).
   - New `Behaviors\WandererFactory.cs`: template selection (now with gender + main-culture options), hero creation and `GetAliveWandererTemplates` moved out of `TavernManagementService` (tavern behavior unchanged).
   - Texts: new `WIP_s4Wn7Kp` / `WIP_h2Tr9Qx` / `WIP_c8Lp3Vd` / `WIP_m5Jy6Bz`, all 13 languages. All used members identical in 1.4.8 and 1.5.7; no `#if`.
+- Game-model wrappers replaced the three Harmony patches on `Default*Model` (TODO-WIP resolved). Why: a patch on a Default model silently stops working when another mod replaces that model; a wrapper keeps both mods' changes and is checked by the compiler.
+  - Save-compat: none (models are not saved).
+  - New `Models\WipGenericXpModel.cs` wraps the active `GenericXpModel` (was Harmony Postfix on `DefaultGenericXpModel.GetXpMultiplier`): scales `BaseModel.GetXpMultiplier(hero)`; same gate `EnableHeroXpMultipliers`, same per-hero multipliers, no alloc.
+  - New `Models\WipCompanionHiringPriceCalculationModel.cs` wraps the active `CompanionHiringPriceCalculationModel` (was Postfix on `DefaultCompanionHiringPriceCalculationModel.GetCompanionHiringPrice`): scales `BaseModel.GetCompanionHiringPrice(companion)` by `PlayerCostMultiplier`; same int clamp and gates.
+  - New `Models\WipClanTierModel.cs` wraps the active `ClanTierModel` (was Postfix on `DefaultClanTierModel.GetCompanionLimit`): same math on `BaseModel.GetCompanionLimit(clan)` (perk bonus = base result − (tier + `Balance.CompanionLimit.VanillaBaseLimit`)), so bonuses of mods below in the chain (Skill Mastery Redux) stay as part of the perk bonus. Every other member forwards to `BaseModel`.
+  - Registered in `SubModule.OnGameStart` (campaign only): `AddModel(new WipGenericXpModel())`, `AddModel(new WipCompanionHiringPriceCalculationModel())`, `AddModel(new WipClanTierModel())`.
+  - Deleted `Patches\DefaultGenericXpModelPatch.cs`, `Patches\DefaultCompanionHiringPriceCalculationModelPatch.cs`, `Patches\DefaultClanTierModelPatch.cs`. Harmony stays (other patches).
+  - Abstract member lists of the three models identical in the 1.4.8 and 1.5.7 sources; no `#if`. No vanilla `is Default…Model` checks on these kinds. StoryMode's `StoryModeGenericXpModel` already wraps, so it stays in the chain.
+  - Test: together with Skill Mastery Redux (same `GenericXpModel` / `ClanTierModel`) and Arena Overhaul Redux (its tournament prize reads the clan tier model); companion limit in the clan screen, hiring price in the wanderer dialog, XP gain with multipliers on and off.
 
 ## WIP v1.5.7.0
 - Migrated the mod to the standard project layout (multi-version SDK build, optional MCM, logging, localization). No gameplay change intended.

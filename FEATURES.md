@@ -25,9 +25,9 @@
 | AI clan wanderers: prisoners, liberation, not hireable by the player | always | `Patches\HeroPatch.cs`, `Patches\LordConversationsCampaignBehaviorPatch.cs` |
 | Disbanded party heroes go to a settlement | always | `Patches\DisbandPartyCampaignBehaviorPatch.cs` |
 | Hero transfer between clan parties and garrisons | setting:CompanionTransfer | `Patches\PartyScreenHelperPatch.cs` |
-| Player companion limit | setting:EnableCompanions | `Patches\DefaultClanTierModelPatch.cs`, `Core\Balance.CompanionLimit.cs` |
-| Player hiring cost multiplier | setting:PlayerCostMultiplier > 0 | `Patches\DefaultCompanionHiringPriceCalculationModelPatch.cs` |
-| Hero XP multipliers | setting:EnableHeroXpMultipliers | `Patches\DefaultGenericXpModelPatch.cs` |
+| Player companion limit | setting:EnableCompanions | `Models\WipClanTierModel.cs`, `Core\Balance.CompanionLimit.cs` |
+| Player hiring cost multiplier | setting:PlayerCostMultiplier > 0 | `Models\WipCompanionHiringPriceCalculationModel.cs` |
+| Hero XP multipliers | setting:EnableHeroXpMultipliers | `Models\WipGenericXpModel.cs` |
 | Wanderer development | setting:EnableWandererDevelopment | `Patches\HeroCreatorPatch.cs`, `Patches\WandererDeveloper.cs`, `Core\Balance.WandererDevelopment.cs` |
 | BE - Settlement Interactions village wanderers (hiring, culture, portraits) | BE-SI installed + setting:RecruitBEVillageWanderers / TavernCultureMatch | `Compat\BEInnsCompat.cs`, `Compat\InnWanderersBehaviorPatch.cs`, `Core\Balance.InnWanderers.cs` |
 | Hero cleanup tool | button (MCM only) | `Behaviors\HeroCleanupUtility.cs`, `Behaviors\TavernManagementService.cs` |
