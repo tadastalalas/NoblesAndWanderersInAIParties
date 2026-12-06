@@ -1,4 +1,9 @@
-﻿WIP v1.5.7.1 :
+﻿WIP v1.5.7.2 :
+
+- Improved compatibility with mods that change hero XP, companion hiring price or companion limit.
+
+WIP v1.5.7.1 :
+
 - New feature: Starting Wanderers (AI Wanderers, new campaigns only).
 	- On a new campaign, each lord party of an AI kingdom clan starts with new wanderers, free (Starting Wanderers Per Party, default 2, 0 = off).
 	- The clan wanderer limit still applies; ruling clans and higher-tier clans are filled first, and the clan leader's party first within a clan.
@@ -21,9 +26,9 @@
 - New setting: Full Gear Replacement On Promotion (AI Wanderers / Equipment, default On).
 	- A promoted wanderer's whole battle gear is replaced by a lord's gear; when off, only the lord's filled slots are copied.
 	- Half of the replaced gear's value is paid to the new lord.
-- Improved compatibility with mods that change hero XP, companion hiring price or companion limit.
 
 WIP v1.5.7.0 :
+
 - Mod Configuration Menu is now optional.
 	- Without it, change the settings in Modules\WanderersInParties\ModConfiguration.xml. The file is read every time a campaign is started or loaded.
 	- Without it, the Refresh All Taverns Now and Clear Excess Wanderers buttons are not available.
@@ -33,54 +38,3 @@ WIP v1.5.7.0 :
 	- Simplified and Traditional Chinese translated by Cartoonist.
 - Supports game versions 1.5.7, 1.4.8 and 1.4.7 in one download.
 - Version numbers now follow the newest supported game version (1.5.7.0 comes after 1.8.0).
-
-WIP v1.8.0 :
-- Added a Follow Me toggle to the Clan screen for clan lords and companions in your party.
-	- Requires Bannerlord.UIExtenderEx.
-	- Toggled heroes follow you around towns, castles and villages, including the lord's hall but not the arena.
-	- With nobody toggled, the usual single follower is used.
-	- Setting: Followers Enter Lord's Hall (Player, default On).
-- Added Wanderer Continuity (Tavern Spawns, default On).
-	- Wanderers no longer vanish for no reason. They only leave the world by dying or being promoted to lord.
-	- Taverns are filled when you start a new game.
-	- Every year on the first day of summer, a few new wanderers arrive, going to the emptiest taverns first.
-	- Dead wanderers stay in the encyclopedia.
-	- Setting: Yearly New Wanderers (default 5). Turn Continuity off for the old daily refill and trim.
-- Added Keep Met Wanderers (Tavern Spawns, default On).
-	- Wanderers you have met are never removed, even with Wanderer Continuity off or when using Clear Excess Wanderers.
-- Added Wanderers Roam Town Streets (Tavern Spawns, default On).
-	- Hireable wanderers walk around town during the day.
-	- They go back to the tavern at night, in heavy rain or blizzards, and during sieges.
-- Added Nobles Roam Town Streets (AI Nobles, default On).
-	- Visiting lords sometimes walk around town instead of waiting in the keep.
-	- Governors, town owners, rulers and their spouses stay at their posts.
-	- Settings: Noble Roam Chance (25%), Max Roaming Nobles Per Town (3).
-- Added Prefer Wanderers Who Fill A Role (AI Party Roles, default On).
-	- Lords prefer to hire wanderers who would be their best Surgeon, Quartermaster, Scout or Engineer.
-	- Setting: Role Wanderer Hire Chance Multiplier (2.0). Needs Enable AI Party Roles.
-- Added the Hiring Party option to Which Party To Join (AI Wanderers and AI Nobles), now the default.
-	- A hired wanderer joins the lord who hired him; if that party is full, he is not hired.
-	- Idle nobles and wanderers join a clan party when it visits their town, instead of teleporting across the map.
-	- Setting: Join Chance On Visit (AI Nobles, 50%).
-- Fixed taverns always having exactly Min wanderers; they now get a random number between Min and Max.
-- Fixed nameless wanderers (e.g. Ferionn) appearing in taverns with broken dialog and no encyclopedia entry.
-- Fixed Refresh All Taverns Now reporting the wrong number of removed wanderers.
-- Save compatibility: no changes. Old saves load fine.
-
-WIP v1.7.3 :
-- Fixed AI clans looking for their hired wanderers in Clan.Heroes instead of Clan.Companions.
-	- Max Wanderers Per Clan is now enforced when hiring.
-	- Save Clan now finds a wanderer to promote when the last noble leader dies.
-	- AI companions now buy and upgrade gear in settlements.
-- Fixed the tavern top-up counting failed spawns as spawned.
-- Fixed Refresh All Taverns and Clear Excess Wanderers crashing when pressed from the main menu.
-- Fixed Leave Party When: Always (Random) releasing nobles while the clan was at its party limit.
-	- The number of nobles leaving is now capped to the free party slots.
-- Fixed Refresh All Taverns reporting cleared wanderers when Min > Max.
-- Fixed AI equipment purchases dropping item quality and removing the wrong market stack.
-- Fixed new games skipping vanilla's wanderer template setup until the first reload.
-	- Vanilla daily wanderer spawns work again when Culture-Matched Spawns is off.
-- Fixed dead clan wanderers losing their encyclopedia entry after 40 days.
-	- Wanderers who die while hired by a clan are now saved in a list, and the weekly cleanup skips them.
-	- Wanderers who died before this update are not on the list and can still be removed.
-- Save compatibility: added SyncData key wip_EmployedDeadWanderers. Old saves load fine.
