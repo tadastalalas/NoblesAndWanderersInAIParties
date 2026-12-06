@@ -6,6 +6,7 @@ using TaleWorlds.MountAndBlade;
 using WanderersInParties.Behaviors;
 using WanderersInParties.Compat;
 using WanderersInParties.Core;
+using WanderersInParties.Models;
 
 namespace WanderersInParties;
 
@@ -35,6 +36,10 @@ public class SubModule : MBSubModuleBase
         campaignGameStarter.AddBehavior(new AiPartyRoleBehavior());
         campaignGameStarter.AddBehavior(new FollowPlayerBehavior());
         campaignGameStarter.AddBehavior(new TownRoamBehavior());
+        // Wrappers over the active models: concrete types, so AddModel<T> sets BaseModel.
+        campaignGameStarter.AddModel(new WipGenericXpModel());
+        campaignGameStarter.AddModel(new WipCompanionHiringPriceCalculationModel());
+        campaignGameStarter.AddModel(new WipClanTierModel());
     }
 
     protected override void OnBeforeInitialModuleScreenSetAsRoot()

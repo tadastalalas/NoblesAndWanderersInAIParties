@@ -1,20 +1,19 @@
-using HarmonyLib;
 using TaleWorlds.CampaignSystem;
-using TaleWorlds.CampaignSystem.GameComponents;
+using TaleWorlds.CampaignSystem.ComponentInterfaces;
 using TaleWorlds.Core;
 using WanderersInParties.Core;
 
-namespace WanderersInParties.Patches;
+namespace WanderersInParties.Models;
 
-// WIP-FEATURE: Hero experience multipliers | gate: setting:EnableHeroXpMultipliers | Postfix: keeps vanilla NaturalLeader 1.2× and any other mod's factor; we only scale it
-[HarmonyPatch(typeof(DefaultGenericXpModel), nameof(DefaultGenericXpModel.GetXpMultiplier))]
-internal static class DefaultGenericXpModelPatch
+// WIP-FEATURE: Hero experience multipliers | gate: setting:EnableHeroXpMultipliers | Wrapper: wraps the active GenericXpModel (Default, StoryMode or another mod's), so vanilla NaturalLeader 1.2× and other mods' factors stay; we only scale the result
+internal class WipGenericXpModel : GenericXpModel
 {
     // Runs on every Hero.AddSkillXp: hot path, no alloc.
-    private static void Postfix(Hero hero, ref float __result)
+    public override float GetXpMultiplier(Hero hero)
     {
-        if (hero == null || !ModSettings.EnableHeroXpMultipliers) return;
-        __result *= GetMultiplier(hero);
+        float result = BaseModel.GetXpMultiplier(hero);
+        if (hero == null || !ModSettings.EnableHeroXpMultipliers) return result;
+        return result * GetMultiplier(hero);
     }
 
     private static float GetMultiplier(Hero hero)
