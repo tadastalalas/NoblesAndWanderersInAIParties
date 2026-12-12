@@ -32,4 +32,7 @@ internal static class VanillaIds
     // Vanilla conversation tokens.
     internal const string HeroMainOptionsToken = "hero_main_options";
     internal const string LordPretalkToken = "lord_pretalk";
+
+    // LordConversationsCampaignBehavior: the wanderer's answer to "I can use someone like you in my company."
+    internal const string CompanionHireToken = "companion_hire";
 }

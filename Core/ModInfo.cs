@@ -5,12 +5,15 @@ namespace WanderersInParties.Core;
 
 internal static class ModInfo
 {
-    internal const string ModuleId = "WanderersInParties";
+    internal const string ModuleId = "NoblesAndWanderersInAIParties";
     internal const string ConfigurationFileName = "ModConfiguration.xml";
     internal const string LogFolderName = "logs";
 
-    // Released ids: changing them breaks other mods' load order (Harmony) or the clan screen injection (UIExtenderEx).
+    // Released ids: changing them breaks other mods' load order (Harmony) or resets every player's MCM settings.
+    // Both keep the module's old id "WanderersInParties".
     internal const string HarmonyId = "WanderersInPartiesHarmonyPatch";
+    internal const string McmId = "WanderersInParties";
+    // UIExtenderEx expects the module folder name; it is not saved anywhere.
     internal const string UIExtenderId = ModuleId;
 
     private static string? _moduleRoot;

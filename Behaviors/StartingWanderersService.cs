@@ -10,7 +10,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: Starting wanderers: on a new campaign, AI kingdom lord parties get free new wanderers (ruling clan, then tier/renown order; clan cap respected) | gate: setting:StartingWanderersPerParty | runs once on the first hourly tick, when every lord party exists
+// WIP-FEATURE: Starting wanderers: on a new campaign, AI kingdom lord parties get free new wanderers (ruling clan, then tier/renown order; clan companion limit and party share respected) | gate: setting:StartingWanderersPerParty (default 0 = off) | runs once on the first hourly tick, when every lord party exists
 internal sealed class StartingWanderersService
 {
     private readonly EquipmentService _equipmentService;
@@ -85,10 +85,8 @@ internal sealed class StartingWanderersService
 
     private int FillClan(Clan clan)
     {
-        int max = ModSettings.MaxWanderersClan + clan.Tier * ModSettings.MaxWanderersClanTier;
-        int count = 0;
-        foreach (Hero h in clan.Companions)
-            if (h.IsWanderer && h.IsAlive) count++;
+        int max = clan.CompanionLimit;
+        int count = ClanRules.CountWanderers(clan);
 
         int perParty = ModSettings.StartingWanderersPerParty;
         int created = 0;
@@ -97,6 +95,7 @@ internal sealed class StartingWanderersService
             for (int i = 0; i < perParty; i++)
             {
                 if (count >= max) return created;
+                if (!PartyShare.HasRoom(party, clan)) break;
                 if (!TryAddNewWanderer(clan, party)) return created; // no template left: stop for this clan
                 count++;
                 created++;
@@ -131,12 +130,11 @@ internal sealed class StartingWanderersService
         return ordered;
     }
 
-    // Party size limit is ignored on purpose: starting wanderers always join.
+    // Party size limit is ignored on purpose: starting wanderers always join. The party leader pays the contract renewals.
     private bool TryAddNewWanderer(Clan clan, MobileParty party)
     {
         CultureObject? culture = ModSettings.SameCulture ? clan.Culture : null;
-        CharacterObject? template = WandererFactory.SelectTemplate(culture, ModSettings.TavernUniqueWanderers,
-            ModSettings.PartyGenderWanderer, mainCulturesOnly: true);
+        CharacterObject? template = WandererFactory.SelectTemplate(culture, ModSettings.TavernUniqueWanderers, mainCulturesOnly: true);
         if (template == null)
         {
             if (WipLog.IsDebugEnabled) WipLog.Debug($"Starting wanderers: no template left for {clan.Name}.");
@@ -150,6 +148,7 @@ internal sealed class StartingWanderersService
         AddCompanionAction.Apply(clan, wanderer);
         AddHeroToPartyAction.Apply(wanderer, party, showNotification: false);
         wanderer.UpdateHomeSettlement();
+        ServiceRecordsBehavior.Instance?.StartContract(wanderer, party.LeaderHero ?? clan.Leader);
 
         if (ModSettings.TroopKit)
             _equipmentService.GiveTroopKit(wanderer, clan, payOldGear: false);

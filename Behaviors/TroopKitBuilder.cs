@@ -13,12 +13,6 @@ namespace WanderersInParties.Behaviors;
 // WIP-FEATURE: Troop kit on AI hire | gate: setting:TroopKit | always: picks a tier 3-5 troop outfit that fits the wanderer's best weapon skill and riding, with ammo.
 internal static class TroopKitBuilder
 {
-    private static readonly SkillObject[] WeaponSkills =
-    {
-        DefaultSkills.OneHanded, DefaultSkills.TwoHanded, DefaultSkills.Polearm,
-        DefaultSkills.Bow, DefaultSkills.Crossbow, DefaultSkills.Throwing
-    };
-
     private sealed class Candidate
     {
         internal CharacterObject Donor = null!;
@@ -79,19 +73,18 @@ internal static class TroopKitBuilder
 
     internal static SkillObject GetTopWeaponSkill(Hero hero)
     {
-        SkillObject top = WeaponSkills[0];
-        int topValue = hero.GetSkillValue(top);
-        for (int i = 1; i < WeaponSkills.Length; i++)
-        {
-            int value = hero.GetSkillValue(WeaponSkills[i]);
-            if (value > topValue)
-            {
-                top = WeaponSkills[i];
-                topValue = value;
-            }
-        }
-        return top;
+        SkillObject top = DefaultSkills.OneHanded;
+        top = Higher(hero, top, DefaultSkills.TwoHanded);
+        top = Higher(hero, top, DefaultSkills.Polearm);
+        top = Higher(hero, top, DefaultSkills.Bow);
+        top = Higher(hero, top, DefaultSkills.Crossbow);
+        return Higher(hero, top, DefaultSkills.Throwing);
     }
+
+    // Read from the running campaign on every call: each campaign creates its own SkillObjects (Game.InitializeDefaultGameObjects),
+    // so a cached set from an earlier campaign in the same game session reads 0 for every hero. Ties keep the earlier skill.
+    private static SkillObject Higher(Hero hero, SkillObject current, SkillObject candidate) =>
+        hero.GetSkillValue(candidate) > hero.GetSkillValue(current) ? candidate : current;
 
     private static int GetTargetTier(Hero hero)
     {

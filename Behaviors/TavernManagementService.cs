@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Helpers;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
+using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
@@ -11,7 +13,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: Tavern wanderers kept between min/max per town (culture match, unique wanderers, yearly new wanderers) + MCM refresh/clear buttons | gate: setting:TavernSpawn
+// WIP-FEATURE: Tavern wanderers: Wanderers Per Town (new game fill; with Wanderer Continuity one new wanderer per kingdom each season in its capital or nearest town below the target, otherwise a daily top-up/trim) + MCM refresh/clear buttons | gate: setting:TavernSpawn
 internal sealed class TavernManagementService
 {
     public void OnDailyTickSettlement(Settlement settlement)
@@ -25,7 +27,7 @@ internal sealed class TavernManagementService
                 return;
 
             if (settlement.IsTown)
-                EnforceTavernWandererLimits(settlement);
+                EnforceWanderersPerTown(settlement);
         }
         catch (Exception e)
         {
@@ -33,55 +35,82 @@ internal sealed class TavernManagementService
         }
     }
 
+    // A new game fills every town to Wanderers Per Town (culture-matched with Culture-Matched Spawns).
     public void OnNewGameCreated(CampaignGameStarter starter)
     {
         if (!ModSettings.TavernSpawn)
             return;
 
         foreach (Town town in Town.AllTowns)
-            EnforceTavernWandererLimits(town.Settlement, true);
+            EnforceWanderersPerTown(town.Settlement);
     }
 
-    public void OnDailyTick()
+    // Wanderer Continuity: on the first day of every season (the caller guards it to once per season) each kingdom gets one new wanderer.
+    public void OnSeasonStart()
     {
         if (!ModSettings.TavernSpawn || !ModSettings.WandererContinuity)
             return;
 
-        CampaignTime now = CampaignTime.Now;
-        if (now.GetSeasonOfYear != CampaignTime.Seasons.Summer || now.GetDayOfSeason != 0)
-            return;
-
-        AddYearlyWanderers();
+        AddSeasonalWanderers();
     }
 
-    // Towns below Min first, then below Max; random start so the same towns aren't always first.
-    private void AddYearlyWanderers()
+    // Into the capital while it has fewer than Wanderers Per Town, else into the kingdom's nearest town below that.
+    private void AddSeasonalWanderers()
     {
-        int budget = ModSettings.YearlyNewWanderers;
-        int minWant = ModSettings.MinTavernWanderers;
-        int maxWant = ModSettings.MaxTavernWanderers;
-        MBReadOnlyList<Town> towns = Town.AllTowns;
-        if (budget <= 0 || minWant > maxWant || towns.Count == 0)
+        int perTown = ModSettings.WanderersPerTown;
+        if (perTown <= 0)
             return;
 
-        int[] limits = [minWant, maxWant];
         int spawned = 0;
-        for (int pass = 0; pass < limits.Length && spawned < budget; pass++)
+        foreach (Kingdom kingdom in Kingdom.All)
         {
-            int limit = limits[pass];
-            int start = MBRandom.RandomInt(towns.Count);
-            for (int i = 0; i < towns.Count && spawned < budget; i++)
-            {
-                Settlement settlement = towns[(start + i) % towns.Count].Settlement;
-                if (settlement.IsUnderSiege || GetTavernWanderers(settlement).Count >= limit)
-                    continue;
+            if (kingdom.IsEliminated)
+                continue;
 
-                if (CreateAndPlaceWanderer(settlement))
-                    spawned++;
+            Settlement? capital = GetCapital(kingdom);
+            if (capital == null)
+                continue;
+
+            for (int n = 0; n < Balance.WandererSupply.PerKingdomPerSeason; n++)
+            {
+                Settlement? target = !capital.IsUnderSiege && GetTavernWanderers(capital).Count < perTown
+                    ? capital
+                    : SettlementHelper.FindNearestTownToSettlement(capital, MobileParty.NavigationType.All,
+                        s => s != capital && s.MapFaction == kingdom && !s.IsUnderSiege && GetTavernWanderers(s).Count < perTown)?.Settlement;
+                if (target == null || !CreateAndPlaceWanderer(target))
+                    break;
+                spawned++;
             }
         }
 
-        if (WipLog.IsDebugEnabled) WipLog.Debug($"Yearly wanderers added: {spawned}");
+        if (WipLog.IsDebugEnabled) WipLog.Debug($"Seasonal wanderers added: {spawned}");
+    }
+
+    // The ruling clan's home if it is a town the kingdom owns; else the ruling clan's most prosperous town;
+    // else the kingdom's initial home if the kingdom still owns it.
+    private static Settlement? GetCapital(Kingdom kingdom)
+    {
+        Clan? ruling = kingdom.RulingClan;
+        Settlement? home = ruling?.HomeSettlement;
+        if (home != null && home.IsTown && home.MapFaction == kingdom)
+            return home;
+
+        Town? best = null;
+        if (ruling != null)
+        {
+            MBReadOnlyList<Town> fiefs = ruling.Fiefs;
+            for (int i = 0; i < fiefs.Count; i++)
+            {
+                Town fief = fiefs[i];
+                if (fief.IsTown && fief.Settlement.MapFaction == kingdom && (best == null || fief.Prosperity > best.Prosperity))
+                    best = fief;
+            }
+        }
+        if (best != null)
+            return best.Settlement;
+
+        Settlement? initial = kingdom.InitialHomeSettlement;
+        return initial != null && initial.IsTown && initial.MapFaction == kingdom ? initial : null;
     }
 
     public void OnGameLoaded(CampaignGameStarter starter)
@@ -94,7 +123,7 @@ internal sealed class TavernManagementService
             List<Town> towns = new(Town.AllTowns);
 
             foreach (Town town in towns)
-                EnforceTavernWandererLimits(town.Settlement);
+                EnforceWanderersPerTown(town.Settlement);
         }
         catch (Exception e)
         {
@@ -102,29 +131,19 @@ internal sealed class TavernManagementService
         }
     }
 
-    private int EnforceTavernWandererLimits(Settlement settlement, bool rollTarget = false)
+    // Fills the tavern up to Wanderers Per Town. Without Wanderer Continuity, extra wanderers are removed too.
+    private int EnforceWanderersPerTown(Settlement settlement)
     {
         try
         {
-            int minWant = ModSettings.MinTavernWanderers;
-            int maxWant = ModSettings.MaxTavernWanderers;
-
-            if (minWant > maxWant)
-                return 0;
-
+            int target = ModSettings.WanderersPerTown;
             List<Hero> currentWanderers = GetTavernWanderers(settlement);
             int count = currentWanderers.Count;
 
-            if (count > maxWant && !ModSettings.WandererContinuity)
-                count -= RemoveExcessWanderers(currentWanderers, count - maxWant);
+            if (count > target && !ModSettings.WandererContinuity)
+                count -= RemoveExcessWanderers(currentWanderers, count - target);
 
-            int spawned = 0;
-            if (count < minWant || rollTarget)
-            {
-                int target = MBRandom.RandomInt(minWant, maxWant + 1);
-                if (count < target)
-                    spawned = SpawnMissingWanderers(settlement, target - count);
-            }
+            int spawned = count < target ? SpawnMissingWanderers(settlement, target - count) : 0;
 
             if (spawned > 0 && WipLog.IsDebugEnabled)
                 WipLog.Debug($"Tavern in {settlement.Name}: Spawned {spawned}");
@@ -133,7 +152,7 @@ internal sealed class TavernManagementService
         }
         catch (Exception e)
         {
-            WipLog.Error("Error in EnforceTavernLimits", e);
+            WipLog.Error("Error in EnforceWanderersPerTown", e);
             return 0;
         }
     }
@@ -157,7 +176,6 @@ internal sealed class TavernManagementService
         if (WipLog.IsDebugEnabled) WipLog.Debug($"Removed {removed} excess wanderers.");
         return removed;
     }
-
     private static int SpawnMissingWanderers(Settlement settlement, int spawnCount)
     {
         int spawned = 0;
@@ -203,7 +221,7 @@ internal sealed class TavernManagementService
             if (!settlement.IsTown) continue;
 
             int before = GetTavernWanderers(settlement).Count;
-            int spawned = EnforceTavernWandererLimits(settlement, true);
+            int spawned = EnforceWanderersPerTown(settlement);
             totalSpawned += spawned;
             totalCleared += before + spawned - GetTavernWanderers(settlement).Count;
         }

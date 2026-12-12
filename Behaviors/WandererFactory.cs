@@ -7,7 +7,6 @@ using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.ObjectSystem;
 using WanderersInParties.Core;
-using WanderersInParties.Data;
 
 namespace WanderersInParties.Behaviors;
 
@@ -16,8 +15,7 @@ internal static class WandererFactory
 {
     // Culture templates first; falls back to every allowed template when the culture has none.
     // mainCulturesOnly: with no preferred culture, pick only from main-culture templates (falls back to all).
-    internal static CharacterObject? SelectTemplate(CultureObject? preferredCulture, bool uniqueOnly,
-        GenderFilter gender = GenderFilter.Any, bool mainCulturesOnly = false)
+    internal static CharacterObject? SelectTemplate(CultureObject? preferredCulture, bool uniqueOnly, bool mainCulturesOnly = false)
     {
         List<CharacterObject> allTemplates = [];
         List<CharacterObject> preferredTemplates = [];
@@ -30,10 +28,6 @@ internal static class WandererFactory
 
             // Story/DLC templates (e.g. lore_companion_*) have no backstory texts → broken tavern dialog.
             if (!GameTexts.TryGetText(VanillaIds.PreBackstoryText, out _, character.StringId))
-                continue;
-
-            if ((gender == GenderFilter.MaleOnly && character.IsFemale)
-                || (gender == GenderFilter.FemaleOnly && !character.IsFemale))
                 continue;
 
             allTemplates.Add(character);

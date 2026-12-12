@@ -6,7 +6,7 @@ using WanderersInParties.Core;
 
 namespace WanderersInParties.Models;
 
-// WIP-FEATURE: Player companion limit (base + per clan tier) | gate: setting:EnableCompanions | Wrapper: wraps the active ClanTierModel; everything above vanilla's base (perks, other mods' bonuses) stays on top of the new base
+// WIP-FEATURE: Companion limit (base + per clan tier) for the player and every AI clan; AI lords hire up to it | gate: setting:EnableCompanions | Wrapper: wraps the active ClanTierModel; everything above vanilla's base (perks, other mods' bonuses) stays on top of the new base
 internal class WipClanTierModel : ClanTierModel
 {
     public override int MinClanTier => BaseModel.MinClanTier;

@@ -4,7 +4,7 @@ using WanderersInParties.Core;
 
 namespace WanderersInParties.Diagnostics;
 
-// File logger: Modules\WanderersInParties\logs\WanderersInParties_<date>.log
+// File logger: Modules\NoblesAndWanderersInAIParties\logs\NoblesAndWanderersInAIParties_<date>.log
 // (ProgramData fallback when the module folder is read-only). Never writes to the screen.
 internal static class WipLog
 {

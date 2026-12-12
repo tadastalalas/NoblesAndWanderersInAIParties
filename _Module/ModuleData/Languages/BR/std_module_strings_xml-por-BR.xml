@@ -6,13 +6,11 @@
 	<strings>
 		<string id="WP_WANDERERS_IN_PARTIES" text="Nobres e Andarilhos nos Grupos da IA" />
 		<string id="MCM_GENERAL" text="Andarilhos da IA" />
-		<string id="MCM_FILTERS" text="Filtros de Elegibilidade" />
-		<string id="MCM_PROMOTION" text="Promoção e Dispensa" />
+		<string id="MCM_PROMOTION" text="Promoção" />
 		<string id="MCM_EQUIPMENT" text="Equipamento" />
 		<string id="MCM_AI_ROLES" text="Funções nos Grupos da IA" />
 		<string id="MCM_NOBLES_IN_PARTIES" text="Nobres da IA" />
 		<string id="MCM_NOBLES_LEAVE" text="Configurações de Saída" />
-		<string id="MCM_NOBLES_FILTERS" text="Filtros de Elegibilidade" />
 		<string id="MCM_TAVERN_SPAWNS" text="Surgimento nas Tavernas" />
 		<string id="MCM_PLAYER" text="Jogador" />
 		<string id="MCM_DIALOGUES" text="Diálogos" />
@@ -26,58 +24,27 @@
 		<string id="WP_MCM_MODE_CLAN_LEADER" text="Grupo do Líder do Clã" />
 		<string id="WP_MCM_MODE_RELATION" text="Melhor Relação" />
 		<string id="WP_MCM_MODE_HIRING_PARTY" text="Grupo Contratante" />
-		<string id="WP_MCM_GENDER_ANY" text="Qualquer" />
-		<string id="WP_MCM_GENDER_MALE" text="Apenas Homens" />
-		<string id="WP_MCM_GENDER_FEMALE" text="Apenas Mulheres" />
 		<string id="WP_MCM_LEAVE_NEVER" text="Nunca" />
 		<string id="WP_MCM_LEAVE_NO_FREE" text="Sem Nobres Livres Para Liderar" />
 		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="Sem Nobres Livres ou Melhor Candidato" />
-		<string id="WP_MCM_LEAVE_ALWAYS" text="Sempre (Aleatório)" />
+		<string id="WP_MCM_LEAVE_ALWAYS" text="Sempre" />
 		<string id="WP_MCM_SWAP_NEVER" text="Nunca" />
 		<string id="WP_MCM_SWAP_CMD_AGE" text="Comando → Idade" />
 		<string id="WP_MCM_SWAP_AGE_CMD" text="Idade → Comando" />
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="Só Líderes de Clã Contratam" />
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Só os líderes de clã contratam andarilhos; os outros lordes nunca contratam. (Padrão: Desligado)" />
-		<string id="WP_MCM_RECRUIT" text="Chance de Recrutamento" />
-		<string id="WP_MCM_RECRUIT_HINT" text="Chance de cada andarilho ser contratado quando um lorde entra no assentamento. (Padrão: 15%)" />
-		<string id="WP_MCM_COST" text="Multiplicador do Custo de Recrutamento" />
-		<string id="WP_MCM_COST_HINT" text="Multiplicador aplicado a (nível × valor do equipamento) quando um lorde contrata um andarilho. (Padrão: 1.0)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="Contratar Só da Mesma Cultura" />
-		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Os clãs só contratam andarilhos da sua própria cultura. (Padrão: Desligado)" />
-		<string id="WP_MCM_RECRUIT_MESSAGE" text="Mostrar Mensagens de Recrutamento" />
-		<string id="WP_MCM_RECRUIT_MESSAGE_HINT" text="Mostra uma mensagem quando um lorde contrata um andarilho. (Padrão: Ligado)" />
-		<string id="WP_MCM_MAX_AI" text="Máx. de Andarilhos por Clã" />
-		<string id="WP_MCM_MAX_AI_HINT" text="Número base de andarilhos que um clã da IA pode manter. Os andarilhos em excesso são dispensados diariamente. (Padrão: 2)" />
-		<string id="WP_MCM_MAX_AI_BONUS" text="Bônus de Andarilhos por Nível do Clã" />
-		<string id="WP_MCM_MAX_AI_BONUS_HINT" text="Vagas extras de andarilhos por nível do clã, somadas ao valor base. (Padrão: 2)" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Os clãs só contratam andarilhos da sua própria cultura. Quando desligado, andarilhos da cultura do clã ainda têm preferência. (Padrão: Ligado)" />
 		<string id="WP_MCM_PARTY_WHICH" text="Em Qual Grupo Entrar" />
-		<string id="WP_MCM_PARTY_WHICH_HINT" text="Em qual grupo do clã o andarilho entra. Grupo Contratante: ele entra no grupo do lorde que o contratou (não é contratado se esse grupo estiver cheio). Um andarilho contratado que perdeu seu grupo entra no próximo grupo do clã que chegar ao seu assentamento. (Padrão: Grupo Contratante)" />
-		<string id="WP_MCM_FIRE_NO_PARTY" text="Dispensar Se Não Houver Grupo" />
-		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Andarilhos que não encontram nenhum grupo do clã para entrar são dispensados em vez de esperar. (Padrão: Desligado)" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="Em qual grupo do clã o andarilho entra. Cada grupo comporta no máximo sua parte do limite de companheiros do clã (o grupo do líder do clã, o dobro). Grupo Contratante: ele entra no grupo do lorde que o contratou (não é contratado se esse grupo estiver cheio). Um andarilho contratado que perdeu seu grupo entra no próximo grupo do clã que chegar ao seu assentamento. (Padrão: Grupo Contratante)" />
 		<string id="WIP_s4Wn7Kp" text="Andarilhos Iniciais por Grupo" />
-		<string id="WIP_h2Tr9Qx" text="Só em campanhas novas. Cada grupo de lorde de um clã de reino da IA começa com este número de novos andarilhos, de graça, até o limite de andarilhos do clã. Clãs governantes e clãs de nível mais alto são preenchidos primeiro. Usa Contratar Só da Mesma Cultura e Gênero dos Andarilhos Elegíveis. 0 = desligado. (Padrão: 2)" />
+		<string id="WIP_h2Tr9Qx" text="Só em campanhas novas. Cada grupo de lorde de um clã de reino da IA começa com este número de novos andarilhos, de graça, até o limite de companheiros do clã. Clãs governantes e clãs de nível mais alto são preenchidos primeiro. Usa Contratar Só da Mesma Cultura. 0 = desligado: os clãs da IA começam sem andarilhos, como você. (Padrão: 0)" />
 		<string id="WIP_c8Lp3Vd" text="Andarilhos Iniciais Só para Líderes de Clã" />
 		<string id="WIP_m5Jy6Bz" text="Só o grupo do próprio líder do clã recebe andarilhos iniciais. (Padrão: Desligado)" />
-		<string id="WP_MCM_PREGNANT" text="Permitir Andarilhas Grávidas" />
-		<string id="WP_MCM_PREGNANT_HINT" text="Andarilhas grávidas podem entrar e permanecer nos grupos. (Padrão: Desligado)" />
-		<string id="WP_MCM_GENDER" text="Gênero dos Andarilhos Elegíveis" />
-		<string id="WP_MCM_GENDER_HINT" text="Restringe quais andarilhos os clãs da IA contratam e mantêm nos grupos. (Padrão: Qualquer)" />
-		<string id="WP_MCM_PROMOTE" text="Chance de Promoção" />
-		<string id="WP_MCM_PROMOTE_HINT" text="Chance diária de um andarilho do clã ser feito nobre desse clã. (Padrão: 2%)" />
 		<string id="WP_MCM_PROMOTE_CULTURE" text="Promover Só da Mesma Cultura" />
-		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="Os clãs só promovem andarilhos cuja cultura seja a mesma do clã. (Padrão: Desligado)" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="Os clãs só elevam à nobreza andarilhos da sua própria cultura. (Padrão: Ligado)" />
 		<string id="WP_MCM_CHANGE_NAME" text="Remover Alcunha na Promoção" />
 		<string id="WP_MCM_CHANGE_NAME_HINT" text="Andarilhos promovidos perdem a alcunha (ex.: 'o Veloz'). (Padrão: Ligado)" />
-		<string id="WP_MCM_NOBLES_LIMIT" text="Máx. de Nobres por Clã" />
-		<string id="WP_MCM_NOBLES_LIMIT_HINT" text="As promoções param quando o clã tem esta quantidade de nobres adultos. (Padrão: 14)" />
-		<string id="WP_MCM_NOBLES_TIER_LIMIT" text="Bônus de Nobres por Nível do Clã" />
-		<string id="WP_MCM_NOBLES_TIER_LIMIT_HINT" text="Vagas extras de nobres por nível do clã, somadas ao valor base. (Padrão: 2)" />
-		<string id="WP_MCM_NOBLE_SAVE" text="Promover Para Salvar o Clã" />
-		<string id="WP_MCM_NOBLE_SAVE_HINT" text="Quando o último nobre de um clã morre, seu melhor andarilho se torna o novo líder do clã em vez de o clã ser destruído. (Padrão: Desligado)" />
-		<string id="WP_MCM_FIRE" text="Chance de Dispensa" />
-		<string id="WP_MCM_FIRE_HINT" text="Chance diária de um andarilho do clã ser dispensado e voltar a uma taverna. (Padrão: 1%)" />
-		<string id="WP_MCM_FIRING_MESSAGE" text="Mostrar Mensagens de Dispensa" />
-		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Mostra uma mensagem quando um clã dispensa um andarilho. (Padrão: Ligado)" />
 		<string id="WP_MCM_TROOP" text="Dar Equipamento de Tropa ao Entrar" />
 		<string id="WP_MCM_TROOP_HINT" text="Quando um clã da IA contrata um andarilho, o equipamento de batalha dele é trocado pelo de uma tropa de nível 3 a 5 da cultura do reino que combine com sua melhor perícia de arma e com a montaria (tropas mercenárias ou de facções menores se nenhuma servir). Arcos e bestas vêm com 2 pilhas de munição. Metade do valor do equipamento antigo vai para o líder do clã. Ligado, os andarilhos não compram equipamento faltante. (Padrão: Desligado)" />
 		<string id="WP_MCM_BUY" text="Chance de Comprar Equipamento Faltante" />
@@ -107,21 +74,15 @@
 		<string id="WP_MCM_AI_ROLES_NOBLES" text="Nobres Podem Ter Funções" />
 		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Desligado = só andarilhos são considerados para as funções. (Padrão: Ligado)" />
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Preferir Andarilhos Que Ocupem uma Função" />
-		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Ao contratar, os lordes escolhem primeiro andarilhos mais habilidosos que qualquer membro do grupo em uma função, nesta ordem: Cirurgião, Intendente, Batedor, Engenheiro. Requer Ativar Funções nos Grupos da IA. (Padrão: Ligado)" />
-		<string id="WP_MCM_AI_ROLES_HIRE_MULT" text="Multiplicador de Contratação Por Função" />
-		<string id="WP_MCM_AI_ROLES_HIRE_MULT_HINT" text="A Chance de Recrutamento é multiplicada por este valor para um andarilho que ocuparia uma função. (Padrão: 2.0)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Os lordes da IA só contratam um andarilho por um motivo: ele é mais habilidoso que qualquer membro do grupo em uma função (Cirurgião, Intendente, Batedor, Engenheiro, nesta ordem) ou é um lutador. Ligado: primeiro andarilhos de função, depois lutadores. Desligado: lutadores primeiro. As funções requerem Ativar Funções nos Grupos da IA. (Padrão: Ligado)" />
 		<string id="WP_MCM_NOBLES" text="Ativar Nobres nos Grupos" />
-		<string id="WP_MCM_NOBLES_HINT" text="Nobres ociosos do clã entram nos grupos do seu clã como companheiros. (Padrão: Ligado)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Nobres ociosos do clã entram nos grupos do seu clã quando ocupam uma função no grupo ou são lutadores, e saem quando isso deixa de valer. O líder do clã, os governadores, o primeiro herdeiro, nobres grávidas, reféns e crianças nunca são movidos, e um lorde adulto sempre fica em casa. (Padrão: Ligado)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Entrar Mesmo Abaixo do Limite de Grupos" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Os nobres entram nos grupos mesmo quando o clã ainda poderia formar mais grupos. Desligado = só quando o limite de grupos do clã é atingido. (Padrão: Desligado)" />
-		<string id="WP_MCM_NOBLES_CHANCE" text="Chance de Entrar" />
-		<string id="WP_MCM_NOBLES_CHANCE_HINT" text="Chance diária de um nobre ocioso entrar em um grupo. Não é usada com Grupo Contratante. (Padrão: 2%)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Máx. de Nobres por Grupo" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Máximo de nobres, além do líder, que um grupo pode ter. 0 = ilimitado. (Padrão: 0)" />
 		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="Em Qual Grupo Entrar" />
 		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Em qual grupo do clã um nobre entra. Grupo Contratante: um nobre ocioso entra no grupo do clã que chegar ao seu assentamento e o aceitar. (Padrão: Grupo Contratante)" />
-		<string id="WP_MCM_NOBLES_VISIT_CHANCE" text="Chance de Entrar na Visita" />
-		<string id="WP_MCM_NOBLES_VISIT_CHANCE_HINT" text="Chance de um nobre ocioso entrar em um grupo do clã que chega ao seu assentamento. Usada com Grupo Contratante. (Padrão: 50%)" />
 		<string id="WP_MCM_NOBLES_SWAP" text="Troca de Liderança" />
 		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Quando um nobre que entra assume a liderança do grupo, usando a própria pontuação de comando de grupo do jogo. Saves antigos: selecione esta opção de novo. (Padrão: Comando → Idade)" />
 		<string id="WIP_n5Hd2Lp" text="Nobres Andam Pelas Ruas da Cidade" />
@@ -134,41 +95,27 @@
 		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Quando um nobre que viaja em um grupo sai dele para que o clã possa formar um novo grupo. Verificado só enquanto o clã está abaixo do seu limite de grupos; o jogo cria o grupo no dia seguinte. (Padrão: Sem Nobres Livres ou Melhor Candidato)" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Considerar Sair com Tamanho do Grupo" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="Só considera sair quando o grupo estiver pelo menos tão cheio assim. 0% = ignorar tamanho. (Padrão: 0%)" />
-		<string id="WP_MCM_NOBLES_LEAVE_CHANCE" text="Chance de Sair" />
-		<string id="WP_MCM_NOBLES_LEAVE_CHANCE_HINT" text="Chance diária de sair quando as condições acima forem atendidas. (Padrão: 1%)" />
-		<string id="WP_MCM_NOBLES_PREGNANT" text="Permitir Nobres Grávidas" />
-		<string id="WP_MCM_NOBLES_PREGNANT_HINT" text="Nobres grávidas podem entrar e permanecer nos grupos. (Padrão: Desligado)" />
-		<string id="WP_MCM_NOBLES_GENDER" text="Gênero dos Nobres Elegíveis" />
-		<string id="WP_MCM_NOBLES_GENDER_HINT" text="Restringe quais nobres entram nos grupos. (Padrão: Qualquer)" />
 		<string id="WP_MCM_TAVERN_ENABLE" text="Ativar Surgimento nas Tavernas" />
-		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="Completa / reduz diariamente os andarilhos em todas as tavernas das cidades. (Padrão: Ligado)" />
-		<string id="WP_MCM_MIN_TAVERN" text="Mín. de Andarilhos por Taverna" />
-		<string id="WP_MCM_MIN_TAVERN_HINT" text="Tavernas abaixo deste valor são completadas diariamente. Deve ser ≤ Máx., senão o surgimento é ignorado. (Padrão: 3)" />
-		<string id="WP_MCM_MAX_TAVERN" text="Máx. de Andarilhos por Taverna" />
-		<string id="WP_MCM_MAX_TAVERN_HINT" text="Tavernas acima deste valor têm os andarilhos em excesso removidos diariamente. (Padrão: 6)" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="O mod mantém Andarilhos por Cidade em todas as tavernas das cidades. Desligado = a quantidade de andarilhos do próprio jogo. (Padrão: Ligado)" />
 		<string id="WP_MCM_TAVERN_CULTURE" text="Surgimento da Mesma Cultura" />
 		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="Os andarilhos que surgem são da cultura da cidade. Vale para o surgimento do mod e do jogo base; usa qualquer cultura se não houver modelo correspondente. (Padrão: Ligado)" />
 		<string id="WP_MCM_TAVERN_UNIQUE" text="Só Andarilhos Únicos" />
 		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="Nunca cria um andarilho cujo modelo já tenha um herói vivo (evita duplicatas). O surgimento é ignorado se não houver modelo livre. (Padrão: Desligado)" />
 		<string id="WP_MCM_REFRESH_TAVERN" text="Atualizar Todas as Tavernas Agora" />
 		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="Atualizar" />
-		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Aplica os limites Mín./Máx. a todas as tavernas imediatamente." />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Preenche agora todas as tavernas até Andarilhos por Cidade. Sem Continuidade dos Andarilhos, os andarilhos em excesso também são removidos." />
 		<string id="WIP_Rt4vN8q" text="Andarilhos Andam Pelas Ruas da Cidade" />
 		<string id="WIP_h2KcW7s" text="Andarilhos contratáveis andam pelo centro da cidade durante o dia e voltam à taverna à noite ou sob chuva forte e nevascas. (Padrão: Ligado)" />
 		<string id="WIP_q7Lm2Xa" text="Manter Andarilhos Conhecidos" />
-		<string id="WIP_Z9dk4Rf" text="Andarilhos que você conheceu nunca são removidos: nem pela limpeza diária do jogo base, nem pelo corte do Máx. da taverna, nem por Limpar Andarilhos em Excesso. (Padrão: Ligado)" />
+		<string id="WIP_Z9dk4Rf" text="Andarilhos que você conheceu nunca são removidos: nem pela limpeza diária do jogo base, nem pelo corte diário das tavernas, nem por Limpar Andarilhos em Excesso. (Padrão: Ligado)" />
 		<string id="WIP_c3Vt8Hn" text="Continuidade dos Andarilhos" />
-		<string id="WIP_P5wq1Ld" text="Andarilhos nunca são removidos sem motivo: sem remoções aleatórias, sem corte do Máx., sem surgimentos diários, e andarilhos mortos mantêm sua entrada na enciclopédia. As tavernas são preenchidas em um novo jogo e completadas uma vez por ano, no primeiro dia do verão. Desligado = completar e reduzir diariamente. (Padrão: Ligado)" />
-		<string id="WIP_k8Yr2Ms" text="Novos Andarilhos Anuais" />
-		<string id="WIP_T4gx9Bz" text="Máximo de andarilhos adicionados pelo mundo no primeiro dia do verão. Cidades abaixo do Mín. recebem primeiro, depois as cidades abaixo do Máx. Requer Continuidade dos Andarilhos. (Padrão: 5)" />
+		<string id="WIP_P5wq1Ld" text="Andarilhos nunca são removidos sem motivo: sem remoções aleatórias, sem corte nas tavernas, sem surgimentos diários, e andarilhos mortos mantêm sua entrada na enciclopédia. As tavernas são preenchidas em um novo jogo; depois, cada reino recebe um novo andarilho no primeiro dia de cada estação (veja Andarilhos por Cidade). Desligado = completar e reduzir diariamente. (Padrão: Ligado)" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Substituir Limite de Companheiros" />
-		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Usa os dois valores abaixo em vez do limite de companheiros do jogo base. (Padrão: Ligado)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Usa os dois valores abaixo em vez do limite de companheiros do jogo base, para você e para todos os clãs da IA (os lordes da IA contratam até o mesmo limite). (Padrão: Ligado)" />
 		<string id="WP_MCM_PLAYER_MAX" text="Máx. Base de Companheiros" />
 		<string id="WP_MCM_PLAYER_MAX_HINT" text="Vagas de companheiros no nível 0 do clã. (Jogo base e Padrão: 3)" />
 		<string id="WP_MCM_PLAYER_TIER" text="Bônus de Companheiros por Nível do Clã" />
 		<string id="WP_MCM_PLAYER_TIER_HINT" text="Vagas extras de companheiros por nível do clã. (Jogo base e Padrão: 1)" />
-		<string id="WP_MCM_PLAYER_COST" text="Multiplicador do Custo de Contratação" />
-		<string id="WP_MCM_PLAYER_COST_HINT" text="Multiplicador do preço que você paga para contratar andarilhos. (Padrão: 1.0)" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Permitir Transferir Heróis Entre Grupos do Clã" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Move companheiros e familiares entre os grupos e guarnições do seu clã pela tela do grupo. (Padrão: Ligado)" />
 		<string id="WIP_k9Wd5Hm" text="Seguidores Entram no Salão do Lorde" />
@@ -221,7 +168,6 @@
 		<string id="WIP_s7Gd3Vy" text="Grava a atividade do mod em um arquivo de log na pasta logs do mod (só em inglês). (Padrão: Desligado)" />
 		<string id="wp_recruit_message" text="{LORD} contratou {WANDERER} em {SETTLEMENT}." />
 		<string id="WIP_e5Kq1Zm" text="um local desconhecido" />
-		<string id="wp_firing_message" text="{CLAN} dispensou {WANDERER}." />
 		<string id="wp_refresh_done" text="{CLEAR} andarilhos removidos e {SPAWN} criados em todas as cidades." />
 		<string id="wp_excess_wanderers" text="Não há andarilhos em excesso para remover ({COUNT}/{MAX})." />
 		<string id="wp_clear_done" text="{REMOVE} andarilhos removidos ({MAX} mantidos)." />
@@ -243,5 +189,58 @@
 		<string id="WIP_Fq3kT9z" text="Siga-me" />
 		<string id="WIP_mL7xP2c" text="Este herói anda com você pelas cenas de cidade, castelo e aldeia (ruas e taverna)." />
 		<string id="WP_TOOLTIP_ROLES" text="Funções" />
+		<string id="WIP_fX0toXb" text="Contratos" />
+		<string id="WIP_DY8fQsv" text="Multiplicador do Preço de Contratação" />
+		<string id="WIP_cMo7LA9" text="Multiplica o preço para contratar um andarilho, para os lordes da IA e para você. O preço base é o do próprio jogo (valor do equipamento e nível). A relação com quem contrata o altera: -10 ou pior +20%, +10 ou melhor -20%, +20 ou melhor -50%; com -20 ou pior, o andarilho recusa. (Padrão: 100%)" />
+		<string id="WIP_tFk2Twi" text="Parcela Máx. do Ouro por Contratação" />
+		<string id="WIP_xX2ZMuP" text="Um lorde da IA só contrata um andarilho se o preço for no máximo esta parcela do próprio ouro. A mesma regra vale quando um contrato é renovado. (Padrão: 50%)" />
+		<string id="WIP_0L35izH" text="Habilidade de Combate Mínima do Lutador" />
+		<string id="WIP_i45FEqu" text="Um andarilho ou nobre cuja melhor habilidade de combate (Uma Mão, Duas Mãos, Armas de Haste, Arco, Besta ou Arremesso) seja pelo menos este valor conta como lutador: um motivo para os lordes da IA o contratarem ou o levarem para um grupo. (Padrão: 100)" />
+		<string id="WIP_0Bmry6j" text="Mostrar Mensagens de Contratação e Saída da IA" />
+		<string id="WIP_KwJ91zV" text="Mostra uma mensagem quando um lorde da IA contrata um andarilho ou quando um andarilho deixa um clã da IA. (Padrão: Desligado)" />
+		<string id="WIP_MgB2J6Y" text="Duração do Contrato (Anos)" />
+		<string id="WIP_C1Ize46" text="Os lordes da IA contratam andarilhos por este número de anos. No primeiro dia do verão, um contrato vencido é renovado e pago de novo se o andarilho tiver uma função no grupo ou for um lutador e o clã puder pagá-lo; caso contrário, ele volta para casa. (Padrão: 1)" />
+		<string id="WIP_gjY0DpG" text="Dias sem Salário Antes de Sair" />
+		<string id="WIP_L3nnElm" text="No primeiro dia de cada estação, os andarilhos deixam um grupo da IA que não conseguiu pagar os salários em pelo menos este número de dias da estação passada. (Padrão: 7)" />
+		<string id="WIP_zIdFB8f" text="Anos de Serviço" />
+		<string id="WIP_8zDItIZ" text="No primeiro dia do verão, cada líder de clã da IA pode elevar um de seus andarilhos à nobreza. O andarilho precisa de pelo menos este número de anos no clã. Vence o melhor histórico: mais batalhas vencidas, depois mais inimigos derrotados, depois o serviço mais longo. (Padrão: 3)" />
+		<string id="WIP_No9CuuL" text="Batalhas Vencidas" />
+		<string id="WIP_0Fhcs7w" text="Batalhas que o andarilho precisa ter vencido para ser elevado à nobreza. Saques, esconderijos e lutas contra menos de 5 inimigos não contam. A contagem começa quando o mod é instalado. (Padrão: 20)" />
+		<string id="WIP_2qVpiNl" text="Inimigos Derrotados" />
+		<string id="WIP_oYqAG7n" text="Inimigos que o andarilho precisa ter matado ou nocauteado para ser elevado à nobreza. (Padrão: 10)" />
+		<string id="WIP_GV3V6tZ" text="Função no Grupo Reduz Requisitos de Batalha pela Metade" />
+		<string id="WIP_4PFEBbv" text="Um andarilho que tem uma função no grupo (cirurgião, intendente, batedor, engenheiro...) precisa de apenas metade das batalhas vencidas e dos inimigos derrotados. (Padrão: Ligado)" />
+		<string id="WIP_Ok1BxZN" text="Substituir Limite de Nobres" />
+		<string id="WIP_02oyiSw" text="Nenhuma promoção enquanto o clã tiver este número de lordes vivos ou mais, incluindo crianças. 0 = o limite de tamanho de família do próprio jogo: 4 + 4 × nível do clã. (Padrão: 0)" />
+		<string id="WIP_MB0Fmbs" text="Mostrar Mensagens de Promoção" />
+		<string id="WIP_WPP1vWA" text="Mostra uma mensagem quando um clã da IA eleva um andarilho à nobreza. (Padrão: Ligado)" />
+		<string id="WIP_Yqd8n8o" text="Andarilhos por Cidade" />
+		<string id="WIP_p3Y5B3W" text="Andarilhos esperando na taverna de cada cidade. Um novo jogo preenche todas as cidades até este número. Com Continuidade dos Andarilhos, cada reino recebe um novo andarilho no primeiro dia de cada estação, na sua capital ou na sua cidade mais próxima abaixo deste número; sem ela, todas as tavernas são completadas e reduzidas diariamente. (Padrão: 6)" />
+		<string id="WIP_8wCZPjo" text="{WANDERER} deixou o serviço de {CLAN}." />
+		<string id="WIP_3qYiic1" text="{LEADER} elevou {WANDERER} à nobreza de {CLAN}." />
+		<string id="WIP_xTWQy13" text="Não vou seguir você. Procure outra pessoa." />
+		<string id="WIP_kor3KeW" text="Ingressou na nobreza de {CLAN} por decisão de {LEADER} em {YEAR}, após {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}anos{?}ano{\?} de serviço, {?}{\?}{WON} {?WON_PLURAL}batalhas vencidas{?}batalha vencida{\?} e {DEFEATED} {?DEFEATED_PLURAL}inimigos derrotados{?}inimigo derrotado{\?}{?HAS_PLACE}, com destaque para a batalha perto de {PLACE}{?}{\?}." />
+		<string id="WIP_DGzHJu6" text="Derrotados:" />
+		<string id="WIP_8fH1tPQ" text="{TOTAL} (soldados {TROOPS}, bandidos {BANDITS}, mercenários {MERCENARIES}, heróis {HEROES})" />
+		<string id="WIP_4U7ppS5" text="Batalhas:" />
+		<string id="WIP_iNL70sN" text="vencidas {WON} de {FOUGHT}" />
+		<string id="WIP_6nDMZ2h" text="Maior Vitória:" />
+		<string id="WIP_XeVOI3L" text="perto de {PLACE}, {YEAR}, {SIZE} soldados" />
+		<string id="WIP_1FJeKDJ" text="Derrotados" />
+		<string id="WIP_Hn2cV8e" text="{WANDERER} é {?FEMALE}uma andarilha{?}um andarilho{\?} de {SETTLEMENT}." />
+		<string id="WIP_z5KpM1w" text="{?FEMALE}Ela{?}Ele{\?} serve a {LORD} de {CLAN}." />
+		<string id="WIP_r6YfN2d" text="{?FEMALE}Ela{?}Ele{\?} serve ao clã {CLAN}." />
+		<string id="WIP_b9XtQ3r" text="{?FEMALE}Ela{?}Ele{\?} lidera {PARTY}." />
+		<string id="WIP_Dk6wJ0s" text="{?FEMALE}Ela{?}Ele{\?} cavalga com {PARTY} como {ROLES}." />
+		<string id="WIP_m4GyL7u" text="{?FEMALE}Ela{?}Ele{\?} cavalga com {PARTY} como combatente." />
+		<string id="WIP_T8vNe2k" text="{?FEMALE}Ela{?}Ele{\?} procura trabalho em {SETTLEMENT}." />
+		<string id="WIP_c3PzR6y" text="{WANDERER} passou a servir {LORD} de {CLAN}." />
+		<string id="WIP_q7RbT4x" text="Registros de Batalha" />
+		<string id="WIP_W1sFx5h" text="Grupo" />
+		<string id="WIP_j6QaU9n" text="Função" />
+		<string id="WIP_Y2dKo8v" text="Líder" />
+		<string id="WIP_f0LmS3t" text="Combatente" />
+		<string id="WIP_aR4nV7c" text="Todas as funções" />
+		<string id="WIP_oL8eH2m" text="Outras funções" />
 	</strings>
 </base>

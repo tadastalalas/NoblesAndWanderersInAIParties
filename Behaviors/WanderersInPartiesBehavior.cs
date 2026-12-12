@@ -9,20 +9,23 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: AI lords hire wanderers on settlement entry, starting wanderers on a new campaign, daily noble/wanderer party upkeep, tavern spawns, family/noble/party-member dialogues, MCM cleanup buttons | gate: always (each part gated by its own setting)
+// WIP-FEATURE: AI lords hire wanderers on settlement entry, contracts and seasonal reviews, yearly promotion, daily noble/wanderer party upkeep, tavern spawns, starting wanderers, family/noble/party-member/hire-refusal dialogues, MCM cleanup buttons, repair of wanderers held prisoner without a clan (load + daily) | gate: always (each part gated by its own setting); minor factions get no hiring, contracts, promotions or nobles-in-parties logic
 public class WanderersInPartiesBehavior : CampaignBehaviorBase
 {
     private readonly RecruitmentService _recruitmentService;
     private readonly PartyManagementService _partyManagementService;
     private readonly EquipmentService _equipmentService;
     private readonly TavernManagementService _tavernManagement;
-    private readonly NoblePromotionService _noblePromotionService;
+    private readonly NoblePartyService _noblePartyService;
+    private readonly PromotionService _promotionService;
+    private readonly ContractService _contractService;
     private readonly SettlementLocationService _settlementLocationService;
     private readonly StartingWanderersService _startingWanderers;
 
     private readonly FamilyDialogHandler _familyDialog;
     private readonly NoblePromotionDialogHandler _nobleDialog;
     private readonly PartyMemberDialogHandler _partyMemberDialog;
+    private readonly HireRefusalDialogHandler _hireRefusalDialog;
 
     // Unmet wanderers who died while hired by a clan. Vanilla clears CompanionOf on death, so this is the only record.
     private List<Hero> _employedDeadWanderers = [];
@@ -37,13 +40,16 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         _equipmentService = new EquipmentService();
         _recruitmentService = new RecruitmentService(_partyManagementService, _equipmentService);
         _tavernManagement = new TavernManagementService();
-        _noblePromotionService = new NoblePromotionService(_partyManagementService, _equipmentService);
+        _noblePartyService = new NoblePartyService(_partyManagementService);
+        _promotionService = new PromotionService(_equipmentService);
+        _contractService = new ContractService(_promotionService);
         _settlementLocationService = new SettlementLocationService();
         _startingWanderers = new StartingWanderersService(_equipmentService);
 
         _familyDialog = new FamilyDialogHandler();
-        _nobleDialog = new NoblePromotionDialogHandler();
+        _nobleDialog = new NoblePromotionDialogHandler(_promotionService);
         _partyMemberDialog = new PartyMemberDialogHandler();
+        _hireRefusalDialog = new HireRefusalDialogHandler();
 
         ModSettings.SetMcmButtons(_tavernManagement.RefreshAllTavernWanderers, _tavernManagement.ClearExcessWanderers);
     }
@@ -55,12 +61,13 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, OnSessionLaunched);
         CampaignEvents.DailyTickSettlementEvent.AddNonSerializedListener(this, _tavernManagement.OnDailyTickSettlement);
         CampaignEvents.OnGameLoadedEvent.AddNonSerializedListener(this, _tavernManagement.OnGameLoaded);
+        CampaignEvents.OnGameLoadedEvent.AddNonSerializedListener(this, OnGameLoaded);
         CampaignEvents.OnNewGameCreatedEvent.AddNonSerializedListener(this, _tavernManagement.OnNewGameCreated);
-        CampaignEvents.DailyTickEvent.AddNonSerializedListener(this, _tavernManagement.OnDailyTick);
+        CampaignEvents.DailyTickEvent.AddNonSerializedListener(this, OnDailyTick);
         CampaignEvents.SettlementEntered.AddNonSerializedListener(this, _settlementLocationService.OnSettlementEntered);
         CampaignEvents.OnSettlementLeftEvent.AddNonSerializedListener(this, _settlementLocationService.OnSettlementLeft);
-        CampaignEvents.BeforeHeroKilledEvent.AddNonSerializedListener(this, _noblePromotionService.OnBeforeHeroKilled);
-        CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, _noblePromotionService.ProcessPendingCleanup);
+        CampaignEvents.OnClanDestroyedEvent.AddNonSerializedListener(this, _contractService.OnClanDestroyed);
+        CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, _contractService.ProcessPendingCleanup);
         CampaignEvents.OnNewGameCreatedEvent.AddNonSerializedListener(this, _startingWanderers.OnNewGameCreated);
         CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, _startingWanderers.OnHourlyTick);
         CampaignEvents.GameMenuOpened.AddNonSerializedListener(this, _partyMemberDialog.OnGameMenuOpened);
@@ -71,6 +78,39 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         _familyDialog.RegisterDialogs(starter);
         _nobleDialog.RegisterDialogs(starter);
         _partyMemberDialog.RegisterDialogs(starter);
+        _hireRefusalDialog.RegisterDialogs(starter);
+    }
+
+    // Save repair: a wanderer held prisoner without a clan crashes vanilla's AI; older versions of the mod could leave one.
+    private void OnGameLoaded(CampaignGameStarter starter)
+    {
+        try
+        {
+            _contractService.RepairClanlessPrisoners();
+        }
+        catch (Exception e)
+        {
+            WipLog.Error("Error in OnGameLoaded", e);
+        }
+    }
+
+    internal bool IsLeaving(Hero hero) => _contractService.IsLeaving(hero);
+
+    // Daily: the clanless prisoner repair. First day of each season, once per season (a load can make day 0 tick twice): reviews.
+    private void OnDailyTick()
+    {
+        try
+        {
+            _contractService.RepairClanlessPrisoners();
+            if (ServiceRecordsBehavior.Instance?.TryStartSeasonReview() != true) return;
+            _contractService.RunSeasonalReview();
+            PartyIntegrity.ScanAll("right after the seasonal review");
+            _tavernManagement.OnSeasonStart();
+        }
+        catch (Exception e)
+        {
+            WipLog.Error("Error in OnDailyTick", e);
+        }
     }
 
     private void OnAfterSettlementEntered(MobileParty party, Settlement settlement, Hero hero)
@@ -78,87 +118,62 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         if (party == MobileParty.MainParty && settlement?.IsVillage == true && BEInnsCompat.IsAvailable)
             MarkBEVillageWanderersMet(settlement.Village);
 
-        if (!ShouldProcessSettlementEntry(hero))
+        if (!ShouldProcessSettlementEntry(hero) || settlement == null)
             return;
 
         try
         {
-            bool canHire = ModSettings.RecruitmentProbability > 0
-                           && (hero == hero.Clan.Leader || !ModSettings.OnlyClanLeadersCanHireWanderers)
-                           && !IsHostileOrRaiding(party, settlement);
-
-            if (canHire)
+            if (ClanRules.IsManaged(hero.Clan))
             {
-                // Same-culture wanderers first, original order kept inside each group.
-                List<Hero> wanderers = [];
-                List<Hero> otherCulture = [];
-                foreach (Hero h in settlement.HeroesWithoutParty)
-                {
-                    if (!(h.IsWanderer
-                          && h.Clan == null
-                          && h.Issue == null
-                          && EligibilityChecker.IsEligibleWanderer(h, hero.Clan)))
-                        continue;
-
-                    if (h.Culture == hero.Clan.Culture) wanderers.Add(h);
-                    else otherCulture.Add(h);
-                }
-                wanderers.AddRange(otherCulture);
-
-                _recruitmentService.TryRecruitWanderersForClan(hero.Clan, wanderers, settlement, party);
+                if (CanHire(hero, party, settlement))
+                    TryHire(hero, party, settlement);
+                _noblePartyService.JoinPartyOnEntry(party, settlement);
             }
-
-            if (canHire
-                && settlement.IsVillage
-                && ModSettings.RecruitBEVillageWanderers
-                && BEInnsCompat.IsAvailable)
-            {
-                Village village = settlement.Village;
-
-                List<Hero> bePool = BEInnsCompat.GetVillageWanderers(village);
-                if (bePool.Count > 0)
-                {
-                    // Same-culture wanderers first, original order kept inside each group.
-                    List<Hero> beWanderers = [];
-                    List<Hero> beOtherCulture = [];
-                    for (int i = 0; i < bePool.Count; i++)
-                    {
-                        Hero h = bePool[i];
-                        if (!(h != null
-                              && h.IsWanderer
-                              && h.Clan == null
-                              && !h.IsPlayerCompanion
-                              && h.Issue == null
-                              && EligibilityChecker.IsEligibleWanderer(h, hero.Clan)))
-                            continue;
-
-                        if (h.Culture == hero.Clan.Culture) beWanderers.Add(h);
-                        else beOtherCulture.Add(h);
-                    }
-                    beWanderers.AddRange(beOtherCulture);
-
-                    if (beWanderers.Count > 0)
-                    {
-                        _recruitmentService.TryRecruitWanderersForClan(hero.Clan, beWanderers, settlement, party);
-
-                        for (int i = 0; i < beWanderers.Count; i++)
-                        {
-                            Hero w = beWanderers[i];
-                            if (w.Clan == hero.Clan || w.CompanionOf == hero.Clan)
-                            {
-                                BEInnsCompat.RemoveFromPool(village, w);
-                            }
-                        }
-                    }
-                }
-            }
-            _noblePromotionService.JoinPartyOnEntry(party, settlement);
             _equipmentService.TryUpgradeCompanionsInSettlement(hero.Clan, settlement, party);
         }
         catch (Exception e)
         {
             WipLog.Error("Error in OnAfterSettlementEntered", e);
         }
+    }
+
+    // A lord leading his own party, at peace with the settlement and not raiding it. Never a rebel clan's (see RebellionsCampaignBehaviorPatch).
+    private static bool CanHire(Hero hero, MobileParty party, Settlement settlement) =>
+        party != null && party.LeaderHero == hero && party.IsLordParty
+        && (hero == hero.Clan.Leader || !ModSettings.OnlyClanLeadersCanHireWanderers)
+        && !IsHostileOrRaiding(party, settlement) && !hero.Clan.IsRebelClan;
+
+    // At most one hire per visit: tavern/settlement wanderers and BE-SI village inn wanderers compete for it.
+    private void TryHire(Hero lord, MobileParty party, Settlement settlement)
+    {
+        Clan clan = lord.Clan;
+        List<Hero> pool = [];
+        foreach (Hero h in settlement.HeroesWithoutParty)
+        {
+            if (h.IsWanderer && h.IsAlive && h.Clan == null && !h.IsPlayerCompanion && h.Issue == null
+                && EligibilityChecker.IsHireable(h, clan))
+                pool.Add(h);
+        }
+
+        List<Hero> villagePool = [];
+        bool useVillagePool = settlement.IsVillage && ModSettings.RecruitBEVillageWanderers && BEInnsCompat.IsAvailable;
+        if (useVillagePool)
+        {
+            List<Hero> bePool = BEInnsCompat.GetVillageWanderers(settlement.Village);
+            for (int i = 0; i < bePool.Count; i++)
+            {
+                Hero h = bePool[i];
+                if (h != null && h.IsWanderer && h.IsAlive && h.Clan == null && !h.IsPlayerCompanion && h.Issue == null
+                    && !pool.Contains(h) && EligibilityChecker.IsHireable(h, clan))
+                    villagePool.Add(h);
+            }
+        }
+
+        if (pool.Count == 0 && villagePool.Count == 0) return;
+
+        Hero? hired = _recruitmentService.TryHire(lord, party, settlement, pool, villagePool);
+        if (hired != null && useVillagePool && villagePool.Contains(hired))
+            BEInnsCompat.RemoveFromPool(settlement.Village, hired);
     }
 
     // BE-SI village wanderers are never "met", rendering dark portraits. Mark met on entry.
@@ -175,13 +190,14 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
 
     private void OnDailyTickClan(Clan clan)
     {
-        if (!ShouldProcessClan(clan))
+        if (!ClanRules.IsManaged(clan))
             return;
 
         try
         {
-            _noblePromotionService.ProcessNoblesInParties(clan);
-            _noblePromotionService.ProcessWandererPromotions(clan);
+            ContractService.CountUnpaidWages(clan);
+            _noblePartyService.ProcessNoblesInParties(clan);
+            RejoinParties(clan);
         }
         catch (Exception e)
         {
@@ -189,8 +205,21 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         }
     }
 
-    private static bool ShouldProcessClan(Clan clan) =>
-        clan != null && clan != Clan.PlayerClan && !clan.IsBanditFaction && !clan.IsEliminated;
+    // A hired wanderer who lost his party joins a clan party with room (not with Hiring Party: he waits for one to visit).
+    // TODO-WIP: doesn't skip a hero held in a prison while Active (PartyBelongedToAsPrisoner) or a Bellum Civile hostage.
+    private void RejoinParties(Clan clan)
+    {
+        if (ModSettings.WanderersJoinInPerson) return;
+
+        List<Hero> wanderers = ClanRules.GetWanderers(clan);
+        for (int i = 0; i < wanderers.Count; i++)
+        {
+            Hero w = wanderers[i];
+            if (w.PartyBelongedTo != null || w.HeroState != Hero.CharacterStates.Active || !EligibilityChecker.CanRideInParty(w))
+                continue;
+            _partyManagementService.AssignWandererToParty(w, clan);
+        }
+    }
 
     private static bool ShouldProcessSettlementEntry(Hero hero) =>
         hero != null
@@ -227,9 +256,9 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
     // Keys: WIP_PendingCleanup (old key, never rename), wip_EmployedDeadWanderers
     public override void SyncData(IDataStore dataStore)
     {
-        List<Hero> pending = _noblePromotionService.PendingCleanup;
+        List<Hero> pending = _contractService.PendingCleanup;
         dataStore.SyncData("WIP_PendingCleanup", ref pending);
-        _noblePromotionService.PendingCleanup = pending ?? [];
+        _contractService.PendingCleanup = pending ?? [];
 
         dataStore.SyncData("wip_EmployedDeadWanderers", ref _employedDeadWanderers);
         _employedDeadWanderers ??= [];

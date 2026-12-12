@@ -12,28 +12,32 @@ namespace WanderersInParties.Behaviors;
 
 internal class PartyManagementService
 {
-    internal bool AssignWandererToParty(Hero wanderer, Clan clan, MobileParty? hiringParty = null)
+    // Finds a party and joins it; false when no clan party can take him (he waits where he is).
+    internal bool AssignWandererToParty(Hero hero, Clan clan, MobileParty? hiringParty = null)
+    {
+        MobileParty? target = FindTargetParty(hero, clan, hiringParty);
+        if (target == null) return false;
+        JoinParty(hero, clan, target);
+        return true;
+    }
+
+    // In person (Hiring Party mode): only the given party. Otherwise the party the Which Party mode picks.
+    internal MobileParty? FindTargetParty(Hero hero, Clan clan, MobileParty? hiringParty)
     {
         bool inPerson = hiringParty != null
-                        && (wanderer.IsWanderer ? ModSettings.WanderersJoinInPerson : ModSettings.NoblesJoinInPerson);
-        MobileParty? target = inPerson
-            ? (CanJoinInPerson(wanderer, clan, hiringParty!) ? hiringParty : null)
-            : SelectBestParty(wanderer, clan);
-        if (target == null)
-        {
-            // Only dismiss an already-employed companion; a tavern wanderer mid-hire is left untouched.
-            if (!inPerson && ModSettings.FireNoParty && wanderer.IsWanderer && wanderer.CompanionOf == clan && EligibilityChecker.CanTransferHero(wanderer))
-                HeroCleanupUtility.CleanupHeroRoles(wanderer);
-            return false;
-        }
+                        && (hero.IsWanderer ? ModSettings.WanderersJoinInPerson : ModSettings.NoblesJoinInPerson);
+        if (inPerson) return CanJoinInPerson(hero, clan, hiringParty!) ? hiringParty : null;
+        return SelectBestParty(hero, clan);
+    }
 
-        if (wanderer.IsWanderer && wanderer.CompanionOf != clan)
-            AddCompanionAction.Apply(clan, wanderer);
+    internal void JoinParty(Hero hero, Clan clan, MobileParty target)
+    {
+        if (hero.IsWanderer && hero.CompanionOf != clan)
+            AddCompanionAction.Apply(clan, hero);
 
-        wanderer.UpdateHomeSettlement();
-        AddHeroToParty(wanderer, target);
-        TryPromoteToPartyLeader(wanderer, target);
-        return true;
+        hero.UpdateHomeSettlement();
+        AddHeroToParty(hero, target);
+        TryPromoteToPartyLeader(hero, target);
     }
 
     // Runs from the daily clan tick: plain loops, no LINQ.
@@ -133,10 +137,13 @@ internal class PartyManagementService
         }
     }
 
+    // Wanderers: the party must be below its share of the clan's companion limit. Nobles: Max Nobles Per Party.
     private bool IsEligibleParty(MobileParty p, Hero hero, Clan clan) =>
         p.IsActive && p.IsLordParty && p.LeaderHero?.Clan == clan
         && p.MapEvent == null && p.SiegeEvent == null && !p.IsDisbanding
-        && (hero.IsWanderer || ModSettings.NoblesMaxPerParty <= 0 || CountNonLeaderNobles(p) < ModSettings.NoblesMaxPerParty);
+        && (hero.IsWanderer
+            ? PartyShare.HasRoom(p, clan)
+            : ModSettings.NoblesMaxPerParty <= 0 || CountNonLeaderNobles(p) < ModSettings.NoblesMaxPerParty);
 
     private bool CanJoinInPerson(Hero hero, Clan clan, MobileParty party) =>
         IsEligibleParty(party, hero, clan) && party.Party.PartySizeLimit > party.MemberRoster.TotalManCount;
