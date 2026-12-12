@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using Bannerlord.UIExtenderEx.Attributes;
@@ -17,8 +18,9 @@ using WanderersInParties.Core;
 namespace WanderersInParties.UI;
 
 // WIP-FEATURE: Wanderer encyclopedia page: a description (origin; the lord he serves now = leader of the clan party he rides with, else only his clan, you for your companions; party and roles, or where he looks for work), a raised wanderer's current party and roles, and service history events (hired, left, raised to nobility) with their dates | gate: always (description: alive, details known, wanderer or raised wanderer; events: the hero's own page) | Wrapper: mixin on RefreshValues, after vanilla and other mods (Dramalord) wrote the page
-// Appends after RefreshValues: it rewrites InformationText and rebuilds History each time, so nothing doubles. The VM's own first
-// RefreshValues runs before mixins exist, hence the constructor call. Events are display only (never in the game's log history).
+// Appends after RefreshValues. Vanilla rewrites InformationText and rebuilds History each time, but some setups refresh without
+// that reset (player report: doubled description), so our earlier text and events are removed first. The VM's own first
+// RefreshValues runs before mixins exist; older UIExtenderEx skips it, 3.0.3 replays OnRefresh right after our constructor call, so both run. Events are display only (never in the game's log history).
 [ViewModelMixin(nameof(EncyclopediaHeroPageVM.RefreshValues))]
 public sealed class EncyclopediaHeroPageServiceMixin : BaseViewModelMixin<EncyclopediaHeroPageVM>
 {
@@ -26,6 +28,7 @@ public sealed class EncyclopediaHeroPageServiceMixin : BaseViewModelMixin<Encycl
     private static readonly FieldInfo? LogField = AccessTools.Field(typeof(EncyclopediaHistoryEventVM), "_log");
 
     private readonly Hero? _hero;
+    private string? _added;
 
     public EncyclopediaHeroPageServiceMixin(EncyclopediaHeroPageVM vm) : base(vm)
     {
@@ -46,17 +49,27 @@ public sealed class EncyclopediaHeroPageServiceMixin : BaseViewModelMixin<Encycl
         AddHistory(vm, hero, records);
     }
 
-    private static void AppendDescription(EncyclopediaHeroPageVM vm, Hero hero, ServiceRecordsBehavior records)
+    private void AppendDescription(EncyclopediaHeroPageVM vm, Hero hero, ServiceRecordsBehavior records)
     {
-        if (!hero.IsAlive || vm.IsInformationHidden) return;
-        TextObject? text = hero.IsWanderer ? BuildDescription(hero)
+        TextObject? text = !hero.IsAlive || vm.IsInformationHidden ? null
+            : hero.IsWanderer ? BuildDescription(hero)
             : records.HasPromotionRecord(hero) ? BuildRaisedDescription(hero)
             : null;
-        if (text == null) return;
+        string? added = text?.ToString();
 
-        string current = vm.InformationText ?? string.Empty;
-        string added = text.ToString();
-        vm.InformationText = current.Length == 0 ? added : current + "\n" + added;
+        string current = RemovePart(RemovePart(vm.InformationText ?? string.Empty, _added), added);
+        _added = added;
+        if (!string.IsNullOrEmpty(added)) current = current.Length == 0 ? added! : current + "\n" + added;
+        vm.InformationText = current;
+    }
+
+    // Every copy of a line we wrote: the whole text, the first line, or after a line break.
+    private static string RemovePart(string current, string? part)
+    {
+        if (string.IsNullOrEmpty(part)) return current;
+        if (current == part) return string.Empty;
+        if (current.StartsWith(part + "\n", StringComparison.Ordinal)) current = current.Substring(part!.Length + 1);
+        return current.Replace("\n" + part, string.Empty);
     }
 
     private static TextObject? BuildDescription(Hero hero)
@@ -107,7 +120,9 @@ public sealed class EncyclopediaHeroPageServiceMixin : BaseViewModelMixin<Encycl
     {
         List<ServiceEvent> events = records.GetHistory(hero);
         MBBindingList<EncyclopediaHistoryEventVM> history = vm.History;
-        if (events.Count == 0 || history == null) return;
+        if (history == null) return;
+        RemoveOwnEvents(history);
+        if (events.Count == 0) return;
 
         for (int i = 0; i < events.Count; i++)
         {
@@ -118,6 +133,13 @@ public sealed class EncyclopediaHeroPageServiceMixin : BaseViewModelMixin<Encycl
             ServiceHistoryLog log = new(hero, e, lord, clan);
             history.Insert(InsertIndex(history, log.GameTime), new EncyclopediaHistoryEventVM(log));
         }
+    }
+
+    private static void RemoveOwnEvents(MBBindingList<EncyclopediaHistoryEventVM> history)
+    {
+        if (LogField == null) return;
+        for (int i = history.Count - 1; i >= 0; i--)
+            if (LogField.GetValue(history[i]) is ServiceHistoryLog) history.RemoveAt(i);
     }
 
     // Same-day service events: the later one (written later) goes above.

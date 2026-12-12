@@ -1,3 +1,11 @@
+## WIP v1.5.7.5
+
+- Fix: encyclopedia wanderer description doubled (player report; not reproducible here; old folder ruled out; no description without the mod).
+  - `UI\EncyclopediaHeroPageServiceMixin.cs`: `AppendDescription` removes the text it wrote last time (`_added`) and every copy of the new text (whole text, first line, or after `"\n"`) before appending; when hidden/dead/no text it now removes ours instead of skipping. `AddHistory` removes all `ServiceHistoryLog` entries (via `_log`) before inserting. Covers a refresh without vanilla's `UpdateInformationText` / `History.Clear` and two mixin instances on one VM.
+  - Lord text from `HeroSetHeroEncyclopediaTextAndLinksPatch` is joined with a space, so it never matches.
+  - Save-compat: none (UI only). No `#if`, no new literals.
+  - Test: wanderer page and raised-wanderer page open, close, reopen, change language; text and events appear once.
+
 ## WIP v1.5.7.4
 
 - TODO-WIP (design debt, not yet done):
