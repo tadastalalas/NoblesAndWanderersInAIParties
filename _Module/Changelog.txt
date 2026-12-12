@@ -1,4 +1,8 @@
-﻿WIP v1.5.7.4 :
+﻿WIP v1.5.7.5 :
+
+- Fixed wanderer descriptions and service events sometimes appearing twice in the encyclopedia.
+
+WIP v1.5.7.4 :
 
 - Employed wanderers now display their employer's clan banner in the top-left corner of their settlement portraits.
 
