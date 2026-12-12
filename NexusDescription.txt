@@ -2,11 +2,12 @@
 [size=4]A living world: wanderers no longer vanish for no reason - the ones you met stay for the whole campaign.[/size]
 [size=4]Wanderers and visiting lords walk the town streets, and your clan heroes can follow you around.[/size]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8, 1.4.7.[/size][/color]
+[color=#93c47d]Supported game versions: 1.5.7, 1.4.8, 1.4.7.[/color]
 
-[img]https://i.ibb.co/h1xnCN4w/Nexus-Desc.jpg[/img][/center]
+[img]https://i.ibb.co/x8BJyC4p/Portrait-Clan-Icons.jpg[/img][/center]
 
-[color=#ffff00][size=4]What's new in v1.5.7.3 (since v1.5.7.2)[/size][/color]
+[color=#ffff00][size=4]What's new in v1.5.7.4 (since v1.5.7.2)[/size][/color]
+[color=#93c47d]Employed wanderers now display their employer's clan banner in the top-left corner of their settlement portraits.[/color]
 [color=#ffd966]No more dice rolls: AI lords hire, keep and promote wanderers only for a reason - a party role they fill best, or a fighter's skill.[/color]
 [color=#93c47d]AI lords pay wanderers the game's own price, the same as you, and relation changes it for everyone. A wanderer who dislikes you refuses.[/color]
 [color=#ffd966]Contracts: renewed every summer while the wanderer is still useful and affordable; unpaid wages make wanderers leave; going home means their birth town.[/color]
