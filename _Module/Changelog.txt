@@ -1,4 +1,8 @@
-﻿WIP v1.5.7.3 :
+﻿WIP v1.5.7.4 :
+
+- Employed wanderers now display their employer's clan banner in the top-left corner of their settlement portraits.
+
+WIP v1.5.7.3 :
 
 - AI lords now hire wanderers only for a reason, never by chance.
 	- A wanderer who is better than anyone in the lord's party at a role (surgeon, quartermaster, scout, engineer), or a fighter with 100 or more in his best combat skill.

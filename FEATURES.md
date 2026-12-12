@@ -28,6 +28,7 @@
 | Wanderers roam town streets by day | setting:WanderersRoamTownCenter | `Behaviors\TownRoamBehavior.cs` |
 | Nobles roam town streets by day | setting:NoblesRoamTownCenter | `Behaviors\TownRoamBehavior.cs` |
 | Clan screen Follow Me toggle | always (no toggle = vanilla) | `Behaviors\FollowPlayerBehavior.cs`, `Patches\ClanMemberRolesCampaignBehaviorPatch.cs`, `UI\ClanLordItemVMMixin.cs`, `UI\ClanMembersFollowTogglePrefab.cs` |
+| Employer clan banners on employed wanderer portraits | always | `UI\GameMenuPartyItemVMMixin.cs`, `UI\GameMenuPartyItemBannerPrefab.cs` |
 | Followers enter the lord's hall | setting:FollowersEnterLordsHall | `Patches\ClanMemberRolesCampaignBehaviorPatch.cs` |
 | Make Family / Make Noble / party member dialogues (optional name change) | setting:EnableMakeFamilyDialogues / EnableMakeNobleDialogue / always; setting:ChangeName | `Behaviors\FamilyDialogHandler.cs`, `Behaviors\NoblePromotionDialogHandler.cs`, `Behaviors\PartyMemberDialogHandler.cs`, `Core\Balance.Dialogs.cs` |
 | AI clan wanderers can be taken prisoner; free or capture defeated AI clan lords and wanderers; AI clan wanderers not hireable by the player | always | `Patches\HeroPatch.cs`, `Patches\LordConversationsCampaignBehaviorPatch.cs` |

@@ -1,7 +1,11 @@
-## WIP v1.5.7.3
+## WIP v1.5.7.4
 
 - TODO-WIP (design debt, not yet done):
   - `WanderersInPartiesBehavior.RejoinParties` and `PromotionService.IsCandidate` don't skip heroes held in a prison (`PartyBelongedToAsPrisoner != null` while Active) or Bellum Civile hostages (`BellumCompat.IsHostage`).
+
+- Added employer clan banners to GameMenuPartyItem through UIExtenderEx. Uses Hero.CompanionOf, including player companions. Native Flat.Tuple.Banner.Small.Hero brush, 20% portrait dimensions, 3-unit inset. Vanilla lord banners remain untouched.
+
+## WIP v1.5.7.3
 
 - Redesign: reason-based wanderers and nobles (`Docs\RedesignSpec.md`). No daily dice rolls for hiring, promotion, firing, or nobles joining/leaving parties. Same rules for AI and player where possible; vanilla models reused; Bellum Civile (BC) systems untouched.
   - Save-compat: adds SyncData (game containers only, no `SaveableTypeDefiner`; removing the mod keeps saves loadable). New behaviors `ServiceRecordsBehavior` (keys `wip_servicerecords_hireday`, `_contractend`, `_payer`, `_lordlasthireseason`, `_partyunpaiddays`, `_promotions`, `_clanlastpromotionyear`, `_lastreviewseason` (int)) and `BattleRecordsBehavior` (keys `wip_battlerecords_defeatedtroops`, `_defeatedbandits`, `_defeatedmercenaries`, `_defeatedheroes`, `_fought`, `_won`, `_largestsize`, `_largestyear`, `_largestplace`). Containers: only the basic ones of `SaveableBasicTypeDefiner`: `Dictionary<string, float>` (whole campaign days, `Math.Floor(CampaignTime.Now.ToDays)`: the daily tick's hour moves after a load, so contracts and service years compare by day), `Dictionary<string, string>`, `Dictionary<string, int>` (checked in the 1.4.8 and 1.5.7 sources; no 1.4.7 source, so no campaign-object containers were used; `Dictionary<Hero, float>` is 1.5.7 only). Old keys `WIP_PendingCleanup`, `wip_EmployedDeadWanderers`, `wip_followplayer_heroes` unchanged. Backfill on load (`OnGameLoadedEvent`): every employed wanderer of a managed AI clan without a contract gets hire day = today, contract end = today + Contract Length, payer = clan leader. Battle records start at install (no backfill).
