@@ -20,7 +20,9 @@ public class SubModule : MBSubModuleBase
     {
         base.OnSubModuleLoad();
         _harmony = new Harmony(ModInfo.HarmonyId);
-        _harmony.PatchAll();
+        // Assembly passed explicitly: the no-argument PatchAll() takes it from the call stack, which under the
+        // module loader can be the loader's assembly, so no patch would be applied.
+        _harmony.PatchAll(typeof(SubModule).Assembly);
         _uiExtender = UIExtender.Create(ModInfo.UIExtenderId);
         _uiExtender.Register(typeof(SubModule).Assembly);
         _uiExtender.Enable();
@@ -32,10 +34,13 @@ public class SubModule : MBSubModuleBase
         if (Campaign.Current is not Campaign { GameMode: CampaignGameMode.Campaign }) return;
         ModSettings.Reload();
         CampaignGameStarter campaignGameStarter = (CampaignGameStarter)gameStarterObject;
+        campaignGameStarter.AddBehavior(new ServiceRecordsBehavior());
+        campaignGameStarter.AddBehavior(new BattleRecordsBehavior());
         campaignGameStarter.AddBehavior(new WanderersInPartiesBehavior());
         campaignGameStarter.AddBehavior(new AiPartyRoleBehavior());
         campaignGameStarter.AddBehavior(new FollowPlayerBehavior());
         campaignGameStarter.AddBehavior(new TownRoamBehavior());
+        campaignGameStarter.AddBehavior(new WipPartyIntegrityBehavior());
         // Wrappers over the active models: concrete types, so AddModel<T> sets BaseModel.
         campaignGameStarter.AddModel(new WipGenericXpModel());
         campaignGameStarter.AddModel(new WipCompanionHiringPriceCalculationModel());

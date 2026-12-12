@@ -1,41 +1,16 @@
 using TaleWorlds.CampaignSystem;
 using WanderersInParties.Core;
-using WanderersInParties.Data;
 
 namespace WanderersInParties.Behaviors;
 
 internal static class EligibilityChecker
 {
-    internal static bool IsEligibleWanderer(Hero hero, Clan clan)
-    {
-        if (hero.IsPregnant && !ModSettings.PartyPregnant)
-            return false;
+    // AI hiring: adults only, never pregnant, own culture with Hire Same Culture Only.
+    internal static bool IsHireable(Hero hero, Clan clan) =>
+        !hero.IsChild && !hero.IsPregnant && (!ModSettings.SameCulture || hero.Culture == clan.Culture);
 
-        if (hero.IsChild)
-            return false;
-
-        if (hero.IsFemale && ModSettings.PartyGenderWanderer == GenderFilter.MaleOnly) return false;
-        else if (!hero.IsFemale && ModSettings.PartyGenderWanderer == GenderFilter.FemaleOnly) return false;
-
-        if (ModSettings.SameCulture && clan != null && hero.Culture != clan.Culture)
-            return false;
-
-        return true;
-    }
-
-    internal static bool IsEligibleNoble(Hero hero)
-    {
-        if (hero.IsPregnant && !ModSettings.NoblesPartyPregnant)
-            return false;
-
-        if (hero.IsChild)
-            return false;
-
-        if (hero.IsFemale && ModSettings.PartyGenderNoble == GenderFilter.MaleOnly) return false;
-        else if (!hero.IsFemale && ModSettings.PartyGenderNoble == GenderFilter.FemaleOnly) return false;
-
-        return true;
-    }
+    // A hired wanderer (re)joining a clan party: adults only, not while pregnant.
+    internal static bool CanRideInParty(Hero hero) => !hero.IsChild && !hero.IsPregnant;
 
     internal static bool CanTransferHero(Hero hero)
     {

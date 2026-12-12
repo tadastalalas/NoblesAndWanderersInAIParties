@@ -6,13 +6,11 @@
 	<strings>
 		<string id="WP_WANDERERS_IN_PARTIES" text="Nobles and Wanderers in AI Parties" />
 		<string id="MCM_GENERAL" text="AI Wanderers" />
-		<string id="MCM_FILTERS" text="Eligibility Filters" />
-		<string id="MCM_PROMOTION" text="Promotion &amp; Firing" />
+		<string id="MCM_PROMOTION" text="Promotion" />
 		<string id="MCM_EQUIPMENT" text="Equipment" />
 		<string id="MCM_AI_ROLES" text="AI Party Roles" />
 		<string id="MCM_NOBLES_IN_PARTIES" text="AI Nobles" />
 		<string id="MCM_NOBLES_LEAVE" text="Leave Settings" />
-		<string id="MCM_NOBLES_FILTERS" text="Eligibility Filters" />
 		<string id="MCM_TAVERN_SPAWNS" text="Tavern Spawns" />
 		<string id="MCM_PLAYER" text="Player" />
 		<string id="MCM_DIALOGUES" text="Dialogues" />
@@ -26,58 +24,27 @@
 		<string id="WP_MCM_MODE_CLAN_LEADER" text="Clan Leader's Party" />
 		<string id="WP_MCM_MODE_RELATION" text="Best Relation" />
 		<string id="WP_MCM_MODE_HIRING_PARTY" text="Hiring Party" />
-		<string id="WP_MCM_GENDER_ANY" text="Any" />
-		<string id="WP_MCM_GENDER_MALE" text="Male Only" />
-		<string id="WP_MCM_GENDER_FEMALE" text="Female Only" />
 		<string id="WP_MCM_LEAVE_NEVER" text="Never" />
 		<string id="WP_MCM_LEAVE_NO_FREE" text="No Free Nobles To Lead" />
 		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="No Free Nobles Or Better Candidate" />
-		<string id="WP_MCM_LEAVE_ALWAYS" text="Always (Random)" />
+		<string id="WP_MCM_LEAVE_ALWAYS" text="Always" />
 		<string id="WP_MCM_SWAP_NEVER" text="Never" />
 		<string id="WP_MCM_SWAP_CMD_AGE" text="Command → Age" />
 		<string id="WP_MCM_SWAP_AGE_CMD" text="Age → Command" />
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="Only Clan Leaders Can Hire" />
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Only clan leaders hire wanderers; other lords never do. (Default: Off)" />
-		<string id="WP_MCM_RECRUIT" text="Recruitment Chance" />
-		<string id="WP_MCM_RECRUIT_HINT" text="Chance per wanderer to be hired when a lord enters the settlement. (Default: 15%)" />
-		<string id="WP_MCM_COST" text="Recruitment Cost Multiplier" />
-		<string id="WP_MCM_COST_HINT" text="Multiplier applied to (level × equipment value) when a lord hires a wanderer. (Default: 1.0)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="Hire Same Culture Only" />
-		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Clans only hire wanderers of their own culture. (Default: Off)" />
-		<string id="WP_MCM_RECRUIT_MESSAGE" text="Show Recruitment Messages" />
-		<string id="WP_MCM_RECRUIT_MESSAGE_HINT" text="Log a message when a lord hires a wanderer. (Default: On)" />
-		<string id="WP_MCM_MAX_AI" text="Max Wanderers Per Clan" />
-		<string id="WP_MCM_MAX_AI_HINT" text="Base number of wanderers an AI clan may keep. Excess wanderers are dismissed daily. (Default: 2)" />
-		<string id="WP_MCM_MAX_AI_BONUS" text="Max Wanderers Bonus Per Clan Tier" />
-		<string id="WP_MCM_MAX_AI_BONUS_HINT" text="Extra wanderer slots per clan tier, added to the base value. (Default: 2)" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Clans only hire wanderers of their own culture. When off, wanderers of the clan's culture are still preferred. (Default: On)" />
 		<string id="WP_MCM_PARTY_WHICH" text="Which Party To Join" />
-		<string id="WP_MCM_PARTY_WHICH_HINT" text="Which clan party a wanderer joins. Hiring Party: he joins the party of the lord who hired him (not hired if that party is full). A hired wanderer who lost his party joins the next clan party that comes to his settlement. (Default: Hiring Party)" />
-		<string id="WP_MCM_FIRE_NO_PARTY" text="Dismiss If No Party Available" />
-		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="Wanderers that cannot find any clan party to join are dismissed instead of waiting. (Default: Off)" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="Which clan party a wanderer joins. Each party holds at most its share of the clan's companion limit (the clan leader's party twice as much). Hiring Party: he joins the party of the lord who hired him (not hired if that party is full). A hired wanderer who lost his party joins the next clan party that comes to his settlement. (Default: Hiring Party)" />
 		<string id="WIP_s4Wn7Kp" text="Starting Wanderers Per Party" />
-		<string id="WIP_h2Tr9Qx" text="New campaigns only. Each lord party of an AI kingdom clan starts with this many new wanderers, free, up to the clan's wanderer limit. Ruling clans and higher-tier clans are filled first. Uses Hire Same Culture Only and Eligible Wanderer Gender. 0 = off. (Default: 2)" />
+		<string id="WIP_h2Tr9Qx" text="New campaigns only. Each lord party of an AI kingdom clan starts with this many new wanderers, free, up to the clan's companion limit. Ruling clans and higher-tier clans are filled first. Uses Hire Same Culture Only. 0 = off: AI clans start without wanderers, like you. (Default: 0)" />
 		<string id="WIP_c8Lp3Vd" text="Starting Wanderers Only For Clan Leaders" />
 		<string id="WIP_m5Jy6Bz" text="Only the clan leader's own party gets starting wanderers. (Default: Off)" />
-		<string id="WP_MCM_PREGNANT" text="Allow Pregnant Wanderers" />
-		<string id="WP_MCM_PREGNANT_HINT" text="Pregnant wanderers may join and stay in parties. (Default: Off)" />
-		<string id="WP_MCM_GENDER" text="Eligible Wanderer Gender" />
-		<string id="WP_MCM_GENDER_HINT" text="Restrict which wanderers AI clans hire and keep in parties. (Default: Any)" />
-		<string id="WP_MCM_PROMOTE" text="Promotion Chance" />
-		<string id="WP_MCM_PROMOTE_HINT" text="Daily chance for a clan wanderer to be made a noble of that clan. (Default: 2%)" />
 		<string id="WP_MCM_PROMOTE_CULTURE" text="Promote Same Culture Only" />
-		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="Clans only promote wanderers whose culture matches the clan's. (Default: Off)" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="Clans only raise wanderers of their own culture to the nobility. (Default: On)" />
 		<string id="WP_MCM_CHANGE_NAME" text="Remove Nickname On Promotion" />
 		<string id="WP_MCM_CHANGE_NAME_HINT" text="Promoted wanderers drop their nickname (e.g. 'the Swift'). (Default: On)" />
-		<string id="WP_MCM_NOBLES_LIMIT" text="Max Nobles Per Clan" />
-		<string id="WP_MCM_NOBLES_LIMIT_HINT" text="Promotions stop once the clan has this many adult nobles. (Default: 14)" />
-		<string id="WP_MCM_NOBLES_TIER_LIMIT" text="Max Nobles Bonus Per Clan Tier" />
-		<string id="WP_MCM_NOBLES_TIER_LIMIT_HINT" text="Extra noble slots per clan tier, added to the base value. (Default: 2)" />
-		<string id="WP_MCM_NOBLE_SAVE" text="Promote To Save Clan" />
-		<string id="WP_MCM_NOBLE_SAVE_HINT" text="When a clan's last noble dies, its best wanderer becomes the new clan leader instead of the clan being destroyed. (Default: Off)" />
-		<string id="WP_MCM_FIRE" text="Dismissal Chance" />
-		<string id="WP_MCM_FIRE_HINT" text="Daily chance for a clan wanderer to be dismissed and return to a tavern. (Default: 1%)" />
-		<string id="WP_MCM_FIRING_MESSAGE" text="Show Dismissal Messages" />
-		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="Log a message when a clan dismisses a wanderer. (Default: On)" />
 		<string id="WP_MCM_TROOP" text="Give Troop Equipment On Join" />
 		<string id="WP_MCM_TROOP_HINT" text="When an AI clan hires a wanderer, their battle gear is replaced by a tier 3-5 troop outfit of the kingdom's culture that fits their best weapon skill and riding (mercenary or minor faction troops if none fits). Bows and crossbows come with 2 ammo stacks. Half of the old gear's value goes to the clan leader. While on, wanderers don't buy missing gear. (Default: Off)" />
 		<string id="WP_MCM_BUY" text="Buy Missing Equipment Chance" />
@@ -107,21 +74,15 @@
 		<string id="WP_MCM_AI_ROLES_NOBLES" text="Nobles Can Hold Roles" />
 		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Off = only wanderers are considered for roles. (Default: On)" />
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Prefer Wanderers Who Fill A Role" />
-		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="When hiring, lords first pick wanderers more skilled than anyone in their party for a role, in this order: Surgeon, Quartermaster, Scout, Engineer. Needs Enable AI Party Roles. (Default: On)" />
-		<string id="WP_MCM_AI_ROLES_HIRE_MULT" text="Role Wanderer Hire Chance Multiplier" />
-		<string id="WP_MCM_AI_ROLES_HIRE_MULT_HINT" text="Recruitment Chance is multiplied by this for a wanderer who would fill a role. (Default: 2.0)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI lords hire a wanderer only for a reason: he is more skilled than anyone in the party for a role (Surgeon, Quartermaster, Scout, Engineer, in this order), or he is a fighter. On: role wanderers first, then fighters. Off: fighters first. Roles need Enable AI Party Roles. (Default: On)" />
 		<string id="WP_MCM_NOBLES" text="Enable Nobles In Parties" />
-		<string id="WP_MCM_NOBLES_HINT" text="Idle clan nobles join their clan's parties as companions. (Default: On)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Idle clan nobles join their clan's parties when they fill a party role or are fighters, and leave when they no longer do. The clan leader, governors, the first heir, pregnant nobles, hostages and children are never moved, and one adult lord always stays home. (Default: On)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Join Even Below Party Limit" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Nobles join parties even while the clan could still field more parties. Off = only when the clan's party limit is reached. (Default: Off)" />
-		<string id="WP_MCM_NOBLES_CHANCE" text="Join Chance" />
-		<string id="WP_MCM_NOBLES_CHANCE_HINT" text="Daily chance for an idle noble to join a party. Not used with Hiring Party. (Default: 2%)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Max Nobles Per Party" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Maximum non-leader nobles a single party may hold. 0 = unlimited. (Default: 0)" />
 		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="Which Party To Join" />
 		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Which clan party a noble joins. Hiring Party: an idle noble joins the clan party that comes to his settlement and takes him in. (Default: Hiring Party)" />
-		<string id="WP_MCM_NOBLES_VISIT_CHANCE" text="Join Chance On Visit" />
-		<string id="WP_MCM_NOBLES_VISIT_CHANCE_HINT" text="Chance for an idle noble to join a clan party that enters his settlement. Used with Hiring Party. (Default: 50%)" />
 		<string id="WP_MCM_NOBLES_SWAP" text="Leadership Swap" />
 		<string id="WP_MCM_NOBLES_SWAP_HINT" text="When a joining noble takes over party leadership, using the game's own party-command score. Older saves: re-select this option. (Default: Command → Age)" />
 		<string id="WIP_n5Hd2Lp" text="Nobles Roam Town Streets" />
@@ -134,41 +95,27 @@
 		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="When a noble riding in a party leaves it so the clan can field a new party. Checked only while the clan is below its party limit; the game spawns the party next day. (Default: No Free Nobles Or Better Candidate)" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Consider Leaving At Party Size" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="Only consider leaving once the party is at least this full. 0% = ignore size. (Default: 0%)" />
-		<string id="WP_MCM_NOBLES_LEAVE_CHANCE" text="Leave Chance" />
-		<string id="WP_MCM_NOBLES_LEAVE_CHANCE_HINT" text="Daily chance to leave once the conditions above are met. (Default: 1%)" />
-		<string id="WP_MCM_NOBLES_PREGNANT" text="Allow Pregnant Nobles" />
-		<string id="WP_MCM_NOBLES_PREGNANT_HINT" text="Pregnant nobles may join and stay in parties. (Default: Off)" />
-		<string id="WP_MCM_NOBLES_GENDER" text="Eligible Noble Gender" />
-		<string id="WP_MCM_NOBLES_GENDER_HINT" text="Restrict which nobles join parties. (Default: Any)" />
 		<string id="WP_MCM_TAVERN_ENABLE" text="Enable Tavern Spawns" />
-		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="Daily top-up / trim of wanderers in every town tavern. (Default: On)" />
-		<string id="WP_MCM_MIN_TAVERN" text="Min Wanderers Per Tavern" />
-		<string id="WP_MCM_MIN_TAVERN_HINT" text="Taverns below this are topped up daily. Must be ≤ Max or spawning is skipped. (Default: 3)" />
-		<string id="WP_MCM_MAX_TAVERN" text="Max Wanderers Per Tavern" />
-		<string id="WP_MCM_MAX_TAVERN_HINT" text="Taverns above this have excess wanderers removed daily. (Default: 6)" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="The mod keeps Wanderers Per Town in every town tavern. Off = the game's own wanderer count. (Default: On)" />
 		<string id="WP_MCM_TAVERN_CULTURE" text="Culture-Matched Spawns" />
 		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="Spawned wanderers match the town's culture. Applies to mod and vanilla spawns; falls back to any culture if no matching template exists. (Default: On)" />
 		<string id="WP_MCM_TAVERN_UNIQUE" text="Unique Wanderers Only" />
 		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="Never spawn a wanderer whose template already has a living hero (prevents duplicates). Spawn is skipped if no free template exists. (Default: Off)" />
 		<string id="WP_MCM_REFRESH_TAVERN" text="Refresh All Taverns Now" />
 		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="Refresh" />
-		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Apply the Min/Max limits to every tavern immediately." />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Fill every tavern up to Wanderers Per Town now. Without Wanderer Continuity, extra wanderers are also removed." />
 		<string id="WIP_Rt4vN8q" text="Wanderers Roam Town Streets" />
 		<string id="WIP_h2KcW7s" text="Hireable wanderers walk around the town center during the day and return to the tavern at night or in heavy rain and blizzards. (Default: On)" />
 		<string id="WIP_q7Lm2Xa" text="Keep Met Wanderers" />
-		<string id="WIP_Z9dk4Rf" text="Wanderers you have met are never removed: not by vanilla's daily cleanup, the tavern Max trim, or Clear Excess Wanderers. (Default: On)" />
+		<string id="WIP_Z9dk4Rf" text="Wanderers you have met are never removed: not by vanilla's daily cleanup, the daily tavern trim, or Clear Excess Wanderers. (Default: On)" />
 		<string id="WIP_c3Vt8Hn" text="Wanderer Continuity" />
-		<string id="WIP_P5wq1Ld" text="Wanderers are never removed for no reason: no random removals, no Max trim, no daily spawns, and dead wanderers keep their encyclopedia entry. Taverns are filled on a new game, then topped up once a year on the first day of summer. Off = daily top-up and trim. (Default: On)" />
-		<string id="WIP_k8Yr2Ms" text="Yearly New Wanderers" />
-		<string id="WIP_T4gx9Bz" text="Most wanderers added across the world on the first day of summer. Towns below Min get them first, then towns below Max. Needs Wanderer Continuity. (Default: 5)" />
+		<string id="WIP_P5wq1Ld" text="Wanderers are never removed for no reason: no random removals, no tavern trim, no daily spawns, and dead wanderers keep their encyclopedia entry. Taverns are filled on a new game; then each kingdom gets one new wanderer on the first day of every season (see Wanderers Per Town). Off = daily top-up and trim. (Default: On)" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Override Companion Limit" />
-		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Use the two values below instead of the vanilla companion limit. (Default: On)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Use the two values below instead of the vanilla companion limit, for you and for every AI clan (AI lords hire up to the same limit). (Default: On)" />
 		<string id="WP_MCM_PLAYER_MAX" text="Base Max Companions" />
 		<string id="WP_MCM_PLAYER_MAX_HINT" text="Companion slots at clan tier 0. (Vanilla &amp; Default: 3)" />
 		<string id="WP_MCM_PLAYER_TIER" text="Bonus Companions Per Clan Tier" />
 		<string id="WP_MCM_PLAYER_TIER_HINT" text="Extra companion slots per clan tier. (Vanilla &amp; Default: 1)" />
-		<string id="WP_MCM_PLAYER_COST" text="Hiring Cost Multiplier" />
-		<string id="WP_MCM_PLAYER_COST_HINT" text="Multiplier on the price you pay to hire wanderers. (Default: 1.0)" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Allow Hero Transfer Between Clan Parties" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Move companions and family between your clan's parties and garrisons from the party screen. (Default: On)" />
 		<string id="WIP_k9Wd5Hm" text="Followers Enter Lord's Hall" />
@@ -221,7 +168,6 @@
 		<string id="WIP_s7Gd3Vy" text="Writes mod activity to a log file in the mod's logs folder (English only). (Default: Off)" />
 		<string id="wp_recruit_message" text="{LORD} hired {WANDERER} in {SETTLEMENT}." />
 		<string id="WIP_e5Kq1Zm" text="an unknown location" />
-		<string id="wp_firing_message" text="{CLAN} fired {WANDERER}." />
 		<string id="wp_refresh_done" text="Cleared {CLEAR} and spawned {SPAWN} wanderers across all towns." />
 		<string id="wp_excess_wanderers" text="No excess wanderers to clear ({COUNT}/{MAX})." />
 		<string id="wp_clear_done" text="Cleared {REMOVE} wanderers (kept {MAX})." />
@@ -243,5 +189,58 @@
 		<string id="WIP_Fq3kT9z" text="Follow Me" />
 		<string id="WIP_mL7xP2c" text="This hero walks with you through town, castle and village scenes (streets and tavern)." />
 		<string id="WP_TOOLTIP_ROLES" text="Roles" />
+		<string id="WIP_fX0toXb" text="Contracts" />
+		<string id="WIP_DY8fQsv" text="Hiring Price Multiplier" />
+		<string id="WIP_cMo7LA9" text="Multiplies the price of hiring a wanderer, for AI lords and for you. The base price is the game's own (gear value and level). Relation with the hirer changes it: -10 or worse +20%, +10 or better -20%, +20 or better -50%; at -20 or worse the wanderer refuses. (Default: 100%)" />
+		<string id="WIP_tFk2Twi" text="Max Share Of Gold For One Hire" />
+		<string id="WIP_xX2ZMuP" text="An AI lord hires a wanderer only if the price is at most this share of his own gold. The same rule applies when a contract is renewed. (Default: 50%)" />
+		<string id="WIP_0L35izH" text="Fighter Minimum Combat Skill" />
+		<string id="WIP_i45FEqu" text="A wanderer or noble whose best combat skill (One Handed, Two Handed, Polearm, Bow, Crossbow or Throwing) is at least this counts as a fighter: a reason for AI lords to hire him or take him into a party. (Default: 100)" />
+		<string id="WIP_0Bmry6j" text="Show AI Hire And Departure Messages" />
+		<string id="WIP_KwJ91zV" text="Show a message when an AI lord hires a wanderer or a wanderer leaves an AI clan. (Default: Off)" />
+		<string id="WIP_MgB2J6Y" text="Contract Length (Years)" />
+		<string id="WIP_C1Ize46" text="AI lords hire wanderers for this many years. On the first day of summer, an expired contract is renewed and paid again if the wanderer holds a party role or is a fighter and the clan can afford him; otherwise he goes home. (Default: 1)" />
+		<string id="WIP_gjY0DpG" text="Unpaid Wage Days Before Leaving" />
+		<string id="WIP_L3nnElm" text="On the first day of each season, wanderers leave an AI party that could not pay its wages on at least this many days of the past season. (Default: 7)" />
+		<string id="WIP_zIdFB8f" text="Years Of Service" />
+		<string id="WIP_8zDItIZ" text="On the first day of summer, each AI clan leader may raise one of his wanderers to the nobility. The wanderer needs at least this many years with the clan. The best record wins: most battles won, then most enemies defeated, then longest service. (Default: 3)" />
+		<string id="WIP_No9CuuL" text="Battles Won" />
+		<string id="WIP_0Fhcs7w" text="Battles the wanderer must have won to be raised to the nobility. Raids, hideouts and fights against fewer than 5 enemies don't count. Counting starts when the mod is installed. (Default: 20)" />
+		<string id="WIP_2qVpiNl" text="Enemies Defeated" />
+		<string id="WIP_oYqAG7n" text="Enemies the wanderer must have killed or knocked out to be raised to the nobility. (Default: 10)" />
+		<string id="WIP_GV3V6tZ" text="Party Role Halves Battle Requirements" />
+		<string id="WIP_4PFEBbv" text="A wanderer who holds a party role (surgeon, quartermaster, scout, engineer...) needs only half the battles won and enemies defeated. (Default: On)" />
+		<string id="WIP_Ok1BxZN" text="Noble Cap Override" />
+		<string id="WIP_02oyiSw" text="No promotion while the clan has this many living lords or more, children included. 0 = the game's own family size limit: 4 + 4 × clan tier. (Default: 0)" />
+		<string id="WIP_MB0Fmbs" text="Show Promotion Messages" />
+		<string id="WIP_WPP1vWA" text="Show a message when an AI clan raises a wanderer to the nobility. (Default: On)" />
+		<string id="WIP_Yqd8n8o" text="Wanderers Per Town" />
+		<string id="WIP_p3Y5B3W" text="Wanderers waiting in each town's tavern. A new game fills every town to this number. With Wanderer Continuity, each kingdom gets one new wanderer on the first day of every season, in its capital or in its nearest town below this number; without it, every tavern is topped up and trimmed daily. (Default: 6)" />
+		<string id="WIP_8wCZPjo" text="{WANDERER} left the service of {CLAN}." />
+		<string id="WIP_3qYiic1" text="{LEADER} raised {WANDERER} to the nobility of {CLAN}." />
+		<string id="WIP_xTWQy13" text="I won't follow you. Find someone else." />
+		<string id="WIP_kor3KeW" text="Raised to the nobility of {CLAN} by {LEADER} in {YEAR}, after {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}years{?}year{\?} of service, {?}{\?}{WON} {?WON_PLURAL}battles{?}battle{\?} won and {DEFEATED} {?DEFEATED_PLURAL}enemies{?}enemy{\?} defeated{?HAS_PLACE}, notably at the battle near {PLACE}{?}{\?}." />
+		<string id="WIP_DGzHJu6" text="Defeated:" />
+		<string id="WIP_8fH1tPQ" text="{TOTAL} (troops {TROOPS}, bandits {BANDITS}, mercenaries {MERCENARIES}, heroes {HEROES})" />
+		<string id="WIP_4U7ppS5" text="Battles:" />
+		<string id="WIP_iNL70sN" text="won {WON} of {FOUGHT}" />
+		<string id="WIP_6nDMZ2h" text="Largest victory:" />
+		<string id="WIP_XeVOI3L" text="near {PLACE}, {YEAR}, {SIZE} troops" />
+		<string id="WIP_1FJeKDJ" text="Defeated" />
+		<string id="WIP_Hn2cV8e" text="{WANDERER} is a wanderer from {SETTLEMENT}." />
+		<string id="WIP_z5KpM1w" text="{?FEMALE}She{?}He{\?} serves {LORD} of {CLAN}." />
+		<string id="WIP_r6YfN2d" text="{?FEMALE}She{?}He{\?} serves {CLAN}." />
+		<string id="WIP_b9XtQ3r" text="{?FEMALE}She{?}He{\?} leads {PARTY}." />
+		<string id="WIP_Dk6wJ0s" text="{?FEMALE}She{?}He{\?} rides with {PARTY} as {ROLES}." />
+		<string id="WIP_m4GyL7u" text="{?FEMALE}She{?}He{\?} rides with {PARTY} as a fighter." />
+		<string id="WIP_T8vNe2k" text="{?FEMALE}She{?}He{\?} is looking for work in {SETTLEMENT}." />
+		<string id="WIP_c3PzR6y" text="{WANDERER} entered the service of {LORD} of {CLAN}." />
+		<string id="WIP_q7RbT4x" text="Battle Records" />
+		<string id="WIP_W1sFx5h" text="Party" />
+		<string id="WIP_j6QaU9n" text="Role" />
+		<string id="WIP_Y2dKo8v" text="Leader" />
+		<string id="WIP_f0LmS3t" text="Fighter" />
+		<string id="WIP_aR4nV7c" text="All roles" />
+		<string id="WIP_oL8eH2m" text="Other roles" />
 	</strings>
 </base>

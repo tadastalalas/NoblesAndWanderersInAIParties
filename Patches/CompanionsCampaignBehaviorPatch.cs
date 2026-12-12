@@ -14,20 +14,16 @@ using WanderersInParties.Core;
 
 namespace WanderersInParties.Patches;
 
-// WIP-FEATURE: Tavern wanderer count (min/max per town) | gate: setting:TavernSpawn | Postfix: vanilla target is 0.6 × towns; replaced by the min/max average × towns
+// WIP-FEATURE: Tavern wanderer count (Wanderers Per Town) | gate: setting:TavernSpawn, WanderersPerTown > 0 | Postfix: vanilla target is 0.6 × towns; replaced by Wanderers Per Town × towns
 [HarmonyPatch(typeof(CompanionsCampaignBehavior), "get__desiredTotalCompanionCount")]
 internal static class CompanionsCampaignBehaviorDesiredTotalCompanionCountPatch
 {
     private static void Postfix(ref float __result)
     {
         if (!ModSettings.TavernSpawn) return;
-        int minWanderers = ModSettings.MinTavernWanderers;
-        int maxWanderers = ModSettings.MaxTavernWanderers;
-        if (maxWanderers != 0 && minWanderers <= maxWanderers)
-        {
-            int desired = (minWanderers + maxWanderers) / 2;
-            __result = (float)(desired * Town.AllTowns.Count);
-        }
+        int perTown = ModSettings.WanderersPerTown;
+        if (perTown > 0)
+            __result = (float)(perTown * Town.AllTowns.Count);
     }
 }
 
@@ -42,8 +38,7 @@ internal static class CompanionsCampaignBehaviorOnNewGameCreatedPatch
     private static bool Prefix(CompanionsCampaignBehavior __instance)
     {
         if (!ModSettings.TavernSpawn) return true;
-        if (ModSettings.MinTavernWanderers > ModSettings.MaxTavernWanderers) return true;
-        if (ModSettings.MaxTavernWanderers <= 0) return true;
+        if (ModSettings.WanderersPerTown <= 0) return true;
         InitializeTemplates?.Invoke(__instance, null);
         return false; // vanilla's spawn loop would run past the town list with our larger target
     }
@@ -154,7 +149,7 @@ internal static class CompanionsCampaignBehaviorTryKillCompanionPatch
     }
 }
 
-// WIP-FEATURE: Wanderer Continuity | gate: setting:WandererContinuity | Prefix: vanilla spawns daily; continuity adds wanderers only once a year
+// WIP-FEATURE: Wanderer Continuity | gate: setting:WandererContinuity | Prefix: vanilla spawns daily; continuity adds one wanderer per kingdom each season instead
 [HarmonyPatch(typeof(CompanionsCampaignBehavior), "TrySpawnNewCompanion")]
 internal static class CompanionsCampaignBehaviorTrySpawnNewCompanionPatch
 {

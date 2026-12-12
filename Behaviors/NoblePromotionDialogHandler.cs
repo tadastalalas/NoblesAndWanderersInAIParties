@@ -14,6 +14,13 @@ internal class NoblePromotionDialogHandler
     private const string PromoteMenuToken = "wp_comp_promote_menu";
     private const string PromoteDoneToken = "wp_promote_done";
 
+    private readonly PromotionService _promotionService;
+
+    internal NoblePromotionDialogHandler(PromotionService promotionService)
+    {
+        _promotionService = promotionService;
+    }
+
     internal void RegisterDialogs(CampaignGameStarter game)
     {
         if (!ModSettings.EnableMakeNobleDialogue)
@@ -113,24 +120,14 @@ internal class NoblePromotionDialogHandler
         );
     }
 
+    // Free, no merit or cap; writes the same promotion record as AI promotions (encyclopedia line).
     private void OnPromotionConfirmed()
     {
         Hero npc = Hero.OneToOneConversationHero;
 
-        if (npc == null)
+        if (npc == null || Hero.MainHero == null)
             return;
 
-        if (npc.IsPlayerCompanion)
-        {
-            npc.CompanionOf = null;
-        }
-
-        if (ModSettings.ChangeName)
-        {
-            npc.SetName(npc.FirstName, npc.FirstName);
-        }
-
-        npc.Clan = Clan.PlayerClan;
-        npc.SetNewOccupation(Occupation.Lord);
+        _promotionService.Promote(npc, Clan.PlayerClan, Hero.MainHero, countsForClanYear: false);
     }
 }

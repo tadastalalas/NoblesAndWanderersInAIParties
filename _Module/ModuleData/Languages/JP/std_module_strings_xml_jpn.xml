@@ -6,13 +6,11 @@
 	<strings>
 		<string id="WP_WANDERERS_IN_PARTIES" text="AI部隊の貴族と放浪者" />
 		<string id="MCM_GENERAL" text="AI放浪者" />
-		<string id="MCM_FILTERS" text="対象条件" />
-		<string id="MCM_PROMOTION" text="昇格と解雇" />
+		<string id="MCM_PROMOTION" text="昇格" />
 		<string id="MCM_EQUIPMENT" text="装備" />
 		<string id="MCM_AI_ROLES" text="AI部隊の役職" />
 		<string id="MCM_NOBLES_IN_PARTIES" text="AI貴族" />
 		<string id="MCM_NOBLES_LEAVE" text="離脱設定" />
-		<string id="MCM_NOBLES_FILTERS" text="対象条件" />
 		<string id="MCM_TAVERN_SPAWNS" text="酒場での出現" />
 		<string id="MCM_PLAYER" text="プレイヤー" />
 		<string id="MCM_DIALOGUES" text="会話" />
@@ -26,58 +24,27 @@
 		<string id="WP_MCM_MODE_CLAN_LEADER" text="クランリーダーの部隊" />
 		<string id="WP_MCM_MODE_RELATION" text="関係が最も良い部隊" />
 		<string id="WP_MCM_MODE_HIRING_PARTY" text="雇用した部隊" />
-		<string id="WP_MCM_GENDER_ANY" text="指定なし" />
-		<string id="WP_MCM_GENDER_MALE" text="男性のみ" />
-		<string id="WP_MCM_GENDER_FEMALE" text="女性のみ" />
 		<string id="WP_MCM_LEAVE_NEVER" text="しない" />
 		<string id="WP_MCM_LEAVE_NO_FREE" text="部隊を率いる空き貴族がいない時" />
 		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="空き貴族がいないか、より適任者がいる時" />
-		<string id="WP_MCM_LEAVE_ALWAYS" text="常に（ランダム）" />
+		<string id="WP_MCM_LEAVE_ALWAYS" text="常に" />
 		<string id="WP_MCM_SWAP_NEVER" text="しない" />
 		<string id="WP_MCM_SWAP_CMD_AGE" text="指揮力 → 年齢" />
 		<string id="WP_MCM_SWAP_AGE_CMD" text="年齢 → 指揮力" />
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="クランリーダーのみ雇用可能" />
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="放浪者を雇うのはクランリーダーのみで、他の領主は雇いません。(デフォルト: 無効)" />
-		<string id="WP_MCM_RECRUIT" text="雇用確率" />
-		<string id="WP_MCM_RECRUIT_HINT" text="領主が拠点に入った時に、各放浪者が雇われる確率。(デフォルト: 15%)" />
-		<string id="WP_MCM_COST" text="雇用費用倍率" />
-		<string id="WP_MCM_COST_HINT" text="領主が放浪者を雇う際に（レベル × 装備の価値）に掛ける倍率。(デフォルト: 1.0)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="同じ文化のみ雇用" />
-		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="クランは自身と同じ文化の放浪者のみを雇います。(デフォルト: 無効)" />
-		<string id="WP_MCM_RECRUIT_MESSAGE" text="雇用メッセージを表示" />
-		<string id="WP_MCM_RECRUIT_MESSAGE_HINT" text="領主が放浪者を雇った時にメッセージを表示します。(デフォルト: 有効)" />
-		<string id="WP_MCM_MAX_AI" text="クランごとの最大放浪者数" />
-		<string id="WP_MCM_MAX_AI_HINT" text="AIクランが抱えられる放浪者の基本数。超過した放浪者は毎日解雇されます。(デフォルト: 2)" />
-		<string id="WP_MCM_MAX_AI_BONUS" text="クランティアごとの放浪者数ボーナス" />
-		<string id="WP_MCM_MAX_AI_BONUS_HINT" text="クランティアごとに基本値へ加算される放浪者の枠。(デフォルト: 2)" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="クランは自身と同じ文化の放浪者のみを雇います。無効の場合も、クランと同じ文化の放浪者が優先されます。(デフォルト: 有効)" />
 		<string id="WP_MCM_PARTY_WHICH" text="加入する部隊" />
-		<string id="WP_MCM_PARTY_WHICH_HINT" text="放浪者が加入するクランの部隊。雇用した部隊: 雇った領主の部隊に加入します（その部隊が満員なら雇われません）。部隊を失った雇用済みの放浪者は、自分のいる拠点に次に来たクランの部隊に加入します。(デフォルト: 雇用した部隊)" />
-		<string id="WP_MCM_FIRE_NO_PARTY" text="加入できる部隊がなければ解雇" />
-		<string id="WP_MCM_FIRE_NO_PARTY_HINT" text="加入できるクランの部隊が見つからない放浪者は、待機せずに解雇されます。(デフォルト: 無効)" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="放浪者が加入するクランの部隊。各部隊はクランの仲間の上限のうち自分の割り当て分までしか抱えられません（クランリーダーの部隊はその2倍）。雇用した部隊: 雇った領主の部隊に加入します（その部隊が満員なら雇われません）。部隊を失った雇用済みの放浪者は、自分のいる拠点に次に来たクランの部隊に加入します。(デフォルト: 雇用した部隊)" />
 		<string id="WIP_s4Wn7Kp" text="部隊ごとの初期放浪者" />
-		<string id="WIP_h2Tr9Qx" text="新規キャンペーンのみ。AI王国クランの各領主部隊は、クランの放浪者上限まで、この数の新しい放浪者を無料で連れて開始します。統治クランと上位ティアのクランが優先されます。「同じ文化のみ雇用」と「対象となる放浪者の性別」に従います。0 = 無効。(デフォルト: 2)" />
+		<string id="WIP_h2Tr9Qx" text="新規キャンペーンのみ。AI王国クランの各領主部隊は、クランの仲間の上限まで、この数の新しい放浪者を無料で連れて開始します。統治クランと上位ティアのクランが優先されます。「同じ文化のみ雇用」に従います。0 = 無効: AIクランもプレイヤーと同じく放浪者なしで開始します。(デフォルト: 0)" />
 		<string id="WIP_c8Lp3Vd" text="初期放浪者はクランリーダーのみ" />
 		<string id="WIP_m5Jy6Bz" text="クランリーダー自身の部隊だけが初期放浪者を得ます。(デフォルト: 無効)" />
-		<string id="WP_MCM_PREGNANT" text="妊娠中の放浪者を許可" />
-		<string id="WP_MCM_PREGNANT_HINT" text="妊娠中の放浪者も部隊に加入し、残ることができます。(デフォルト: 無効)" />
-		<string id="WP_MCM_GENDER" text="対象となる放浪者の性別" />
-		<string id="WP_MCM_GENDER_HINT" text="AIクランが雇い、部隊に置く放浪者を制限します。(デフォルト: 指定なし)" />
-		<string id="WP_MCM_PROMOTE" text="昇格確率" />
-		<string id="WP_MCM_PROMOTE_HINT" text="クランの放浪者がそのクランの貴族になる1日ごとの確率。(デフォルト: 2%)" />
 		<string id="WP_MCM_PROMOTE_CULTURE" text="同じ文化のみ昇格" />
-		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="クランは文化がクランと一致する放浪者のみを昇格させます。(デフォルト: 無効)" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="クランは自身と同じ文化の放浪者のみを貴族に昇格させます。(デフォルト: 有効)" />
 		<string id="WP_MCM_CHANGE_NAME" text="昇格時に異名を削除" />
 		<string id="WP_MCM_CHANGE_NAME_HINT" text="昇格した放浪者は異名（例:「俊足の」）を失います。(デフォルト: 有効)" />
-		<string id="WP_MCM_NOBLES_LIMIT" text="クランごとの最大貴族数" />
-		<string id="WP_MCM_NOBLES_LIMIT_HINT" text="クランの成人貴族がこの数に達すると昇格が止まります。(デフォルト: 14)" />
-		<string id="WP_MCM_NOBLES_TIER_LIMIT" text="クランティアごとの貴族数ボーナス" />
-		<string id="WP_MCM_NOBLES_TIER_LIMIT_HINT" text="クランティアごとに基本値へ加算される貴族の枠。(デフォルト: 2)" />
-		<string id="WP_MCM_NOBLE_SAVE" text="昇格でクランを存続" />
-		<string id="WP_MCM_NOBLE_SAVE_HINT" text="クラン最後の貴族が死亡した時、クランが滅亡する代わりに最も優秀な放浪者が新たなクランリーダーになります。(デフォルト: 無効)" />
-		<string id="WP_MCM_FIRE" text="解雇確率" />
-		<string id="WP_MCM_FIRE_HINT" text="クランの放浪者が解雇されて酒場に戻る1日ごとの確率。(デフォルト: 1%)" />
-		<string id="WP_MCM_FIRING_MESSAGE" text="解雇メッセージを表示" />
-		<string id="WP_MCM_FIRING_MESSAGE_HINT" text="クランが放浪者を解雇した時にメッセージを表示します。(デフォルト: 有効)" />
 		<string id="WP_MCM_TROOP" text="加入時に兵士の装備を支給" />
 		<string id="WP_MCM_TROOP_HINT" text="AIのクランが放浪者を雇うと、その戦闘装備は王国の文化に属するティア3～5の兵士の装備に置き換えられます。最も高い武器スキルと騎乗に合う兵士が選ばれます(合う兵士がいなければ傭兵や小勢力の兵士)。弓とクロスボウには矢弾2スタックが付きます。古い装備の価値の半分はクランリーダーに渡ります。有効な間、放浪者は不足している装備を購入しません。(デフォルト: 無効)" />
 		<string id="WP_MCM_BUY" text="不足装備の購入確率" />
@@ -107,21 +74,15 @@
 		<string id="WP_MCM_AI_ROLES_NOBLES" text="貴族も役職に就ける" />
 		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="無効 = 放浪者のみが役職の対象になります。(デフォルト: 有効)" />
 		<string id="WP_MCM_AI_ROLES_HIRE" text="役職を担える放浪者を優先" />
-		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="雇用時、領主は部隊の誰よりもスキルの高い放浪者を、軍医、補給係、斥候、工兵の順で優先して選びます。「AI部隊の役職を有効化」が必要です。(デフォルト: 有効)" />
-		<string id="WP_MCM_AI_ROLES_HIRE_MULT" text="役職候補の雇用確率倍率" />
-		<string id="WP_MCM_AI_ROLES_HIRE_MULT_HINT" text="役職を担える放浪者の場合、雇用確率にこの値を掛けます。(デフォルト: 2.0)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI領主は理由がある場合のみ放浪者を雇います: 部隊の誰よりもある役職のスキルが高い（軍医、補給係、斥候、工兵の順）、または戦士である場合です。有効: 役職向きの放浪者を先に、次に戦士。無効: 戦士を先に。役職には「AI部隊の役職を有効化」が必要です。(デフォルト: 有効)" />
 		<string id="WP_MCM_NOBLES" text="部隊内の貴族を有効化" />
-		<string id="WP_MCM_NOBLES_HINT" text="待機中のクランの貴族が仲間としてクランの部隊に加入します。(デフォルト: 有効)" />
+		<string id="WP_MCM_NOBLES_HINT" text="待機中のクランの貴族は、部隊の役職を担えるか戦士である場合にクランの部隊に加入し、そうでなくなると離脱します。クランリーダー、総督、第一継承者、妊娠中の貴族、人質、子供は移動させられず、成人の領主が常に1人は留守を守ります。(デフォルト: 有効)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="部隊上限未満でも加入" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="クランがまだ部隊を増やせる状態でも、貴族が部隊に加入します。無効 = クランの部隊上限に達した時のみ。(デフォルト: 無効)" />
-		<string id="WP_MCM_NOBLES_CHANCE" text="加入確率" />
-		<string id="WP_MCM_NOBLES_CHANCE_HINT" text="待機中の貴族が部隊に加入する1日ごとの確率。「雇用した部隊」では使用されません。(デフォルト: 2%)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="部隊ごとの最大貴族数" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="1つの部隊に所属できる、部隊長以外の貴族の最大数。0 = 無制限。(デフォルト: 0)" />
 		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="加入する部隊" />
 		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="貴族が加入するクランの部隊。雇用した部隊: 待機中の貴族は、自分のいる拠点に来て受け入れてくれたクランの部隊に加入します。(デフォルト: 雇用した部隊)" />
-		<string id="WP_MCM_NOBLES_VISIT_CHANCE" text="訪問時の加入確率" />
-		<string id="WP_MCM_NOBLES_VISIT_CHANCE_HINT" text="待機中の貴族が、自分のいる拠点に入ってきたクランの部隊に加入する確率。「雇用した部隊」で使用されます。(デフォルト: 50%)" />
 		<string id="WP_MCM_NOBLES_SWAP" text="指揮権の交代" />
 		<string id="WP_MCM_NOBLES_SWAP_HINT" text="加入した貴族が部隊の指揮を引き継ぐ条件。ゲーム本来の部隊指揮スコアを使用します。古いセーブ: このオプションを選び直してください。(デフォルト: 指揮力 → 年齢)" />
 		<string id="WIP_n5Hd2Lp" text="貴族が街を歩き回る" />
@@ -134,41 +95,27 @@
 		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="部隊に同行する貴族が、クランが新しい部隊を編成できるよう部隊を離れる条件。クランが部隊上限未満の時のみ判定され、部隊は翌日にゲームが生成します。(デフォルト: 空き貴族がいないか、より適任者がいる時)" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="離脱を検討する部隊規模" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="部隊が少なくともこの割合まで埋まった時のみ離脱を検討します。0% = 規模を無視。(デフォルト: 0%)" />
-		<string id="WP_MCM_NOBLES_LEAVE_CHANCE" text="離脱確率" />
-		<string id="WP_MCM_NOBLES_LEAVE_CHANCE_HINT" text="上記の条件を満たした時に離脱する1日ごとの確率。(デフォルト: 1%)" />
-		<string id="WP_MCM_NOBLES_PREGNANT" text="妊娠中の貴族を許可" />
-		<string id="WP_MCM_NOBLES_PREGNANT_HINT" text="妊娠中の貴族も部隊に加入し、残ることができます。(デフォルト: 無効)" />
-		<string id="WP_MCM_NOBLES_GENDER" text="対象となる貴族の性別" />
-		<string id="WP_MCM_NOBLES_GENDER_HINT" text="部隊に加入する貴族を制限します。(デフォルト: 指定なし)" />
 		<string id="WP_MCM_TAVERN_ENABLE" text="酒場での出現を有効化" />
-		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="すべての都市の酒場で放浪者を毎日補充／削減します。(デフォルト: 有効)" />
-		<string id="WP_MCM_MIN_TAVERN" text="酒場ごとの最小放浪者数" />
-		<string id="WP_MCM_MIN_TAVERN_HINT" text="この数を下回る酒場は毎日補充されます。最大値以下でないと出現はスキップされます。(デフォルト: 3)" />
-		<string id="WP_MCM_MAX_TAVERN" text="酒場ごとの最大放浪者数" />
-		<string id="WP_MCM_MAX_TAVERN_HINT" text="この数を超える酒場では、超過した放浪者が毎日削除されます。(デフォルト: 6)" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="MODがすべての都市の酒場の放浪者数を「都市ごとの放浪者数」に保ちます。無効 = ゲーム本来の放浪者数。(デフォルト: 有効)" />
 		<string id="WP_MCM_TAVERN_CULTURE" text="文化が一致する放浪者を出現" />
 		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="出現する放浪者は都市の文化に一致します。Modとバニラの両方の出現に適用され、一致するテンプレートがなければ任意の文化になります。(デフォルト: 有効)" />
 		<string id="WP_MCM_TAVERN_UNIQUE" text="固有の放浪者のみ" />
 		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="テンプレートの英雄が既に生存している放浪者は出現させません（重複防止）。空きテンプレートがなければ出現はスキップされます。(デフォルト: 無効)" />
 		<string id="WP_MCM_REFRESH_TAVERN" text="すべての酒場を今すぐ更新" />
 		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="更新" />
-		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="最小/最大の制限をすべての酒場に即座に適用します。" />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="すべての酒場を今すぐ「都市ごとの放浪者数」まで満たします。「放浪者の継続性」が無効の場合、超過した放浪者も削除されます。" />
 		<string id="WIP_Rt4vN8q" text="放浪者が街を歩き回る" />
 		<string id="WIP_h2KcW7s" text="雇用可能な放浪者は日中は街の中心部を歩き回り、夜や激しい雨・吹雪の時は酒場に戻ります。(デフォルト: 有効)" />
 		<string id="WIP_q7Lm2Xa" text="会った放浪者を残す" />
-		<string id="WIP_Z9dk4Rf" text="会ったことのある放浪者は、バニラの毎日の整理、酒場の最大数による削減、「過剰な放浪者を削除」のいずれによっても削除されません。(デフォルト: 有効)" />
+		<string id="WIP_Z9dk4Rf" text="会ったことのある放浪者は、バニラの毎日の整理、酒場の毎日の削減、「過剰な放浪者を削除」のいずれによっても削除されません。(デフォルト: 有効)" />
 		<string id="WIP_c3Vt8Hn" text="放浪者の継続性" />
-		<string id="WIP_P5wq1Ld" text="放浪者が理由なく削除されることはありません: ランダムな削除、最大数による削減、毎日の出現は行われず、死亡した放浪者も百科事典の項目が残ります。酒場は新規ゲーム開始時に満たされ、その後は毎年夏の初日に一度補充されます。無効 = 毎日の補充と削減。(デフォルト: 有効)" />
-		<string id="WIP_k8Yr2Ms" text="毎年の新しい放浪者" />
-		<string id="WIP_T4gx9Bz" text="夏の初日に世界全体へ追加される放浪者の最大数。最小値未満の都市が優先され、次に最大値未満の都市に追加されます。「放浪者の継続性」が必要です。(デフォルト: 5)" />
+		<string id="WIP_P5wq1Ld" text="放浪者が理由なく削除されることはありません: ランダムな削除、酒場の削減、毎日の出現は行われず、死亡した放浪者も百科事典の項目が残ります。酒場は新規ゲーム開始時に満たされ、その後は各王国が毎季節の初日に新しい放浪者を1人得ます（「都市ごとの放浪者数」を参照）。無効 = 毎日の補充と削減。(デフォルト: 有効)" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="仲間の上限を上書き" />
-		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="バニラの仲間の上限の代わりに、下の2つの値を使用します。(デフォルト: 有効)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="バニラの仲間の上限の代わりに、下の2つの値をプレイヤーとすべてのAIクランに使用します（AI領主も同じ上限まで雇います）。(デフォルト: 有効)" />
 		<string id="WP_MCM_PLAYER_MAX" text="基本の最大仲間数" />
 		<string id="WP_MCM_PLAYER_MAX_HINT" text="クランティア0での仲間の枠。(バニラ &amp; デフォルト: 3)" />
 		<string id="WP_MCM_PLAYER_TIER" text="クランティアごとの仲間ボーナス" />
 		<string id="WP_MCM_PLAYER_TIER_HINT" text="クランティアごとの追加の仲間の枠。(バニラ &amp; デフォルト: 1)" />
-		<string id="WP_MCM_PLAYER_COST" text="雇用費用倍率" />
-		<string id="WP_MCM_PLAYER_COST_HINT" text="放浪者を雇う際に支払う金額の倍率。(デフォルト: 1.0)" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="クランの部隊間での英雄の移動を許可" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="部隊画面から、仲間や家族を自分のクランの部隊や守備隊の間で移動できます。(デフォルト: 有効)" />
 		<string id="WIP_k9Wd5Hm" text="随行者も領主の館に入る" />
@@ -221,7 +168,6 @@
 		<string id="WIP_s7Gd3Vy" text="Modの動作をModのlogsフォルダ内のログファイルに書き込みます（英語のみ）。(デフォルト: 無効)" />
 		<string id="wp_recruit_message" text="{LORD}が{SETTLEMENT}で{WANDERER}を雇いました。" />
 		<string id="WIP_e5Kq1Zm" text="不明な場所" />
-		<string id="wp_firing_message" text="{CLAN}が{WANDERER}を解雇しました。" />
 		<string id="wp_refresh_done" text="すべての都市で放浪者を{CLEAR}人削除し、{SPAWN}人出現させました。" />
 		<string id="wp_excess_wanderers" text="削除する過剰な放浪者はいません（{COUNT}/{MAX}）。" />
 		<string id="wp_clear_done" text="放浪者を{REMOVE}人削除しました（{MAX}人を維持）。" />
@@ -243,5 +189,58 @@
 		<string id="WIP_Fq3kT9z" text="ついて来い" />
 		<string id="WIP_mL7xP2c" text="この英雄は都市、城、村のシーン（街路と酒場）であなたと一緒に歩きます。" />
 		<string id="WP_TOOLTIP_ROLES" text="役職" />
+		<string id="WIP_fX0toXb" text="契約" />
+		<string id="WIP_DY8fQsv" text="雇用価格倍率" />
+		<string id="WIP_cMo7LA9" text="放浪者を雇う価格の倍率。AI領主とプレイヤーの両方に適用されます。基本価格はゲーム本来の価格（装備の価値とレベル）です。雇い主との関係で変化します: -10以下で+20%、+10以上で-20%、+20以上で-50%。-20以下では放浪者は断ります。(デフォルト: 100%)" />
+		<string id="WIP_tFk2Twi" text="1回の雇用に使う所持金の最大割合" />
+		<string id="WIP_xX2ZMuP" text="AI領主は、価格が自分の所持金のこの割合以下の場合にのみ放浪者を雇います。契約の更新時にも同じルールが適用されます。(デフォルト: 50%)" />
+		<string id="WIP_0L35izH" text="戦士の最低戦闘スキル" />
+		<string id="WIP_i45FEqu" text="最も高い戦闘スキル（片手武器、両手武器、長柄武器、弓、クロスボウ、投擲）がこの値以上の放浪者または貴族は戦士とみなされ、AI領主が雇ったり部隊に加えたりする理由になります。(デフォルト: 100)" />
+		<string id="WIP_0Bmry6j" text="AIの雇用・離脱メッセージを表示" />
+		<string id="WIP_KwJ91zV" text="AI領主が放浪者を雇った時、または放浪者がAIクランを去った時にメッセージを表示します。(デフォルト: 無効)" />
+		<string id="WIP_MgB2J6Y" text="契約期間（年）" />
+		<string id="WIP_C1Ize46" text="AI領主はこの年数だけ放浪者を雇います。夏の初日、放浪者が部隊の役職に就いているか戦士であり、クランが費用を払える場合、期限切れの契約は更新され再び支払われます。そうでなければ放浪者は故郷へ帰ります。(デフォルト: 1)" />
+		<string id="WIP_gjY0DpG" text="離脱までの賃金未払い日数" />
+		<string id="WIP_L3nnElm" text="各季節の初日、前の季節に少なくともこの日数だけ賃金を払えなかったAI部隊から、放浪者が離脱します。(デフォルト: 7)" />
+		<string id="WIP_zIdFB8f" text="勤続年数" />
+		<string id="WIP_8zDItIZ" text="夏の初日、各AIクランのリーダーは自分の放浪者を1人貴族に昇格させることができます。放浪者はクランに少なくともこの年数在籍している必要があります。最も優れた戦績の者が選ばれます: 勝利した戦闘が最も多い者、次に倒した敵が最も多い者、次に在籍期間が最も長い者。(デフォルト: 3)" />
+		<string id="WIP_No9CuuL" text="勝利した戦闘" />
+		<string id="WIP_0Fhcs7w" text="放浪者が貴族に昇格するために勝利していなければならない戦闘の数。略奪、隠れ家、敵が5人未満の戦闘は数えません。カウントはMODを導入した時点から始まります。(デフォルト: 20)" />
+		<string id="WIP_2qVpiNl" text="倒した敵" />
+		<string id="WIP_oYqAG7n" text="放浪者が貴族に昇格するために殺害または気絶させていなければならない敵の数。(デフォルト: 10)" />
+		<string id="WIP_GV3V6tZ" text="部隊の役職で戦闘条件が半減" />
+		<string id="WIP_4PFEBbv" text="部隊の役職（軍医、補給係、斥候、工兵など）に就いている放浪者は、勝利した戦闘と倒した敵が半分で済みます。(デフォルト: 有効)" />
+		<string id="WIP_Ok1BxZN" text="貴族の上限を上書き" />
+		<string id="WIP_02oyiSw" text="クランの存命の領主が子供を含めてこの数以上いる間は昇格しません。0 = ゲーム本来の家族の人数上限: 4 + 4 × クランティア。(デフォルト: 0)" />
+		<string id="WIP_MB0Fmbs" text="昇格メッセージを表示" />
+		<string id="WIP_WPP1vWA" text="AIクランが放浪者を貴族に昇格させた時にメッセージを表示します。(デフォルト: 有効)" />
+		<string id="WIP_Yqd8n8o" text="都市ごとの放浪者数" />
+		<string id="WIP_p3Y5B3W" text="各都市の酒場で待機する放浪者の数。新規ゲームではすべての都市がこの数まで満たされます。「放浪者の継続性」が有効な場合、各王国は毎季節の初日に、首都またはこの数を下回る最寄りの自国の都市で新しい放浪者を1人得ます。無効な場合、すべての酒場が毎日補充・削減されます。(デフォルト: 6)" />
+		<string id="WIP_8wCZPjo" text="{WANDERER}が{CLAN}を去りました。" />
+		<string id="WIP_3qYiic1" text="{LEADER}が{WANDERER}を{CLAN}の貴族に昇格させました。" />
+		<string id="WIP_xTWQy13" text="あなたには従わない。他を当たってくれ。" />
+		<string id="WIP_kor3KeW" text="{YEAR}年、{?HAS_YEARS}{YEARS}年の奉仕、{?}{\?}{WON}回の戦闘勝利、{DEFEATED}人の敵の撃破{?HAS_PLACE}（特に{PLACE}付近の戦い）{?}{\?}を経て、{LEADER}により{CLAN}の貴族に昇格した。" />
+		<string id="WIP_DGzHJu6" text="撃破数:" />
+		<string id="WIP_8fH1tPQ" text="{TOTAL}（兵士 {TROOPS}、盗賊 {BANDITS}、傭兵 {MERCENARIES}、英雄 {HEROES}）" />
+		<string id="WIP_4U7ppS5" text="戦闘:" />
+		<string id="WIP_iNL70sN" text="{FOUGHT}戦中{WON}勝" />
+		<string id="WIP_6nDMZ2h" text="最大の勝利:" />
+		<string id="WIP_XeVOI3L" text="{PLACE}付近、{YEAR}年、{SIZE}人の兵" />
+		<string id="WIP_1FJeKDJ" text="撃破数" />
+		<string id="WIP_Hn2cV8e" text="{WANDERER}は{SETTLEMENT}出身の放浪者です。" />
+		<string id="WIP_z5KpM1w" text="{CLAN}の{LORD}に仕えています。" />
+		<string id="WIP_r6YfN2d" text="{CLAN}に仕えています。" />
+		<string id="WIP_b9XtQ3r" text="{PARTY}を率いています。" />
+		<string id="WIP_Dk6wJ0s" text="{PARTY}で{ROLES}を務めています。" />
+		<string id="WIP_m4GyL7u" text="{PARTY}で戦士として同行しています。" />
+		<string id="WIP_T8vNe2k" text="{SETTLEMENT}で仕事を探しています。" />
+		<string id="WIP_c3PzR6y" text="{WANDERER}は{CLAN}の{LORD}に仕えることになりました。" />
+		<string id="WIP_q7RbT4x" text="戦績" />
+		<string id="WIP_W1sFx5h" text="部隊" />
+		<string id="WIP_j6QaU9n" text="役職" />
+		<string id="WIP_Y2dKo8v" text="リーダー" />
+		<string id="WIP_f0LmS3t" text="戦士" />
+		<string id="WIP_aR4nV7c" text="全役職" />
+		<string id="WIP_oL8eH2m" text="その他の役職" />
 	</strings>
 </base>

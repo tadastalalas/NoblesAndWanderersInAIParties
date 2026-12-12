@@ -12,7 +12,7 @@ namespace WanderersInParties.Data;
 internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
 {
     // Released Id, folder and format: changing them resets every player's saved settings.
-    private const string SettingsId = ModInfo.ModuleId;
+    private const string SettingsId = ModInfo.McmId;
     private const string SaveFormat = "json";
     private const string PercentFormat = "#0%";
     private const string OneDecimalFormat = "0.0";
@@ -21,13 +21,12 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     private const string GroupSeparator = "/";
 
     private const string GroupAiWanderers = Texts.Ids.GroupAiWanderers;
-    private const string GroupAiWanderersFilters = Texts.Ids.GroupAiWanderers + GroupSeparator + Texts.Ids.GroupAiWanderersFilters;
+    private const string GroupAiWanderersContracts = Texts.Ids.GroupAiWanderers + GroupSeparator + Texts.Ids.GroupAiWanderersContracts;
     private const string GroupAiWanderersPromotion = Texts.Ids.GroupAiWanderers + GroupSeparator + Texts.Ids.GroupAiWanderersPromotion;
     private const string GroupAiWanderersEquipment = Texts.Ids.GroupAiWanderers + GroupSeparator + Texts.Ids.GroupAiWanderersEquipment;
     private const string GroupAiPartyRoles = Texts.Ids.GroupAiPartyRoles;
     private const string GroupAiNobles = Texts.Ids.GroupAiNobles;
     private const string GroupAiNoblesLeave = Texts.Ids.GroupAiNobles + GroupSeparator + Texts.Ids.GroupAiNoblesLeave;
-    private const string GroupAiNoblesFilters = Texts.Ids.GroupAiNobles + GroupSeparator + Texts.Ids.GroupAiNoblesFilters;
     private const string GroupTavernSpawns = Texts.Ids.GroupTavernSpawns;
     private const string GroupPlayer = Texts.Ids.GroupPlayer;
     private const string GroupPlayerDialogues = Texts.Ids.GroupPlayer + GroupSeparator + Texts.Ids.GroupPlayerDialogues;
@@ -41,13 +40,11 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
 
     public override string DisplayName => Texts.ModName.ToString();
 
-    public override string FolderName => ModInfo.ModuleId;
+    public override string FolderName => SettingsId;
 
     public override string FormatType => SaveFormat;
 
     private static Dropdown<string> PartyModeDropdown(PartyMode selected) => new([Texts.Ids.PartyModeRandom, Texts.Ids.PartyModeFewestTroops, Texts.Ids.PartyModeFewestHeroes, Texts.Ids.PartyModeClanLeaderParty, Texts.Ids.PartyModeBestRelation, Texts.Ids.PartyModeHiringParty], (int)selected);
-
-    private static Dropdown<string> GenderFilterDropdown(GenderFilter selected) => new([Texts.Ids.GenderAny, Texts.Ids.GenderMaleOnly, Texts.Ids.GenderFemaleOnly], (int)selected);
 
     private static Dropdown<string> LeaveModeDropdown(LeaveMode selected) => new([Texts.Ids.LeaveNever, Texts.Ids.LeaveNoFreeNobles, Texts.Ids.LeaveNoFreeNoblesOrBetterCandidate, Texts.Ids.LeaveAlways], (int)selected);
 
@@ -57,85 +54,77 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public bool OnlyClanLeadersCanHireWanderers { get; set; } = ModConfiguration.OnlyClanLeadersCanHireWanderersDefault;
 
-    [SettingPropertyFloatingInteger(Texts.Ids.RecruitmentProbability, ModConfiguration.RecruitmentProbabilityMin, ModConfiguration.RecruitmentProbabilityMax, PercentFormat, Order = 1, RequireRestart = false, HintText = Texts.Ids.RecruitmentProbabilityHint)]
-    [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
-    public float RecruitmentProbability { get; set; } = ModConfiguration.RecruitmentProbabilityDefault;
-
-    [SettingPropertyFloatingInteger(Texts.Ids.CostMultiplier, ModConfiguration.CostMultiplierMin, ModConfiguration.CostMultiplierMax, OneDecimalFormat, Order = 2, RequireRestart = false, HintText = Texts.Ids.CostMultiplierHint)]
-    [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
-    public float CostMultiplier { get; set; } = ModConfiguration.CostMultiplierDefault;
-
-    [SettingPropertyBool(Texts.Ids.SameCulture, Order = 3, RequireRestart = false, HintText = Texts.Ids.SameCultureHint)]
+    [SettingPropertyBool(Texts.Ids.SameCulture, Order = 1, RequireRestart = false, HintText = Texts.Ids.SameCultureHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public bool SameCulture { get; set; } = ModConfiguration.SameCultureDefault;
 
-    [SettingPropertyBool(Texts.Ids.ShowRecruitmentMessages, Order = 4, RequireRestart = false, HintText = Texts.Ids.ShowRecruitmentMessagesHint)]
+    [SettingPropertyFloatingInteger(Texts.Ids.HiringPriceMultiplier, ModConfiguration.HiringPriceMultiplierMin, ModConfiguration.HiringPriceMultiplierMax, PercentFormat, Order = 2, RequireRestart = false, HintText = Texts.Ids.HiringPriceMultiplierHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
-    public bool ShowRecruitmentMessages { get; set; } = ModConfiguration.ShowRecruitmentMessagesDefault;
+    public float HiringPriceMultiplier { get; set; } = ModConfiguration.HiringPriceMultiplierDefault;
 
-    [SettingPropertyInteger(Texts.Ids.MaxWanderersClan, ModConfiguration.MaxWanderersClanMin, ModConfiguration.MaxWanderersClanMax, WholeNumberFormat, Order = 5, RequireRestart = false, HintText = Texts.Ids.MaxWanderersClanHint)]
+    [SettingPropertyFloatingInteger(Texts.Ids.MaxHireGoldShare, ModConfiguration.MaxHireGoldShareMin, ModConfiguration.MaxHireGoldShareMax, PercentFormat, Order = 3, RequireRestart = false, HintText = Texts.Ids.MaxHireGoldShareHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
-    public int MaxWanderersClan { get; set; } = ModConfiguration.MaxWanderersClanDefault;
+    public float MaxHireGoldShare { get; set; } = ModConfiguration.MaxHireGoldShareDefault;
 
-    [SettingPropertyInteger(Texts.Ids.MaxWanderersClanTier, ModConfiguration.MaxWanderersClanTierMin, ModConfiguration.MaxWanderersClanTierMax, WholeNumberFormat, Order = 6, RequireRestart = false, HintText = Texts.Ids.MaxWanderersClanTierHint)]
+    [SettingPropertyInteger(Texts.Ids.FighterMinCombatSkill, ModConfiguration.FighterMinCombatSkillMin, ModConfiguration.FighterMinCombatSkillMax, WholeNumberFormat, Order = 4, RequireRestart = false, HintText = Texts.Ids.FighterMinCombatSkillHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
-    public int MaxWanderersClanTier { get; set; } = ModConfiguration.MaxWanderersClanTierDefault;
+    public int FighterMinCombatSkill { get; set; } = ModConfiguration.FighterMinCombatSkillDefault;
 
-    [SettingPropertyDropdown(Texts.Ids.WhichPartyMode, Order = 7, RequireRestart = false, HintText = Texts.Ids.WhichPartyModeHint)]
+    [SettingPropertyDropdown(Texts.Ids.WhichPartyMode, Order = 5, RequireRestart = false, HintText = Texts.Ids.WhichPartyModeHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public Dropdown<string> WhichPartyMode { get; set; } = PartyModeDropdown(ModConfiguration.WhichPartyDefault);
 
-    [SettingPropertyBool(Texts.Ids.FireNoParty, Order = 8, RequireRestart = false, HintText = Texts.Ids.FireNoPartyHint)]
-    [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
-    public bool FireNoParty { get; set; } = ModConfiguration.FireNoPartyDefault;
-
-    [SettingPropertyInteger(Texts.Ids.StartingWanderersPerParty, ModConfiguration.StartingWanderersPerPartyMin, ModConfiguration.StartingWanderersPerPartyMax, WholeNumberFormat, Order = 9, RequireRestart = false, HintText = Texts.Ids.StartingWanderersPerPartyHint)]
+    [SettingPropertyInteger(Texts.Ids.StartingWanderersPerParty, ModConfiguration.StartingWanderersPerPartyMin, ModConfiguration.StartingWanderersPerPartyMax, WholeNumberFormat, Order = 6, RequireRestart = false, HintText = Texts.Ids.StartingWanderersPerPartyHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public int StartingWanderersPerParty { get; set; } = ModConfiguration.StartingWanderersPerPartyDefault;
 
-    [SettingPropertyBool(Texts.Ids.StartingWanderersLeaderOnly, Order = 10, RequireRestart = false, HintText = Texts.Ids.StartingWanderersLeaderOnlyHint)]
+    [SettingPropertyBool(Texts.Ids.StartingWanderersLeaderOnly, Order = 7, RequireRestart = false, HintText = Texts.Ids.StartingWanderersLeaderOnlyHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public bool StartingWanderersLeaderOnly { get; set; } = ModConfiguration.StartingWanderersLeaderOnlyDefault;
 
-    [SettingPropertyBool(Texts.Ids.PartyPregnant, Order = 0, RequireRestart = false, HintText = Texts.Ids.PartyPregnantHint)]
-    [SettingPropertyGroup(GroupAiWanderersFilters, GroupOrder = 1)]
-    public bool PartyPregnant { get; set; } = ModConfiguration.PartyPregnantDefault;
+    [SettingPropertyBool(Texts.Ids.ShowHireDepartureMessages, Order = 8, RequireRestart = false, HintText = Texts.Ids.ShowHireDepartureMessagesHint)]
+    [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
+    public bool ShowHireDepartureMessages { get; set; } = ModConfiguration.ShowHireDepartureMessagesDefault;
 
-    [SettingPropertyDropdown(Texts.Ids.PartyGenderWandererMode, Order = 1, RequireRestart = false, HintText = Texts.Ids.PartyGenderWandererModeHint)]
-    [SettingPropertyGroup(GroupAiWanderersFilters, GroupOrder = 1)]
-    public Dropdown<string> PartyGenderWandererMode { get; set; } = GenderFilterDropdown(ModConfiguration.PartyGenderWandererDefault);
+    [SettingPropertyInteger(Texts.Ids.ContractYears, ModConfiguration.ContractYearsMin, ModConfiguration.ContractYearsMax, WholeNumberFormat, Order = 0, RequireRestart = false, HintText = Texts.Ids.ContractYearsHint)]
+    [SettingPropertyGroup(GroupAiWanderersContracts, GroupOrder = 1)]
+    public int ContractYears { get; set; } = ModConfiguration.ContractYearsDefault;
 
-    [SettingPropertyFloatingInteger(Texts.Ids.PromotionChance, ModConfiguration.PromotionChanceMin, ModConfiguration.PromotionChanceMax, PercentFormat, Order = 0, RequireRestart = false, HintText = Texts.Ids.PromotionChanceHint)]
+    [SettingPropertyInteger(Texts.Ids.UnpaidWageDays, ModConfiguration.UnpaidWageDaysMin, ModConfiguration.UnpaidWageDaysMax, DaysFormat, Order = 1, RequireRestart = false, HintText = Texts.Ids.UnpaidWageDaysHint)]
+    [SettingPropertyGroup(GroupAiWanderersContracts, GroupOrder = 1)]
+    public int UnpaidWageDays { get; set; } = ModConfiguration.UnpaidWageDaysDefault;
+
+    [SettingPropertyInteger(Texts.Ids.PromotionYearsOfService, ModConfiguration.PromotionYearsOfServiceMin, ModConfiguration.PromotionYearsOfServiceMax, WholeNumberFormat, Order = 0, RequireRestart = false, HintText = Texts.Ids.PromotionYearsOfServiceHint)]
     [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
-    public float PromotionChance { get; set; } = ModConfiguration.PromotionChanceDefault;
+    public int PromotionYearsOfService { get; set; } = ModConfiguration.PromotionYearsOfServiceDefault;
 
-    [SettingPropertyBool(Texts.Ids.PromoteSameCulture, Order = 1, RequireRestart = false, HintText = Texts.Ids.PromoteSameCultureHint)]
+    [SettingPropertyInteger(Texts.Ids.PromotionBattlesWon, ModConfiguration.PromotionBattlesWonMin, ModConfiguration.PromotionBattlesWonMax, WholeNumberFormat, Order = 1, RequireRestart = false, HintText = Texts.Ids.PromotionBattlesWonHint)]
+    [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
+    public int PromotionBattlesWon { get; set; } = ModConfiguration.PromotionBattlesWonDefault;
+
+    [SettingPropertyInteger(Texts.Ids.PromotionEnemiesDefeated, ModConfiguration.PromotionEnemiesDefeatedMin, ModConfiguration.PromotionEnemiesDefeatedMax, WholeNumberFormat, Order = 2, RequireRestart = false, HintText = Texts.Ids.PromotionEnemiesDefeatedHint)]
+    [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
+    public int PromotionEnemiesDefeated { get; set; } = ModConfiguration.PromotionEnemiesDefeatedDefault;
+
+    [SettingPropertyBool(Texts.Ids.PromotionRoleHalvesRequirements, Order = 3, RequireRestart = false, HintText = Texts.Ids.PromotionRoleHalvesRequirementsHint)]
+    [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
+    public bool PromotionRoleHalvesRequirements { get; set; } = ModConfiguration.PromotionRoleHalvesRequirementsDefault;
+
+    [SettingPropertyInteger(Texts.Ids.NobleCapOverride, ModConfiguration.NobleCapOverrideMin, ModConfiguration.NobleCapOverrideMax, WholeNumberFormat, Order = 4, RequireRestart = false, HintText = Texts.Ids.NobleCapOverrideHint)]
+    [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
+    public int NobleCapOverride { get; set; } = ModConfiguration.NobleCapOverrideDefault;
+
+    [SettingPropertyBool(Texts.Ids.PromoteSameCulture, Order = 5, RequireRestart = false, HintText = Texts.Ids.PromoteSameCultureHint)]
     [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
     public bool PromoteSameCulture { get; set; } = ModConfiguration.PromoteSameCultureDefault;
 
-    [SettingPropertyBool(Texts.Ids.ChangeName, Order = 2, RequireRestart = false, HintText = Texts.Ids.ChangeNameHint)]
+    [SettingPropertyBool(Texts.Ids.ChangeName, Order = 6, RequireRestart = false, HintText = Texts.Ids.ChangeNameHint)]
     [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
     public bool ChangeName { get; set; } = ModConfiguration.ChangeNameDefault;
 
-    [SettingPropertyInteger(Texts.Ids.NoblesPerClan, ModConfiguration.NoblesPerClanMin, ModConfiguration.NoblesPerClanMax, WholeNumberFormat, Order = 3, RequireRestart = false, HintText = Texts.Ids.NoblesPerClanHint)]
+    [SettingPropertyBool(Texts.Ids.ShowPromotionMessages, Order = 7, RequireRestart = false, HintText = Texts.Ids.ShowPromotionMessagesHint)]
     [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
-    public int NoblesPerClan { get; set; } = ModConfiguration.NoblesPerClanDefault;
-
-    [SettingPropertyInteger(Texts.Ids.NoblesPerClanTier, ModConfiguration.NoblesPerClanTierMin, ModConfiguration.NoblesPerClanTierMax, WholeNumberFormat, Order = 4, RequireRestart = false, HintText = Texts.Ids.NoblesPerClanTierHint)]
-    [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
-    public int NoblesPerClanTier { get; set; } = ModConfiguration.NoblesPerClanTierDefault;
-
-    [SettingPropertyBool(Texts.Ids.SaveClan, Order = 5, RequireRestart = false, HintText = Texts.Ids.SaveClanHint)]
-    [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
-    public bool SaveClan { get; set; } = ModConfiguration.SaveClanDefault;
-
-    [SettingPropertyFloatingInteger(Texts.Ids.FiringChance, ModConfiguration.FiringChanceMin, ModConfiguration.FiringChanceMax, PercentFormat, Order = 6, RequireRestart = false, HintText = Texts.Ids.FiringChanceHint)]
-    [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
-    public float FiringChance { get; set; } = ModConfiguration.FiringChanceDefault;
-
-    [SettingPropertyBool(Texts.Ids.ShowFiringMessages, Order = 7, RequireRestart = false, HintText = Texts.Ids.ShowFiringMessagesHint)]
-    [SettingPropertyGroup(GroupAiWanderersPromotion, GroupOrder = 2)]
-    public bool ShowFiringMessages { get; set; } = ModConfiguration.ShowFiringMessagesDefault;
+    public bool ShowPromotionMessages { get; set; } = ModConfiguration.ShowPromotionMessagesDefault;
 
     [SettingPropertyBool(Texts.Ids.TroopKit, Order = 0, RequireRestart = false, HintText = Texts.Ids.TroopKitHint)]
     [SettingPropertyGroup(GroupAiWanderersEquipment, GroupOrder = 3)]
@@ -197,10 +186,6 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(GroupAiPartyRoles, GroupOrder = 4)]
     public bool PreferRoleWanderers { get; set; } = ModConfiguration.PreferRoleWanderersDefault;
 
-    [SettingPropertyFloatingInteger(Texts.Ids.RoleHireChanceMultiplier, ModConfiguration.RoleHireChanceMultiplierMin, ModConfiguration.RoleHireChanceMultiplierMax, OneDecimalFormat, Order = 6, RequireRestart = false, HintText = Texts.Ids.RoleHireChanceMultiplierHint)]
-    [SettingPropertyGroup(GroupAiPartyRoles, GroupOrder = 4)]
-    public float RoleHireChanceMultiplier { get; set; } = ModConfiguration.RoleHireChanceMultiplierDefault;
-
     [SettingPropertyBool(Texts.Ids.NoblesParty, Order = 5, RequireRestart = false, HintText = Texts.Ids.NoblesPartyHint)]
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
     public bool NoblesParty { get; set; } = ModConfiguration.NoblesPartyDefault;
@@ -209,10 +194,6 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
     public bool NoblesPartyLimit { get; set; } = ModConfiguration.NoblesPartyLimitDefault;
 
-    [SettingPropertyFloatingInteger(Texts.Ids.NoblesPartyChance, ModConfiguration.NoblesPartyChanceMin, ModConfiguration.NoblesPartyChanceMax, PercentFormat, Order = 7, RequireRestart = false, HintText = Texts.Ids.NoblesPartyChanceHint)]
-    [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
-    public float NoblesPartyChance { get; set; } = ModConfiguration.NoblesPartyChanceDefault;
-
     [SettingPropertyInteger(Texts.Ids.NoblesMaxPerParty, ModConfiguration.NoblesMaxPerPartyMin, ModConfiguration.NoblesMaxPerPartyMax, WholeNumberFormat, Order = 8, RequireRestart = false, HintText = Texts.Ids.NoblesMaxPerPartyHint)]
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
     public int NoblesMaxPerParty { get; set; } = ModConfiguration.NoblesMaxPerPartyDefault;
@@ -220,10 +201,6 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyDropdown(Texts.Ids.NoblesWhichPartyMode, Order = 9, RequireRestart = false, HintText = Texts.Ids.NoblesWhichPartyModeHint)]
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
     public Dropdown<string> NoblesWhichPartyMode { get; set; } = PartyModeDropdown(ModConfiguration.NoblesWhichPartyDefault);
-
-    [SettingPropertyFloatingInteger(Texts.Ids.NoblesVisitJoinChance, ModConfiguration.NoblesVisitJoinChanceMin, ModConfiguration.NoblesVisitJoinChanceMax, PercentFormat, Order = 10, RequireRestart = false, HintText = Texts.Ids.NoblesVisitJoinChanceHint)]
-    [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
-    public float NoblesVisitJoinChance { get; set; } = ModConfiguration.NoblesVisitJoinChanceDefault;
 
     [SettingPropertyDropdown(Texts.Ids.NoblesPartySwapMode, Order = 11, RequireRestart = false, HintText = Texts.Ids.NoblesPartySwapModeHint)]
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
@@ -249,57 +226,37 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(GroupAiNoblesLeave, GroupOrder = 5)]
     public float NoblesPartyLeaveConsider { get; set; } = ModConfiguration.NoblesPartyLeaveConsiderDefault;
 
-    [SettingPropertyFloatingInteger(Texts.Ids.NoblesPartyLeaveChance, ModConfiguration.NoblesPartyLeaveChanceMin, ModConfiguration.NoblesPartyLeaveChanceMax, PercentFormat, Order = 2, RequireRestart = false, HintText = Texts.Ids.NoblesPartyLeaveChanceHint)]
-    [SettingPropertyGroup(GroupAiNoblesLeave, GroupOrder = 5)]
-    public float NoblesPartyLeaveChance { get; set; } = ModConfiguration.NoblesPartyLeaveChanceDefault;
-
-    [SettingPropertyBool(Texts.Ids.NoblesPartyPregnant, Order = 0, RequireRestart = false, HintText = Texts.Ids.NoblesPartyPregnantHint)]
-    [SettingPropertyGroup(GroupAiNoblesFilters, GroupOrder = 6)]
-    public bool NoblesPartyPregnant { get; set; } = ModConfiguration.NoblesPartyPregnantDefault;
-
-    [SettingPropertyDropdown(Texts.Ids.PartyGenderNobleMode, Order = 1, RequireRestart = false, HintText = Texts.Ids.PartyGenderNobleModeHint)]
-    [SettingPropertyGroup(GroupAiNoblesFilters, GroupOrder = 6)]
-    public Dropdown<string> PartyGenderNobleMode { get; set; } = GenderFilterDropdown(ModConfiguration.PartyGenderNobleDefault);
-
     [SettingPropertyBool(Texts.Ids.TavernSpawn, Order = 0, RequireRestart = false, HintText = Texts.Ids.TavernSpawnHint)]
     [SettingPropertyGroup(GroupTavernSpawns, GroupOrder = 7)]
     public bool TavernSpawn { get; set; } = ModConfiguration.TavernSpawnDefault;
 
-    [SettingPropertyInteger(Texts.Ids.MinTavernWanderers, ModConfiguration.MinTavernWanderersMin, ModConfiguration.MinTavernWanderersMax, WholeNumberFormat, Order = 1, RequireRestart = false, HintText = Texts.Ids.MinTavernWanderersHint)]
+    [SettingPropertyInteger(Texts.Ids.WanderersPerTown, ModConfiguration.WanderersPerTownMin, ModConfiguration.WanderersPerTownMax, WholeNumberFormat, Order = 1, RequireRestart = false, HintText = Texts.Ids.WanderersPerTownHint)]
     [SettingPropertyGroup(GroupTavernSpawns, GroupOrder = 7)]
-    public int MinTavernWanderers { get; set; } = ModConfiguration.MinTavernWanderersDefault;
+    public int WanderersPerTown { get; set; } = ModConfiguration.WanderersPerTownDefault;
 
-    [SettingPropertyInteger(Texts.Ids.MaxTavernWanderers, ModConfiguration.MaxTavernWanderersMin, ModConfiguration.MaxTavernWanderersMax, WholeNumberFormat, Order = 2, RequireRestart = false, HintText = Texts.Ids.MaxTavernWanderersHint)]
-    [SettingPropertyGroup(GroupTavernSpawns, GroupOrder = 7)]
-    public int MaxTavernWanderers { get; set; } = ModConfiguration.MaxTavernWanderersDefault;
-
-    [SettingPropertyBool(Texts.Ids.TavernCultureMatch, Order = 3, RequireRestart = false, HintText = Texts.Ids.TavernCultureMatchHint)]
+    [SettingPropertyBool(Texts.Ids.TavernCultureMatch, Order = 2, RequireRestart = false, HintText = Texts.Ids.TavernCultureMatchHint)]
     [SettingPropertyGroup(GroupTavernSpawns, GroupOrder = 7)]
     public bool TavernCultureMatch { get; set; } = ModConfiguration.TavernCultureMatchDefault;
 
-    [SettingPropertyBool(Texts.Ids.TavernUniqueWanderers, Order = 4, RequireRestart = false, HintText = Texts.Ids.TavernUniqueWanderersHint)]
+    [SettingPropertyBool(Texts.Ids.TavernUniqueWanderers, Order = 3, RequireRestart = false, HintText = Texts.Ids.TavernUniqueWanderersHint)]
     [SettingPropertyGroup(GroupTavernSpawns, GroupOrder = 7)]
     public bool TavernUniqueWanderers { get; set; } = ModConfiguration.TavernUniqueWanderersDefault;
 
-    [SettingPropertyButton(Texts.Ids.RefreshWanderers, Content = Texts.Ids.RefreshWanderersButton, Order = 5, RequireRestart = false, HintText = Texts.Ids.RefreshWanderersHint)]
+    [SettingPropertyButton(Texts.Ids.RefreshWanderers, Content = Texts.Ids.RefreshWanderersButton, Order = 4, RequireRestart = false, HintText = Texts.Ids.RefreshWanderersHint)]
     [SettingPropertyGroup(GroupTavernSpawns, GroupOrder = 7)]
     public Action? RefreshWanderers { get; set; }
 
-    [SettingPropertyBool(Texts.Ids.WanderersRoamTownCenter, Order = 6, RequireRestart = false, HintText = Texts.Ids.WanderersRoamTownCenterHint)]
+    [SettingPropertyBool(Texts.Ids.WanderersRoamTownCenter, Order = 5, RequireRestart = false, HintText = Texts.Ids.WanderersRoamTownCenterHint)]
     [SettingPropertyGroup(GroupTavernSpawns, GroupOrder = 7)]
     public bool WanderersRoamTownCenter { get; set; } = ModConfiguration.WanderersRoamTownCenterDefault;
 
-    [SettingPropertyBool(Texts.Ids.KeepMetWanderers, Order = 7, RequireRestart = false, HintText = Texts.Ids.KeepMetWanderersHint)]
+    [SettingPropertyBool(Texts.Ids.KeepMetWanderers, Order = 6, RequireRestart = false, HintText = Texts.Ids.KeepMetWanderersHint)]
     [SettingPropertyGroup(GroupTavernSpawns, GroupOrder = 7)]
     public bool KeepMetWanderers { get; set; } = ModConfiguration.KeepMetWanderersDefault;
 
-    [SettingPropertyBool(Texts.Ids.WandererContinuity, Order = 8, RequireRestart = false, HintText = Texts.Ids.WandererContinuityHint)]
+    [SettingPropertyBool(Texts.Ids.WandererContinuity, Order = 7, RequireRestart = false, HintText = Texts.Ids.WandererContinuityHint)]
     [SettingPropertyGroup(GroupTavernSpawns, GroupOrder = 7)]
     public bool WandererContinuity { get; set; } = ModConfiguration.WandererContinuityDefault;
-
-    [SettingPropertyInteger(Texts.Ids.YearlyNewWanderers, ModConfiguration.YearlyNewWanderersMin, ModConfiguration.YearlyNewWanderersMax, WholeNumberFormat, Order = 9, RequireRestart = false, HintText = Texts.Ids.YearlyNewWanderersHint)]
-    [SettingPropertyGroup(GroupTavernSpawns, GroupOrder = 7)]
-    public int YearlyNewWanderers { get; set; } = ModConfiguration.YearlyNewWanderersDefault;
 
     [SettingPropertyBool(Texts.Ids.EnableCompanions, Order = 0, RequireRestart = false, HintText = Texts.Ids.EnableCompanionsHint)]
     [SettingPropertyGroup(GroupPlayer, GroupOrder = 8)]
@@ -312,10 +269,6 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyInteger(Texts.Ids.MaxCompanionsTier, ModConfiguration.MaxCompanionsTierMin, ModConfiguration.MaxCompanionsTierMax, WholeNumberFormat, Order = 2, RequireRestart = false, HintText = Texts.Ids.MaxCompanionsTierHint)]
     [SettingPropertyGroup(GroupPlayer, GroupOrder = 8)]
     public int MaxCompanionsTier { get; set; } = ModConfiguration.MaxCompanionsTierDefault;
-
-    [SettingPropertyFloatingInteger(Texts.Ids.PlayerCostMultiplier, ModConfiguration.PlayerCostMultiplierMin, ModConfiguration.PlayerCostMultiplierMax, OneDecimalFormat, Order = 3, RequireRestart = false, HintText = Texts.Ids.PlayerCostMultiplierHint)]
-    [SettingPropertyGroup(GroupPlayer, GroupOrder = 8)]
-    public float PlayerCostMultiplier { get; set; } = ModConfiguration.PlayerCostMultiplierDefault;
 
     [SettingPropertyBool(Texts.Ids.CompanionTransfer, Order = 4, RequireRestart = false, HintText = Texts.Ids.CompanionTransferHint)]
     [SettingPropertyGroup(GroupPlayer, GroupOrder = 8)]

@@ -12,5 +12,8 @@ internal static partial class Balance
         internal const int FamilyCancelPriority = 60;
         internal const int PromoteRootPriority = 50;
         internal const int PromoteMenuPriority = 40;
+
+        // Above vanilla's "companion_hire" line (default priority), so a wanderer who dislikes the player refuses first.
+        internal const int HireRefusalPriority = 110;
     }
 }

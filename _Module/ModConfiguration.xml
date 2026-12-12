@@ -3,32 +3,30 @@
     <!-- AI Wanderers -->
     <AiWanderers>
         <OnlyClanLeadersCanHireWanderers>false</OnlyClanLeadersCanHireWanderers>
-        <RecruitmentProbability>0.15</RecruitmentProbability>  <!-- 0.0 to 1.0 = 0% to 100% -->
-        <CostMultiplier>1.0</CostMultiplier>  <!-- 0 to 10 -->
-        <SameCulture>false</SameCulture>
-        <ShowRecruitmentMessages>true</ShowRecruitmentMessages>
-        <MaxWanderersClan>2</MaxWanderersClan>  <!-- 0 to 100 -->
-        <MaxWanderersClanTier>2</MaxWanderersClanTier>  <!-- 0 to 100 -->
+        <SameCulture>true</SameCulture>
+        <HiringPriceMultiplier>1.0</HiringPriceMultiplier>  <!-- 0.0 to 10.0 = 0% to 1000% -->
+        <MaxHireGoldShare>0.5</MaxHireGoldShare>  <!-- 0.0 to 1.0 = 0% to 100% -->
+        <FighterMinCombatSkill>100</FighterMinCombatSkill>  <!-- 0 to 300 -->
         <WhichParty>HiringParty</WhichParty>  <!-- Random | FewestTroops | FewestHeroes | ClanLeaderParty | BestRelation | HiringParty -->
-        <FireNoParty>false</FireNoParty>
-        <StartingWanderersPerParty>2</StartingWanderersPerParty>  <!-- 0 to 20, 0 = off -->
+        <StartingWanderersPerParty>0</StartingWanderersPerParty>  <!-- 0 to 20, 0 = off -->
         <StartingWanderersLeaderOnly>false</StartingWanderersLeaderOnly>
+        <ShowHireDepartureMessages>false</ShowHireDepartureMessages>
     </AiWanderers>
-    <!-- AI Wanderers / Eligibility Filters -->
-    <AiWanderersFilters>
-        <PartyPregnant>false</PartyPregnant>
-        <PartyGenderWanderer>Any</PartyGenderWanderer>  <!-- Any | MaleOnly | FemaleOnly -->
-    </AiWanderersFilters>
-    <!-- AI Wanderers / Promotion & Firing -->
+    <!-- AI Wanderers / Contracts -->
+    <AiWanderersContracts>
+        <ContractYears>1</ContractYears>  <!-- 1 to 10 -->
+        <UnpaidWageDays>7</UnpaidWageDays>  <!-- 1 to 21 -->
+    </AiWanderersContracts>
+    <!-- AI Wanderers / Promotion -->
     <AiWanderersPromotion>
-        <PromotionChance>0.02</PromotionChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
-        <PromoteSameCulture>false</PromoteSameCulture>
+        <PromotionYearsOfService>3</PromotionYearsOfService>  <!-- 0 to 20 -->
+        <PromotionBattlesWon>20</PromotionBattlesWon>  <!-- 0 to 500 -->
+        <PromotionEnemiesDefeated>10</PromotionEnemiesDefeated>  <!-- 0 to 5000 -->
+        <PromotionRoleHalvesRequirements>true</PromotionRoleHalvesRequirements>
+        <NobleCapOverride>0</NobleCapOverride>  <!-- 0 to 200, 0 = 4 + 4 x clan tier -->
+        <PromoteSameCulture>true</PromoteSameCulture>
         <ChangeName>true</ChangeName>
-        <NoblesPerClan>14</NoblesPerClan>  <!-- 0 to 100 -->
-        <NoblesPerClanTier>2</NoblesPerClanTier>  <!-- 0 to 100 -->
-        <SaveClan>false</SaveClan>
-        <FiringChance>0.01</FiringChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
-        <ShowFiringMessages>true</ShowFiringMessages>
+        <ShowPromotionMessages>true</ShowPromotionMessages>
     </AiWanderersPromotion>
     <!-- AI Wanderers / Equipment -->
     <AiWanderersEquipment>
@@ -50,16 +48,13 @@
         <AiRolesMinSkill>0</AiRolesMinSkill>  <!-- 0 to 300 -->
         <AiRolesAllowNobles>true</AiRolesAllowNobles>
         <PreferRoleWanderers>true</PreferRoleWanderers>
-        <RoleHireChanceMultiplier>2.0</RoleHireChanceMultiplier>  <!-- 1 to 5 -->
     </AiPartyRoles>
     <!-- AI Nobles -->
     <AiNobles>
         <NoblesParty>true</NoblesParty>
         <NoblesPartyLimit>false</NoblesPartyLimit>
-        <NoblesPartyChance>0.02</NoblesPartyChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
         <NoblesMaxPerParty>0</NoblesMaxPerParty>  <!-- 0 to 20 -->
         <NoblesWhichParty>HiringParty</NoblesWhichParty>  <!-- Random | FewestTroops | FewestHeroes | ClanLeaderParty | BestRelation | HiringParty -->
-        <NoblesVisitJoinChance>0.5</NoblesVisitJoinChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
         <NoblesPartySwap>CommandThenAge</NoblesPartySwap>  <!-- Never | CommandThenAge | AgeThenCommand -->
         <NoblesRoamTownCenter>true</NoblesRoamTownCenter>
         <NobleRoamChance>0.25</NobleRoamChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
@@ -69,31 +64,22 @@
     <AiNoblesLeave>
         <NoblesPartyLeave>NoFreeNoblesOrBetterCandidate</NoblesPartyLeave>  <!-- Never | NoFreeNobles | NoFreeNoblesOrBetterCandidate | Always -->
         <NoblesPartyLeaveConsider>0.0</NoblesPartyLeaveConsider>  <!-- 0.0 to 1.0 = 0% to 100% -->
-        <NoblesPartyLeaveChance>0.01</NoblesPartyLeaveChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
     </AiNoblesLeave>
-    <!-- AI Nobles / Eligibility Filters -->
-    <AiNoblesFilters>
-        <NoblesPartyPregnant>false</NoblesPartyPregnant>
-        <PartyGenderNoble>Any</PartyGenderNoble>  <!-- Any | MaleOnly | FemaleOnly -->
-    </AiNoblesFilters>
     <!-- Tavern Spawns -->
     <TavernSpawns>
         <TavernSpawn>true</TavernSpawn>
-        <MinTavernWanderers>3</MinTavernWanderers>  <!-- 0 to 100 -->
-        <MaxTavernWanderers>6</MaxTavernWanderers>  <!-- 0 to 200 -->
+        <WanderersPerTown>6</WanderersPerTown>  <!-- 0 to 100 -->
         <TavernCultureMatch>true</TavernCultureMatch>
         <TavernUniqueWanderers>false</TavernUniqueWanderers>
         <WanderersRoamTownCenter>true</WanderersRoamTownCenter>
         <KeepMetWanderers>true</KeepMetWanderers>
         <WandererContinuity>true</WandererContinuity>
-        <YearlyNewWanderers>5</YearlyNewWanderers>  <!-- 0 to 100 -->
     </TavernSpawns>
     <!-- Player -->
     <Player>
         <EnableCompanions>true</EnableCompanions>
         <MaxCompanions>3</MaxCompanions>  <!-- 0 to 100 -->
         <MaxCompanionsTier>1</MaxCompanionsTier>  <!-- 0 to 100 -->
-        <PlayerCostMultiplier>1.0</PlayerCostMultiplier>  <!-- 0 to 10 -->
         <CompanionTransfer>true</CompanionTransfer>
         <FollowersEnterLordsHall>true</FollowersEnterLordsHall>
     </Player>
