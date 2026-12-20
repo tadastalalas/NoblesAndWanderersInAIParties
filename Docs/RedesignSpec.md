@@ -2,8 +2,8 @@
 
 Mod: Nobles and Wanderers in AI Parties. ModuleId `NoblesAndWanderersInAIParties` (was `WanderersInParties` before v1.5.7.3), root namespace `WanderersInParties`, prefix WIP.
 Repo: `D:\Modding\Bannerlord\My Mod Creation\NoblesAndWanderersInAIParties`.
-Supported game versions: 1.5.7, 1.4.8, 1.4.7 (`..\supported-game-versions.txt`).
-Decompiled vanilla: `D:\Modding\Bannerlord\BannerlordSource1.4.8`, `...\BannerlordSource1.5.7` (no 1.4.7 source).
+Supported game versions: 1.5.7, 1.4.8 (`..\supported-game-versions.txt`).
+Decompiled vanilla: `D:\Modding\Bannerlord\BannerlordSource1.4.8`, `...\BannerlordSource1.5.7`.
 Build every version with `..\Build-AllVersions.ps1` and fix all failures before reporting.
 
 ## 1. Goals
@@ -28,7 +28,7 @@ Build every version with `..\Build-AllVersions.ps1` and fix all failures before 
 - `OnBeforeHeroKilled` treats a clan whose only heir is a child as dead. SaveClan then makes a wanderer leader, overriding BC's regency; without it, all wanderers are fired.
 - Minor factions hire and promote, filling vanilla's minor-faction lord slots (`MinorFactionHeroLimit` = 4) and blocking vanilla/BC officer top-ups.
 
-## 4. Vanilla facts (verified in 1.4.8 and 1.5.7; re-verify for 1.4.7 by build and runtime)
+## 4. Vanilla facts (verified in 1.4.8 and 1.5.7)
 
 | Topic | Where | Fact |
 |---|---|---|
@@ -183,7 +183,7 @@ Build every version with `..\Build-AllVersions.ps1` and fix all failures before 
 
 ## 9. Multi-version
 
-- 1.4.7 / 1.4.8 is the reference behavior. 1.5.7 differences go only into `#else` of `#if LOWER_THAN_1_5`.
+- 1.4.8 is the reference behavior. 1.5.7 differences go only into `#else` of `#if LOWER_THAN_1_5`.
 - String-named or internal targets must be runtime-verified on every version: `ApplySimulatedHitRewardToSelectedTroop`, `Mission.OnAgentRemoved`, the hire dialogue conditions, `_desiredTotalCompanionCount`, and map event type names (1.5.7 naval).
 
 ## 10. Out of scope (leave untouched)
