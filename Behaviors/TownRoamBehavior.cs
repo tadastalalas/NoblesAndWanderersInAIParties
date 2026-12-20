@@ -13,12 +13,14 @@ using WanderersInParties.Core;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: Hireable wanderers and some visiting nobles walk the town center by day; back to tavern / keep at night, bad weather, siege | gate: setting:WanderersRoamTownCenter, setting:NoblesRoamTownCenter
+// WIP-FEATURE: Hireable wanderers and some visiting nobles walk the town center by day; back to tavern / keep at night, bad weather, siege, and for an hour after a menu visit | gate: setting:WanderersRoamTownCenter, setting:NoblesRoamTownCenter
 public sealed class TownRoamBehavior : CampaignBehaviorBase
 {
     // Hero → our street character, the original character to restore, where it came from.
     private readonly Dictionary<Hero, (LocationCharacter Roaming, LocationCharacter Original, Location Home, bool IsNoble)> _roaming = [];
     private readonly Dictionary<Hero, bool> _nobleRolls = [];
+    // Heroes visited from the town menu stay at their tavern / hall until this time (or until the player leaves town).
+    private readonly Dictionary<Hero, CampaignTime> _visitHolds = [];
     private readonly List<Hero> _candidates = [];
     private int _rollDay = -1;
 
@@ -26,9 +28,26 @@ public sealed class TownRoamBehavior : CampaignBehaviorBase
     {
         CampaignEvents.BeforeMissionOpenedEvent.AddNonSerializedListener(this, OnBeforeMissionOpened);
         CampaignEvents.OnSettlementLeftEvent.AddNonSerializedListener(this, OnSettlementLeft);
+        CampaignEvents.PlayerStartTalkFromMenu.AddNonSerializedListener(this, OnPlayerStartTalkFromMenu);
     }
 
     public override void SyncData(IDataStore dataStore) { }
+
+    // The menu "visit" opens the scene where the hero is now; keep him there so the conversation can start.
+    private void OnPlayerStartTalkFromMenu(Hero hero)
+    {
+        Location? location = hero == null ? null : LocationComplex.Current?.GetLocationOfCharacter(hero);
+        if (location == null || location.StringId == VanillaIds.CenterLocation) return;
+        _visitHolds[hero!] = CampaignTime.HoursFromNow(Balance.SettlementLocation.VisitHoldHours);
+    }
+
+    private bool IsHeldByVisit(Hero hero)
+    {
+        if (!_visitHolds.TryGetValue(hero, out CampaignTime until)) return false;
+        if (until.IsFuture) return true;
+        _visitHolds.Remove(hero);
+        return false;
+    }
 
     private void OnBeforeMissionOpened()
     {
@@ -45,10 +64,11 @@ public sealed class TownRoamBehavior : CampaignBehaviorBase
         for (int i = 0; i < _candidates.Count; i++)
         {
             Hero hero = _candidates[i];
+            bool canRoam = streetsOpen && !IsHeldByVisit(hero);
             if (IsHireableWanderer(hero))
-                Place(hero, complex, center, tavern, streetsOpen && ModSettings.WanderersRoamTownCenter, false);
+                Place(hero, complex, center, tavern, canRoam && ModSettings.WanderersRoamTownCenter, false);
             else if (IsRoamingNobleCandidate(hero, settlement))
-                Place(hero, complex, center, hall, streetsOpen && ModSettings.NoblesRoamTownCenter && RollNoble(hero), true);
+                Place(hero, complex, center, hall, canRoam && ModSettings.NoblesRoamTownCenter && RollNoble(hero), true);
         }
     }
 
@@ -115,6 +135,7 @@ public sealed class TownRoamBehavior : CampaignBehaviorBase
         }
         _roaming.Clear();
         _nobleRolls.Clear();
+        _visitHolds.Clear();
         _rollDay = -1;
     }
 

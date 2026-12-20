@@ -41,7 +41,9 @@ internal static class BellumCompat
         if (_resolved) return;
         _resolved = true;
 
+#pragma warning disable BHA0003
         Type? integration = AccessTools.TypeByName(IntegrationTypeName);
+#pragma warning restore BHA0003
         if (integration == null) return;
 
         MethodInfo? method = AccessTools.Method(integration, HostageStatusMethodName, [typeof(Hero)]);

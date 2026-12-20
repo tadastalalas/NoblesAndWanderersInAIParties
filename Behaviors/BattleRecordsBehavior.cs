@@ -147,7 +147,7 @@ public sealed class BattleRecordsBehavior : CampaignBehaviorBase
             case MapEvent.BattleTypes.BlockadeBattle:
             case MapEvent.BattleTypes.BlockadeSallyOutBattle:
 #if !LOWER_THAN_1_5
-            // 1.5.7 only: the type does not exist in 1.4.7 / 1.4.8.
+            // 1.5.7 only: the type does not exist in 1.4.8.
             case MapEvent.BattleTypes.SiegeAmbush:
 #endif
                 return true;

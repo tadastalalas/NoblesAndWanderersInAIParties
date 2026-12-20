@@ -19,7 +19,9 @@ internal static class InnWanderersBehaviorCreateHeroForVillagePatch
 
     internal static void TryApply(Harmony harmony)
     {
+#pragma warning disable BHA0003
         Type? type = AccessTools.TypeByName(BEInnsCompat.BehaviorTypeName);
+#pragma warning restore BHA0003
         if (type == null) return;
 
         MethodInfo? target = AccessTools.Method(type, "CreateHeroForVillage");
@@ -68,7 +70,9 @@ internal static class InnWanderersBehaviorActivateInnWanderersAtVillagePatch
 {
     internal static void TryApply(Harmony harmony)
     {
+#pragma warning disable BHA0003
         Type? type = AccessTools.TypeByName(BEInnsCompat.BehaviorTypeName);
+#pragma warning restore BHA0003
         if (type == null) return;
 
         MethodInfo? target = AccessTools.Method(type, "ActivateInnWanderersAtVillage");

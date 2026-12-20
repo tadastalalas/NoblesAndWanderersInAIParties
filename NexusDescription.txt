@@ -2,21 +2,15 @@
 [size=4]A living world: wanderers no longer vanish for no reason - the ones you met stay for the whole campaign.[/size]
 [size=4]Wanderers and visiting lords walk the town streets, and your clan heroes can follow you around.[/size]
 
-[color=#93c47d]Supported game versions: 1.5.7, 1.4.8, 1.4.7.[/color]
+[color=#93c47d]Supported game versions: 1.5.7, 1.4.8.[/color]
 
 [img]https://i.ibb.co/x8BJyC4p/Portrait-Clan-Icons.jpg[/img][/center]
 
-[color=#ffff00][size=4]What's new in v1.5.7.5 (since v1.5.7.2)[/size][/color]
-[color=#ffd966]Fixed wanderer descriptions and service events sometimes appearing twice in the encyclopedia.[/color]
-[color=#93c47d]Employed wanderers now display their employer's clan banner in the top-left corner of their settlement portraits.[/color]
-[color=#ffd966]No more dice rolls: AI lords hire, keep and promote wanderers only for a reason - a party role they fill best, or a fighter's skill.[/color]
-[color=#93c47d]AI lords pay wanderers the game's own price, the same as you, and relation changes it for everyone. A wanderer who dislikes you refuses.[/color]
-[color=#ffd966]Contracts: renewed every summer while the wanderer is still useful and affordable; unpaid wages make wanderers leave; going home means their birth town.[/color]
-[color=#93c47d]Wanderers are raised to the nobility for years of service, battles won and enemies defeated, and their encyclopedia page tells the story.[/color]
-[color=#ffd966]Battle records in the encyclopedia: enemies defeated, battles won and the largest victory of every hero, enemies defeated by every troop, and a Defeated sort.[/color]
-[color=#93c47d]AI clans use the same companion limit as you, minor factions stay out, and each kingdom gets one new wanderer every season.[/color]
-[color=#ffd966]Wanderer encyclopedia pages tell where the wanderer is from, whom he serves and his role, with dated service events; hovering a hero shows his party and role.[/color]
-[color=#93c47d]Many settings replaced or removed - see the Changelog tab.[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.6 (since v1.5.7.5)[/size][/color]
+[color=#ffd966]Lords of your clan who are not your family can now found their own clan, like companions ("I wish to reward you for your services.") - for example companions you made nobles.[/color]
+[color=#93c47d]Their spouse, children and grandchildren in your clan go with them; your companions and lords riding in a party that leaves return to your party.[/color]
+[color=#ffd966]Lords leading a caravan must be relieved of it first.[/color]
+[color=#93c47d]Fixed visiting a wanderer or lord from the tavern or keep menu not starting the conversation when town roaming is on.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
 [color=#ffd966]AI lords hire wanderers when they visit towns - only one who would be their best Surgeon, Quartermaster, Scout or Engineer, or a fighter.[/color]
@@ -40,7 +34,7 @@
 [color=#93c47d]Visiting lords sometimes walk the town streets instead of waiting in the keep. Governors and rulers stay at their posts.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
 [color=#ffd966]New wanderers spawn with stronger skills, focus, attributes and perks while keeping their identity.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
 [color=#93c47d]Follow Me toggle on the Clan screen - chosen clan lords and companions follow you around towns, castles, villages and the lord's hall.[/color]
-[color=#ffd966]Dialogues to make your companion a noble, or part of your family (as parent, sibling or child).[/color]
+[color=#ffd966]Dialogues to make your companion a noble, or part of your family (as parent, sibling or child). Lords of your clan who are not your family can found their own clan like companions, and their spouse and children go with them.[/color]
 [color=#93c47d]Dialogue to talk with the other members of a lord's party.[/color]
 [color=#ffd966]Move companions and family between your clan parties and garrisons from the party screen.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
 [color=#93c47d]XP multipliers for you, your companions and nobles, AI lords, AI wanderers and mercenaries.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
@@ -153,12 +147,12 @@ Português (BR), Deutsch, Français, Italiano, 日本語, 한국어, Polski, Р�
 [color=#ffd966]Logging for debugging[/color] - default [color=#e06666]off[/color]
 
 [color=#ffff00][size=4]Game versions[/size][/color]
-[color=#93c47d]1.5.7[/color], [color=#93c47d]1.4.8[/color], [color=#93c47d]1.4.7[/color] in the same download. The mod picks the right files for your game by itself.
+[color=#93c47d]1.5.7[/color], [color=#93c47d]1.4.8[/color] in the same download. The mod picks the right files for your game by itself.
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
 Can be added [color=#93c47d]anytime[/color]. It can be removed anytime too; what it saved is then ignored.
 Saves wanderers' service records (hire day, contract, promotions), battle records, the wanderers who died while hired by AI clans (to keep their encyclopedia entries) and the heroes you set to Follow Me. Battle records start counting when you install the mod.
-Uses Harmony patches for prisoners, party screen transfers, the party roles tooltip, new wanderers, battle counting and the encyclopedia; companion limits, hiring prices and hero XP adapt the game's own rules, so other mods changing them still work.
+Uses Harmony patches for prisoners, party screen transfers, the party roles tooltip, new wanderers, battle counting, the encyclopedia and founding a clan for your lords; companion limits, hiring prices and hero XP adapt the game's own rules, so other mods changing them still work.
 Works with [color=#93c47d]Bellum Civile[/color]: its hostages are never moved, its heirs and regents are left alone, and the promotion line is added after its lord descriptions.
 [color=#93c47d]Compatibility[/color] patch included with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6887]Bannerlord Expanded - Settlement Interactions[/url] - AI lords [color=#93c47d]will hire[/color] wanderers that are spawned [color=#93c47d]in villages[/color].
 

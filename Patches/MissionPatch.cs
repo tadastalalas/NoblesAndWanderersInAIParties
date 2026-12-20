@@ -7,7 +7,7 @@ using WanderersInParties.Behaviors;
 
 namespace WanderersInParties.Patches;
 
-// WIP-FEATURE: Battle records (battles fought in person) | gate: campaign battle missions of a map event (no arena, tournament or practice) | Postfix: an enemy killed or knocked out counts one defeated enemy for the striker (the rider when the striker is a mount); internal method, string-named (same name and parameters in 1.4.7, 1.4.8, 1.5.7)
+// WIP-FEATURE: Battle records (battles fought in person) | gate: campaign battle missions of a map event (no arena, tournament or practice) | Postfix: an enemy killed or knocked out counts one defeated enemy for the striker (the rider when the striker is a mount); internal method, string-named (same name and parameters in 1.4.8, 1.5.7)
 [HarmonyPatch(typeof(Mission), "OnAgentRemoved")]
 internal static class MissionPatch
 {

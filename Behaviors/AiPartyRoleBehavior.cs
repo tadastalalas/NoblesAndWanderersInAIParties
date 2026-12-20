@@ -56,13 +56,13 @@ public sealed class AiPartyRoleBehavior : CampaignBehaviorBase
         int interval = ModSettings.AiRolesReassignIntervalDays;
         if (interval <= 0) return;
         if ((int)CampaignTime.Now.ToDays % interval != 0) return;
-        MobileParty party = hero?.PartyBelongedTo;
+        MobileParty? party = hero.PartyBelongedTo;
         if (party != null && hero != party.LeaderHero) TryAssign(party);
     }
 
     private static void TryAssign(MobileParty party)
     {
-        if (party == null || party.IsMainParty || !party.IsActive) return;
+        if (party.IsMainParty || !party.IsActive) return;
         TroopRoster roster = party.MemberRoster;
         Hero leader = party.LeaderHero;
         if (roster == null || leader == null || roster.TotalHeroes < Balance.AiPartyRoles.MinPartyHeroes) return;

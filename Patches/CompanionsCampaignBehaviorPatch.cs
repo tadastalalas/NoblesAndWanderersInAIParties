@@ -210,9 +210,11 @@ internal static class CompanionsCampaignBehaviorSwapCompanionsPatch
 [HarmonyPatch(typeof(CompanionsCampaignBehavior), "CreateCompanionAndAddToSettlement")]
 internal static class CompanionsCampaignBehaviorCreateCompanionAndAddToSettlementPatch
 {
+#pragma warning disable BHA0003
     private static readonly bool BECompanionsExpandedPresent =
         AccessTools.TypeByName(
             "BannerlordExpanded.CompanionExpanded.SpawnWanderers.Behaviors.SpawnCompanionsBehavior") != null;
+#pragma warning restore BHA0003
 
     private static bool Prefix(CompanionsCampaignBehavior __instance, Settlement settlement)
     {

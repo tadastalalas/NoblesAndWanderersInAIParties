@@ -41,6 +41,7 @@ public class SubModule : MBSubModuleBase
         campaignGameStarter.AddBehavior(new FollowPlayerBehavior());
         campaignGameStarter.AddBehavior(new TownRoamBehavior());
         campaignGameStarter.AddBehavior(new WipPartyIntegrityBehavior());
+        campaignGameStarter.AddBehavior(new NobleClanFoundingBehavior());
         // Wrappers over the active models: concrete types, so AddModel<T> sets BaseModel.
         campaignGameStarter.AddModel(new WipGenericXpModel());
         campaignGameStarter.AddModel(new WipCompanionHiringPriceCalculationModel());

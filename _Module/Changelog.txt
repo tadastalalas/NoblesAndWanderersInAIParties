@@ -1,4 +1,11 @@
-﻿WIP v1.5.7.5 :
+﻿WIP v1.5.7.6 :
+
+- Fixed visiting a wanderer or lord from the tavern or keep menu not starting the conversation when town roaming is on. A visited character now stays inside for an hour or until you leave the town.
+- Lords of your clan who are not your family can now found their own clan, like companions ("I wish to reward you for your services."), for example companions you made nobles.
+	- Their spouse, children and grandchildren in your clan go with them. Companions and lords of your clan riding in a party that leaves return to your party.
+	- Lords leading a caravan must be relieved of it first.
+
+WIP v1.5.7.5 :
 
 - Fixed wanderer descriptions and service events sometimes appearing twice in the encyclopedia.
 
