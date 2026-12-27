@@ -76,7 +76,7 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Préférer les vagabonds qui remplissent un rôle" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Les seigneurs IA ne recrutent un vagabond que pour une raison : il est plus compétent que quiconque dans le groupe pour un rôle (Chirurgien, Intendant, Éclaireur, Ingénieur, dans cet ordre), ou c'est un combattant. Activé : d'abord les vagabonds de rôle, puis les combattants. Désactivé : d'abord les combattants. Les rôles nécessitent Activer les rôles des groupes IA. (Par défaut : activé)" />
 		<string id="WP_MCM_NOBLES" text="Activer les nobles dans les groupes" />
-		<string id="WP_MCM_NOBLES_HINT" text="Les nobles inactifs d'un clan rejoignent les groupes de leur clan quand ils remplissent un rôle de groupe ou sont des combattants, et partent quand ce n'est plus le cas. Le chef de clan, les gouverneurs, le premier héritier, les nobles enceintes, les otages et les enfants ne sont jamais déplacés, et un seigneur adulte reste toujours à la maison. (Par défaut : activé)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Les nobles inactifs d'un clan rejoignent les groupes de leur clan quand ils remplissent un rôle de groupe ou sont des combattants, et partent quand ce n'est plus le cas. Les nobles dont un fief vacant a besoin comme gouverneurs restent à la maison. Le chef de clan, les gouverneurs, le premier héritier, les nobles enceintes, les otages et les enfants ne sont jamais déplacés, et un seigneur adulte reste toujours à la maison. (Par défaut : activé)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Rejoindre même sous la limite de groupes" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Les nobles rejoignent des groupes même si le clan pourrait encore lever d'autres groupes. Désactivé = seulement quand la limite de groupes du clan est atteinte. (Par défaut : désactivé)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Nobles max par groupe" />
@@ -195,13 +195,13 @@
 		<string id="WIP_tFk2Twi" text="Part max de l'or par recrutement" />
 		<string id="WIP_xX2ZMuP" text="Un seigneur IA ne recrute un vagabond que si le prix ne dépasse pas cette part de son propre or. La même règle s'applique au renouvellement d'un contrat. (Par défaut : 50 %)" />
 		<string id="WIP_0L35izH" text="Compétence de combat min pour combattant" />
-		<string id="WIP_i45FEqu" text="Un vagabond ou un noble dont la meilleure compétence de combat (Une main, Deux mains, Arme d'hast, Arc, Arbalète ou Lancer) atteint au moins cette valeur est considéré comme combattant : une raison pour les seigneurs IA de le recruter ou de le prendre dans un groupe. (Par défaut : 100)" />
+		<string id="WIP_i45FEqu" text="Un vagabond ou un noble dont la meilleure compétence de combat (Une main, Deux mains, Arme d'hast, Arc, Arbalète ou Lancer) atteint au moins cette valeur est considéré comme combattant : une raison pour les seigneurs IA de le recruter ou de le prendre dans un groupe. Pour accompagner un groupe, les femmes nobles doivent aussi atteindre la Compétence de combat minimale des femmes nobles. (Par défaut : 100)" />
 		<string id="WIP_0Bmry6j" text="Afficher les messages de recrutement et de départ IA" />
 		<string id="WIP_KwJ91zV" text="Affiche un message quand un seigneur IA recrute un vagabond ou qu'un vagabond quitte un clan IA. (Par défaut : désactivé)" />
 		<string id="WIP_MgB2J6Y" text="Durée du contrat (années)" />
-		<string id="WIP_C1Ize46" text="Les seigneurs IA recrutent les vagabonds pour ce nombre d'années. Au premier jour de l'été, un contrat expiré est renouvelé et payé à nouveau si le vagabond occupe un rôle dans le groupe ou est un combattant et que le clan peut se le permettre ; sinon, il rentre chez lui. (Par défaut : 1)" />
+		<string id="WIP_C1Ize46" text="Les seigneurs IA recrutent les vagabonds pour ce nombre d'années. Au premier jour de l'été, un contrat expiré est renouvelé et payé à nouveau si le vagabond occupe un rôle dans le groupe, gouverne un fief ou est un combattant et que le clan peut se le permettre ; sinon, il rentre chez lui. (Par défaut : 1)" />
 		<string id="WIP_gjY0DpG" text="Jours de solde impayés avant départ" />
-		<string id="WIP_L3nnElm" text="Au premier jour de chaque saison, les vagabonds quittent un groupe IA qui n'a pas pu payer ses soldes pendant au moins ce nombre de jours de la saison passée. (Par défaut : 7)" />
+		<string id="WIP_L3nnElm" text="Au premier jour de chaque saison, les vagabonds quittent un groupe IA qui n'a pas pu payer ses soldes pendant au moins ce nombre de jours de la saison passée. Les vagabonds qui gouvernent un fief partent quand le chef de clan n'a pas pu les payer pendant autant de jours. (Par défaut : 7)" />
 		<string id="WIP_zIdFB8f" text="Années de service" />
 		<string id="WIP_8zDItIZ" text="Au premier jour de l'été, chaque chef de clan IA peut anoblir l'un de ses vagabonds. Le vagabond doit avoir passé au moins ce nombre d'années dans le clan. Le meilleur palmarès l'emporte : le plus de batailles gagnées, puis le plus d'ennemis vaincus, puis le plus long service. (Par défaut : 3)" />
 		<string id="WIP_No9CuuL" text="Batailles gagnées" />
@@ -219,6 +219,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} a quitté le service de {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} a élevé {WANDERER} au rang de noble de {CLAN}." />
 		<string id="WIP_xTWQy13" text="Je ne vous suivrai pas. Trouvez quelqu'un d'autre." />
+		<string id="WIP_Rv8mQ2d" text="Je suis {CONVERSATION_HERO.FIRSTNAME}. Je parcours ces terres et vends mes talents à quiconque veut bien les payer." />
 		<string id="WIP_kor3KeW" text="A rejoint la noblesse de {CLAN} sur décision de {LEADER} en {YEAR}, après {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}ans{?}an{\?} de service, {?}{\?}{WON} {?WON_PLURAL}batailles gagnées{?}bataille gagnée{\?} et {DEFEATED} {?DEFEATED_PLURAL}ennemis vaincus{?}ennemi vaincu{\?}{?HAS_PLACE}, notamment lors de la bataille près de {PLACE}{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Vaincus :" />
 		<string id="WIP_8fH1tPQ" text="{TOTAL} (soldats {TROOPS}, bandits {BANDITS}, mercenaires {MERCENARIES}, héros {HEROES})" />
@@ -242,5 +243,13 @@
 		<string id="WIP_f0LmS3t" text="Combattant" />
 		<string id="WIP_aR4nV7c" text="Tous les rôles" />
 		<string id="WIP_oL8eH2m" text="Autres rôles" />
+		<string id="WIP_h2Wn6Fc" text="Compétence de combat minimale des femmes nobles" />
+		<string id="WIP_u7Kd3Xq" text="Les femmes nobles des clans IA n'accompagnent un groupe comme combattantes qu'à partir de cette compétence de combat ; le minimum général des combattants s'applique toujours s'il est plus élevé. Celles qui remplissent un rôle de groupe l'accompagnent quand même, et diriger leur propre groupe n'est pas concerné. (Par défaut : 150)" />
+		<string id="WIP_g4Vr8Ts" text="Les clans IA nomment de bons gouverneurs" />
+		<string id="WIP_m9Pb2Ja" text="Les clans IA choisissent des gouverneurs dont les atouts et les compétences servent la ville ou le château, rappellent vers un fief vacant ceux qui suivent un groupe sans y tenir de rôle, et ne laissent un gouverneur diriger un groupe que si quelqu'un peut le remplacer. Désactivé = le jeu choisit. (Par défaut : activé)" />
+		<string id="WIP_d6Qy5Le" text="Les vagabonds peuvent être gouverneurs" />
+		<string id="WIP_z3Hc7Ug" text="Les clans IA nomment aussi gouverneurs les vagabonds qu'ils ont recrutés et en recrutent pour un fief vacant. Le chef de clan leur verse une solde quotidienne. Nécessite Les clans IA nomment de bons gouverneurs. (Par défaut : activé)" />
+		<string id="WIP_k4Wn8Rt" text="Les vagabonds peuvent mener des groupes" />
+		<string id="WIP_u7Fe3Lq" text="Quand aucun seigneur d'un clan IA ne peut prendre une place de groupe libre, son meilleur vagabond recruté mène le groupe. Il ne lève jamais d'armée et cède le groupe à un seigneur qui le rejoint. Désactivé = aucun nouveau groupe pour les vagabonds ; ceux qui en mènent déjà un le gardent. (Par défaut : activé)" />
 	</strings>
 </base>

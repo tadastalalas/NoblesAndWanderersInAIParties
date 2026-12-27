@@ -76,7 +76,7 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="역할을 맡을 방랑자 우선" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI 영주는 이유가 있을 때만 방랑자를 고용합니다: 어떤 역할에서 부대의 누구보다 기술이 높거나(군의관, 병참장교, 정찰병, 공병 순), 전사인 경우입니다. 켜짐: 역할 방랑자 먼저, 그다음 전사. 꺼짐: 전사 먼저. 역할은 'AI 부대 역할 활성화'가 필요합니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_NOBLES" text="부대 내 귀족 활성화" />
-		<string id="WP_MCM_NOBLES_HINT" text="할 일 없는 가문 귀족은 부대 역할을 맡을 수 있거나 전사일 때 가문 부대에 합류하고, 더 이상 그렇지 않으면 떠납니다. 가문 수장, 총독, 제1 상속자, 임신한 귀족, 인질, 아이는 절대 이동하지 않으며, 성인 영주 한 명은 항상 집에 남습니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_NOBLES_HINT" text="할 일 없는 가문 귀족은 부대 역할을 맡을 수 있거나 전사일 때 가문 부대에 합류하고, 더 이상 그렇지 않으면 떠납니다. 총독이 없는 봉지에 총독으로 필요한 귀족은 집에 남습니다. 가문 수장, 총독, 제1 상속자, 임신한 귀족, 인질, 아이는 절대 이동하지 않으며, 성인 영주 한 명은 항상 집에 남습니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="부대 한도 미만이어도 합류" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="가문이 아직 부대를 더 편성할 수 있어도 귀족이 부대에 합류합니다. 꺼짐 = 가문의 부대 한도에 도달했을 때만. (기본값: 꺼짐)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="부대당 최대 귀족 수" />
@@ -195,13 +195,13 @@
 		<string id="WIP_tFk2Twi" text="1회 고용당 최대 소지금 비율" />
 		<string id="WIP_xX2ZMuP" text="AI 영주는 가격이 자기 소지금의 이 비율 이하일 때만 방랑자를 고용합니다. 계약을 갱신할 때도 같은 규칙이 적용됩니다. (기본값: 50%)" />
 		<string id="WIP_0L35izH" text="전사 최소 전투 기술" />
-		<string id="WIP_i45FEqu" text="최고 전투 기술(한손 무기, 양손 무기, 장병기, 활, 석궁, 투척)이 이 값 이상인 방랑자나 귀족은 전사로 간주되며, AI 영주가 그를 고용하거나 부대에 받아들일 이유가 됩니다. (기본값: 100)" />
+		<string id="WIP_i45FEqu" text="최고 전투 기술(한손 무기, 양손 무기, 장병기, 활, 석궁, 투척)이 이 값 이상인 방랑자나 귀족은 전사로 간주되며, AI 영주가 그를 고용하거나 부대에 받아들일 이유가 됩니다. 귀족 여성이 동행하려면 '귀족 여성 최소 전투 기술'도 충족해야 합니다. (기본값: 100)" />
 		<string id="WIP_0Bmry6j" text="AI 고용 및 이탈 메시지 표시" />
 		<string id="WIP_KwJ91zV" text="AI 영주가 방랑자를 고용하거나 방랑자가 AI 가문을 떠나면 메시지를 표시합니다. (기본값: 꺼짐)" />
 		<string id="WIP_MgB2J6Y" text="계약 기간 (년)" />
-		<string id="WIP_C1Ize46" text="AI 영주는 이 햇수만큼 방랑자를 고용합니다. 여름 첫날, 방랑자가 부대 역할을 맡고 있거나 전사이고 가문이 비용을 감당할 수 있으면 만료된 계약이 갱신되고 다시 지불됩니다. 그렇지 않으면 그는 집으로 돌아갑니다. (기본값: 1)" />
+		<string id="WIP_C1Ize46" text="AI 영주는 이 햇수만큼 방랑자를 고용합니다. 여름 첫날, 방랑자가 부대 역할을 맡고 있거나 봉지를 다스리거나 전사이고 가문이 비용을 감당할 수 있으면 만료된 계약이 갱신되고 다시 지불됩니다. 그렇지 않으면 그는 집으로 돌아갑니다. (기본값: 1)" />
 		<string id="WIP_gjY0DpG" text="이탈 전 임금 미지급 일수" />
-		<string id="WIP_L3nnElm" text="각 계절 첫날, 지난 계절 동안 최소 이 일수만큼 임금을 지불하지 못한 AI 부대에서 방랑자가 떠납니다. (기본값: 7)" />
+		<string id="WIP_L3nnElm" text="각 계절 첫날, 지난 계절 동안 최소 이 일수만큼 임금을 지불하지 못한 AI 부대에서 방랑자가 떠납니다. 봉지를 다스리는 방랑자는 가문 수장이 같은 일수만큼 임금을 지불하지 못하면 떠납니다. (기본값: 7)" />
 		<string id="WIP_zIdFB8f" text="복무 연수" />
 		<string id="WIP_8zDItIZ" text="여름 첫날, 각 AI 가문 수장은 자신의 방랑자 한 명을 귀족으로 승격시킬 수 있습니다. 방랑자는 가문에서 최소 이 햇수 이상 지내야 합니다. 가장 좋은 기록이 선택됩니다: 승리한 전투가 가장 많은 순, 다음은 쓰러뜨린 적이 가장 많은 순, 다음은 복무 기간이 가장 긴 순. (기본값: 3)" />
 		<string id="WIP_No9CuuL" text="승리한 전투" />
@@ -219,6 +219,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER}이(가) {CLAN}을(를) 떠났습니다." />
 		<string id="WIP_3qYiic1" text="{LEADER}이(가) {WANDERER}을(를) {CLAN}의 귀족으로 승격시켰습니다." />
 		<string id="WIP_xTWQy13" text="당신을 따르지 않겠습니다. 다른 사람을 찾아보세요." />
+		<string id="WIP_Rv8mQ2d" text="저는 {CONVERSATION_HERO.FIRSTNAME}입니다. 이 땅을 떠돌며 값을 치르는 이에게 제 솜씨를 팝니다." />
 		<string id="WIP_kor3KeW" text="{YEAR}년, {?HAS_YEARS}{YEARS}년의 복무, {?}{\?}{WON}번의 전투 승리, {DEFEATED}명의 적 격파{?HAS_PLACE}(특히 {PLACE} 근처 전투){?}{\?} 끝에 {LEADER}에 의해 {CLAN}의 귀족으로 승격되었다." />
 		<string id="WIP_DGzHJu6" text="쓰러뜨린 적:" />
 		<string id="WIP_8fH1tPQ" text="{TOTAL} (병사 {TROOPS}, 도적 {BANDITS}, 용병 {MERCENARIES}, 영웅 {HEROES})" />
@@ -242,5 +243,13 @@
 		<string id="WIP_f0LmS3t" text="전사" />
 		<string id="WIP_aR4nV7c" text="모든 역할" />
 		<string id="WIP_oL8eH2m" text="기타 역할" />
+		<string id="WIP_h2Wn6Fc" text="귀족 여성 최소 전투 기술" />
+		<string id="WIP_u7Kd3Xq" text="AI 가문의 귀족 여성은 전투 기술이 이 값 이상일 때만 전사로서 부대에 동행합니다. 전사의 일반 최소값이 더 높으면 그 값이 적용됩니다. 부대 역할을 맡는 여성은 그대로 동행하며, 자신의 부대를 이끄는 데에는 영향이 없습니다. (기본값: 150)" />
+		<string id="WIP_g4Vr8Ts" text="AI 가문이 적합한 총독 임명" />
+		<string id="WIP_m9Pb2Ja" text="AI 가문은 특전과 기술이 해당 도시나 성에 도움이 되는 총독을 고르고, 역할 없이 동행하는 사람을 총독이 없는 봉지로 불러들이며, 대신할 사람이 있을 때만 총독이 부대를 이끌게 합니다. 꺼짐 = 게임이 선택합니다. (기본값: 켜짐)" />
+		<string id="WIP_d6Qy5Le" text="방랑자도 총독 가능" />
+		<string id="WIP_z3Hc7Ug" text="AI 가문은 고용한 방랑자도 총독으로 임명하고, 총독이 없는 봉지를 위해 방랑자를 고용합니다. 가문 수장이 매일 임금을 지불합니다. 'AI 가문이 적합한 총독 임명'이 필요합니다. (기본값: 켜짐)" />
+		<string id="WIP_k4Wn8Rt" text="방랑자도 부대 지휘 가능" />
+		<string id="WIP_u7Fe3Lq" text="AI 가문에 빈 부대 자리가 있지만 맡을 영주가 없으면, 고용한 방랑자 중 가장 뛰어난 자가 부대를 이끕니다. 방랑자는 군대를 소집하지 않으며, 영주가 부대에 합류하면 지휘권을 넘깁니다. 끔 = 방랑자에게 새 부대를 주지 않으며, 이미 이끄는 자는 부대를 유지합니다. (기본값: 켜짐)" />
 	</strings>
 </base>

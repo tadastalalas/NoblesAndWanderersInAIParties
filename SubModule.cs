@@ -46,6 +46,8 @@ public class SubModule : MBSubModuleBase
         campaignGameStarter.AddModel(new WipGenericXpModel());
         campaignGameStarter.AddModel(new WipCompanionHiringPriceCalculationModel());
         campaignGameStarter.AddModel(new WipClanTierModel());
+        campaignGameStarter.AddModel(new WipArmyManagementCalculationModel());
+        campaignGameStarter.AddModel(new WipMobilePartyFoodConsumptionModel());
     }
 
     protected override void OnBeforeInitialModuleScreenSetAsRoot()

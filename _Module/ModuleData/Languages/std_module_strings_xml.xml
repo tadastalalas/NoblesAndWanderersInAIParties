@@ -76,7 +76,7 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Prefer Wanderers Who Fill A Role" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI lords hire a wanderer only for a reason: he is more skilled than anyone in the party for a role (Surgeon, Quartermaster, Scout, Engineer, in this order), or he is a fighter. On: role wanderers first, then fighters. Off: fighters first. Roles need Enable AI Party Roles. (Default: On)" />
 		<string id="WP_MCM_NOBLES" text="Enable Nobles In Parties" />
-		<string id="WP_MCM_NOBLES_HINT" text="Idle clan nobles join their clan's parties when they fill a party role or are fighters, and leave when they no longer do. The clan leader, governors, the first heir, pregnant nobles, hostages and children are never moved, and one adult lord always stays home. (Default: On)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Idle clan nobles join their clan's parties when they fill a party role or are fighters, and leave when they no longer do. Nobles needed as governors of an empty fief stay home. The clan leader, governors, the first heir, pregnant nobles, hostages and children are never moved, and one adult lord always stays home. (Default: On)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Join Even Below Party Limit" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Nobles join parties even while the clan could still field more parties. Off = only when the clan's party limit is reached. (Default: Off)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Max Nobles Per Party" />
@@ -195,13 +195,13 @@
 		<string id="WIP_tFk2Twi" text="Max Share Of Gold For One Hire" />
 		<string id="WIP_xX2ZMuP" text="An AI lord hires a wanderer only if the price is at most this share of his own gold. The same rule applies when a contract is renewed. (Default: 50%)" />
 		<string id="WIP_0L35izH" text="Fighter Minimum Combat Skill" />
-		<string id="WIP_i45FEqu" text="A wanderer or noble whose best combat skill (One Handed, Two Handed, Polearm, Bow, Crossbow or Throwing) is at least this counts as a fighter: a reason for AI lords to hire him or take him into a party. (Default: 100)" />
+		<string id="WIP_i45FEqu" text="A wanderer or noble whose best combat skill (One Handed, Two Handed, Polearm, Bow, Crossbow or Throwing) is at least this counts as a fighter: a reason for AI lords to hire him or take him into a party. Noblewomen also need Minimum Combat Skill For Noblewomen to ride along. (Default: 100)" />
 		<string id="WIP_0Bmry6j" text="Show AI Hire And Departure Messages" />
 		<string id="WIP_KwJ91zV" text="Show a message when an AI lord hires a wanderer or a wanderer leaves an AI clan. (Default: Off)" />
 		<string id="WIP_MgB2J6Y" text="Contract Length (Years)" />
-		<string id="WIP_C1Ize46" text="AI lords hire wanderers for this many years. On the first day of summer, an expired contract is renewed and paid again if the wanderer holds a party role or is a fighter and the clan can afford him; otherwise he goes home. (Default: 1)" />
+		<string id="WIP_C1Ize46" text="AI lords hire wanderers for this many years. On the first day of summer, an expired contract is renewed and paid again if the wanderer holds a party role, governs a fief or is a fighter and the clan can afford him; otherwise he goes home. (Default: 1)" />
 		<string id="WIP_gjY0DpG" text="Unpaid Wage Days Before Leaving" />
-		<string id="WIP_L3nnElm" text="On the first day of each season, wanderers leave an AI party that could not pay its wages on at least this many days of the past season. (Default: 7)" />
+		<string id="WIP_L3nnElm" text="On the first day of each season, wanderers leave an AI party that could not pay its wages on at least this many days of the past season. Wanderers who govern a fief leave when the clan leader could not pay them that often. (Default: 7)" />
 		<string id="WIP_zIdFB8f" text="Years Of Service" />
 		<string id="WIP_8zDItIZ" text="On the first day of summer, each AI clan leader may raise one of his wanderers to the nobility. The wanderer needs at least this many years with the clan. The best record wins: most battles won, then most enemies defeated, then longest service. (Default: 3)" />
 		<string id="WIP_No9CuuL" text="Battles Won" />
@@ -219,6 +219,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} left the service of {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} raised {WANDERER} to the nobility of {CLAN}." />
 		<string id="WIP_xTWQy13" text="I won't follow you. Find someone else." />
+		<string id="WIP_Rv8mQ2d" text="I am {CONVERSATION_HERO.FIRSTNAME}. I travel these lands and sell my skills to whoever pays for them." />
 		<string id="WIP_kor3KeW" text="Raised to the nobility of {CLAN} by {LEADER} in {YEAR}, after {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}years{?}year{\?} of service, {?}{\?}{WON} {?WON_PLURAL}battles{?}battle{\?} won and {DEFEATED} {?DEFEATED_PLURAL}enemies{?}enemy{\?} defeated{?HAS_PLACE}, notably at the battle near {PLACE}{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Defeated:" />
 		<string id="WIP_8fH1tPQ" text="{TOTAL} (troops {TROOPS}, bandits {BANDITS}, mercenaries {MERCENARIES}, heroes {HEROES})" />
@@ -242,5 +243,13 @@
 		<string id="WIP_f0LmS3t" text="Fighter" />
 		<string id="WIP_aR4nV7c" text="All roles" />
 		<string id="WIP_oL8eH2m" text="Other roles" />
+		<string id="WIP_h2Wn6Fc" text="Minimum Combat Skill For Noblewomen" />
+		<string id="WIP_u7Kd3Xq" text="Noblewomen of AI clans ride along as fighters only from this combat skill; the general minimum for fighters still counts when it is higher. Those who fill a party role still ride, and leading their own party is not affected. (Default: 150)" />
+		<string id="WIP_g4Vr8Ts" text="AI Clans Appoint Proper Governors" />
+		<string id="WIP_m9Pb2Ja" text="AI clans choose governors whose perks and skills help that town or castle, call idle riders back to an empty fief, and let a governor lead a party only when someone can replace him. Off = the game chooses. (Default: On)" />
+		<string id="WIP_d6Qy5Le" text="Wanderers Can Be Governors" />
+		<string id="WIP_z3Hc7Ug" text="AI clans also appoint their hired wanderers as governors and hire wanderers for an empty fief. The clan leader pays them a daily wage. Needs AI Clans Appoint Proper Governors. (Default: On)" />
+		<string id="WIP_k4Wn8Rt" text="Wanderers Can Lead Parties" />
+		<string id="WIP_u7Fe3Lq" text="When no lord of an AI clan can take a free party slot, its best hired wanderer leads the party. He never starts an army and hands the party over to a lord who joins it. Off = no new parties for wanderers; those who already lead one keep it. (Default: On)" />
 	</strings>
 </base>

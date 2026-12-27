@@ -22,8 +22,8 @@ namespace WanderersInParties.Diagnostics;
 // Party integrity diagnostics: log file only, never repairs anything. Finds parties whose state makes vanilla throw a
 // NullReferenceException in DefaultPartyWageModel.GetTotalWage (leader.Clan.Kingdom, troop.Culture.IsBandit, a garrison's
 // settlement Owner.Culture, SiegeEvent.BesiegerCamp; same in 1.4.8 and 1.5.7) or in AiVisitSettlementBehavior.AiHourlyTick
-// (MapFaction), and parties led by a wanderer hired by an AI clan. Records with a stack trace who left a party leader without a
-// clan, put such a wanderer in command or created a party for one.
+// (MapFaction), and armies led by a wanderer hired by an AI clan. Records with a stack trace who left a party leader without a
+// clan or gave a party to a hero without one.
 internal static class PartyIntegrity
 {
     private const string Tag = "[party check]";
@@ -37,6 +37,9 @@ internal static class PartyIntegrity
     private static readonly HashSet<string> Reported = [];
     private static bool _failureLogged;
 
+    // True while PromotionService moves a wanderer from companion to lord: he has no clan for a moment.
+    internal static bool IsPromoting { get; set; }
+
     internal static void StartSession()
     {
         _session++;
@@ -45,8 +48,8 @@ internal static class PartyIntegrity
         if (WipLog.IsDebugEnabled) WipLog.Debug($"{Tag} Campaign session #{_session} in this game process.");
     }
 
-    // Who patches the game code that chooses or changes party leaders (Harmony owner ids and patch classes): a party led by a
-    // hired wanderer that vanilla would not create points at one of them.
+    // Who patches the game code that chooses or changes party leaders (Harmony owner ids and patch classes): a party leader that
+    // neither vanilla nor this mod would choose points at one of them.
     internal static void LogLeaderPatchOwners()
     {
         if (!WipLog.IsDebugEnabled) return;
@@ -179,7 +182,7 @@ internal static class PartyIntegrity
         try
         {
             MobileParty? party = hero?.PartyBelongedTo;
-            if (hero == null || party == null || party.LeaderHero != hero || hero.Clan != null) return;
+            if (hero == null || party == null || party.LeaderHero != hero || hero.Clan != null || IsPromoting) return;
             ReportWithStack(party, $"{Name(hero)} has no clan after {change} while leading {party.StringId}");
         }
         catch (Exception e)
@@ -188,20 +191,14 @@ internal static class PartyIntegrity
         }
     }
 
-    // After a party leader change: the new leader has no clan, or is a wanderer hired by an AI clan (the mod keeps vanilla from
-    // choosing them; this names any other code that still does).
+    // After a party leader change: the new leader has no clan.
     internal static void CheckNewLeader(MobileParty? party, Hero? oldLeader)
     {
         try
         {
             Hero? leader = party?.LeaderHero;
-            if (party == null || leader == null) return;
-
-            bool clanless = leader.Clan == null;
-            if (!clanless && !ClanRules.IsHiredAiWanderer(leader)) return;
-
-            string how = clanless ? "without a clan" : "as a wanderer hired by an AI clan";
-            ReportWithStack(party, $"{Name(leader)} took command of {party.StringId} {how} (previous leader: {(oldLeader == null ? None : Name(oldLeader))})");
+            if (party == null || leader == null || leader.Clan != null) return;
+            ReportWithStack(party, $"{Name(leader)} took command of {party.StringId} without a clan (previous leader: {(oldLeader == null ? None : Name(oldLeader))})");
         }
         catch (Exception e)
         {
@@ -209,25 +206,7 @@ internal static class PartyIntegrity
         }
     }
 
-    // A new party led or owned by a wanderer hired by an AI clan: neither vanilla nor this mod creates one, so the stack trace names the code that did.
-    internal static void CheckNewParty(MobileParty? party)
-    {
-        try
-        {
-            if (party == null) return;
-            Hero? leader = party.LeaderHero;
-            Hero? owner = party.Party?.Owner;
-            Hero? hero = ClanRules.IsHiredAiWanderer(leader) ? leader : ClanRules.IsHiredAiWanderer(owner) ? owner : null;
-            if (hero == null) return;
-            ReportWithStack(party, $"{party.StringId} was created with {Name(hero)}, a wanderer hired by an AI clan, as its {(hero == leader ? "leader" : "owner")}");
-        }
-        catch (Exception e)
-        {
-            LogFailure("new party check", e);
-        }
-    }
-
-    // Each check is a null that vanilla dereferences without a check on this party's AI tick.
+    // Each check is a null that vanilla dereferences without a check on this party's AI tick, except the army one: a rule of this mod.
     private static void Inspect(MobileParty party, ref List<string>? problems)
     {
         Hero? leader = party.LeaderHero;
@@ -237,7 +216,7 @@ internal static class PartyIntegrity
             if (!leader.IsAlive) Add(ref problems, "leader is dead");
             if (leader.PartyBelongedTo != party) Add(ref problems, "leader is not in this party");
             if (leader.Culture == null) Add(ref problems, "leader has no culture");
-            if (ClanRules.IsHiredAiWanderer(leader)) Add(ref problems, "leader is a wanderer hired by an AI clan");
+            if (party.Army?.LeaderParty == party && ClanRules.IsHiredAiWanderer(leader)) Add(ref problems, "a wanderer hired by an AI clan leads an army");
         }
 
         if (party.MapFaction == null) Add(ref problems, "party has no map faction");

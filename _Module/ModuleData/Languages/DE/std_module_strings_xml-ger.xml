@@ -76,7 +76,7 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Wanderer bevorzugen, die eine Rolle füllen" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="KI-Lords werben einen Wanderer nur aus einem Grund an: Er ist für eine Rolle fähiger als jeder im Trupp (Wundarzt, Quartiermeister, Kundschafter, Ingenieur, in dieser Reihenfolge), oder er ist ein Kämpfer. An: zuerst Rollen-Wanderer, dann Kämpfer. Aus: zuerst Kämpfer. Rollen erfordern KI-Truppenrollen aktivieren. (Standard: An)" />
 		<string id="WP_MCM_NOBLES" text="Adlige in Trupps aktivieren" />
-		<string id="WP_MCM_NOBLES_HINT" text="Untätige Clan-Adlige treten den Trupps ihres Clans bei, wenn sie eine Truppenrolle ausfüllen oder Kämpfer sind, und gehen, wenn das nicht mehr zutrifft. Das Clanoberhaupt, Statthalter, der erste Erbe, schwangere Adlige, Geiseln und Kinder werden nie bewegt, und ein erwachsener Lord bleibt immer zu Hause. (Standard: An)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Untätige Clan-Adlige treten den Trupps ihres Clans bei, wenn sie eine Truppenrolle ausfüllen oder Kämpfer sind, und gehen, wenn das nicht mehr zutrifft. Adlige, die ein unbesetztes Lehen als Statthalter braucht, bleiben zu Hause. Das Clanoberhaupt, Statthalter, der erste Erbe, schwangere Adlige, Geiseln und Kinder werden nie bewegt, und ein erwachsener Lord bleibt immer zu Hause. (Standard: An)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Auch unter dem Trupplimit beitreten" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Adlige treten Trupps bei, auch wenn der Clan noch weitere Trupps aufstellen könnte. Aus = nur wenn das Trupplimit des Clans erreicht ist. (Standard: Aus)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Max. Adlige pro Trupp" />
@@ -195,13 +195,13 @@
 		<string id="WIP_tFk2Twi" text="Max. Goldanteil pro Anwerbung" />
 		<string id="WIP_xX2ZMuP" text="Ein KI-Lord wirbt einen Wanderer nur an, wenn der Preis höchstens diesem Anteil seines eigenen Goldes entspricht. Dieselbe Regel gilt, wenn ein Vertrag verlängert wird. (Standard: 50 %)" />
 		<string id="WIP_0L35izH" text="Mindest-Kampffertigkeit für Kämpfer" />
-		<string id="WIP_i45FEqu" text="Ein Wanderer oder Adliger, dessen beste Kampffertigkeit (Einhandwaffen, Zweihandwaffen, Stangenwaffen, Bogen, Armbrust oder Wurfwaffen) mindestens diesen Wert hat, gilt als Kämpfer: ein Grund für KI-Lords, ihn anzuwerben oder in einen Trupp aufzunehmen. (Standard: 100)" />
+		<string id="WIP_i45FEqu" text="Ein Wanderer oder Adliger, dessen beste Kampffertigkeit (Einhandwaffen, Zweihandwaffen, Stangenwaffen, Bogen, Armbrust oder Wurfwaffen) mindestens diesen Wert hat, gilt als Kämpfer: ein Grund für KI-Lords, ihn anzuwerben oder in einen Trupp aufzunehmen. Adlige Frauen brauchen zum Mitreiten außerdem die Mindest-Kampffertigkeit für adlige Frauen. (Standard: 100)" />
 		<string id="WIP_0Bmry6j" text="KI-Anwerbe- und Abgangsmeldungen anzeigen" />
 		<string id="WIP_KwJ91zV" text="Zeigt eine Meldung an, wenn ein KI-Lord einen Wanderer anwirbt oder ein Wanderer einen KI-Clan verlässt. (Standard: Aus)" />
 		<string id="WIP_MgB2J6Y" text="Vertragsdauer (Jahre)" />
-		<string id="WIP_C1Ize46" text="KI-Lords werben Wanderer für so viele Jahre an. Am ersten Sommertag wird ein abgelaufener Vertrag verlängert und erneut bezahlt, wenn der Wanderer eine Truppenrolle innehat oder ein Kämpfer ist und der Clan ihn sich leisten kann; sonst geht er nach Hause. (Standard: 1)" />
+		<string id="WIP_C1Ize46" text="KI-Lords werben Wanderer für so viele Jahre an. Am ersten Sommertag wird ein abgelaufener Vertrag verlängert und erneut bezahlt, wenn der Wanderer eine Truppenrolle innehat, ein Lehen verwaltet oder ein Kämpfer ist und der Clan ihn sich leisten kann; sonst geht er nach Hause. (Standard: 1)" />
 		<string id="WIP_gjY0DpG" text="Unbezahlte Soldtage bis zum Abgang" />
-		<string id="WIP_L3nnElm" text="Am ersten Tag jeder Jahreszeit verlassen Wanderer einen KI-Trupp, der in der vergangenen Jahreszeit an mindestens so vielen Tagen seinen Sold nicht zahlen konnte. (Standard: 7)" />
+		<string id="WIP_L3nnElm" text="Am ersten Tag jeder Jahreszeit verlassen Wanderer einen KI-Trupp, der in der vergangenen Jahreszeit an mindestens so vielen Tagen seinen Sold nicht zahlen konnte. Wanderer, die ein Lehen verwalten, gehen, wenn das Clanoberhaupt ihren Sold an ebenso vielen Tagen nicht zahlen konnte. (Standard: 7)" />
 		<string id="WIP_zIdFB8f" text="Dienstjahre" />
 		<string id="WIP_8zDItIZ" text="Am ersten Sommertag darf jedes KI-Clanoberhaupt einen seiner Wanderer in den Adelsstand erheben. Der Wanderer braucht mindestens so viele Jahre im Clan. Die beste Bilanz gewinnt: die meisten gewonnenen Schlachten, dann die meisten besiegten Feinde, dann die längste Dienstzeit. (Standard: 3)" />
 		<string id="WIP_No9CuuL" text="Gewonnene Schlachten" />
@@ -219,6 +219,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} hat den Dienst bei {CLAN} verlassen." />
 		<string id="WIP_3qYiic1" text="{LEADER} hat {WANDERER} in den Adelsstand von {CLAN} erhoben." />
 		<string id="WIP_xTWQy13" text="Ich folge Euch nicht. Sucht Euch jemand anderen." />
+		<string id="WIP_Rv8mQ2d" text="Ich bin {CONVERSATION_HERO.FIRSTNAME}. Ich ziehe durch diese Lande und verkaufe meine Dienste an jeden, der dafür bezahlt." />
 		<string id="WIP_kor3KeW" text="Im Jahr {YEAR} von {LEADER} in den Adelsstand von {CLAN} erhoben, nach {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}Jahren{?}Jahr{\?} Dienst, {?}{\?}{WON} gewonnenen {?WON_PLURAL}Schlachten{?}Schlacht{\?} und {DEFEATED} besiegten {?DEFEATED_PLURAL}Feinden{?}Feind{\?}{?HAS_PLACE}, vor allem in der Schlacht bei {PLACE}{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Besiegt:" />
 		<string id="WIP_8fH1tPQ" text="{TOTAL} (Soldaten {TROOPS}, Banditen {BANDITS}, Söldner {MERCENARIES}, Helden {HEROES})" />
@@ -242,5 +243,13 @@
 		<string id="WIP_f0LmS3t" text="Kämpfer" />
 		<string id="WIP_aR4nV7c" text="Alle Rollen" />
 		<string id="WIP_oL8eH2m" text="Übrige Rollen" />
+		<string id="WIP_h2Wn6Fc" text="Mindest-Kampffertigkeit für adlige Frauen" />
+		<string id="WIP_u7Kd3Xq" text="Adlige Frauen der KI-Clans reiten erst ab dieser Kampffertigkeit als Kämpferinnen mit; der allgemeine Mindestwert für Kämpfer gilt weiterhin, wenn er höher ist. Wer eine Truppenrolle ausfüllt, reitet trotzdem mit, und das Führen eines eigenen Trupps ist nicht betroffen. (Standard: 150)" />
+		<string id="WIP_g4Vr8Ts" text="KI-Clans ernennen geeignete Statthalter" />
+		<string id="WIP_m9Pb2Ja" text="KI-Clans wählen Statthalter, deren Talente und Fertigkeiten der Stadt oder Burg nützen, rufen Mitreitende ohne Truppenrolle in ein unbesetztes Lehen zurück und lassen einen Statthalter nur dann einen Trupp führen, wenn ihn jemand ersetzen kann. Aus = das Spiel wählt. (Standard: An)" />
+		<string id="WIP_d6Qy5Le" text="Wanderer können Statthalter sein" />
+		<string id="WIP_z3Hc7Ug" text="KI-Clans ernennen auch ihre angeworbenen Wanderer zu Statthaltern und werben Wanderer für ein unbesetztes Lehen an. Das Clanoberhaupt zahlt ihnen einen täglichen Sold. Benötigt KI-Clans ernennen geeignete Statthalter. (Standard: An)" />
+		<string id="WIP_k4Wn8Rt" text="Wanderer können Trupps anführen" />
+		<string id="WIP_u7Fe3Lq" text="Wenn kein Lord eines KI-Clans einen freien Truppplatz übernehmen kann, führt der beste angeworbene Wanderer den Trupp an. Er stellt nie eine Armee auf und übergibt den Trupp an einen Lord, der sich ihm anschließt. Aus = keine neuen Trupps für Wanderer; wer schon einen anführt, behält ihn. (Standard: An)" />
 	</strings>
 </base>

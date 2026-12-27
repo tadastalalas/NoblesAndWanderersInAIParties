@@ -13,6 +13,13 @@ internal static class VanillaScores
         (a, b) => HeroPartyCommandScore(b).CompareTo(HeroPartyCommandScore(a));
 
     internal static float HeroPartyCommandScore(Hero h) =>
+        CommandSkillScore(h)
+        + (h.Clan?.Leader == h ? Balance.VanillaScores.ClanLeaderBonus : 0f)
+        + (h.GovernorOf == null ? Balance.VanillaScores.NotGovernorBonus : 0f)
+        + (h.IsNoncombatant ? Balance.VanillaScores.NoncombatantPenalty : 0f);
+
+    // The skill part of it.
+    internal static float CommandSkillScore(Hero h) =>
         Balance.VanillaScores.TacticsWeight * h.GetSkillValue(DefaultSkills.Tactics)
         + Balance.VanillaScores.LeadershipWeight * h.GetSkillValue(DefaultSkills.Leadership)
         + h.GetSkillValue(DefaultSkills.Scouting)
@@ -20,10 +27,7 @@ internal static class VanillaScores
         + h.GetSkillValue(DefaultSkills.OneHanded)
         + h.GetSkillValue(DefaultSkills.TwoHanded)
         + h.GetSkillValue(DefaultSkills.Polearm)
-        + h.GetSkillValue(DefaultSkills.Riding)
-        + (h.Clan?.Leader == h ? Balance.VanillaScores.ClanLeaderBonus : 0f)
-        + (h.GovernorOf == null ? Balance.VanillaScores.NotGovernorBonus : 0f)
-        + (h.IsNoncombatant ? Balance.VanillaScores.NoncombatantPenalty : 0f);
+        + h.GetSkillValue(DefaultSkills.Riding);
 
     internal static float ClanPartyScore(Clan c) =>
         c.Fiefs.Count * Balance.VanillaScores.PerFief

@@ -194,6 +194,10 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
     public bool NoblesPartyLimit { get; set; } = ModConfiguration.NoblesPartyLimitDefault;
 
+    [SettingPropertyInteger(Texts.Ids.NoblewomenMinCombatSkill, ModConfiguration.NoblewomenMinCombatSkillMin, ModConfiguration.NoblewomenMinCombatSkillMax, WholeNumberFormat, Order = 7, RequireRestart = false, HintText = Texts.Ids.NoblewomenMinCombatSkillHint)]
+    [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
+    public int NoblewomenMinCombatSkill { get; set; } = ModConfiguration.NoblewomenMinCombatSkillDefault;
+
     [SettingPropertyInteger(Texts.Ids.NoblesMaxPerParty, ModConfiguration.NoblesMaxPerPartyMin, ModConfiguration.NoblesMaxPerPartyMax, WholeNumberFormat, Order = 8, RequireRestart = false, HintText = Texts.Ids.NoblesMaxPerPartyHint)]
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
     public int NoblesMaxPerParty { get; set; } = ModConfiguration.NoblesMaxPerPartyDefault;
@@ -217,6 +221,18 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyInteger(Texts.Ids.MaxRoamingNobles, ModConfiguration.MaxRoamingNoblesMin, ModConfiguration.MaxRoamingNoblesMax, WholeNumberFormat, Order = 14, RequireRestart = false, HintText = Texts.Ids.MaxRoamingNoblesHint)]
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
     public int MaxRoamingNobles { get; set; } = ModConfiguration.MaxRoamingNoblesDefault;
+
+    [SettingPropertyBool(Texts.Ids.AiGovernors, Order = 15, RequireRestart = false, HintText = Texts.Ids.AiGovernorsHint)]
+    [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
+    public bool AiGovernors { get; set; } = ModConfiguration.AiGovernorsDefault;
+
+    [SettingPropertyBool(Texts.Ids.WandererGovernors, Order = 16, RequireRestart = false, HintText = Texts.Ids.WandererGovernorsHint)]
+    [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
+    public bool WandererGovernors { get; set; } = ModConfiguration.WandererGovernorsDefault;
+
+    [SettingPropertyBool(Texts.Ids.WandererPartyLeaders, Order = 17, RequireRestart = false, HintText = Texts.Ids.WandererPartyLeadersHint)]
+    [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
+    public bool WandererPartyLeaders { get; set; } = ModConfiguration.WandererPartyLeadersDefault;
 
     [SettingPropertyDropdown(Texts.Ids.NoblesPartyLeaveMode, Order = 0, RequireRestart = false, HintText = Texts.Ids.NoblesPartyLeaveModeHint)]
     [SettingPropertyGroup(GroupAiNoblesLeave, GroupOrder = 5)]

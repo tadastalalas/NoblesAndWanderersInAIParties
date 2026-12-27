@@ -76,7 +76,7 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Preferuj wędrowców do ról" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Lordowie AI zatrudniają wędrowca tylko z konkretnego powodu: jest w danej roli bardziej wykwalifikowany niż ktokolwiek w drużynie (chirurg, kwatermistrz, zwiadowca, inżynier, w tej kolejności) albo jest wojownikiem. Wł.: najpierw wędrowcy do ról, potem wojownicy. Wył.: najpierw wojownicy. Role wymagają opcji Włącz role w drużynach AI. (Domyślnie: wł.)" />
 		<string id="WP_MCM_NOBLES" text="Włącz szlachtę w drużynach" />
-		<string id="WP_MCM_NOBLES_HINT" text="Bezczynni szlachcice klanu dołączają do drużyn swojego klanu, gdy pełnią rolę w drużynie lub są wojownikami, i odchodzą, gdy już tego nie spełniają. Przywódca klanu, namiestnicy, pierwszy dziedzic, szlachcianki w ciąży, zakładnicy i dzieci nigdy nie są przenoszeni, a jeden dorosły lord zawsze zostaje w domu. (Domyślnie: wł.)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Bezczynni szlachcice klanu dołączają do drużyn swojego klanu, gdy pełnią rolę w drużynie lub są wojownikami, i odchodzą, gdy już tego nie spełniają. Szlachcice potrzebni jako namiestnicy pustego lenna zostają w domu. Przywódca klanu, namiestnicy, pierwszy dziedzic, szlachcianki w ciąży, zakładnicy i dzieci nigdy nie są przenoszeni, a jeden dorosły lord zawsze zostaje w domu. (Domyślnie: wł.)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Dołączaj także poniżej limitu drużyn" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Szlachcice dołączają do drużyn, nawet gdy klan może jeszcze wystawić więcej drużyn. Wył. = tylko po osiągnięciu limitu drużyn klanu. (Domyślnie: wył.)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Maks. szlachciców na drużynę" />
@@ -195,13 +195,13 @@
 		<string id="WIP_tFk2Twi" text="Maks. część złota na jedno zatrudnienie" />
 		<string id="WIP_xX2ZMuP" text="Lord AI zatrudnia wędrowca tylko wtedy, gdy cena wynosi najwyżej tę część jego własnego złota. Ta sama zasada obowiązuje przy odnawianiu kontraktu. (Domyślnie: 50%)" />
 		<string id="WIP_0L35izH" text="Min. umiejętność bojowa wojownika" />
-		<string id="WIP_i45FEqu" text="Wędrowiec lub szlachcic, którego najlepsza umiejętność bojowa (Broń jednoręczna, Broń dwuręczna, Broń drzewcowa, Łuk, Kusza lub Rzucanie) wynosi co najmniej tyle, liczy się jako wojownik: to powód, by lordowie AI go zatrudnili lub przyjęli do drużyny. (Domyślnie: 100)" />
+		<string id="WIP_i45FEqu" text="Wędrowiec lub szlachcic, którego najlepsza umiejętność bojowa (Broń jednoręczna, Broń dwuręczna, Broń drzewcowa, Łuk, Kusza lub Rzucanie) wynosi co najmniej tyle, liczy się jako wojownik: to powód, by lordowie AI go zatrudnili lub przyjęli do drużyny. Aby jeździć z drużyną, szlachcianki muszą też spełniać wymóg Minimalna umiejętność bojowa szlachcianek. (Domyślnie: 100)" />
 		<string id="WIP_0Bmry6j" text="Pokazuj komunikaty AI o zatrudnieniu i odejściu" />
 		<string id="WIP_KwJ91zV" text="Wyświetla komunikat, gdy lord AI zatrudni wędrowca lub gdy wędrowiec opuści klan AI. (Domyślnie: wył.)" />
 		<string id="WIP_MgB2J6Y" text="Długość kontraktu (lata)" />
-		<string id="WIP_C1Ize46" text="Lordowie AI zatrudniają wędrowców na tyle lat. W pierwszy dzień lata wygasły kontrakt jest odnawiany i ponownie opłacany, jeśli wędrowiec pełni rolę w drużynie lub jest wojownikiem, a klan stać na niego; w przeciwnym razie wraca do domu. (Domyślnie: 1)" />
+		<string id="WIP_C1Ize46" text="Lordowie AI zatrudniają wędrowców na tyle lat. W pierwszy dzień lata wygasły kontrakt jest odnawiany i ponownie opłacany, jeśli wędrowiec pełni rolę w drużynie, zarządza lennem lub jest wojownikiem, a klan stać na niego; w przeciwnym razie wraca do domu. (Domyślnie: 1)" />
 		<string id="WIP_gjY0DpG" text="Dni bez żołdu przed odejściem" />
-		<string id="WIP_L3nnElm" text="W pierwszy dzień każdej pory roku wędrowcy opuszczają drużynę AI, która w poprzedniej porze roku nie mogła wypłacić żołdu przez co najmniej tyle dni. (Domyślnie: 7)" />
+		<string id="WIP_L3nnElm" text="W pierwszy dzień każdej pory roku wędrowcy opuszczają drużynę AI, która w poprzedniej porze roku nie mogła wypłacić żołdu przez co najmniej tyle dni. Wędrowcy zarządzający lennem odchodzą, gdy przywódca klanu nie mógł im płacić przez tyle samo dni. (Domyślnie: 7)" />
 		<string id="WIP_zIdFB8f" text="Lata służby" />
 		<string id="WIP_8zDItIZ" text="W pierwszy dzień lata każdy przywódca klanu AI może nadać szlachectwo jednemu ze swoich wędrowców. Wędrowiec musi spędzić w klanie co najmniej tyle lat. Wygrywa najlepszy dorobek: najwięcej wygranych bitew, potem najwięcej pokonanych wrogów, potem najdłuższa służba. (Domyślnie: 3)" />
 		<string id="WIP_No9CuuL" text="Wygrane bitwy" />
@@ -219,6 +219,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} odchodzi ze służby klanu {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} nadaje {WANDERER} szlachectwo klanu {CLAN}." />
 		<string id="WIP_xTWQy13" text="Nie pójdę za tobą. Znajdź kogoś innego." />
+		<string id="WIP_Rv8mQ2d" text="Jestem {CONVERSATION_HERO.FIRSTNAME}. Wędruję po tych ziemiach i sprzedaję swoje umiejętności każdemu, kto za nie zapłaci." />
 		<string id="WIP_kor3KeW" text="Szlachectwo klanu {CLAN} nadane przez {LEADER} w roku {YEAR} za zasługi: {?HAS_YEARS}lat służby — {YEARS}, {?}{\?}wygranych bitew — {WON}, pokonanych wrogów — {DEFEATED}{?HAS_PLACE}; najważniejsza bitwa — {PLACE} (okolice){?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Pokonani:" />
 		<string id="WIP_8fH1tPQ" text="{TOTAL} (żołnierze: {TROOPS}, bandyci: {BANDITS}, najemnicy: {MERCENARIES}, bohaterowie: {HEROES})" />
@@ -242,5 +243,13 @@
 		<string id="WIP_f0LmS3t" text="Wojownik" />
 		<string id="WIP_aR4nV7c" text="Wszystkie role" />
 		<string id="WIP_oL8eH2m" text="Pozostałe role" />
+		<string id="WIP_h2Wn6Fc" text="Minimalna umiejętność bojowa szlachcianek" />
+		<string id="WIP_u7Kd3Xq" text="Szlachcianki klanów AI jeżdżą z drużyną jako wojowniczki dopiero od tej umiejętności bojowej; ogólne minimum dla wojowników nadal obowiązuje, gdy jest wyższe. Te, które pełnią rolę w drużynie, jeżdżą mimo to, a dowodzenie własną drużyną pozostaje bez zmian. (Domyślnie: 150)" />
+		<string id="WIP_g4Vr8Ts" text="Klany AI mianują odpowiednich namiestników" />
+		<string id="WIP_m9Pb2Ja" text="Klany AI wybierają namiestników, których atuty i umiejętności pomagają danemu miastu lub zamkowi, odwołują do pustego lenna osoby jeżdżące z drużyną bez roli i pozwalają namiestnikowi dowodzić drużyną tylko wtedy, gdy ktoś może go zastąpić. Wył. = wybiera gra. (Domyślnie: wł.)" />
+		<string id="WIP_d6Qy5Le" text="Wędrowcy mogą być namiestnikami" />
+		<string id="WIP_z3Hc7Ug" text="Klany AI mianują namiestnikami także zatrudnionych wędrowców i zatrudniają wędrowców do pustego lenna. Przywódca klanu płaci im dzienny żołd. Wymaga opcji Klany AI mianują odpowiednich namiestników. (Domyślnie: wł.)" />
+		<string id="WIP_k4Wn8Rt" text="Wędrowcy mogą dowodzić oddziałami" />
+		<string id="WIP_u7Fe3Lq" text="Gdy żaden lord klanu AI nie może objąć wolnego miejsca na oddział, dowodzi nim najlepszy zatrudniony wędrowiec. Nigdy nie zwołuje armii i oddaje oddział lordowi, który do niego dołączy. Wył. = brak nowych oddziałów dla wędrowców; ci, którzy już dowodzą, zachowują swoje. (Domyślnie: wł.)" />
 	</strings>
 </base>

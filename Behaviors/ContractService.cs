@@ -7,15 +7,18 @@ using TaleWorlds.CampaignSystem.Party.PartyComponents;
 using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
+using WanderersInParties.Compat;
 using WanderersInParties.Core;
 using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: Wanderer contracts: seasonal reviews (unpaid wages, clan over its companion limit), summer renewals (paid again by the leader of the clan party he rides with, else the clan leader, when the wanderer still has a reason and the payer can afford him), wanderers of minor factions and destroyed clans go home (a prisoner once he is free); no random or relation-based firing; repairs saves with a wanderer held prisoner without a clan | gate: managed AI clans (player companions keep vanilla rules)
+// WIP-FEATURE: Wanderer contracts: seasonal reviews (unpaid wages, clan over its companion limit), summer renewals (paid again by the lord who leads the clan party he rides with, else the clan leader, when the wanderer still has a reason, such as leading a party, and the payer can afford him), wanderers of minor factions and destroyed clans go home (a prisoner once he is free); no random or relation-based firing; repairs a wanderer held prisoner without a clan and one left with no party and no settlement (load + hourly) | gate: managed AI clans (player companions keep vanilla rules)
 internal class ContractService
 {
     private readonly PromotionService _promotionService;
+    private readonly List<Hero> _limbo = [];
+    private bool _clanlessPrisonerTaken;
 
     internal List<Hero> PendingCleanup { get; set; } = [];
 
@@ -93,12 +96,26 @@ internal class ContractService
             }
         }
 
+        // Wanderers the clan leader didn't pay as governors.
+        List<Hero> wanderers = ClanRules.GetWanderers(clan);
+        for (int i = 0; i < wanderers.Count; i++)
+        {
+            if (records.GetUnpaidDays(wanderers[i]) >= limit && !leaving.Contains(wanderers[i])) leaving.Add(wanderers[i]);
+        }
+
+        // Party leaders last, so that they don't hand the party to someone who leaves too.
         for (int i = 0; i < leaving.Count; i++)
-            Depart(leaving[i], clan, records);
+        {
+            if (!leaving[i].IsPartyLeader) Depart(leaving[i], clan, records);
+        }
+        for (int i = 0; i < leaving.Count; i++)
+        {
+            if (leaving[i].IsPartyLeader) Depart(leaving[i], clan, records);
+        }
     }
 
-    // Expired contracts: renewed and paid again when the wanderer holds a party role or is a fighter, the lord he serves now
-    // (leader of the clan party he rides with; the clan leader when he rides in none) can afford him under the gold-share rule
+    // Expired contracts: renewed and paid again when the wanderer leads a party, holds a party role, governs a fief or is a fighter, the lord
+    // he serves now (leader of the clan party he rides with; the clan leader when that is no lord or he rides in none) can afford him under the gold-share rule
     // and he doesn't refuse; otherwise he goes home. No fallback to the clan leader when the party leader can't pay.
     private void RenewContracts(Clan clan, ServiceRecordsBehavior records)
     {
@@ -112,7 +129,7 @@ internal class ContractService
             Hero? payer = ServiceRecordsBehavior.GetServedLord(w) ?? clan.Leader;
             if (payer == null) continue;
 
-            bool reason = HireReasons.HoldsPartyRole(w) || HireReasons.IsFighter(w);
+            bool reason = w.IsPartyLeader || HireReasons.HoldsPartyRole(w) || GovernorRules.IsOnDuty(w) || HireReasons.IsFighter(w);
             int price = HiringPrice.GetAiPrice(w, payer, payer.PartyBelongedTo ?? w.PartyBelongedTo);
             if (reason && !HiringPrice.Refuses(w, payer) && HiringPrice.CanAfford(payer, price))
             {
@@ -127,13 +144,22 @@ internal class ContractService
         }
     }
 
-    // A clan over its companion limit (e.g. a new leader without the perks) lets its lowest-merit wanderer go, one per review.
+    // A clan over its companion limit (e.g. a new leader without the perks) lets its lowest-merit wanderer go, one per review;
+    // one who governs only when all others lead parties, a party leader only when there is nobody else.
     private void TrimOverLimit(Clan clan, ServiceRecordsBehavior records)
     {
         List<Hero> wanderers = ClanRules.GetWanderers(clan);
         if (wanderers.Count <= clan.CompanionLimit) return;
 
-        Hero? worst = PromotionService.FindLowestMerit(wanderers);
+        List<Hero> offDuty = [], notLeading = [];
+        for (int i = 0; i < wanderers.Count; i++)
+        {
+            if (wanderers[i].IsPartyLeader) continue;
+            notLeading.Add(wanderers[i]);
+            if (!GovernorRules.IsOnDuty(wanderers[i])) offDuty.Add(wanderers[i]);
+        }
+
+        Hero? worst = PromotionService.FindLowestMerit(offDuty.Count > 0 ? offDuty : notLeading.Count > 0 ? notLeading : wanderers);
         if (worst != null) Depart(worst, clan, records);
     }
 
@@ -166,18 +192,19 @@ internal class ContractService
 
             records.RecordDeparture(w, clan);
             records.EndService(w);
-            if (HeroCleanupUtility.CleanupHeroRoles(w))
+            if (HeroCleanupUtility.CleanupHeroRoles(w, clanDestroyed: true))
             {
                 PendingCleanup.Remove(w);
                 continue;
             }
 
+            if (w.IsPartyLeader) w.PartyBelongedTo?.RemovePartyLeader();
             w.CompanionOf = null; // never a prisoner here (freed above)
             if (!PendingCleanup.Contains(w)) PendingCleanup.Add(w);
         }
     }
 
-    // Never moves a hero during a battle or siege, nor a prisoner: he is retried hourly. One already waiting there doesn't leave twice.
+    // Never moves a hero during a battle or siege, nor a prisoner, nor a leader whose party is in an army or at sea: he is retried hourly. One already waiting there doesn't leave twice.
     private void Depart(Hero wanderer, Clan clan, ServiceRecordsBehavior records)
     {
         if (PendingCleanup.Contains(wanderer)) return;
@@ -211,7 +238,7 @@ internal class ContractService
         }
     }
 
-    // Save repair, on load and daily: a wanderer held prisoner without a clan crashes vanilla's AI (AiVisitSettlementBehavior.AiHourlyTick
+    // Repair, on load, hourly and right after a capture: a wanderer held prisoner without a clan crashes vanilla's AI (AiVisitSettlementBehavior.AiHourlyTick
     // reads the clan of every hero prisoner, 1.4.8 and 1.5.7). Older versions left departed prisoners so; he is freed and sent home.
     internal void RepairClanlessPrisoners()
     {
@@ -228,4 +255,68 @@ internal class ContractService
         }
         if (found) ProcessPendingCleanup();
     }
+
+    // A wanderer captured without a clan is freed on the next tick, before the next AI turn: never inside the capture event,
+    // whose other listeners still expect a prisoner. The hourly repair retries when his captor is in the player's battle.
+    internal void OnHeroPrisonerTaken(PartyBase captor, Hero prisoner)
+    {
+        if (prisoner != null && prisoner.IsWanderer && prisoner.Clan == null) _clanlessPrisonerTaken = true;
+    }
+
+    internal void OnTick(float dt)
+    {
+        if (!_clanlessPrisonerTaken) return;
+        _clanlessPrisonerTaken = false;
+        try
+        {
+            RepairClanlessPrisoners();
+        }
+        catch (Exception e)
+        {
+            WipLog.Error("Error while freeing a wanderer captured without a clan", e);
+        }
+    }
+
+    // Repair, on load and hourly: a wanderer who serves or served an AI clan, active but in no party, prison or settlement. Vanilla
+    // moves a fugitive to a settlement but never an active hero, so he would stay nowhere for good (released after a battle while a
+    // mod replaced vanilla's release). In a clan → a fugitive, as vanilla makes him; without one → sent home. Other mods' heroes
+    // (never in service) are left alone. Not during the player's battle: its captured heroes are in that state until he decides.
+    internal void RepairLimboWanderers()
+    {
+        if (MobileParty.MainParty?.MapEvent != null) return;
+
+        ServiceRecordsBehavior? records = ServiceRecordsBehavior.Instance;
+        if (records == null) return;
+
+        _limbo.Clear();
+        MBReadOnlyList<Hero> heroes = Hero.AllAliveHeroes;
+        for (int i = 0; i < heroes.Count; i++)
+        {
+            Hero h = heroes[i];
+            if (IsInLimbo(h) && (ClanRules.IsHiredAiWanderer(h) || (h.Clan == null && records.GetHistory(h).Count > 0))
+                && !BellumCompat.IsHostage(h))
+                _limbo.Add(h);
+        }
+
+        for (int i = 0; i < _limbo.Count; i++)
+        {
+            Hero h = _limbo[i];
+            WipLog.Warn($"Repair: {h.Name} ({h.StringId}, clan {h.Clan?.Name}) is active but in no party, prison or settlement; {(h.Clan == null ? "sending him home" : "making him a fugitive")}.");
+            if (h.Clan != null)
+            {
+                MakeHeroFugitiveAction.Apply(h);
+                continue;
+            }
+
+            records.RecordDeparture(h, null);
+            records.EndService(h);
+            if (!HeroCleanupUtility.CleanupHeroRoles(h) && !PendingCleanup.Contains(h)) PendingCleanup.Add(h);
+        }
+        _limbo.Clear();
+    }
+
+    internal static bool IsInLimbo(Hero hero) =>
+        hero.IsWanderer && hero.IsActive && !hero.IsPlayerCompanion
+        && hero.PartyBelongedTo == null && hero.PartyBelongedToAsPrisoner == null
+        && hero.CurrentSettlement == null && hero.StayingInSettlement == null;
 }

@@ -1,181 +1,310 @@
-[center][size=4]AI lords [color=#93c47d]hire wanderers on contracts[/color] when visiting towns, [color=#93c47d]raise their best wanderers to lords[/color] after years of service, decide who leads the party and take their clan's [color=#93c47d]idle nobles[/color] along when they are useful.[/size]
-[size=4]A living world: wanderers no longer vanish for no reason - the ones you met stay for the whole campaign.[/size]
-[size=4]Wanderers and visiting lords walk the town streets, and your clan heroes can follow you around.[/size]
+[center][size=4]AI lords [color=#93c47d]hire wanderers[/color], take their [color=#93c47d]idle nobles[/color] along and put [color=#93c47d]the right people in charge[/color].[/size]
+[size=3]The wanderer you met in a tavern can become a surgeon, a governor, a party leader - and one day a lord.[/size]
+[size=3]Wanderers and visiting lords walk the town streets, and your own clan can walk with you.[/size]
+[i][color=#93c47d]The idea and original code are by [/color][color=#ffff00]cezar135[/color][color=#93c47d] - I keep it working on the latest game versions and add new features.[/color][/i]
 
-[color=#93c47d]Supported game versions: 1.5.7, 1.4.8.[/color]
+[color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8.[/size][/color]
 
 [img]https://i.ibb.co/x8BJyC4p/Portrait-Clan-Icons.jpg[/img][/center]
 
-[color=#ffff00][size=4]What's new in v1.5.7.6 (since v1.5.7.5)[/size][/color]
-[color=#ffd966]Lords of your clan who are not your family can now found their own clan, like companions ("I wish to reward you for your services.") - for example companions you made nobles.[/color]
-[color=#93c47d]Their spouse, children and grandchildren in your clan go with them; your companions and lords riding in a party that leaves return to your party.[/color]
-[color=#ffd966]Lords leading a caravan must be relieved of it first.[/color]
-[color=#93c47d]Fixed visiting a wanderer or lord from the tavern or keep menu not starting the conversation when town roaming is on.[/color]
+[color=#ffff00][size=4]Why this mod exists[/size][/color]
+   In the unmodded game wanderers are there only for you, and many nobles have nothing to do.
+
+[color=#e06666]   No AI lord ever hires a wanderer, however good the surgeon in the tavern is.[/color]
+[color=#ea9999]   The leader of an AI party is its surgeon, scout, quartermaster and engineer all at once, even when he is bad at it.[/color]
+[color=#e06666]   Nobles without a party of their own wait in a town or castle. They never ride along with their relatives.[/color]
+[color=#ea9999]   A town or castle has no governor when no lord of the clan is free, and nobody looks at the perks of a governor.[/color]
+[color=#e06666]   About every ten days a free wanderer vanishes from the world at random, even one you have met and wanted to hire later.[/color]
+
+[color=#93c47d][size=4]   This mod changes all of that.[/size][/color]
+
+[color=#93c47d]   AI clans now hire wanderers by the same rules as you:[/color] the same companion limit, the same prices, and wages they have to pay. A lord without a good surgeon looks for one in the tavern. A clan with an empty castle looks for somebody who can govern it.
+
+   So the archer you did not hire in spring may ride with your enemy in summer, and a few years later he may be a lord.
+
+[color=#ffff00][size=4]Quick answers[/size][/color]
+   This mod is [color=#93c47d]plug and play[/color]: install it together with Harmony and UIExtenderEx and play.
+
+[color=#6fa8dc]   Do I have to configure something? [/color][color=#93c47d]No.[/color] Almost everything is already on. The settings are only there if you want to change something.
+[color=#6fa8dc]   Can I add it to an ongoing save? [/color][color=#93c47d]Yes, anytime.[/color] You don't need a new campaign. Battles are counted from then on.
+[color=#6fa8dc]   Will it break my save? [/color][color=#93c47d]No.[/color] It saves contracts, service and battle records. You can still remove the mod anytime, the game then ignores them.
+[color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony and UIExtenderEx.
+[color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also decide [color=#e06666]who leads AI parties, who governs or which wanderers exist[/color] may get in its way. If you see something strange with another mod, tell me.
+
+[color=#ffff00][size=4]What's new in v1.5.7.7 (since v1.5.7.6)[/size][/color]
+[color=#ffd966]   New: AI clans give a party to a hired wanderer when no lord of the clan can take it.[/color]
+[color=#93c47d]   When a party leader dies or leaves, a lord in the party takes over, else the best hired wanderer in it.[/color]
+[color=#ffd966]   Leading a party counts like a party role for a wanderer's contract and for becoming a lord.[/color]
+[color=#93c47d]   If you use Harvest And Production, put it above this mod in the launcher.[/color]
+[color=#ffd966]   Noblewomen of AI clans ride along as fighters only from combat skill 150 (new setting). Party roles and leading their own party are not affected.[/color]
+[color=#93c47d]   New: AI clans choose governors whose perks and skills help the town or castle, lords and hired wanderers alike.[/color]
+[color=#ffd966]   Empty towns and castles call somebody back from a party, or an AI lord hires a wanderer for the post.[/color]
+[color=#93c47d]   Wanderers who govern get a daily wage from their clan leader, and leave when he often can't pay.[/color]
+[color=#ffd966]   Fixed: conversations with a captured wanderer no longer get stuck.[/color]
+[color=#93c47d]   Only with Serve as Soldier: wanderers who disappeared after you let them go come back, also in your current save.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
-[color=#ffd966]AI lords hire wanderers when they visit towns - only one who would be their best Surgeon, Quartermaster, Scout or Engineer, or a fighter.[/color]
-[color=#93c47d]AI lords pay the wanderer the game's own hiring price, and never more than half of their own gold. Relation makes it cheaper or dearer; at -20 or worse the wanderer refuses - you included.[/color]
-[color=#ffd966]AI clans keep as many wanderers as you could (your companion limit rules), spread over their parties. Hired wanderers never lead a party; when its lord falls, another lord takes over or the party disbands.[/color]
-[color=#93c47d]Contracts: every summer a wanderer is kept and paid again while he is still useful and the clan can afford him. Unpaid wages or a clan over its limit make wanderers leave; they go home to their birth town.[/color]
-[color=#ffd966]Every summer an AI clan leader may raise his best wanderer to the nobility after years of service, battles won and enemies defeated. His encyclopedia page tells by whom, when and why.[/color]
-[color=#93c47d]Battle records in the encyclopedia: enemies defeated (troops, bandits, mercenaries, heroes), battles won and the largest victory on hero pages, enemies defeated on troop pages, and a Defeated sort for both lists.[/color]
-[color=#ffd966]Wanderer encyclopedia pages describe the wanderer (origin, lord, party and roles) and list his service: hired, left, raised to lord, each with its date. Hovering a hero shows his party and role; the party map tooltip names every role holder.[/color]
-[color=#ffd966]A hired wanderer joins the party of the lord who hired him. Idle nobles and wanderers join a clan party when it visits their town.[/color]
-[color=#93c47d]A new campaign can start with AI lord parties already traveling with a few wanderers, given for free.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]AI parties give the Scout, Surgeon, Engineer and Quartermaster roles to their companions. War Sails roles are supported.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]AI lords take their clan's idle nobles along when they fill a party role or are fighters, and decide who leads the party. The clan leader, governors, the first heir, pregnant nobles, hostages and children stay put, and one lord always stays home.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]AI nobles leave a party when someone better holds their role, or when the clan can field a new party.[/color]
-[color=#93c47d]New wanderers start in a troop outfit of their culture that fits their best weapon skill. AI wanderers buy and upgrade equipment they can use when visiting towns, or get a full troop outfit when hired.[/color]
-[color=#ffd966]Minor factions and rebel clans don't hire wanderers; when a clan is destroyed, its wanderers go home.[/color]
-[color=#93c47d]Wanderers hired by AI clans can be taken prisoner and liberated like lords, and stay in the encyclopedia after death.[/color]
-[color=#ffd966]Wanderer Continuity - wanderers only leave the world by dying or becoming lords. Taverns are filled on a new game, and each kingdom gets one new wanderer every season, in its capital first.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Wanderers you have met are never removed.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Hireable wanderers walk the town streets by day and return to the tavern at night, in bad weather and during sieges.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Visiting lords sometimes walk the town streets instead of waiting in the keep. Governors and rulers stay at their posts.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]New wanderers spawn with stronger skills, focus, attributes and perks while keeping their identity.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Follow Me toggle on the Clan screen - chosen clan lords and companions follow you around towns, castles, villages and the lord's hall.[/color]
-[color=#ffd966]Dialogues to make your companion a noble, or part of your family (as parent, sibling or child). Lords of your clan who are not your family can found their own clan like companions, and their spouse and children go with them.[/color]
-[color=#93c47d]Dialogue to talk with the other members of a lord's party.[/color]
-[color=#ffd966]Move companions and family between your clan parties and garrisons from the party screen.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]XP multipliers for you, your companions and nobles, AI lords, AI wanderers and mercenaries.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Buttons to refresh all taverns and to clear excess wanderers from the world.[/color]
-[color=#93c47d]Works with or without Mod Configuration Menu.[/color]
-[color=#ffd966]Translations for 12 languages.[/color]
+   Most features have their own setting and are [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
+   Starting wanderers and XP multipliers are [color=#e06666]off[/color] until you turn them on.
+   Lines in [color=#f6b26b]orange[/color] are about you.
 
-[center][color=#6fa8dc][size=4]Additional languages included[/size][/color]
-简体中文, 繁體中文 (translated by Cartoonist)
-Português (BR), Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe (using copilot ai translation)[/center]
+[color=#6fa8dc][size=3]AI lords hire wanderers[/size][/color]
+[color=#ffd966]   A lord who visits a town hires a wanderer only for a reason: as his best surgeon, quartermaster, scout or engineer, as governor of an empty town or castle, or as a good fighter.[/color]
+[color=#93c47d]   He pays the wanderer the same price as you would, and never more than half of his own gold.[/color]
+[color=#ffd966]   Each lord hires at most one wanderer per season, and his clan has the same companion limit as you.[/color]
+[color=#93c47d]   The wanderer joins the party of the lord who hired him.[/color]
+[color=#f6b26b]   Relation counts for everybody, you too: friends come for half the price, and a wanderer who hates you refuses.[/color]
+[color=#ffd966]   Minor factions and rebel clans don't hire wanderers.[/color]
+
+[color=#6fa8dc][size=3]Wanderers serve on contracts[/size][/color]
+[color=#ffd966]   A hired wanderer stays for a year. In summer he is kept and paid again if he is still useful and his lord can afford him.[/color]
+[color=#93c47d]   He leaves at the start of a season when his wages were often not paid.[/color]
+[color=#ffd966]   A clan with too many wanderers lets the least successful one go, one per season.[/color]
+[color=#93c47d]   Wanderers who leave go home to their birth town and look for new work there.[/color]
+[color=#f6b26b]   Your own companions have no contract and stay as always.[/color]
+
+[color=#6fa8dc][size=3]Wanderers become lords[/size][/color]
+[color=#ffd966]   Every summer an AI clan leader may raise his best wanderer to the nobility.[/color]
+[color=#93c47d]   It takes 3 years of service, 20 battles won and 10 enemies defeated. Those who hold a party role or lead a party need only half of the battles and enemies.[/color]
+[color=#ffd966]   The new lord gets a lord's equipment, and his encyclopedia page tells by whom, when and for what he was raised.[/color]
+[color=#93c47d]   Clans that already have many lords raise nobody.[/color]
+
+[color=#6fa8dc][size=3]Wanderers Can Lead Parties[/size][/color]
+[color=#ffd966]   When no lord of an AI clan can take a free party, its best hired wanderer leads it.[/color]
+[color=#93c47d]   He can join an army but never starts one, and he hands the party over when a lord joins it.[/color]
+[color=#ffd966]   When a party leader falls, a lord in the party takes over, else the best hired wanderer in it.[/color]
+
+[color=#6fa8dc][size=3]AI Clans Appoint Proper Governors[/size][/color]
+[color=#ffd966]   AI clans choose governors whose perks and skills help that town or castle, lords and hired wanderers alike.[/color]
+[color=#93c47d]   For an empty post they call somebody back from a party, or hire a wanderer.[/color]
+[color=#ffd966]   A governor leaves to lead a party only when somebody can replace him, or when his clan has no party at all.[/color]
+[color=#93c47d]   Wanderers who govern get a daily wage from their clan leader.[/color]
+
+[color=#6fa8dc][size=3]Enable AI Party Roles[/size][/color]
+[color=#ffd966]   AI parties give the roles of scout, surgeon, engineer and quartermaster to the hero who is best at it, no longer always to the leader.[/color]
+[color=#93c47d]   The roles of War Sails are included.[/color]
+[color=#f6b26b]   Point at an AI party on the map, and the tooltip tells you who holds which role.[/color]
+
+[color=#6fa8dc][size=3]Enable Nobles In Parties[/size][/color]
+[color=#ffd966]   Nobles without a party of their own ride along with their clan when they fill a party role or are good fighters.[/color]
+[color=#93c47d]   A noble who is the better commander takes over the party.[/color]
+[color=#ffd966]   They leave when somebody better holds their role, or when the clan can field a new party.[/color]
+[color=#93c47d]   The clan leader, governors, the first heir, pregnant nobles, hostages and children are never moved, and one lord always stays at home.[/color]
+
+[color=#6fa8dc][size=3]Wanderer Continuity[/size][/color]
+[color=#ffd966]   Wanderers leave the world only when they die or become lords, never at random.[/color]
+[color=#93c47d]   A new game fills every tavern. After that each kingdom gets one new wanderer per season, in its capital first.[/color]
+[color=#ffd966]   Wanderers who died stay in the encyclopedia.[/color]
+
+[color=#6fa8dc][size=3]Keep Met Wanderers[/size][/color]
+[color=#f6b26b]   A wanderer you have met is never removed, even when you turn Wanderer Continuity off.[/color]
+
+[color=#6fa8dc][size=3]Wanderers Roam Town Streets[/size][/color]
+[color=#ffd966]   Wanderers you can hire walk the town streets by day.[/color]
+[color=#93c47d]   They go back to the tavern at night, in bad weather and during sieges.[/color]
+
+[color=#6fa8dc][size=3]Nobles Roam Town Streets[/size][/color]
+[color=#ffd966]   Some of the lords who visit a town take a walk through the streets instead of waiting in the keep.[/color]
+[color=#93c47d]   The governor, the owner of the town and the ruler stay at their posts.[/color]
+
+[color=#6fa8dc][size=3]Your clan walks with you[/size][/color]
+[color=#f6b26b]   The Clan screen has a "Follow Me" switch for the lords and companions of your clan.[/color]
+[color=#ffd966]   Those you choose walk with you through towns, castles, villages and the lord's hall.[/color]
+
+[color=#6fa8dc][size=3]Your companions become nobles or family[/size][/color]
+[color=#f6b26b]   Tell a companion that you want him to be a noble, or part of your family as your parent, sibling or child.[/color]
+[color=#ffd966]   Lords of your clan who are not your family can found their own clan, as companions can. Their spouse and children go with them.[/color]
+
+[color=#6fa8dc][size=3]Talk to everybody in a lord's party[/size][/color]
+[color=#f6b26b]   Ask a lord to let you speak with another member of his party.[/color]
+
+[color=#6fa8dc][size=3]Allow Hero Transfer Between Clan Parties[/size][/color]
+[color=#f6b26b]   Move companions and family between your clan's parties and garrisons in the party screen.[/color]
+
+[color=#6fa8dc][size=3]Battle records[/size][/color]
+[color=#ffd966]   The encyclopedia page of a hero shows the enemies he defeated, his battles won and his largest victory.[/color]
+[color=#93c47d]   The page of a troop shows how many enemies it defeated, and you can sort both lists by it.[/color]
+
+[color=#6fa8dc][size=3]Every wanderer has a story[/size][/color]
+[color=#ffd966]   His encyclopedia page tells where he is from, whom he serves and what he does there, or where he looks for work.[/color]
+[color=#93c47d]   It also lists his service with dates: hired, left, raised to lord.[/color]
+[color=#ffd966]   Point at a hero in the clan screen or encyclopedia to see his party and his role.[/color]
+[color=#93c47d]   In towns and castles, the portrait of a hired wanderer shows the banner of his clan.[/color]
+
+[color=#6fa8dc][size=3]Hired wanderers can be captured[/size][/color]
+[color=#ffd966]   Wanderers of AI clans can be taken prisoner and freed like lords.[/color]
+[color=#f6b26b]   After a battle you decide: take them with you or let them go.[/color]
+[color=#93c47d]   When their clan is destroyed, they go home.[/color]
+
+[color=#6fa8dc][size=3]Dress New Wanderers[/size][/color]
+[color=#ffd966]   New wanderers wear a troop outfit of their culture that fits their best weapon skill.[/color]
+[color=#93c47d]   In the service of an AI clan they buy and upgrade equipment they can use.[/color]
+
+[color=#6fa8dc][size=3]Enable Wanderer Development[/size][/color]
+[color=#ffd966]   New wanderers have better skills, with focus points, attributes and level to match.[/color]
+[color=#93c47d]   They keep what they are good at: a healer stays a healer.[/color]
+
+[color=#6fa8dc][size=3]Starting wanderers[/size][/color]
+[color=#ffd966]   If you want, the lords of a new campaign already ride with a few wanderers, for free.[/color]
+
+[color=#6fa8dc][size=3]Enable Hero XP Multipliers[/size][/color]
+[color=#ffd966]   Make heroes learn faster or slower, with a value of its own for you, your companions, your nobles, AI lords, AI wanderers and mercenaries.[/color]
+
+[color=#6fa8dc][size=3]Buttons for taverns[/size][/color]
+[color=#ffd966]   Fill all taverns at once, or clear wanderers nobody has hired when there are too many.[/color]
+[color=#93c47d]   The buttons are in the settings and need Mod Configuration Menu.[/color]
+
+[color=#ffff00][size=4]With Bellum Civile[/size][/color]
+   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url], this mod respects its rules. Without it nothing changes.
+
+[color=#6fa8dc][size=3]Hostages, heirs and party leaders[/size][/color]
+[color=#ffd966]   Its hostages are never moved. A clan's regent and first heir are never sent to join a relative's party, but the heir can still become a governor or lead a party.[/color]
+[color=#93c47d]   A hired wanderer leads a party only when his clan can support him there.[/color]
+[color=#ffd966]   In the encyclopedia, the line about how a wanderer became a lord comes after its own description of him.[/color]
+
+[color=#ffff00][size=4]With Bannerlord Expanded - Settlement Interactions[/size][/color]
+   If you also use [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6887]Bannerlord Expanded - Settlement Interactions[/url], wanderers wait in villages, too.
+
+[color=#6fa8dc][size=3]Village wanderers[/size][/color]
+[color=#ffd966]   AI lords who enter a village can hire the wanderers they find there.[/color]
+
+[center][color=#6fa8dc][size=4]Additional languages included (no extra file needed)[/size][/color]
+Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe
+简体中文 and 繁體中文 by [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url], the others using copilot ai translation.
+Want to translate or fix a translation? [color=#93c47d]You have the permission[/color].[/center]
 
 [color=#ffff00][size=4]Settings[/size][/color]
-[color=#6fa8dc]With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
-[color=#6fa8dc]Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]NoblesAndWanderersInAIParties[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
-[color=#6fa8dc]Updating:[/color] from version 1.5.7.3 the mod folder is [color=#f1c232]NoblesAndWanderersInAIParties[/color] instead of [color=#f1c232]WanderersInParties[/color]. Delete the old folder; never keep both. Mod Configuration Menu settings are kept. Without it, copy your changes from the old [color=#ffd966]ModConfiguration.xml[/color] first.
+   A blue heading under "Features" with Every Word In Capitals is also the name of a setting.
+   A setting that is not listed here is a simple switch and [color=#6aa84f]on[/color] by default. These need a word more:
 
-[color=#6fa8dc]AI Wanderers[/color]
-[color=#ffd966]Only Clan Leaders Can Hire[/color] - default [color=#e06666]off[/color]
-[color=#ffd966]Hire Same Culture Only[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Hiring Price Multiplier[/color] - 0% to 1000%, default [color=#93c47d]100%[/color] (AI lords and you)
-[color=#ffd966]Max Share Of Gold For One Hire[/color] - 0% to 100%, default [color=#93c47d]50%[/color]
-[color=#ffd966]Fighter Minimum Combat Skill[/color] - 0 to 300, default [color=#93c47d]100[/color]
-[color=#ffd966]Which Party To Join[/color] - Random / Fewest Troops / Fewest Heroes / Clan Leader's Party / Best Relation / Hiring Party, default [color=#93c47d]Hiring Party[/color]
-[color=#ffd966]Starting Wanderers Per Party[/color] - 0 to 20, default [color=#93c47d]0[/color] (new campaigns only, 0 = off)
-[color=#ffd966]Starting Wanderers Only For Clan Leaders[/color] - default [color=#e06666]off[/color]
-[color=#ffd966]Show AI Hire And Departure Messages[/color] - default [color=#e06666]off[/color]
-[color=#6fa8dc]AI Wanderers / Contracts[/color]
-[color=#ffd966]Contract Length (Years)[/color] - 1 to 10, default [color=#93c47d]1[/color]
-[color=#ffd966]Unpaid Wage Days Before Leaving[/color] - 1 to 21 days, default [color=#93c47d]7 days[/color]
-[color=#6fa8dc]AI Wanderers / Promotion[/color]
-[color=#ffd966]Years Of Service[/color] - 0 to 20, default [color=#93c47d]3[/color]
-[color=#ffd966]Battles Won[/color] - 0 to 500, default [color=#93c47d]20[/color]
-[color=#ffd966]Enemies Defeated[/color] - 0 to 5000, default [color=#93c47d]10[/color]
-[color=#ffd966]Party Role Halves Battle Requirements[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Noble Cap Override[/color] - 0 to 200, default [color=#93c47d]0[/color] (0 = 4 + 4 × clan tier living lords)
-[color=#ffd966]Promote Same Culture Only[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Remove Nickname On Promotion[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Show Promotion Messages[/color] - default [color=#6aa84f]on[/color]
-[color=#6fa8dc]AI Wanderers / Equipment[/color]
-[color=#ffd966]Give Troop Equipment On Join[/color] - default [color=#e06666]off[/color]
-[color=#ffd966]Buy Missing Equipment Chance[/color] - 0% to 100%, default [color=#93c47d]20%[/color]
-[color=#ffd966]Upgrade Equipment Chance[/color] - 0% to 100%, default [color=#93c47d]10%[/color]
-[color=#ffd966]Min Item Price (% Of Lord's Gold)[/color] - 0% to 100%, default [color=#93c47d]2%[/color]
-[color=#ffd966]Max Item Price (% Of Lord's Gold)[/color] - 0% to 100%, default [color=#93c47d]25%[/color]
-[color=#ffd966]Item Cost Multiplier[/color] - 0.0 to 10.0, default [color=#93c47d]1.0[/color]
-[color=#ffd966]Culture-Matched Equipment Only[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Full Gear Replacement On Promotion[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Dress New Wanderers[/color] - default [color=#6aa84f]on[/color]
-[color=#6fa8dc]AI Party Roles[/color]
-[color=#ffd966]Enable AI Party Roles[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Assign When Hero Joins[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Reassign Interval (Days)[/color] - 0 to 30 days, default [color=#93c47d]1 day[/color]
-[color=#ffd966]Minimum Skill For Role[/color] - 0 to 300, default [color=#93c47d]0[/color]
-[color=#ffd966]Nobles Can Hold Roles[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Prefer Wanderers Who Fill A Role[/color] - default [color=#6aa84f]on[/color]
-[color=#6fa8dc]AI Nobles[/color]
-[color=#ffd966]Enable Nobles In Parties[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Join Even Below Party Limit[/color] - default [color=#e06666]off[/color]
-[color=#ffd966]Max Nobles Per Party[/color] - 0 to 20, default [color=#93c47d]0[/color]
-[color=#ffd966]Which Party To Join[/color] - Random / Fewest Troops / Fewest Heroes / Clan Leader's Party / Best Relation / Hiring Party, default [color=#93c47d]Hiring Party[/color]
-[color=#ffd966]Leadership Swap[/color] - Never / Command → Age / Age → Command, default [color=#93c47d]Command → Age[/color]
-[color=#ffd966]Nobles Roam Town Streets[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Noble Roam Chance[/color] - 0% to 100%, default [color=#93c47d]25%[/color]
-[color=#ffd966]Max Roaming Nobles Per Town[/color] - 1 to 20, default [color=#93c47d]3[/color]
-[color=#6fa8dc]AI Nobles / Leave Settings[/color]
-[color=#ffd966]Leave Party When[/color] - Never / No Free Nobles To Lead / No Free Nobles Or Better Candidate / Always, default [color=#93c47d]No Free Nobles Or Better Candidate[/color]
-[color=#ffd966]Consider Leaving At Party Size[/color] - 0% to 100%, default [color=#93c47d]0%[/color]
-[color=#6fa8dc]Tavern Spawns[/color]
-[color=#ffd966]Enable Tavern Spawns[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Wanderers Per Town[/color] - 0 to 100, default [color=#93c47d]6[/color]
-[color=#ffd966]Culture-Matched Spawns[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Unique Wanderers Only[/color] - default [color=#e06666]off[/color]
-[color=#ffd966]Refresh All Taverns Now[/color] - button, only with Mod Configuration Menu
-[color=#ffd966]Wanderers Roam Town Streets[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Keep Met Wanderers[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Wanderer Continuity[/color] - default [color=#6aa84f]on[/color]
-[color=#6fa8dc]Player[/color]
-[color=#ffd966]Override Companion Limit[/color] - default [color=#6aa84f]on[/color] (you and every AI clan)
-[color=#ffd966]Base Max Companions[/color] - 0 to 100, default [color=#93c47d]3[/color]
-[color=#ffd966]Bonus Companions Per Clan Tier[/color] - 0 to 100, default [color=#93c47d]1[/color]
-[color=#ffd966]Allow Hero Transfer Between Clan Parties[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Followers Enter Lord's Hall[/color] - default [color=#6aa84f]on[/color]
-[color=#6fa8dc]Player / Dialogues[/color]
-[color=#ffd966]'Make Family' Dialogue[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]'Make Noble' Dialogue[/color] - default [color=#6aa84f]on[/color]
-[color=#6fa8dc]Hero Experience[/color]
-[color=#ffd966]Enable Hero XP Multipliers[/color] - default [color=#e06666]off[/color]
-[color=#ffd966]Player[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
-[color=#ffd966]Player Clan Companions[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
-[color=#ffd966]Player Clan Nobles[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
-[color=#ffd966]AI Lords[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
-[color=#ffd966]AI Wanderers[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
-[color=#ffd966]Mercenaries & Minor Factions[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
-[color=#6fa8dc]Wanderer Development[/color]
-[color=#ffd966]Enable Wanderer Development[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Min Age[/color] - 18 to 60, default [color=#93c47d]22[/color]
-[color=#ffd966]Max Age[/color] - 18 to 60, default [color=#93c47d]38[/color]
-[color=#ffd966]Primary Skills Bonus (%)[/color] - 0 to 100, default [color=#93c47d]30[/color]
-[color=#ffd966]Secondary Skills Bonus (%)[/color] - 0 to 100, default [color=#93c47d]15[/color]
-[color=#ffd966]Skill Cap[/color] - 50 to 300, default [color=#93c47d]200[/color]
-[color=#ffd966]Age Scaling[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Match Focus, Attributes & Level[/color] - default [color=#6aa84f]on[/color]
-[color=#6fa8dc]Compatibility[/color]
-[color=#ffd966]Recruit 'BE – Settlement Interactions' Village Wanderers[/color] - default [color=#6aa84f]on[/color]
-[color=#6fa8dc]Cleanup Tools[/color]
-[color=#ffd966]Max Total Wanderers[/color] - 0 to 1000, default [color=#93c47d]200[/color]
-[color=#ffd966]Count Clan Wanderers[/color] - default [color=#e06666]off[/color]
-[color=#ffd966]Clear Excess Wanderers[/color] - button, only with Mod Configuration Menu
-[color=#6fa8dc]Technical settings[/color]
-[color=#ffd966]Logging for debugging[/color] - default [color=#e06666]off[/color]
+[color=#6fa8dc]   AI Wanderers[/color]
+[color=#ffd966]   Only Clan Leaders Can Hire[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Hire Same Culture Only[/color] - default [color=#6aa84f]on[/color] (off: their own culture is still preferred)
+[color=#ffd966]   Hiring Price Multiplier[/color] - 0% to 1000%, default [color=#93c47d]100%[/color] (for AI lords and for you)
+[color=#ffd966]   Max Share Of Gold For One Hire[/color] - 0% to 100%, default [color=#93c47d]50%[/color]
+[color=#ffd966]   Fighter Minimum Combat Skill[/color] - 0 to 300, default [color=#93c47d]100[/color] (from here on a wanderer or noble counts as a good fighter)
+[color=#ffd966]   Which Party To Join[/color] - Random / Fewest Troops / Fewest Heroes / Clan Leader's Party / Best Relation / Hiring Party, default [color=#93c47d]Hiring Party[/color]
+[color=#ffd966]   Starting Wanderers Per Party[/color] - 0 to 20, default [color=#93c47d]0[/color] (new campaigns only, 0 = off)
+[color=#ffd966]   Starting Wanderers Only For Clan Leaders[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Show AI Hire And Departure Messages[/color] - default [color=#e06666]off[/color]
+
+[color=#6fa8dc]   AI Wanderers / Contracts[/color]
+[color=#ffd966]   Contract Length (Years)[/color] - 1 to 10, default [color=#93c47d]1[/color]
+[color=#ffd966]   Unpaid Wage Days Before Leaving[/color] - 1 to 21, default [color=#93c47d]7[/color] (counted over one season)
+
+[color=#6fa8dc]   AI Wanderers / Promotion[/color]
+[color=#ffd966]   Years Of Service[/color] - 0 to 20, default [color=#93c47d]3[/color]
+[color=#ffd966]   Battles Won[/color] - 0 to 500, default [color=#93c47d]20[/color] (raids, hideouts and fights against fewer than 5 enemies don't count)
+[color=#ffd966]   Enemies Defeated[/color] - 0 to 5000, default [color=#93c47d]10[/color]
+[color=#ffd966]   Noble Cap Override[/color] - 0 to 200, default [color=#93c47d]0[/color] (a clan with this many living lords raises nobody, 0 = 4 + 4 × clan tier)
+[color=#ffd966]   Promote Same Culture Only[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]   Remove Nickname On Promotion[/color] - default [color=#6aa84f]on[/color] (also for companions you make nobles)
+
+[color=#6fa8dc]   AI Wanderers / Equipment[/color]
+[color=#ffd966]   Give Troop Equipment On Join[/color] - default [color=#e06666]off[/color] (on: AI clans give a hired wanderer a full troop outfit, and he buys no missing pieces)
+[color=#ffd966]   Buy Missing Equipment Chance[/color] - 0% to 100%, default [color=#93c47d]20%[/color] (per empty slot and visit)
+[color=#ffd966]   Upgrade Equipment Chance[/color] - 0% to 100%, default [color=#93c47d]10%[/color] (per item and visit)
+[color=#ffd966]   Min Item Price (% Of Lord's Gold)[/color] - 0% to 100%, default [color=#93c47d]2%[/color]
+[color=#ffd966]   Max Item Price (% Of Lord's Gold)[/color] - 0% to 100%, default [color=#93c47d]25%[/color] (must be above the minimum)
+[color=#ffd966]   Item Cost Multiplier[/color] - 0.0 to 10.0, default [color=#93c47d]1.0[/color]
+[color=#ffd966]   Full Gear Replacement On Promotion[/color] - default [color=#6aa84f]on[/color] (off: a new lord keeps what a lord's equipment does not replace)
+
+[color=#6fa8dc]   AI Party Roles[/color]
+[color=#ffd966]   Reassign Interval (Days)[/color] - 0 to 30, default [color=#93c47d]1[/color] (0 = only when a hero joins)
+[color=#ffd966]   Minimum Skill For Role[/color] - 0 to 300, default [color=#93c47d]0[/color]
+[color=#ffd966]   Prefer Wanderers Who Fill A Role[/color] - default [color=#6aa84f]on[/color] (off: AI lords look for fighters first)
+
+[color=#6fa8dc]   AI Nobles[/color]
+[color=#ffd966]   Join Even Below Party Limit[/color] - default [color=#e06666]off[/color] (off: nobles ride along only when their clan can't field another party)
+[color=#ffd966]   Minimum Combat Skill For Noblewomen[/color] - 0 to 300, default [color=#93c47d]150[/color] (only for riding along as a fighter)
+[color=#ffd966]   Max Nobles Per Party[/color] - 0 to 20, default [color=#93c47d]0[/color] (0 = no limit)
+[color=#ffd966]   Which Party To Join[/color] - the same choices as for wanderers, default [color=#93c47d]Hiring Party[/color] (the clan party that picks him up)
+[color=#ffd966]   Leadership Swap[/color] - Never / Command → Age / Age → Command, default [color=#93c47d]Command → Age[/color] (what decides whether a noble who joins takes over)
+[color=#ffd966]   Noble Roam Chance[/color] - 0% to 100%, default [color=#93c47d]25%[/color] (per visiting lord and day)
+[color=#ffd966]   Max Roaming Nobles Per Town[/color] - 1 to 20, default [color=#93c47d]3[/color]
+[color=#ffd966]   Wanderers Can Be Governors[/color] - default [color=#6aa84f]on[/color] (only works together with "AI Clans Appoint Proper Governors")
+[color=#ffd966]   Wanderers Can Lead Parties[/color] - default [color=#6aa84f]on[/color] (off: those who already lead a party keep it)
+
+[color=#6fa8dc]   AI Nobles / Leave Settings[/color]
+[color=#ffd966]   Leave Party When[/color] - Never / No Free Nobles To Lead / No Free Nobles Or Better Candidate / Always, default [color=#93c47d]No Free Nobles Or Better Candidate[/color] (when a noble leaves to lead a new party)
+[color=#ffd966]   Consider Leaving At Party Size[/color] - 0% to 100%, default [color=#93c47d]0%[/color] (0% = the size does not matter)
+
+[color=#6fa8dc]   Tavern Spawns[/color]
+[color=#ffd966]   Enable Tavern Spawns[/color] - default [color=#6aa84f]on[/color] (off: the game decides how many wanderers there are)
+[color=#ffd966]   Wanderers Per Town[/color] - 0 to 100, default [color=#93c47d]6[/color]
+[color=#ffd966]   Unique Wanderers Only[/color] - default [color=#e06666]off[/color] (on: no two wanderers of the same kind)
+[color=#ffd966]   Refresh All Taverns Now[/color] - button, only with Mod Configuration Menu
+
+[color=#6fa8dc]   Player[/color]
+[color=#ffd966]   Override Companion Limit[/color] - default [color=#6aa84f]on[/color] (uses the next two values, for you and for every AI clan)
+[color=#ffd966]   Base Max Companions[/color] - 0 to 100, default [color=#93c47d]3[/color]
+[color=#ffd966]   Bonus Companions Per Clan Tier[/color] - 0 to 100, default [color=#93c47d]1[/color]
+
+[color=#6fa8dc]   Player / Dialogues[/color]
+[color=#ffd966]   'Make Family' Dialogue[/color] - default [color=#6aa84f]on[/color] (changes apply after you reload the save)
+[color=#ffd966]   'Make Noble' Dialogue[/color] - default [color=#6aa84f]on[/color] (changes apply after you reload the save)
+
+[color=#6fa8dc]   Hero Experience[/color]
+[color=#ffd966]   Enable Hero XP Multipliers[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Player[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
+[color=#ffd966]   Player Clan Companions[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
+[color=#ffd966]   Player Clan Nobles[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
+[color=#ffd966]   AI Lords[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
+[color=#ffd966]   AI Wanderers[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
+[color=#ffd966]   Mercenaries & Minor Factions[/color] - 0.1 to 10.0, default [color=#93c47d]1.0[/color]
+
+[color=#6fa8dc]   Wanderer Development[/color]
+[color=#ffd966]   Min Age[/color] - 18 to 60, default [color=#93c47d]22[/color]
+[color=#ffd966]   Max Age[/color] - 18 to 60, default [color=#93c47d]38[/color]
+[color=#ffd966]   Primary Skills Bonus (%)[/color] - 0 to 100, default [color=#93c47d]30[/color] (for the 2 best skills)
+[color=#ffd966]   Secondary Skills Bonus (%)[/color] - 0 to 100, default [color=#93c47d]15[/color] (for the next 3)
+[color=#ffd966]   Skill Cap[/color] - 50 to 300, default [color=#93c47d]200[/color] (the bonus never lifts a skill above this)
+[color=#ffd966]   Age Scaling[/color] - default [color=#6aa84f]on[/color] (older wanderers get more of the bonus)
+
+[color=#6fa8dc]   Cleanup Tools[/color]
+[color=#ffd966]   Max Total Wanderers[/color] - 0 to 1000, default [color=#93c47d]200[/color] (what the button below clears down to)
+[color=#ffd966]   Count Clan Wanderers[/color] - default [color=#e06666]off[/color] (on: wanderers hired by AI clans count, too)
+[color=#ffd966]   Clear Excess Wanderers[/color] - button, only with Mod Configuration Menu
+
+[color=#6fa8dc]   Technical settings[/color]
+[color=#ffd966]   Logging for debugging[/color] - default [color=#e06666]off[/color]
+
+[color=#6fa8dc]   With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once, except where noted above.
+[color=#6fa8dc]   Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]NoblesAndWanderersInAIParties[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
+[color=#6fa8dc]   Updating:[/color] since version 1.5.7.3 the mod folder is [color=#f1c232]NoblesAndWanderersInAIParties[/color] instead of [color=#f1c232]WanderersInParties[/color]. Delete the old folder and [color=#e06666]never keep both[/color]. Mod Configuration Menu settings are kept. Without it, copy your changes from the old [color=#ffd966]ModConfiguration.xml[/color] first.
 
 [color=#ffff00][size=4]Game versions[/size][/color]
-[color=#93c47d]1.5.7[/color], [color=#93c47d]1.4.8[/color] in the same download. The mod picks the right files for your game by itself.
+[color=#93c47d]   1.5.7[/color], [color=#93c47d]1.4.8[/color] in the same download. The mod picks the right files for your game by itself. War Sails is optional.
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
-Can be added [color=#93c47d]anytime[/color]. It can be removed anytime too; what it saved is then ignored.
-Saves wanderers' service records (hire day, contract, promotions), battle records, the wanderers who died while hired by AI clans (to keep their encyclopedia entries) and the heroes you set to Follow Me. Battle records start counting when you install the mod.
-Uses Harmony patches for prisoners, party screen transfers, the party roles tooltip, new wanderers, battle counting, the encyclopedia and founding a clan for your lords; companion limits, hiring prices and hero XP adapt the game's own rules, so other mods changing them still work.
-Works with [color=#93c47d]Bellum Civile[/color]: its hostages are never moved, its heirs and regents are left alone, and the promotion line is added after its lord descriptions.
-[color=#93c47d]Compatibility[/color] patch included with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6887]Bannerlord Expanded - Settlement Interactions[/url] - AI lords [color=#93c47d]will hire[/color] wanderers that are spawned [color=#93c47d]in villages[/color].
+   Can be added [color=#93c47d]anytime[/color]. It can be removed anytime, too; what it saved is then ignored.
+   Saves the service of wanderers (hire day, contract, promotion), battle records, wanderers who died in the service of AI clans and the heroes you set to Follow Me.
+   Uses Harmony patches for wanderers in taverns, party leaders and governors of AI clans, prisoners, battle counting, the party screen, tooltips, the encyclopedia and founding a clan for your lords.
+   Companion limits, hiring prices, hero XP, food and who may start an army build on the game's own rules, so other mods that change them still work.
+   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6887]Bannerlord Expanded - Settlement Interactions[/url], see their sections above.
+   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url] when it is [color=#e06666]above this mod[/color] in the launcher.
 
 [color=#ffff00][size=4]Requirements[/size][/color]
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] - [color=#e06666]required[/color].
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2102]UIExtenderEx[/url] - [color=#e06666]required[/color].
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] - [color=#6aa84f]optional[/color], for changing the settings in game.
+[color=#e06666]   Required: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
+[color=#e06666]   Required: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2102]UIExtenderEx[/url]
+[color=#6aa84f]   Optional: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], for changing the settings in game.
 
 [color=#ffff00][size=4]Installation[/size][/color]
-Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
-Advisable to use [color=#ffd966]7zip[/color] to extract archive.
-Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
-Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2102]UIExtenderEx[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] (if you use it) must be above it.
+   Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
+   Advisable to use [color=#ffd966]7zip[/color] to extract archive.
+   Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
+   Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2102]UIExtenderEx[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] (if you use it) and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url] (if you use it) must be above it.
 
 [color=#ffff00][size=4]Found a problem?[/size][/color]
-Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
-Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]NoblesAndWanderersInAIParties[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
+   Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
+   Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]NoblesAndWanderersInAIParties[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
 
 [color=#a4c2f4]General Credits:[/color]
-Original mod by [url=https://www.nexusmods.com/profile/cezar135]cezar135[/url].
-[url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url] for the KillCounters mod (MIT License), the model for the battle records, and the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
-[url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
-Mount & Blade Modding community [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
+   Thanks to [url=https://www.nexusmods.com/profile/cezar135]cezar135[/url], who made the original mod.
+   Thanks to [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url] for the Simplified and Traditional Chinese translations.
+   Thanks to [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url] for the KillCounters mod (MIT License), the model for the battle records, and for the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
+   Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
+   Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
 
 [color=#a4c2f4]Source On GitHub: [/color][url=https://github.com/tadastalalas/NoblesAndWanderersInAIParties]https://github.com/tadastalalas/NoblesAndWanderersInAIParties[/url]
 [color=#a4c2f4]Issues, Suggestions & Other Miscellaneous: [/color][url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]

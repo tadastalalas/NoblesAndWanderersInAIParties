@@ -16,6 +16,7 @@ internal static class LordConversationsCampaignBehaviorConversationLiberateKnown
             if (hero != null
                 && Campaign.Current.CurrentConversationContext == ConversationContext.FreeOrCapturePrisonerHero
                 && !Campaign.Current.ConversationManager.CurrentConversationIsFirst
+                && hero.HasMet
                 && (hero.Occupation == Occupation.Lord || hero.Occupation == Occupation.Wanderer))
             {
                 __result = true;
@@ -35,7 +36,8 @@ internal static class LordConversationsCampaignBehaviorConversationLiberateUnmet
             Hero? hero = Hero.OneToOneConversationHero;
             if (hero != null
                 && Campaign.Current.CurrentConversationContext == ConversationContext.FreeOrCapturePrisonerHero
-                && Campaign.Current.ConversationManager.CurrentConversationIsFirst
+                && !Campaign.Current.ConversationManager.CurrentConversationIsFirst
+                && !hero.HasMet
                 && (hero.Occupation == Occupation.Lord || hero.Occupation == Occupation.Wanderer))
             {
                 __result = true;

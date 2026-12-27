@@ -11,12 +11,13 @@ using WanderersInParties.Core;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: Service records of wanderers: hire day (AI and player, counted per clan, not per party), contract end (AI hires), the lord he serves now (his clan party's leader), one hire per lord per season, unpaid wage days per party, promotion records | gate: always (data only)
+// WIP-FEATURE: Service records of wanderers: hire day (AI and player, counted per clan, not per party), contract end (AI hires), the lord he serves now (his clan party's leader), one hire per lord per season, unpaid wage days per party and per wanderer governor, promotion records | gate: always (data only)
 public sealed class ServiceRecordsBehavior : CampaignBehaviorBase
 {
     private const char RecordSeparator = '|';
     private const int RecordFieldCount = 7;
     private const int NoYears = -1;
+    private const string HeroUnpaidPrefix = "hero:";
 
     // Hero id -> campaign day (CampaignTime.ToDays) his service with his current clan started (AI and player hires).
     // Days as float: Dictionary<string, float> is a basic save container in every supported version.
@@ -32,7 +33,7 @@ public sealed class ServiceRecordsBehavior : CampaignBehaviorBase
     // Lord id -> season index (year × seasons + season) of his last hire.
     private Dictionary<string, int> _lordLastHireSeason = [];
 
-    // Party id -> days with unpaid wages in the current season.
+    // Party id, or "hero:" + hero id of a wanderer who governs -> days with unpaid wages in the current season.
     private Dictionary<string, int> _partyUnpaidDays = [];
 
     // Hero id -> "clanId|leaderId|year|years|won|defeated|placeId" (years -1 = unknown, placeId empty = no recorded victory).
@@ -172,15 +173,16 @@ public sealed class ServiceRecordsBehavior : CampaignBehaviorBase
     private Hero? GetPayer(Hero wanderer) =>
         _payer.TryGetValue(wanderer.StringId, out string id) ? Hero.Find(id) : null;
 
-    // The lord a companion serves now: the player for player companions; else the leader of the clan party he rides with,
-    // null when he rides in none (waiting, prisoner, garrison). Wages, renewals and the encyclopedia follow him.
+    // The lord a companion serves now: the player for player companions; else the lord who leads the clan party he rides with,
+    // null when he rides in none (waiting, prisoner, garrison) or a hired wanderer leads it (then the clan leader pays).
+    // Wages, renewals and the encyclopedia follow him.
     internal static Hero? GetServedLord(Hero wanderer)
     {
         Clan? clan = wanderer.CompanionOf;
         if (clan == null) return null;
         if (clan == Clan.PlayerClan) return clan.Leader;
         Hero? leader = wanderer.PartyBelongedTo?.LeaderHero;
-        return leader != null && leader != wanderer && leader.Clan == clan ? leader : null;
+        return leader != null && leader.Clan == clan && !ClanRules.IsHiredAiWanderer(leader) ? leader : null;
     }
 
     // Days since he joined his current clan; -1 when not recorded.
@@ -203,14 +205,21 @@ public sealed class ServiceRecordsBehavior : CampaignBehaviorBase
     #endregion
 
     #region Unpaid wages
-    internal void AddUnpaidDay(MobileParty party)
+    internal void AddUnpaidDay(MobileParty party) => AddUnpaidDay(party.StringId);
+
+    internal void AddUnpaidDay(Hero governor) => AddUnpaidDay(HeroUnpaidPrefix + governor.StringId);
+
+    internal int GetUnpaidDays(MobileParty party) => GetUnpaidDays(party.StringId);
+
+    internal int GetUnpaidDays(Hero governor) => GetUnpaidDays(HeroUnpaidPrefix + governor.StringId);
+
+    private void AddUnpaidDay(string key)
     {
-        _partyUnpaidDays.TryGetValue(party.StringId, out int days);
-        _partyUnpaidDays[party.StringId] = days + 1;
+        _partyUnpaidDays.TryGetValue(key, out int days);
+        _partyUnpaidDays[key] = days + 1;
     }
 
-    internal int GetUnpaidDays(MobileParty party) =>
-        _partyUnpaidDays.TryGetValue(party.StringId, out int days) ? days : 0;
+    private int GetUnpaidDays(string key) => _partyUnpaidDays.TryGetValue(key, out int days) ? days : 0;
 
     internal void ResetUnpaidDays() => _partyUnpaidDays.Clear();
     #endregion

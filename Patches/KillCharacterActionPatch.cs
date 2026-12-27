@@ -10,7 +10,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Patches;
 
-// WIP-FEATURE: Wanderers hired by AI clans never lead parties | gate: always | Transpiler: when a party leader dies, vanilla MakeDead hands the party to the first other hero in its roster, and AI lord parties now carry hired wanderers. The one IsHero test of that search becomes ClanRules.CanTakeOverParty, so the next hero who is not such a wanderer takes over, or, with none, the party disbands exactly as vanilla does without another hero. A prefix would have to rebuild MakeDead's leader block and run it before the hero is marked dead.
+// WIP-FEATURE: When a party leader of an AI clan dies, the best lord of the clan in the party takes over, else the best hired wanderer in it | gate: always for lords, setting:WandererPartyLeaders for wanderers | Transpiler: vanilla MakeDead hands the party to the first other hero in its roster, and AI lord parties carry hired wanderers. The one IsHero test of that search becomes WandererLeaders.IsChosenSuccessor, so only the chosen hero takes over, or, with none, the party disbands exactly as vanilla does without another hero. A prefix would have to rebuild MakeDead's leader block and run it before the hero is marked dead.
 [HarmonyPatch(typeof(KillCharacterAction), "MakeDead")]
 internal static class KillCharacterActionPatch
 {
@@ -19,10 +19,10 @@ internal static class KillCharacterActionPatch
         List<CodeInstruction> codes = [.. instructions];
         MethodInfo? baseIsHero = AccessTools.PropertyGetter(typeof(BasicCharacterObject), nameof(BasicCharacterObject.IsHero));
         MethodInfo? isHero = AccessTools.PropertyGetter(typeof(CharacterObject), nameof(CharacterObject.IsHero));
-        MethodInfo? replacement = AccessTools.Method(typeof(ClanRules), nameof(ClanRules.CanTakeOverParty));
+        MethodInfo? replacement = AccessTools.Method(typeof(WandererLeaders), nameof(WandererLeaders.IsChosenSuccessor));
         if (baseIsHero == null || isHero == null || replacement == null)
         {
-            WipLog.Error("KillCharacterAction.MakeDead not patched: IsHero or ClanRules.CanTakeOverParty not found. A dead leader's party can pass to a hired wanderer.");
+            WipLog.Error("KillCharacterAction.MakeDead not patched: IsHero or WandererLeaders.IsChosenSuccessor not found. A dead leader's party passes to its first other hero.");
             return codes;
         }
 
@@ -40,7 +40,7 @@ internal static class KillCharacterActionPatch
         // MakeDead (1.4.8 and 1.5.7) tests IsHero exactly once: in the search for the new leader. Anything else is another game version.
         if (found != 1)
         {
-            WipLog.Error($"KillCharacterAction.MakeDead not patched: expected one IsHero call, found {found}. A dead leader's party can pass to a hired wanderer.");
+            WipLog.Error($"KillCharacterAction.MakeDead not patched: expected one IsHero call, found {found}. A dead leader's party passes to its first other hero.");
             return codes;
         }
 

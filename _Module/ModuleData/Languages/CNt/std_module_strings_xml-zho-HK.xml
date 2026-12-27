@@ -76,7 +76,7 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="優先招募可擔任職務的流浪者" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI 領主只會因特定理由招募流浪者：他在某項職務上比隊伍中任何人都更熟練（外科醫生、軍需官、斥候、工程師，依此順序），或他是戰士。啟用：先招職務流浪者，再招戰士。停用：先招戰士。職務需要「啟用 AI 隊伍職務」。[ 預設：啟用 ]" />
 		<string id="WP_MCM_NOBLES" text="啟用貴族加入隊伍" />
-		<string id="WP_MCM_NOBLES_HINT" text="閒置的家族貴族若能擔任隊伍職務或是戰士，就會加入家族隊伍，不再符合時便離開。家族領袖、總督、第一繼承人、懷孕的貴族、人質和孩童絕不會被調動，且總有一名成年領主留守家中。[ 預設：啟用 ]" />
+		<string id="WP_MCM_NOBLES_HINT" text="閒置的家族貴族若能擔任隊伍職務或是戰士，就會加入家族隊伍，不再符合時便離開。空缺封地需要其擔任總督的貴族會留在家中。家族領袖、總督、第一繼承人、懷孕的貴族、人質和孩童絕不會被調動，且總有一名成年領主留守家中。[ 預設：啟用 ]" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="未達隊伍上限也加入" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="即使家族還能組建更多隊伍，貴族仍會加入隊伍。停用則只在家族達到隊伍上限時才加入。[ 預設：停用 ]" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="每支隊伍貴族上限" />
@@ -195,13 +195,13 @@
 		<string id="WIP_tFk2Twi" text="單次招募的金錢佔比上限" />
 		<string id="WIP_xX2ZMuP" text="只有當價格不超過 AI 領主自身金錢的這個比例時，他才會招募流浪者。續簽合約時也適用同樣的規則。[ 預設：50% ]" />
 		<string id="WIP_0L35izH" text="戰士最低戰鬥技能" />
-		<string id="WIP_i45FEqu" text="最高戰鬥技能（單手、雙手、長桿、弓、弩或投擲）至少達到此值的流浪者或貴族算作戰士：這是 AI 領主招募他或讓他加入隊伍的理由。[ 預設：100 ]" />
+		<string id="WIP_i45FEqu" text="最高戰鬥技能（單手、雙手、長桿、弓、弩或投擲）至少達到此值的流浪者或貴族算作戰士：這是 AI 領主招募他或讓他加入隊伍的理由。女貴族還須達到「女貴族最低戰鬥技能」才會隨隊。[ 預設：100 ]" />
 		<string id="WIP_0Bmry6j" text="顯示 AI 招募與離開訊息" />
 		<string id="WIP_KwJ91zV" text="AI 領主招募流浪者或流浪者離開 AI 家族時顯示一則訊息。[ 預設：停用 ]" />
 		<string id="WIP_MgB2J6Y" text="合約期限（年）" />
-		<string id="WIP_C1Ize46" text="AI 領主招募流浪者的合約年數。每年夏季第一天，若流浪者擔任隊伍職務或是戰士，且家族負擔得起，到期的合約會續簽並再次付款；否則他會回家。[ 預設：1 ]" />
+		<string id="WIP_C1Ize46" text="AI 領主招募流浪者的合約年數。每年夏季第一天，若流浪者擔任隊伍職務、治理封地或是戰士，且家族負擔得起，到期的合約會續簽並再次付款；否則他會回家。[ 預設：1 ]" />
 		<string id="WIP_gjY0DpG" text="離開前的欠薪天數" />
-		<string id="WIP_L3nnElm" text="每個季節的第一天，若 AI 隊伍在上一季中至少有這麼多天付不出薪餉，流浪者就會離開該隊伍。[ 預設：7 ]" />
+		<string id="WIP_L3nnElm" text="每個季節的第一天，若 AI 隊伍在上一季中至少有這麼多天付不出薪餉，流浪者就會離開該隊伍。若家族領袖有同樣多天付不出薪餉，治理封地的流浪者也會離開。[ 預設：7 ]" />
 		<string id="WIP_zIdFB8f" text="服役年數" />
 		<string id="WIP_8zDItIZ" text="每年夏季第一天，每位 AI 家族領袖可將其一名流浪者冊封為貴族。該流浪者至少需要在家族中待滿這麼多年。戰績最佳者勝出：先比獲勝戰鬥最多，再比擊敗敵人最多，最後比服役最久。[ 預設：3 ]" />
 		<string id="WIP_No9CuuL" text="獲勝戰鬥" />
@@ -219,6 +219,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER}不再為{CLAN}效力。" />
 		<string id="WIP_3qYiic1" text="{LEADER}將{WANDERER}冊封為{CLAN}的貴族。" />
 		<string id="WIP_xTWQy13" text="我不會追隨你。去找別人吧。" />
+		<string id="WIP_Rv8mQ2d" text="我是{CONVERSATION_HERO.FIRSTNAME}。我遊歷這片土地，誰付錢，我就為誰效力。" />
 		<string id="WIP_kor3KeW" text="{YEAR}年，在{?HAS_YEARS}服役{YEARS}年、{?}{\?}贏得{WON}場戰鬥、擊敗{DEFEATED}名敵人{?HAS_PLACE}（尤其是在{PLACE}附近的戰鬥中）{?}{\?}之後，由{LEADER}冊封為{CLAN}的貴族。" />
 		<string id="WIP_DGzHJu6" text="擊敗數：" />
 		<string id="WIP_8fH1tPQ" text="{TOTAL}（士兵 {TROOPS}，強盜 {BANDITS}，僱傭兵 {MERCENARIES}，英雄 {HEROES}）" />
@@ -242,5 +243,13 @@
 		<string id="WIP_f0LmS3t" text="戰士" />
 		<string id="WIP_aR4nV7c" text="全部職務" />
 		<string id="WIP_oL8eH2m" text="其他職務" />
+		<string id="WIP_h2Wn6Fc" text="女貴族最低戰鬥技能" />
+		<string id="WIP_u7Kd3Xq" text="AI 家族的女貴族戰鬥技能達到此值，才會以戰士身分隨隊；若戰士的通用最低值更高，則以通用值為準。能擔任隊伍職務的女貴族仍會隨隊，自己率領隊伍也不受影響。[ 預設：150 ]" />
+		<string id="WIP_g4Vr8Ts" text="AI 家族任命合適的總督" />
+		<string id="WIP_m9Pb2Ja" text="AI 家族會選擇其專長和技能對該城鎮或城堡有幫助的總督，為空缺的封地召回隊伍中沒有職務的成員，並且只有在有人能接替時才讓總督率領隊伍。停用 = 由遊戲選擇。[ 預設：啟用 ]" />
+		<string id="WIP_d6Qy5Le" text="流浪者可擔任總督" />
+		<string id="WIP_z3Hc7Ug" text="AI 家族也會任命已招募的流浪者為總督，並為空缺的封地招募流浪者。家族領袖每天付給他們薪餉。需要啟用「AI 家族任命合適的總督」。[ 預設：啟用 ]" />
+		<string id="WIP_k4Wn8Rt" text="流浪者可率領部隊" />
+		<string id="WIP_u7Fe3Lq" text="當 AI 家族有空餘的部隊名額而沒有領主可以帶隊時，由已招募的最佳流浪者率領部隊。他從不發起軍團，並會把部隊交給加入的領主。關閉 = 流浪者不再獲得新部隊；已在帶隊的流浪者保留部隊。[ 預設：啟用 ]" />
 	</strings>
 </base>

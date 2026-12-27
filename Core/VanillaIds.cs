@@ -33,6 +33,29 @@ internal static class VanillaIds
     internal const string HeroMainOptionsToken = "hero_main_options";
     internal const string LordPretalkToken = "lord_pretalk";
 
+    // LordConversationsCampaignBehavior: an unmet hero introduces himself.
+    internal const string LordIntroductionToken = "lord_introduction";
+
     // LordConversationsCampaignBehavior: the wanderer's answer to "I can use someone like you in my company."
     internal const string CompanionHireToken = "companion_hire";
+
+    // War Sails (NavalDLC NavalPerks): governor perks that don't work in every town and castle.
+    internal const string MasterShipwrightPerk = "MasterShipwright";
+    internal const string SalvagePerk = "Salvage";
+    internal const string ShipwrightsHandPerk = "ShipwrightsHand";
+    internal const string PortAuthorityPerk = "PortAuthority";
+    internal const string BlessingsOfTheSeaPerk = "BlessingsOfTheSea";
+    internal const string NightRaiderPerk = "NightRaider";
+    internal const string StreamlinedOperationsPerk = "StreamlinedOperations";
+    internal const string MerchantPrincePerk = "MerchantPrince";
+    internal const string MerchantFleetPerk = "MerchantFleet";
+    internal const string AccuracyTrainingPerk = "Accuracytraining"; // lowercase t in the game
+    internal const string NavalFightingTrainingPerk = "NavalFightingTraining";
+    internal const string FairWindsPerk = "FairWinds";
+    internal const string FavorableTidePerk = "FavorableTide";
+    internal const string TheCorsairsEdgePerk = "TheCorsairsEdge";
+    internal const string GhostShipPerk = "GhostShip";
+    internal const string MasterAnglerPerk = "MasterAngler";
+    internal const string TheHelmsmansShieldPerk = "TheHelmsmansShield";
+    internal const string RavenEyePerk = "RavenEye";
 }

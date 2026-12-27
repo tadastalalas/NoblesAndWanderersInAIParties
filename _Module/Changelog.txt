@@ -1,9 +1,29 @@
-﻿WIP v1.5.7.6 :
+﻿WIP v1.5.7.7 :
+
+- Fixed the conversation with a captured wanderer getting stuck: in a prison, after a battle, and when you find him as a prisoner of a defeated party.
+- Only if you also use Serve as Soldier: that mod could make a wanderer disappear from the map for good when you let him go after a battle. This mod now brings such wanderers back, also those already missing in your save. Serve as Soldier itself is fixed in its v1.5.7.9.
+- AI clans now choose proper governors for their towns and castles: lords or hired wanderers whose perks and skills help that place.
+   An empty town or castle calls back a lord or wanderer who rides in a party without a party role, or an AI lord hires a wanderer for the post.
+   A governor leaves to lead a party only when someone can replace him, or when his clan has no party at all.
+   New settings in AI Nobles: AI Clans Appoint Proper Governors (default On) and Wanderers Can Be Governors (default On).
+- Wanderers who govern get a daily wage from their clan leader and keep their contract like those with a party role.
+   They leave at the start of a season when the clan leader could not pay them on 7 or more days of the past one (Unpaid Wage Days Before Leaving).
+- Noblewomen of AI clans now ride along as fighters only from combat skill 150. Those who fill a party role still ride, and leading their own party is not affected.
+   New setting: Minimum Combat Skill For Noblewomen (AI Nobles, default 150).
+- AI clans now give a party to a hired wanderer when no lord of the clan can take it.
+   They keep wanderers ready for a free party slot, or call an idle one out of a party. A wanderer needed as governor stays in his fief.
+   When a leader dies or leaves, a lord in the party takes over, else the best hired wanderer in it.
+   Such a wanderer never starts an army, but his party can join one. He hands the party over when a lord joins it.
+   Leading a party counts like a party role for contracts and for being raised to lord. Party leaders are the last to be let go.
+   New setting: Wanderers Can Lead Parties (AI Nobles, default On). Off: no new parties for wanderers; those who already lead one keep it.
+   If you use Harvest and Production, put it above this mod in the launcher.
+
+WIP v1.5.7.6 :
 
 - Fixed visiting a wanderer or lord from the tavern or keep menu not starting the conversation when town roaming is on. A visited character now stays inside for an hour or until you leave the town.
 - Lords of your clan who are not your family can now found their own clan, like companions ("I wish to reward you for your services."), for example companions you made nobles.
-	- Their spouse, children and grandchildren in your clan go with them. Companions and lords of your clan riding in a party that leaves return to your party.
-	- Lords leading a caravan must be relieved of it first.
+   Their spouse, children and grandchildren in your clan go with them. Companions and lords of your clan riding in a party that leaves return to your party.
+   Lords leading a caravan must be relieved of it first.
 
 WIP v1.5.7.5 :
 
@@ -16,68 +36,68 @@ WIP v1.5.7.4 :
 WIP v1.5.7.3 :
 
 - AI lords now hire wanderers only for a reason, never by chance.
-	- A wanderer who is better than anyone in the lord's party at a role (surgeon, quartermaster, scout, engineer), or a fighter with 100 or more in his best combat skill.
-	- At most one hire per party visit and one per lord per season.
-	- Prefer Wanderers Who Fill A Role (AI Party Roles, default On): role wanderers first, then fighters. Off: fighters first.
-	- New setting: Fighter Minimum Combat Skill (AI Wanderers, default 100). Also used for nobles.
+   A wanderer who is better than anyone in the lord's party at a role (surgeon, quartermaster, scout, engineer), or a fighter with 100 or more in his best combat skill.
+   At most one hire per party visit and one per lord per season.
+   Prefer Wanderers Who Fill A Role (AI Party Roles, default On): role wanderers first, then fighters. Off: fighters first.
+   New setting: Fighter Minimum Combat Skill (AI Wanderers, default 100). Also used for nobles.
 - AI lords now pay wanderers the game's own hiring price, the same price you pay. The gold goes to the wanderer.
-	- A lord spends at most half of his own gold on one hire (new setting Max Share Of Gold For One Hire, AI Wanderers, default 50%).
+   A lord spends at most half of his own gold on one hire (new setting Max Share Of Gold For One Hire, AI Wanderers, default 50%).
 - Relation now changes the hiring price, for AI lords and for you: -10 or worse +20%, +10 or better -20%, +20 or better -50%.
-	- A wanderer with -20 or worse refuses to be hired, by AI lords and by you.
+   A wanderer with -20 or worse refuses to be hired, by AI lords and by you.
 - New setting: Hiring Price Multiplier (AI Wanderers, default 100%), for AI lords and for you.
-	- It replaces Recruitment Cost Multiplier and the player's Hiring Cost Multiplier.
+   It replaces Recruitment Cost Multiplier and the player's Hiring Cost Multiplier.
 - AI clans now use the same companion limit as you (clan tier + 3, plus perks).
-	- Override Companion Limit, Base Max Companions and Bonus Companions Per Clan Tier (Player) now apply to every AI clan too.
-	- Each party holds at most its share of the clan's wanderers; the clan leader's party twice as many.
+   Override Companion Limit, Base Max Companions and Bonus Companions Per Clan Tier (Player) now apply to every AI clan too.
+   Each party holds at most its share of the clan's wanderers; the clan leader's party twice as many.
 - AI wanderers now serve under contracts (new settings group AI Wanderers / Contracts).
-	- A hire lasts 1 year (Contract Length, default 1). On the first day of summer an expired contract is renewed and paid again if the wanderer holds a party role or is a fighter and the lord whose party he rides with can afford him (the clan leader when he rides in no party); otherwise he goes home.
-	- Years of service count from joining the clan; moving to another party of the same clan keeps them.
-	- On the first day of each season, wanderers leave a party that could not pay its wages on 7 or more days of the past season (Unpaid Wage Days Before Leaving, default 7).
-	- A clan over its companion limit lets its least successful wanderer go, one per season.
-	- Wanderers going home walk to their birth town, else the nearest town of their culture, else the nearest town.
-	- Wanderers are no longer dismissed at random.
-	- Your own companions are not affected.
+   A hire lasts 1 year (Contract Length, default 1). On the first day of summer an expired contract is renewed and paid again if the wanderer holds a party role or is a fighter and the lord whose party he rides with can afford him (the clan leader when he rides in no party); otherwise he goes home.
+   Years of service count from joining the clan; moving to another party of the same clan keeps them.
+   On the first day of each season, wanderers leave a party that could not pay its wages on 7 or more days of the past season (Unpaid Wage Days Before Leaving, default 7).
+   A clan over its companion limit lets its least successful wanderer go, one per season.
+   Wanderers going home walk to their birth town, else the nearest town of their culture, else the nearest town.
+   Wanderers are no longer dismissed at random.
+   Your own companions are not affected.
 - AI wanderers are now raised to the nobility for their merit, never by chance.
-	- On the first day of summer each AI clan leader may raise one wanderer with 3 years of service, 20 battles won and 10 enemies defeated. A wanderer with a party role needs half the battles and enemies.
-	- No promotion while the clan has 4 + 4 × clan tier living lords or more, children included (Noble Cap Override, default 0 = this rule).
-	- New settings in AI Wanderers / Promotion: Years Of Service (3), Battles Won (20), Enemies Defeated (10), Party Role Halves Battle Requirements (On), Noble Cap Override (0), Show Promotion Messages (On).
-	- A raised wanderer's encyclopedia page tells by whom, when, and after which service and battles he was raised.
+   On the first day of summer each AI clan leader may raise one wanderer with 3 years of service, 20 battles won and 10 enemies defeated. A wanderer with a party role needs half the battles and enemies.
+   No promotion while the clan has 4 + 4 × clan tier living lords or more, children included (Noble Cap Override, default 0 = this rule).
+   New settings in AI Wanderers / Promotion: Years Of Service (3), Battles Won (20), Enemies Defeated (10), Party Role Halves Battle Requirements (On), Noble Cap Override (0), Show Promotion Messages (On).
+   A raised wanderer's encyclopedia page tells by whom, when, and after which service and battles he was raised.
 - New: battle records in the encyclopedia.
-	- Hero pages show enemies defeated (troops, bandits, mercenaries, heroes), battles won and the largest victory. Troop pages show enemies defeated.
-	- The hero and troop lists can be sorted by Defeated.
-	- Counting starts when you install this version.
+   Hero pages show enemies defeated (troops, bandits, mercenaries, heroes), battles won and the largest victory. Troop pages show enemies defeated.
+   The hero and troop lists can be sorted by Defeated.
+   Counting starts when you install this version.
 - Minor factions no longer hire wanderers, promote them or move their nobles into parties. Their wanderers go home on the first day of summer.
 - AI nobles now join clan parties only when they fill a party role or are fighters, and leave when they no longer do.
-	- The clan leader, governors, the first heir, pregnant nobles, hostages (Bellum Civile) and children are never moved. One adult lord of each clan always stays home.
+   The clan leader, governors, the first heir, pregnant nobles, hostages (Bellum Civile) and children are never moved. One adult lord of each clan always stays home.
 - Removed Promote To Save Clan. When a clan is destroyed, its wanderers go home.
 - New setting: Wanderers Per Town (Tavern Spawns, default 6). It replaces Min and Max Wanderers Per Tavern.
-	- A new game fills every town to this number.
-	- With Wanderer Continuity, each kingdom gets one new wanderer on the first day of every season, in its capital or in its nearest town below this number. Yearly New Wanderers was removed.
+   A new game fills every town to this number.
+   With Wanderer Continuity, each kingdom gets one new wanderer on the first day of every season, in its capital or in its nearest town below this number. Yearly New Wanderers was removed.
 - Hire Same Culture Only and Promote Same Culture Only are now on by default. Existing Mod Configuration Menu settings are kept.
 - Starting Wanderers Per Party is now 0 (off) by default: AI clans start without wanderers, like you. Existing Mod Configuration Menu settings are kept.
 - New setting: Show AI Hire And Departure Messages (AI Wanderers, default Off). It replaces Show Recruitment Messages and Show Dismissal Messages.
 - Removed settings: Recruitment Chance, Recruitment Cost Multiplier, Max Wanderers Per Clan, Max Wanderers Bonus Per Clan Tier, Dismiss If No Party Available, Allow Pregnant Wanderers, Eligible Wanderer Gender, Promotion Chance, Max Nobles Per Clan, Max Nobles Bonus Per Clan Tier, Promote To Save Clan, Dismissal Chance, Role Wanderer Hire Chance Multiplier, Join Chance, Join Chance On Visit, Leave Chance, Allow Pregnant Nobles, Eligible Noble Gender, Min and Max Wanderers Per Tavern, Yearly New Wanderers, Hiring Cost Multiplier.
-	- Leave Party When: Always now always lets a noble leave to lead a new party, without a chance.
+   Leave Party When: Always now always lets a noble leave to lead a new party, without a chance.
 - Fixed the mod's changes possibly not applying at all on some installs.
 - The mod's folder is now Modules\NoblesAndWanderersInAIParties. Delete the old Modules\WanderersInParties folder; never keep both.
-	- Saves keep working: when loading an older save, the game asks whether to load it with different modules. Choose Yes; nothing is lost.
-	- Mod Configuration Menu settings are kept. Without it, copy your changes from the old ModConfiguration.xml before deleting the old folder.
+   Saves keep working: when loading an older save, the game asks whether to load it with different modules. Choose Yes; nothing is lost.
+   Mod Configuration Menu settings are kept. Without it, copy your changes from the old ModConfiguration.xml before deleting the old folder.
 - Wanderer encyclopedia pages now describe the wanderer: where he is from, whom he serves, and his party and roles, or where he is looking for work. Text added by other mods is kept.
-	- "Serves" names the lord whose party he rides with now, so it follows him after a capture or a move to another party. In no party: only his clan. Your companions always serve you.
-	- A raised wanderer's page also tells his current party and roles.
+   "Serves" names the lord whose party he rides with now, so it follows him after a capture or a move to another party. In no party: only his clan. Your companions always serve you.
+   A raised wanderer's page also tells his current party and roles.
 - Wanderer encyclopedia pages now list dated service events: entered the service of a lord, left the clan, raised to lord. Older saves get the hiring event from the hire day.
 - Hovering a hero (clan page, encyclopedia) now shows his party and his roles there.
 - The battle records on encyclopedia hero pages now have their own Battle Records heading.
 - The party map tooltip now names who holds every party role. Roles the party leader keeps are shown in one row: All roles when nobody else holds one, Other roles otherwise.
 - Fixed a crash on the campaign map when an enemy party held prisoner a wanderer who had just left an AI clan.
-	- A wanderer who leaves his clan while he is a prisoner now stays in it until he is free, then goes home.
-	- Saves that already have this problem are repaired on load: the wanderer is freed and sent home.
+   A wanderer who leaves his clan while he is a prisoner now stays in it until he is free, then goes home.
+   Saves that already have this problem are repaired on load: the wanderer is freed and sent home.
 - When a party's AI crashes the game, the mod's log (Modules\NoblesAndWanderersInAIParties\logs) now describes that party, its leader and its troops. Please send it with crash reports.
 - Fixed a crash on the campaign map when a wanderer leaving an AI clan took command of a party.
 - Wanderers hired by AI lords no longer lead parties. When a lord dies or a party loses its leader, another lord takes over, or the party disbands.
 - Fixed wanderers being treated as one-handed fighters after loading a save a second time without restarting the game: wrong troop gear, and fighters not kept on at contract renewal.
 - Fixed a crash on the campaign map when a rebel clan that had lost its town was wiped out.
-	- Rebel clans no longer hire wanderers.
+   Rebel clans no longer hire wanderers.
 
 WIP v1.5.7.2 :
 
@@ -86,36 +106,36 @@ WIP v1.5.7.2 :
 WIP v1.5.7.1 :
 
 - New feature: Starting Wanderers (AI Wanderers, new campaigns only).
-	- On a new campaign, each lord party of an AI kingdom clan starts with new wanderers, free (Starting Wanderers Per Party, default 2, 0 = off).
-	- The clan wanderer limit still applies; ruling clans and higher-tier clans are filled first, and the clan leader's party first within a clan.
-	- Uses Hire Same Culture Only, Eligible Wanderer Gender, Unique Wanderers Only and Give Troop Equipment On Join.
-	- New setting: Starting Wanderers Only For Clan Leaders (default Off).
+   On a new campaign, each lord party of an AI kingdom clan starts with new wanderers, free (Starting Wanderers Per Party, default 2, 0 = off).
+   The clan wanderer limit still applies; ruling clans and higher-tier clans are filled first, and the clan leader's party first within a clan.
+   Uses Hire Same Culture Only, Eligible Wanderer Gender, Unique Wanderers Only and Give Troop Equipment On Join.
+   New setting: Starting Wanderers Only For Clan Leaders (default Off).
 - New feature: Dress New Wanderers (AI Wanderers / Equipment, default On).
-	- Every new wanderer now starts in a tier 3 to 5 troop outfit of their own culture that fits their best weapon skill, with a horse only if their Riding is higher than their Athletics.
-	- Only battle gear changes; quest and story characters keep their gear. Wanderers already in your campaign keep theirs.
-	- Better gear makes them more expensive to hire.
-	- With Give Troop Equipment On Join, an AI clan of the same culture keeps that outfit; other clans replace it.
+   Every new wanderer now starts in a tier 3 to 5 troop outfit of their own culture that fits their best weapon skill, with a horse only if their Riding is higher than their Athletics.
+   Only battle gear changes; quest and story characters keep their gear. Wanderers already in your campaign keep theirs.
+   Better gear makes them more expensive to hire.
+   With Give Troop Equipment On Join, an AI clan of the same culture keeps that outfit; other clans replace it.
 - Fixed wanderers hired by AI clans getting random or incomplete gear with Give Troop Equipment On Join.
-	- Their whole battle gear is now replaced by the outfit of a tier 3 to 5 troop of the kingdom's culture that fits their best weapon skill. If no troop of that culture fits, mercenary and minor faction troops are used.
-	- Wanderers with higher Riding than Athletics get a horse; the others don't keep their old horse.
-	- Bows and crossbows come with 2 stacks of arrows or bolts; wanderers whose best skill is Throwing get 2 stacks of throwing weapons.
-	- Half of the old gear's value is paid to the clan leader.
-	- While it is on, wanderers no longer buy missing gear; upgrades still happen.
+   Their whole battle gear is now replaced by the outfit of a tier 3 to 5 troop of the kingdom's culture that fits their best weapon skill. If no troop of that culture fits, mercenary and minor faction troops are used.
+   Wanderers with higher Riding than Athletics get a horse; the others don't keep their old horse.
+   Bows and crossbows come with 2 stacks of arrows or bolts; wanderers whose best skill is Throwing get 2 stacks of throwing weapons.
+   Half of the old gear's value is paid to the clan leader.
+   While it is on, wanderers no longer buy missing gear; upgrades still happen.
 - AI wanderers now only buy or upgrade gear they have the skill to use.
-	- Bows and crossbows are bought together with ammo, ammo only for a bow or crossbow they carry, and horses only for riders.
+   Bows and crossbows are bought together with ammo, ammo only for a bow or crossbow they carry, and horses only for riders.
 - Culture-Matched Equipment Only is now on by default and also allows items without a culture. Existing MCM settings are kept.
 - New setting: Full Gear Replacement On Promotion (AI Wanderers / Equipment, default On).
-	- A promoted wanderer's whole battle gear is replaced by a lord's gear; when off, only the lord's filled slots are copied.
-	- Half of the replaced gear's value is paid to the new lord.
+   A promoted wanderer's whole battle gear is replaced by a lord's gear; when off, only the lord's filled slots are copied.
+   Half of the replaced gear's value is paid to the new lord.
 
 WIP v1.5.7.0 :
 
 - Mod Configuration Menu is now optional.
-	- Without it, change the settings in Modules\WanderersInParties\ModConfiguration.xml. The file is read every time a campaign is started or loaded.
-	- Without it, the Refresh All Taverns Now and Clear Excess Wanderers buttons are not available.
+   Without it, change the settings in Modules\WanderersInParties\ModConfiguration.xml. The file is read every time a campaign is started or loaded.
+   Without it, the Refresh All Taverns Now and Clear Excess Wanderers buttons are not available.
 - Replaced the Debug Messages setting with Logging for debugging (Technical settings, default Off).
-	- It writes to Modules\WanderersInParties\logs instead of showing messages on screen.
+   It writes to Modules\WanderersInParties\logs instead of showing messages on screen.
 - Added translations for 12 languages.
-	- Simplified and Traditional Chinese translated by Cartoonist.
+   Simplified and Traditional Chinese translated by Cartoonist.
 - Supports game versions 1.5.7, 1.4.8 and 1.4.7 in one download.
 - Version numbers now follow the newest supported game version (1.5.7.0 comes after 1.8.0).

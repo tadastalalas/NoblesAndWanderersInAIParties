@@ -173,14 +173,19 @@ internal class PartyManagementService
     private void TryPromoteToPartyLeader(Hero candidate, MobileParty party)
     {
         Hero current = party.LeaderHero;
-        if (ModSettings.NoblesPartySwap == SwapMode.Never || !candidate.IsLord || candidate.IsNoncombatant
-            || current == null || current.IsClanLeader) return;
-        if (!ShouldBecomeLeader(candidate, current)) return;
+        if (current == null || !candidate.IsLord || candidate.IsNoncombatant) return;
+        if (!TakesOverFromWanderer(candidate, current)
+            && (ModSettings.NoblesPartySwap == SwapMode.Never || current.IsClanLeader || !ShouldBecomeLeader(candidate, current)))
+            return;
 
         string oldPartyName = party.Name.ToString();
         party.ChangePartyLeader(candidate);
         if (WipLog.IsDebugEnabled) WipLog.Debug($"{candidate.Name} became new leader of: {oldPartyName}.");
     }
+
+    // A lord never rides under a hired wanderer, whatever Leadership Swap says. The wanderer stays in the party.
+    private static bool TakesOverFromWanderer(Hero candidate, Hero current) =>
+        ClanRules.IsHiredAiWanderer(current) && !candidate.IsChild && candidate.CanLeadParty();
 
     // CommandThenAge = command score, age breaks ties. AgeThenCommand = age, command score breaks ties.
     private static bool ShouldBecomeLeader(Hero candidate, Hero current) =>

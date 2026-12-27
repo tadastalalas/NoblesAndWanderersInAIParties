@@ -9,7 +9,6 @@ using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
-using WanderersInParties.Compat;
 using WanderersInParties.Core;
 using WanderersInParties.Data;
 using WanderersInParties.Diagnostics;
@@ -17,6 +16,7 @@ using WanderersInParties.Diagnostics;
 namespace WanderersInParties.Behaviors;
 
 // WIP-FEATURE: AI clan nobles ride in clan parties when they fill a party role or are fighters; they leave when they no longer do or the clan needs a party leader. Clan leader, governors, first heir, pregnant heroes, hostages and children are never moved; one adult lord stays home | gate: setting:NoblesParty
+// WIP-FEATURE: While an AI clan has an open party slot no lord can take, its best hired wanderers stay free for it; the best idle rider is called out of his party when none is free | gate: setting:WandererPartyLeaders
 internal class NoblePartyService
 {
     private readonly PartyManagementService _partyManagement;
@@ -26,40 +26,6 @@ internal class NoblePartyService
         _partyManagement = partyManagement;
     }
 
-    // The clan's first heir is looked up once per pass and only when needed (GetHeirApparents is not free; Bellum Civile patches it).
-    private sealed class Protection
-    {
-        private readonly Clan _clan;
-        private bool _heirResolved;
-        private Hero? _firstHeir;
-
-        internal Protection(Clan clan) => _clan = clan;
-
-        // Never moved by the mod, neither into nor out of a party.
-        internal bool IsProtected(Hero h) =>
-            h.IsClanLeader || h.GovernorOf != null || h.IsPregnant || h.IsChild || h == FirstHeir || BellumCompat.IsHostage(h);
-
-        private Hero? FirstHeir
-        {
-            get
-            {
-                if (_heirResolved) return _firstHeir;
-                _heirResolved = true;
-                if (_clan.Leader == null) return null;
-                int best = int.MinValue;
-                foreach (KeyValuePair<Hero, int> pair in _clan.GetHeirApparents())
-                {
-                    if (pair.Key != null && pair.Value > best)
-                    {
-                        best = pair.Value;
-                        _firstHeir = pair.Key;
-                    }
-                }
-                return _firstHeir;
-            }
-        }
-    }
-
     public void ProcessNoblesInParties(Clan clan)
     {
         if (!ModSettings.NoblesParty)
@@ -67,7 +33,7 @@ internal class NoblePartyService
 
         int partyLimit = Campaign.Current.Models.ClanTierModel.GetPartyLimitForTier(clan, clan.Tier);
         int partyCount = clan.WarPartyComponents.Count;
-        Protection protection = new(clan);
+        NobleProtection protection = new(clan);
 
         if (partyCount > 0)
         {
@@ -80,8 +46,66 @@ internal class NoblePartyService
             AssignNoblesToParties(clan, partyLimit, partyCount, protection);
     }
 
+    // Runs after the nobles: riding lords are released first. Vanilla gives the party on a later daily tick (HeroSpawnCampaignBehaviorPatch).
+    public void KeepWanderersReady(Clan clan)
+    {
+        int slots = CountSlotsForWanderers(clan, out float clanScore);
+        if (slots <= 0) return;
+
+        int missing = slots - GetReadyWanderers(clan, slots, clanScore).Count;
+        if (missing <= 0) return;
+
+        List<Hero> riders = [];
+        MBReadOnlyList<Hero> companions = clan.Companions;
+        for (int i = 0; i < companions.Count; i++)
+        {
+            Hero h = companions[i];
+            if (EligibilityChecker.IsIdleRider(h, clan) && VanillaScores.CanSpawnParty(h, clanScore) && WandererLeaders.CanBeChosenAsLeader(h))
+                riders.Add(h);
+        }
+        riders.Sort(VanillaScores.ByCommandScoreDesc);
+
+        for (int i = 0; i < riders.Count && missing > 0; i++, missing--)
+            RemoveNobleFromParty(riders[i]);
+    }
+
+    // Free wanderers who wait for a new party and so join none. Empty when lords can fill every open slot.
+    public static List<Hero> GetReadyWanderers(Clan clan)
+    {
+        int slots = CountSlotsForWanderers(clan, out float clanScore);
+        return slots > 0 ? GetReadyWanderers(clan, slots, clanScore) : [];
+    }
+
+    private static List<Hero> GetReadyWanderers(Clan clan, int slots, float clanScore)
+    {
+        List<Hero> result = [];
+        MBReadOnlyList<Hero> companions = clan.Companions;
+        for (int i = 0; i < companions.Count; i++)
+        {
+            Hero h = companions[i];
+            if (h.PartyBelongedTo == null && VanillaScores.CanSpawnParty(h, clanScore) && WandererLeaders.CanBeChosenAsLeader(h))
+                result.Add(h);
+        }
+        result.Sort(VanillaScores.ByCommandScoreDesc);
+        if (result.Count > slots) result.RemoveRange(slots, result.Count - slots);
+        return result;
+    }
+
+    // Open party slots of the clan minus the lords who can take one.
+    private static int CountSlotsForWanderers(Clan clan, out float clanScore)
+    {
+        clanScore = 0f;
+        if (!ModSettings.WandererPartyLeaders) return 0;
+
+        int slots = Campaign.Current.Models.ClanTierModel.GetPartyLimitForTier(clan, clan.Tier) - clan.WarPartyComponents.Count;
+        if (slots <= 0) return 0;
+
+        clanScore = VanillaScores.ClanPartyScore(clan);
+        return slots - GetFreeCommanders(clan, clanScore).Count;
+    }
+
     // Someone better now holds his role and he is no fighter: he goes home.
-    private void RemoveRidersWithoutReason(Clan clan, Protection protection)
+    private void RemoveRidersWithoutReason(Clan clan, NobleProtection protection)
     {
         List<Hero> leaving = [];
         MBReadOnlyList<Hero> heroes = clan.Heroes;
@@ -97,7 +121,7 @@ internal class NoblePartyService
     }
 
     // NoblesMaxPerParty was only checked at join time; promotions and lowered settings could exceed it.
-    private void EnforceNoblesMaxPerParty(Clan clan, Protection protection)
+    private void EnforceNoblesMaxPerParty(Clan clan, NobleProtection protection)
     {
         int max = ModSettings.NoblesMaxPerParty;
         if (max <= 0) return;
@@ -126,7 +150,7 @@ internal class NoblePartyService
         }
     }
 
-    private void AssignNoblesToParties(Clan clan, int partyLimit, int partyCount, Protection protection)
+    private void AssignNoblesToParties(Clan clan, int partyLimit, int partyCount, NobleProtection protection)
     {
         List<Hero> nobles = GetJoinableNobles(clan, partyLimit, partyCount, protection);
         int atHome = CountLordsAtHome(clan);
@@ -151,10 +175,13 @@ internal class NoblePartyService
             List<Hero> wanderers = [];
             foreach (Hero h in settlement.HeroesWithoutParty)
                 if (h != null && h.IsWanderer && h.CompanionOf == clan && h.HeroState == Hero.CharacterStates.Active
-                    && EligibilityChecker.CanRideInParty(h))
+                    && EligibilityChecker.CanRideInParty(h) && !GovernorRules.IsOnDuty(h) && !GovernorRules.IsWantedAsGovernor(h))
                     wanderers.Add(h);
+            List<Hero> ready = wanderers.Count > 0 ? GetReadyWanderers(clan) : [];
             for (int i = 0; i < wanderers.Count; i++)
-                _partyManagement.AssignWandererToParty(wanderers[i], clan, party);
+            {
+                if (!ready.Contains(wanderers[i])) _partyManagement.AssignWandererToParty(wanderers[i], clan, party);
+            }
         }
 
         if (!ModSettings.NoblesParty || !ModSettings.NoblesJoinInPerson) return;
@@ -162,7 +189,7 @@ internal class NoblePartyService
         int partyCount = clan.WarPartyComponents.Count;
         if (partyCount < partyLimit && !ModSettings.NoblesPartyLimit) return;
 
-        Protection protection = new(clan);
+        NobleProtection protection = new(clan);
         List<Hero> nobles = GetJoinableNobles(clan, partyLimit, partyCount, protection);
         int atHome = CountLordsAtHome(clan);
         for (int i = 0; i < nobles.Count && atHome > 1; i++)
@@ -177,7 +204,7 @@ internal class NoblePartyService
     }
 
     private static bool HasReasonToJoin(Hero noble, MobileParty party) =>
-        HireReasons.IsFighter(noble) || HireReasons.FillsRoleGap(noble, party);
+        HireReasons.IsRidingFighter(noble) || HireReasons.FillsRoleGap(noble, party);
 
     // Adult lords of the clan not in a party and not prisoners. At least one of them always stays home.
     private static int CountLordsAtHome(Clan clan)
@@ -191,8 +218,8 @@ internal class NoblePartyService
         return count;
     }
 
-    // Free eligible nobles, minus lords vanilla will give their own party next tick. Best commander first.
-    private List<Hero> GetJoinableNobles(Clan clan, int partyLimit, int partyCount, Protection protection)
+    // Free eligible nobles, minus lords vanilla will give their own party next tick and those an empty fief needs. Best commander first.
+    private List<Hero> GetJoinableNobles(Clan clan, int partyLimit, int partyCount, NobleProtection protection)
     {
         List<Hero> reserved = GetFreeCommanders(clan, VanillaScores.ClanPartyScore(clan));
         int reservedCount = Math.Max(0, Math.Min(partyLimit - partyCount, reserved.Count));
@@ -204,7 +231,7 @@ internal class NoblePartyService
         for (int i = 0; i < heroes.Count; i++)
         {
             Hero h = heroes[i];
-            if (IsFreeLord(h) && !reserved.Contains(h) && !protection.IsProtected(h))
+            if (IsFreeLord(h) && !reserved.Contains(h) && !protection.IsProtected(h) && !GovernorRules.IsWantedAsGovernor(h))
                 nobles.Add(h);
         }
         nobles.Sort(VanillaScores.ByCommandScoreDesc);
@@ -225,6 +252,8 @@ internal class NoblePartyService
                                  ?? SettlementHelper.FindNearestSettlementToMobileParty(party, MobileParty.NavigationType.All,
                                      s => s.IsTown && !s.IsUnderSiege && !s.MapFaction.IsAtWarWith(noble.MapFaction));
 
+        if (destination == null && noble.IsWanderer) return; // vanilla never moves an active wanderer out of nowhere
+
         party.MemberRoster.RemoveTroop(noble.CharacterObject);
         if (destination != null)
             EnterSettlementAction.ApplyForCharacterOnly(noble, destination);
@@ -234,7 +263,7 @@ internal class NoblePartyService
 
     // Vanilla HeroSpawnCampaignBehavior only hands parties to lords with PartyBelongedTo == null,
     // so riders are released while the clan is BELOW its party limit. Vanilla spawns next daily tick.
-    private void ReleaseNoblesToLeadParties(Clan clan, int partyLimit, int partyCount, Protection protection)
+    private void ReleaseNoblesToLeadParties(Clan clan, int partyLimit, int partyCount, NobleProtection protection)
     {
         LeaveMode mode = ModSettings.NoblesPartyLeave;
         if (mode == LeaveMode.Never) return;
@@ -274,7 +303,7 @@ internal class NoblePartyService
         }
     }
 
-    private List<Hero> GetSpawnableRiders(Clan clan, float clanScore, Protection protection)
+    private List<Hero> GetSpawnableRiders(Clan clan, float clanScore, NobleProtection protection)
     {
         List<Hero> result = [];
         float consider = ModSettings.NoblesPartyLeaveConsider;
@@ -291,7 +320,7 @@ internal class NoblePartyService
         return result;
     }
 
-    // Same filter as vanilla GetBestAvailableCommander (governors and clan leader included).
+    // Same filter as vanilla GetBestAvailableCommander with HeroSpawnCampaignBehaviorPatch (clan leader and replaceable governors included).
     private static List<Hero> GetFreeCommanders(Clan clan, float clanScore)
     {
         List<Hero> result = [];
@@ -299,7 +328,7 @@ internal class NoblePartyService
         for (int i = 0; i < heroes.Count; i++)
         {
             Hero h = heroes[i];
-            if (IsFreeLord(h) && VanillaScores.CanSpawnParty(h, clanScore)) result.Add(h);
+            if (IsFreeLord(h) && VanillaScores.CanSpawnParty(h, clanScore) && !GovernorRules.IsNeededInFief(h)) result.Add(h);
         }
         result.Sort(VanillaScores.ByCommandScoreDesc);
         return result;

@@ -53,12 +53,16 @@
     <AiNobles>
         <NoblesParty>true</NoblesParty>
         <NoblesPartyLimit>false</NoblesPartyLimit>
+        <NoblewomenMinCombatSkill>150</NoblewomenMinCombatSkill>  <!-- 0 to 300 -->
         <NoblesMaxPerParty>0</NoblesMaxPerParty>  <!-- 0 to 20 -->
         <NoblesWhichParty>HiringParty</NoblesWhichParty>  <!-- Random | FewestTroops | FewestHeroes | ClanLeaderParty | BestRelation | HiringParty -->
         <NoblesPartySwap>CommandThenAge</NoblesPartySwap>  <!-- Never | CommandThenAge | AgeThenCommand -->
         <NoblesRoamTownCenter>true</NoblesRoamTownCenter>
         <NobleRoamChance>0.25</NobleRoamChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
         <MaxRoamingNobles>3</MaxRoamingNobles>  <!-- 1 to 20 -->
+        <AiGovernors>true</AiGovernors>
+        <WandererGovernors>true</WandererGovernors>
+        <WandererPartyLeaders>true</WandererPartyLeaders>
     </AiNobles>
     <!-- AI Nobles / Leave Settings -->
     <AiNoblesLeave>

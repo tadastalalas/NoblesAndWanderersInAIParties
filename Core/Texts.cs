@@ -146,13 +146,13 @@ internal static class Texts
         public const string MaxHireGoldShare = "{=WIP_tFk2Twi}Max Share Of Gold For One Hire";
         public const string MaxHireGoldShareHint = "{=WIP_xX2ZMuP}An AI lord hires a wanderer only if the price is at most this share of his own gold. The same rule applies when a contract is renewed. (Default: 50%)";
         public const string FighterMinCombatSkill = "{=WIP_0L35izH}Fighter Minimum Combat Skill";
-        public const string FighterMinCombatSkillHint = "{=WIP_i45FEqu}A wanderer or noble whose best combat skill (One Handed, Two Handed, Polearm, Bow, Crossbow or Throwing) is at least this counts as a fighter: a reason for AI lords to hire him or take him into a party. (Default: 100)";
+        public const string FighterMinCombatSkillHint = "{=WIP_i45FEqu}A wanderer or noble whose best combat skill (One Handed, Two Handed, Polearm, Bow, Crossbow or Throwing) is at least this counts as a fighter: a reason for AI lords to hire him or take him into a party. Noblewomen also need Minimum Combat Skill For Noblewomen to ride along. (Default: 100)";
         public const string ShowHireDepartureMessages = "{=WIP_0Bmry6j}Show AI Hire And Departure Messages";
         public const string ShowHireDepartureMessagesHint = "{=WIP_KwJ91zV}Show a message when an AI lord hires a wanderer or a wanderer leaves an AI clan. (Default: Off)";
         public const string ContractYears = "{=WIP_MgB2J6Y}Contract Length (Years)";
-        public const string ContractYearsHint = "{=WIP_C1Ize46}AI lords hire wanderers for this many years. On the first day of summer, an expired contract is renewed and paid again if the wanderer holds a party role or is a fighter and the clan can afford him; otherwise he goes home. (Default: 1)";
+        public const string ContractYearsHint = "{=WIP_C1Ize46}AI lords hire wanderers for this many years. On the first day of summer, an expired contract is renewed and paid again if the wanderer holds a party role, governs a fief or is a fighter and the clan can afford him; otherwise he goes home. (Default: 1)";
         public const string UnpaidWageDays = "{=WIP_gjY0DpG}Unpaid Wage Days Before Leaving";
-        public const string UnpaidWageDaysHint = "{=WIP_L3nnElm}On the first day of each season, wanderers leave an AI party that could not pay its wages on at least this many days of the past season. (Default: 7)";
+        public const string UnpaidWageDaysHint = "{=WIP_L3nnElm}On the first day of each season, wanderers leave an AI party that could not pay its wages on at least this many days of the past season. Wanderers who govern a fief leave when the clan leader could not pay them that often. (Default: 7)";
         public const string PromotionYearsOfService = "{=WIP_zIdFB8f}Years Of Service";
         public const string PromotionYearsOfServiceHint = "{=WIP_8zDItIZ}On the first day of summer, each AI clan leader may raise one of his wanderers to the nobility. The wanderer needs at least this many years with the clan. The best record wins: most battles won, then most enemies defeated, then longest service. (Default: 3)";
         public const string PromotionBattlesWon = "{=WIP_No9CuuL}Battles Won";
@@ -206,9 +206,11 @@ internal static class Texts
         public const string PreferRoleWanderers = "{=WP_MCM_AI_ROLES_HIRE}Prefer Wanderers Who Fill A Role";
         public const string PreferRoleWanderersHint = "{=WP_MCM_AI_ROLES_HIRE_HINT}AI lords hire a wanderer only for a reason: he is more skilled than anyone in the party for a role (Surgeon, Quartermaster, Scout, Engineer, in this order), or he is a fighter. On: role wanderers first, then fighters. Off: fighters first. Roles need Enable AI Party Roles. (Default: On)";
         public const string NoblesParty = "{=WP_MCM_NOBLES}Enable Nobles In Parties";
-        public const string NoblesPartyHint = "{=WP_MCM_NOBLES_HINT}Idle clan nobles join their clan's parties when they fill a party role or are fighters, and leave when they no longer do. The clan leader, governors, the first heir, pregnant nobles, hostages and children are never moved, and one adult lord always stays home. (Default: On)";
+        public const string NoblesPartyHint = "{=WP_MCM_NOBLES_HINT}Idle clan nobles join their clan's parties when they fill a party role or are fighters, and leave when they no longer do. Nobles needed as governors of an empty fief stay home. The clan leader, governors, the first heir, pregnant nobles, hostages and children are never moved, and one adult lord always stays home. (Default: On)";
         public const string NoblesPartyLimit = "{=WP_MCM_NOBLES_JOIN_EARLY}Join Even Below Party Limit";
         public const string NoblesPartyLimitHint = "{=WP_MCM_NOBLES_JOIN_EARLY_HINT}Nobles join parties even while the clan could still field more parties. Off = only when the clan's party limit is reached. (Default: Off)";
+        public const string NoblewomenMinCombatSkill = "{=WIP_h2Wn6Fc}Minimum Combat Skill For Noblewomen";
+        public const string NoblewomenMinCombatSkillHint = "{=WIP_u7Kd3Xq}Noblewomen of AI clans ride along as fighters only from this combat skill; the general minimum for fighters still counts when it is higher. Those who fill a party role still ride, and leading their own party is not affected. (Default: 150)";
         public const string NoblesMaxPerParty = "{=WP_MCM_NOBLES_MAX_PARTY}Max Nobles Per Party";
         public const string NoblesMaxPerPartyHint = "{=WP_MCM_NOBLES_MAX_PARTY_HINT}Maximum non-leader nobles a single party may hold. 0 = unlimited. (Default: 0)";
         public const string NoblesWhichPartyMode = "{=WP_MCM_NOBLES_PARTY_WHICH}Which Party To Join";
@@ -221,6 +223,12 @@ internal static class Texts
         public const string NobleRoamChanceHint = "{=WIP_y6Gm4Rd}Daily chance for each visiting lord to walk the streets. (Default: 25%)";
         public const string MaxRoamingNobles = "{=WIP_c7Jp2Nf}Max Roaming Nobles Per Town";
         public const string MaxRoamingNoblesHint = "{=WIP_v4Ls8Qe}Most lords walking a town's streets at once. (Default: 3)";
+        public const string AiGovernors = "{=WIP_g4Vr8Ts}AI Clans Appoint Proper Governors";
+        public const string AiGovernorsHint = "{=WIP_m9Pb2Ja}AI clans choose governors whose perks and skills help that town or castle, call idle riders back to an empty fief, and let a governor lead a party only when someone can replace him. Off = the game chooses. (Default: On)";
+        public const string WandererGovernors = "{=WIP_d6Qy5Le}Wanderers Can Be Governors";
+        public const string WandererGovernorsHint = "{=WIP_z3Hc7Ug}AI clans also appoint their hired wanderers as governors and hire wanderers for an empty fief. The clan leader pays them a daily wage. Needs AI Clans Appoint Proper Governors. (Default: On)";
+        public const string WandererPartyLeaders = "{=WIP_k4Wn8Rt}Wanderers Can Lead Parties";
+        public const string WandererPartyLeadersHint = "{=WIP_u7Fe3Lq}When no lord of an AI clan can take a free party slot, its best hired wanderer leads the party. He never starts an army and hands the party over to a lord who joins it. Off = no new parties for wanderers; those who already lead one keep it. (Default: On)";
         public const string NoblesPartyLeaveMode = "{=WP_MCM_NOBLES_LEAVE}Leave Party When";
         public const string NoblesPartyLeaveModeHint = "{=WP_MCM_NOBLES_LEAVE_HINT}When a noble riding in a party leaves it so the clan can field a new party. Checked only while the clan is below its party limit; the game spawns the party next day. (Default: No Free Nobles Or Better Candidate)";
         public const string NoblesPartyLeaveConsider = "{=WP_MCM_NOBLES_LEAVE_CONSIDER}Consider Leaving At Party Size";
@@ -312,6 +320,10 @@ internal static class Texts
 
         #region Hire dialog
         public const string HireRefusal = "{=WIP_xTWQy13}I won't follow you. Find someone else.";
+        #endregion
+
+        #region Wanderer introduction
+        public const string WandererIntroduction = "{=WIP_Rv8mQ2d}I am {CONVERSATION_HERO.FIRSTNAME}. I travel these lands and sell my skills to whoever pays for them.";
         #endregion
 
         #region Encyclopedia

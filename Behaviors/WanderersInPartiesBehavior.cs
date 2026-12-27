@@ -9,7 +9,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: AI lords hire wanderers on settlement entry, contracts and seasonal reviews, yearly promotion, daily noble/wanderer party upkeep, tavern spawns, starting wanderers, family/noble/party-member/hire-refusal dialogues, MCM cleanup buttons, repair of wanderers held prisoner without a clan (load + daily) | gate: always (each part gated by its own setting); minor factions get no hiring, contracts, promotions or nobles-in-parties logic
+// WIP-FEATURE: AI lords hire wanderers on settlement entry, contracts and seasonal reviews, yearly promotion, daily noble/wanderer party upkeep, tavern spawns, starting wanderers, family/noble/party-member/hire-refusal dialogues, MCM cleanup buttons, repair of wanderers held prisoner without a clan or left with no party and no settlement (load + hourly) | gate: always (each part gated by its own setting); minor factions get no hiring, contracts, promotions or nobles-in-parties logic
 public class WanderersInPartiesBehavior : CampaignBehaviorBase
 {
     private readonly RecruitmentService _recruitmentService;
@@ -17,6 +17,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
     private readonly EquipmentService _equipmentService;
     private readonly TavernManagementService _tavernManagement;
     private readonly NoblePartyService _noblePartyService;
+    private readonly GovernorService _governorService;
     private readonly PromotionService _promotionService;
     private readonly ContractService _contractService;
     private readonly SettlementLocationService _settlementLocationService;
@@ -26,6 +27,9 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
     private readonly NoblePromotionDialogHandler _nobleDialog;
     private readonly PartyMemberDialogHandler _partyMemberDialog;
     private readonly HireRefusalDialogHandler _hireRefusalDialog;
+    private readonly WandererIntroductionDialogHandler _wandererIntroductionDialog;
+
+    private bool _sessionLaunched;
 
     // Unmet wanderers who died while hired by a clan. Vanilla clears CompanionOf on death, so this is the only record.
     private List<Hero> _employedDeadWanderers = [];
@@ -41,6 +45,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         _recruitmentService = new RecruitmentService(_partyManagementService, _equipmentService);
         _tavernManagement = new TavernManagementService();
         _noblePartyService = new NoblePartyService(_partyManagementService);
+        _governorService = new GovernorService();
         _promotionService = new PromotionService(_equipmentService);
         _contractService = new ContractService(_promotionService);
         _settlementLocationService = new SettlementLocationService();
@@ -50,6 +55,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         _nobleDialog = new NoblePromotionDialogHandler(_promotionService);
         _partyMemberDialog = new PartyMemberDialogHandler();
         _hireRefusalDialog = new HireRefusalDialogHandler();
+        _wandererIntroductionDialog = new WandererIntroductionDialogHandler();
 
         ModSettings.SetMcmButtons(_tavernManagement.RefreshAllTavernWanderers, _tavernManagement.ClearExcessWanderers);
     }
@@ -67,7 +73,9 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         CampaignEvents.SettlementEntered.AddNonSerializedListener(this, _settlementLocationService.OnSettlementEntered);
         CampaignEvents.OnSettlementLeftEvent.AddNonSerializedListener(this, _settlementLocationService.OnSettlementLeft);
         CampaignEvents.OnClanDestroyedEvent.AddNonSerializedListener(this, _contractService.OnClanDestroyed);
-        CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, _contractService.ProcessPendingCleanup);
+        CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, OnHourlyTick);
+        CampaignEvents.HeroPrisonerTaken.AddNonSerializedListener(this, _contractService.OnHeroPrisonerTaken);
+        CampaignEvents.TickEvent.AddNonSerializedListener(this, _contractService.OnTick);
         CampaignEvents.OnNewGameCreatedEvent.AddNonSerializedListener(this, _startingWanderers.OnNewGameCreated);
         CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, _startingWanderers.OnHourlyTick);
         CampaignEvents.GameMenuOpened.AddNonSerializedListener(this, _partyMemberDialog.OnGameMenuOpened);
@@ -79,29 +87,45 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         _nobleDialog.RegisterDialogs(starter);
         _partyMemberDialog.RegisterDialogs(starter);
         _hireRefusalDialog.RegisterDialogs(starter);
+        _wandererIntroductionDialog.RegisterDialogs(starter);
+        _sessionLaunched = true;
     }
 
     // Save repair: a wanderer held prisoner without a clan crashes vanilla's AI; older versions of the mod could leave one.
-    private void OnGameLoaded(CampaignGameStarter starter)
+    private void OnGameLoaded(CampaignGameStarter starter) => RepairWanderers();
+
+    private void OnHourlyTick()
+    {
+        RepairWanderers();
+        _contractService.ProcessPendingCleanup();
+    }
+
+    internal void RepairWanderers()
     {
         try
         {
             _contractService.RepairClanlessPrisoners();
+            _contractService.RepairLimboWanderers();
         }
         catch (Exception e)
         {
-            WipLog.Error("Error in OnGameLoaded", e);
+            WipLog.Error("Error while repairing wanderers", e);
         }
     }
 
+    internal ContractService Contracts => _contractService;
+
+    // Null until the campaign runs: vanilla also appoints governors while a new game is still being created.
+    internal GovernorService? Governors => _sessionLaunched ? _governorService : null;
+
     internal bool IsLeaving(Hero hero) => _contractService.IsLeaving(hero);
 
-    // Daily: the clanless prisoner repair. First day of each season, once per season (a load can make day 0 tick twice): reviews.
+    // First day of each season, once per season (a load can make day 0 tick twice): reviews.
     private void OnDailyTick()
     {
         try
         {
-            _contractService.RepairClanlessPrisoners();
+            GovernorCensus.LogDaily();
             if (ServiceRecordsBehavior.Instance?.TryStartSeasonReview() != true) return;
             _contractService.RunSeasonalReview();
             PartyIntegrity.ScanAll("right after the seasonal review");
@@ -125,7 +149,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         {
             if (ClanRules.IsManaged(hero.Clan))
             {
-                if (CanHire(hero, party, settlement))
+                if (hero.IsLord && CanHire(hero, party, settlement))
                     TryHire(hero, party, settlement);
                 _noblePartyService.JoinPartyOnEntry(party, settlement);
             }
@@ -196,7 +220,10 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         try
         {
             ContractService.CountUnpaidWages(clan);
+            GovernorService.PayWages(clan);
+            _governorService.TryUpdate(clan);
             _noblePartyService.ProcessNoblesInParties(clan);
+            _noblePartyService.KeepWanderersReady(clan);
             RejoinParties(clan);
         }
         catch (Exception e)
@@ -206,25 +233,28 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
     }
 
     // A hired wanderer who lost his party joins a clan party with room (not with Hiring Party: he waits for one to visit).
-    // TODO-WIP: doesn't skip a hero held in a prison while Active (PartyBelongedToAsPrisoner) or a Bellum Civile hostage.
+    // Never one who governs a fief or whom an empty fief needs, nor one who waits for his own party.
     private void RejoinParties(Clan clan)
     {
         if (ModSettings.WanderersJoinInPerson) return;
 
         List<Hero> wanderers = ClanRules.GetWanderers(clan);
+        List<Hero> ready = NoblePartyService.GetReadyWanderers(clan);
         for (int i = 0; i < wanderers.Count; i++)
         {
             Hero w = wanderers[i];
-            if (w.PartyBelongedTo != null || w.HeroState != Hero.CharacterStates.Active || !EligibilityChecker.CanRideInParty(w))
+            if (w.PartyBelongedTo != null || w.HeroState != Hero.CharacterStates.Active || !EligibilityChecker.CanRideInParty(w)
+                || EligibilityChecker.IsHeld(w) || GovernorRules.IsOnDuty(w) || GovernorRules.IsWantedAsGovernor(w) || ready.Contains(w))
                 continue;
             _partyManagementService.AssignWandererToParty(w, clan);
         }
     }
 
+    // A lord, or a hired wanderer with his party: he hires nobody, but others of the clan can join him there.
     private static bool ShouldProcessSettlementEntry(Hero hero) =>
         hero != null
         && hero.Clan != null
-        && hero.IsLord
+        && (hero.IsLord || (hero.IsPartyLeader && ClanRules.IsHiredAiWanderer(hero)))
         && !hero.IsHumanPlayerCharacter
         && hero.Clan != Clan.PlayerClan;
 

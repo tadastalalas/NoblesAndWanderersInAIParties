@@ -6,6 +6,8 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
+using WanderersInParties.Compat;
+using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
@@ -15,20 +17,27 @@ internal static class HeroCleanupUtility
     // False while his party is in a battle or siege: heroes are never moved then; the caller retries later.
     // False while he is a prisoner: he keeps his clan until he is free, because vanilla's AI reads the clan of every hero
     // prisoner without a null check (AiVisitSettlementBehavior.AiHourlyTick, 1.4.8 and 1.5.7).
-    internal static bool CleanupHeroRoles(Hero hero)
+    // False while he travels to a post: vanilla would still make him governor when he arrives, without a clan by then.
+    // False while the party he leads is in an army or on the open sea: he hands it over later.
+    // clanDestroyed: vanilla destroys the party right after, so nobody takes it over and it may be anywhere.
+    internal static bool CleanupHeroRoles(Hero hero, bool clanDestroyed = false)
     {
         if (hero == null) return false;
         if (hero.IsPrisoner || hero.PartyBelongedToAsPrisoner != null) return false;
+        if (hero.IsTraveling) return false;
 
         MobileParty party = hero.PartyBelongedTo;
         if (party != null && (party.MapEvent != null || party.SiegeEvent != null))
+            return false;
+        if (party != null && !clanDestroyed && party.LeaderHero == hero
+            && (party.Army != null || (party.IsCurrentlyAtSea && party.CurrentSettlement == null)))
             return false;
 
         // Measured from where he is now, before he leaves his party.
         Settlement? home = FindHome(hero);
 
         RemoveFromGovernor(hero);
-        RemoveFromParty(hero);
+        RemoveFromParty(hero, clanDestroyed);
         RemoveCompanionStatus(hero);
         hero.BornSettlement ??= home;
         PlaceAtHome(hero, home);
@@ -72,22 +81,29 @@ internal static class HeroCleanupUtility
         }
     }
 
-    private static void RemoveFromParty(Hero hero)
+    private static void RemoveFromParty(Hero hero, bool clanDestroyed)
     {
         if (hero.PartyBelongedTo == null)
             return;
 
         MobileParty party = hero.PartyBelongedTo;
 
-        // Only a departing party leader takes his party out of its army; a rider just leaves the roster.
+        // A leader hands the party to the best hero of his clan in it. Nobody: the party disbands, unless
+        // DisbandPartyCampaignBehaviorPatch sends a new leader. A rider just leaves the roster.
         if (party.Party.IsActive && party.Party.LeaderHero == hero)
         {
-            if (party.Army?.LeaderParty == party)
-                DisbandArmyAction.ApplyByUnknownReason(party.Army);
-            party.Army = null;
+            Hero? successor = clanDestroyed ? null : WandererLeaders.FindSuccessorInParty(party, hero);
+            if (successor != null && (!ClanRules.IsHiredAiWanderer(successor) || BellumCompat.TrySupport(successor)))
+            {
+                party.ChangePartyLeader(successor);
+                party.MemberRoster.RemoveTroop(hero.CharacterObject);
+                if (WipLog.IsDebugEnabled) WipLog.Debug($"{hero.Name} leaves {party.StringId}; {successor.Name} takes over.");
+                return;
+            }
 
             party.RemovePartyLeader();
             party.MemberRoster.RemoveTroop(hero.CharacterObject);
+            if (clanDestroyed) return;
 
             if (party.MemberRoster.TotalManCount == 0)
                 DestroyPartyAction.Apply(null, party);
@@ -128,12 +144,15 @@ internal static class HeroCleanupUtility
 
     // Frees him the way vanilla frees a fired companion held prisoner (RemoveCompanionAction.ApplyByFire →
     // EndCaptivityAction.ApplyByEscape, which already runs with his clan cleared; same in 1.4.8 and 1.5.7).
-    // True when he is free; false while his captor is in a battle or siege: the caller retries later.
+    // True when he is free; false while his captor is in a battle or siege: the caller retries later. One without a clan doesn't
+    // wait: vanilla's AI also runs for a besieger and for the leader of a raid or assault, and crashes on him. Only the player's
+    // own battle is never touched.
     internal static bool TryReleasePrisoner(Hero hero)
     {
         PartyBase? captor = hero.PartyBelongedToAsPrisoner;
         if (captor == null && !hero.IsPrisoner) return true;
-        if (captor != null && (captor.MapEvent != null || captor.SiegeEvent != null)) return false;
+        if (captor?.MapEvent?.IsPlayerMapEvent == true) return false;
+        if (hero.Clan != null && captor != null && (captor.MapEvent != null || captor.SiegeEvent != null)) return false;
 
         EndCaptivityAction.ApplyByEscape(hero, null, showNotification: false);
         return true;

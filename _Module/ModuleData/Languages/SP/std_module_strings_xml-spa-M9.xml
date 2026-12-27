@@ -76,7 +76,7 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Preferir vagabundos que cubran un rol" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Los señores de la IA solo contratan a un vagabundo por un motivo: es más hábil que cualquiera del grupo en un rol (cirujano, intendente, explorador, ingeniero, en este orden) o es un luchador. Activado: primero vagabundos de rol, luego luchadores. Desactivado: primero luchadores. Los roles requieren 'Activar roles en grupos de la IA'. (Predeterminado: Activado)" />
 		<string id="WP_MCM_NOBLES" text="Activar nobles en grupos" />
-		<string id="WP_MCM_NOBLES_HINT" text="Los nobles inactivos del clan se unen a los grupos de su clan cuando cubren un rol del grupo o son luchadores, y se van cuando ya no es así. El líder del clan, los gobernadores, el primer heredero, las nobles embarazadas, los rehenes y los niños nunca se mueven, y un señor adulto siempre se queda en casa. (Predeterminado: Activado)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Los nobles inactivos del clan se unen a los grupos de su clan cuando cubren un rol del grupo o son luchadores, y se van cuando ya no es así. Los nobles que un feudo vacante necesita como gobernadores se quedan en casa. El líder del clan, los gobernadores, el primer heredero, las nobles embarazadas, los rehenes y los niños nunca se mueven, y un señor adulto siempre se queda en casa. (Predeterminado: Activado)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Unirse aun bajo el límite de grupos" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Los nobles se unen a grupos aunque el clan aún pueda formar más grupos. Desactivado = solo cuando se alcanza el límite de grupos del clan. (Predeterminado: Desactivado)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Máx. nobles por grupo" />
@@ -195,13 +195,13 @@
 		<string id="WIP_tFk2Twi" text="Parte máx. del oro por contratación" />
 		<string id="WIP_xX2ZMuP" text="Un señor de la IA solo contrata a un vagabundo si el precio es como máximo esta parte de su propio oro. La misma regla se aplica cuando se renueva un contrato. (Predeterminado: 50%)" />
 		<string id="WIP_0L35izH" text="Habilidad de combate mín. de luchador" />
-		<string id="WIP_i45FEqu" text="Un vagabundo o noble cuya mejor habilidad de combate (Una mano, Dos manos, Armas de asta, Arco, Ballesta o Lanzamiento) sea al menos este valor cuenta como luchador: un motivo para que los señores de la IA lo contraten o lo lleven en un grupo. (Predeterminado: 100)" />
+		<string id="WIP_i45FEqu" text="Un vagabundo o noble cuya mejor habilidad de combate (Una mano, Dos manos, Armas de asta, Arco, Ballesta o Lanzamiento) sea al menos este valor cuenta como luchador: un motivo para que los señores de la IA lo contraten o lo lleven en un grupo. Para acompañar a un grupo, las mujeres nobles también deben alcanzar la Habilidad de combate mínima para mujeres nobles. (Predeterminado: 100)" />
 		<string id="WIP_0Bmry6j" text="Mostrar mensajes de contratación y salida de la IA" />
 		<string id="WIP_KwJ91zV" text="Muestra un mensaje cuando un señor de la IA contrata a un vagabundo o un vagabundo deja un clan de la IA. (Predeterminado: Desactivado)" />
 		<string id="WIP_MgB2J6Y" text="Duración del contrato (años)" />
-		<string id="WIP_C1Ize46" text="Los señores de la IA contratan vagabundos por esta cantidad de años. El primer día del verano, un contrato vencido se renueva y se vuelve a pagar si el vagabundo ocupa un rol en el grupo o es un luchador y el clan puede pagarlo; si no, se va a casa. (Predeterminado: 1)" />
+		<string id="WIP_C1Ize46" text="Los señores de la IA contratan vagabundos por esta cantidad de años. El primer día del verano, un contrato vencido se renueva y se vuelve a pagar si el vagabundo ocupa un rol en el grupo, gobierna un feudo o es un luchador y el clan puede pagarlo; si no, se va a casa. (Predeterminado: 1)" />
 		<string id="WIP_gjY0DpG" text="Días sin paga antes de irse" />
-		<string id="WIP_L3nnElm" text="El primer día de cada estación, los vagabundos dejan un grupo de la IA que no pudo pagar los salarios en al menos esta cantidad de días de la estación anterior. (Predeterminado: 7)" />
+		<string id="WIP_L3nnElm" text="El primer día de cada estación, los vagabundos dejan un grupo de la IA que no pudo pagar los salarios en al menos esta cantidad de días de la estación anterior. Los vagabundos que gobiernan un feudo se van cuando el líder del clan no pudo pagarles durante esa misma cantidad de días. (Predeterminado: 7)" />
 		<string id="WIP_zIdFB8f" text="Años de servicio" />
 		<string id="WIP_8zDItIZ" text="El primer día del verano, cada líder de clan de la IA puede elevar a la nobleza a uno de sus vagabundos. El vagabundo necesita al menos esta cantidad de años en el clan. Gana el mejor historial: más batallas ganadas, luego más enemigos derrotados, luego el servicio más largo. (Predeterminado: 3)" />
 		<string id="WIP_No9CuuL" text="Batallas ganadas" />
@@ -219,6 +219,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} dejó el servicio de {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} elevó a {WANDERER} a la nobleza de {CLAN}." />
 		<string id="WIP_xTWQy13" text="No voy a seguirte. Busca a alguien más." />
+		<string id="WIP_Rv8mQ2d" text="Soy {CONVERSATION_HERO.FIRSTNAME}. Recorro estas tierras y vendo mis habilidades a quien pague por ellas." />
 		<string id="WIP_kor3KeW" text="Ingresó en la nobleza de {CLAN} por decisión de {LEADER} en {YEAR}, tras {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}años{?}año{\?} de servicio, {?}{\?}{WON} {?WON_PLURAL}batallas ganadas{?}batalla ganada{\?} y {DEFEATED} {?DEFEATED_PLURAL}enemigos derrotados{?}enemigo derrotado{\?}{?HAS_PLACE}, sobre todo en la batalla cerca de {PLACE}{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Derrotados:" />
 		<string id="WIP_8fH1tPQ" text="{TOTAL} (soldados {TROOPS}, bandidos {BANDITS}, mercenarios {MERCENARIES}, héroes {HEROES})" />
@@ -242,5 +243,13 @@
 		<string id="WIP_f0LmS3t" text="Combatiente" />
 		<string id="WIP_aR4nV7c" text="Todas las funciones" />
 		<string id="WIP_oL8eH2m" text="Otras funciones" />
+		<string id="WIP_h2Wn6Fc" text="Habilidad de combate mínima para mujeres nobles" />
+		<string id="WIP_u7Kd3Xq" text="Las mujeres nobles de los clanes de la IA solo acompañan a un grupo como luchadoras a partir de esta habilidad de combate; el mínimo general para luchadores sigue contando cuando es más alto. Las que cubren un rol del grupo lo acompañan igualmente, y liderar su propio grupo no se ve afectado. (Predeterminado: 150)" />
+		<string id="WIP_g4Vr8Ts" text="Los clanes de la IA nombran gobernadores adecuados" />
+		<string id="WIP_m9Pb2Ja" text="Los clanes de la IA eligen gobernadores cuyas ventajas y habilidades ayudan a esa ciudad o castillo, llaman de vuelta a un feudo vacante a quienes acompañan a un grupo sin un rol y solo dejan que un gobernador lidere un grupo cuando alguien puede reemplazarlo. Desactivado = elige el juego. (Predeterminado: Activado)" />
+		<string id="WIP_d6Qy5Le" text="Los vagabundos pueden ser gobernadores" />
+		<string id="WIP_z3Hc7Ug" text="Los clanes de la IA también nombran gobernadores a los vagabundos que contrataron y contratan vagabundos para un feudo vacante. El líder del clan les paga un salario diario. Requiere Los clanes de la IA nombran gobernadores adecuados. (Predeterminado: Activado)" />
+		<string id="WIP_k4Wn8Rt" text="Los vagabundos pueden liderar grupos" />
+		<string id="WIP_u7Fe3Lq" text="Cuando ningún señor de un clan de la IA puede ocupar una plaza de grupo libre, el mejor vagabundo contratado lidera el grupo. Nunca forma un ejército y cede el grupo a un señor que se una a él. Desactivado = no hay grupos nuevos para los vagabundos; los que ya lideran uno lo conservan. (Predeterminado: Activado)" />
 	</strings>
 </base>

@@ -76,7 +76,7 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Rol Dolduracak Gezginleri Tercih Et" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="YZ lordları bir gezgini yalnızca bir sebeple işe alır: bir rolde gruptaki herkesten daha yeteneklidir (sırasıyla Cerrah, Levazım Subayı, İzci, Mühendis) ya da bir savaşçıdır. Açık: önce rol gezginleri, sonra savaşçılar. Kapalı: önce savaşçılar. Roller için 'YZ Grup Rollerini Etkinleştir' gerekir. (Varsayılan: Açık)" />
 		<string id="WP_MCM_NOBLES" text="Gruplarda Soyluları Etkinleştir" />
-		<string id="WP_MCM_NOBLES_HINT" text="Boştaki klan soyluları bir grup rolünü dolduruyor veya savaşçı iseler klanlarının gruplarına katılır, artık öyle olmadıklarında ayrılır. Klan lideri, valiler, ilk varis, hamile soylular, rehineler ve çocuklar asla yer değiştirmez ve bir yetişkin lord her zaman evde kalır. (Varsayılan: Açık)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Boştaki klan soyluları bir grup rolünü dolduruyor veya savaşçı iseler klanlarının gruplarına katılır, artık öyle olmadıklarında ayrılır. Valisi olmayan bir tımarın vali olarak ihtiyaç duyduğu soylular evde kalır. Klan lideri, valiler, ilk varis, hamile soylular, rehineler ve çocuklar asla yer değiştirmez ve bir yetişkin lord her zaman evde kalır. (Varsayılan: Açık)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Grup Sınırının Altında da Katıl" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Soylular, klan daha fazla grup çıkarabilecekken bile gruplara katılır. Kapalı = yalnızca klanın grup sınırına ulaşıldığında. (Varsayılan: Kapalı)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Grup Başına Azami Soylu" />
@@ -195,13 +195,13 @@
 		<string id="WIP_tFk2Twi" text="Tek İşe Alım İçin Azami Altın Payı" />
 		<string id="WIP_xX2ZMuP" text="Bir YZ lordu, fiyat kendi altınının en fazla bu payı kadarsa gezgin işe alır. Aynı kural bir sözleşme yenilendiğinde de geçerlidir. (Varsayılan: %50)" />
 		<string id="WIP_0L35izH" text="Savaşçı İçin Asgari Savaş Yeteneği" />
-		<string id="WIP_i45FEqu" text="En iyi savaş yeteneği (Tek Elli, Çift Elli, Sırıklı Silahlar, Yay, Arbalet veya Fırlatma) en az bu değerde olan bir gezgin ya da soylu savaşçı sayılır: YZ lordlarının onu işe alması veya gruba katması için bir sebeptir. (Varsayılan: 100)" />
+		<string id="WIP_i45FEqu" text="En iyi savaş yeteneği (Tek Elli, Çift Elli, Sırıklı Silahlar, Yay, Arbalet veya Fırlatma) en az bu değerde olan bir gezgin ya da soylu savaşçı sayılır: YZ lordlarının onu işe alması veya gruba katması için bir sebeptir. Soylu kadınların gruba katılması için Soylu Kadınlar İçin En Düşük Savaş Yeteneği de gerekir. (Varsayılan: 100)" />
 		<string id="WIP_0Bmry6j" text="YZ İşe Alma ve Ayrılma Mesajlarını Göster" />
 		<string id="WIP_KwJ91zV" text="Bir YZ lordu gezgin işe aldığında veya bir gezgin bir YZ klanından ayrıldığında mesaj gösterir. (Varsayılan: Kapalı)" />
 		<string id="WIP_MgB2J6Y" text="Sözleşme Süresi (Yıl)" />
-		<string id="WIP_C1Ize46" text="YZ lordları gezginleri bu kadar yıllığına işe alır. Yazın ilk günü, gezgin bir grup rolü üstleniyorsa veya bir savaşçıysa ve klanın ona gücü yetiyorsa süresi dolan sözleşme yenilenir ve yeniden ödenir; aksi halde evine döner. (Varsayılan: 1)" />
+		<string id="WIP_C1Ize46" text="YZ lordları gezginleri bu kadar yıllığına işe alır. Yazın ilk günü, gezgin bir grup rolü üstleniyorsa, bir tımarı yönetiyorsa veya bir savaşçıysa ve klanın ona gücü yetiyorsa süresi dolan sözleşme yenilenir ve yeniden ödenir; aksi halde evine döner. (Varsayılan: 1)" />
 		<string id="WIP_gjY0DpG" text="Ayrılmadan Önce Ödenmeyen Ücret Günleri" />
-		<string id="WIP_L3nnElm" text="Her mevsimin ilk günü gezginler, geçen mevsim en az bu kadar gün ücretlerini ödeyemeyen bir YZ grubundan ayrılır. (Varsayılan: 7)" />
+		<string id="WIP_L3nnElm" text="Her mevsimin ilk günü gezginler, geçen mevsim en az bu kadar gün ücretlerini ödeyemeyen bir YZ grubundan ayrılır. Bir tımarı yöneten gezginler, klan lideri onlara aynı sayıda gün ücret ödeyemediğinde ayrılır. (Varsayılan: 7)" />
 		<string id="WIP_zIdFB8f" text="Hizmet Yılı" />
 		<string id="WIP_8zDItIZ" text="Yazın ilk günü her YZ klan lideri gezginlerinden birini soyluluğa yükseltebilir. Gezginin klanda en az bu kadar yıl geçirmiş olması gerekir. En iyi sicile sahip olan kazanır: en çok kazanılan savaş, sonra en çok yenilen düşman, sonra en uzun hizmet. (Varsayılan: 3)" />
 		<string id="WIP_No9CuuL" text="Kazanılan Savaşlar" />
@@ -219,6 +219,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER}, {CLAN} klanının hizmetinden ayrıldı." />
 		<string id="WIP_3qYiic1" text="{LEADER}, {WANDERER} adlı gezgini {CLAN} klanının soyluluğuna yükseltti." />
 		<string id="WIP_xTWQy13" text="Seni takip etmeyeceğim. Başka birini bul." />
+		<string id="WIP_Rv8mQ2d" text="Ben {CONVERSATION_HERO.FIRSTNAME}. Bu toprakları dolaşır, becerilerimi parasını ödeyene satarım." />
 		<string id="WIP_kor3KeW" text="{YEAR} yılında, {?HAS_YEARS}{YEARS} yıllık hizmet, {?}{\?}{WON} kazanılan savaş ve {DEFEATED} yenilen düşmanın ardından {LEADER} tarafından {CLAN} klanının soyluluğuna yükseltildi{?HAS_PLACE}; özellikle {PLACE} yakınındaki savaşta öne çıktı{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Yenilen:" />
 		<string id="WIP_8fH1tPQ" text="{TOTAL} ({TROOPS} asker, {BANDITS} haydut, {MERCENARIES} paralı asker, {HEROES} kahraman)" />
@@ -242,5 +243,13 @@
 		<string id="WIP_f0LmS3t" text="Savaşçı" />
 		<string id="WIP_aR4nV7c" text="Tüm görevler" />
 		<string id="WIP_oL8eH2m" text="Diğer görevler" />
+		<string id="WIP_h2Wn6Fc" text="Soylu Kadınlar İçin En Düşük Savaş Yeteneği" />
+		<string id="WIP_u7Kd3Xq" text="YZ klanlarının soylu kadınları ancak bu savaş yeteneğinden itibaren savaşçı olarak gruba katılır; savaşçılar için genel alt sınır daha yüksekse o geçerlidir. Bir grup rolünü dolduranlar yine katılır ve kendi grubuna liderlik etmek bundan etkilenmez. (Varsayılan: 150)" />
+		<string id="WIP_g4Vr8Ts" text="YZ Klanları Uygun Valiler Atar" />
+		<string id="WIP_m9Pb2Ja" text="YZ klanları, avantajları ve yetenekleri o kente veya kaleye yarayan valiler seçer, grupta rolü olmayanları valisi olmayan tımara geri çağırır ve bir valinin gruba liderlik etmesine ancak yerine geçecek biri varsa izin verir. Kapalı = oyun seçer. (Varsayılan: Açık)" />
+		<string id="WIP_d6Qy5Le" text="Gezginler Vali Olabilir" />
+		<string id="WIP_z3Hc7Ug" text="YZ klanları işe aldıkları gezginleri de vali olarak atar ve valisi olmayan tımar için gezgin işe alır. Klan lideri onlara günlük ücret öder. YZ Klanları Uygun Valiler Atar ayarını gerektirir. (Varsayılan: Açık)" />
+		<string id="WIP_k4Wn8Rt" text="Gezginler Birlik Yönetebilir" />
+		<string id="WIP_u7Fe3Lq" text="Bir YZ klanının boş birlik yerini alabilecek lordu yoksa birliği işe alınmış en iyi gezgin yönetir. Asla ordu kurmaz ve birliğe katılan bir lorda komutayı devreder. Kapalı = gezginlere yeni birlik verilmez; zaten birlik yönetenler birliklerini korur. (Varsayılan: Açık)" />
 	</strings>
 </base>

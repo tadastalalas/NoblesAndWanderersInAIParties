@@ -8,6 +8,7 @@ using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
 using WanderersInParties.Behaviors;
+using WanderersInParties.Compat;
 using WanderersInParties.Core;
 using WanderersInParties.Diagnostics;
 
@@ -38,7 +39,7 @@ internal static class DisbandPartyCampaignBehaviorOnPartyDisbandedPatch
     }
 }
 
-// WIP-FEATURE: Wanderers hired by AI clans never lead parties | gate: always | Prefix: when an AI party loses its leader, vanilla sends the first free clan hero in a settlement to lead it, and Clan.Heroes also holds the clan's hired wanderers (vanilla AI clans have none). Only when that first hero is such a wanderer the same choice is made without them; nobody left: the party waits to disband, as vanilla does then. Otherwise vanilla runs unchanged.
+// WIP-FEATURE: An AI party without a leader gets a free lord of the clan, else its best free hired wanderer; nobody an empty fief needs | gate: always for lords, setting:WandererPartyLeaders for wanderers, setting:AiGovernors for the fiefs | Prefix: vanilla sends the first free clan hero in a settlement, and Clan.Heroes also holds the clan's hired wanderers (vanilla AI clans have none). Only when that first hero is such a wanderer or needed in a fief the choice is made here; nobody: the party waits to disband, as vanilla does then. Otherwise vanilla runs unchanged, also for a party Bellum Civile retires.
 [HarmonyPatch(typeof(DisbandPartyCampaignBehavior), "OnPartyDisbandStarted")]
 internal static class DisbandPartyCampaignBehaviorOnPartyDisbandStartedPatch
 {
@@ -48,23 +49,27 @@ internal static class DisbandPartyCampaignBehaviorOnPartyDisbandStartedPatch
         if (party == null || clan == null || clan == Clan.PlayerClan || ____partiesThatWaitingToDisband == null
             || party.MemberRoster.Count < Balance.PartyLeaders.DisbandPartySizeLimitForAiParties)
             return true;
+        if (BellumCompat.IsRetiring(party)) return true;
 
-        Hero? vanillaChoice = FindLeader(clan, skipHiredWanderers: false);
-        if (!ClanRules.IsHiredAiWanderer(vanillaChoice)) return true;
+        Hero? vanillaChoice = FindLeader(clan, onlyFreeLords: false);
+        if (vanillaChoice == null || IsFreeLord(vanillaChoice)) return true;
 
-        Hero? leader = FindLeader(clan, skipHiredWanderers: true);
+        Hero? leader = FindLeader(clan, onlyFreeLords: true)
+                       ?? (party.IsLordParty ? WandererLeaders.TakeFreeWanderer(clan, inSettlement: true) : null);
         if (leader != null)
             TeleportHeroAction.ApplyDelayedTeleportToPartyAsPartyLeader(leader, party);
         else
             ____partiesThatWaitingToDisband.Add(party, CampaignTime.DaysFromNow(Balance.PartyLeaders.DisbandDelayDays));
 
         if (WipLog.IsDebugEnabled)
-            WipLog.Debug($"{party.StringId} lost its leader: vanilla would send {vanillaChoice!.Name} (hired wanderer); {(leader != null ? leader.Name + " goes instead" : "no other hero, the party waits to disband")}.");
+            WipLog.Debug($"{party.StringId} lost its leader: vanilla would send {vanillaChoice.Name} ({(vanillaChoice.IsLord ? "needed in a fief" : "hired wanderer")}); {(leader != null ? leader.Name + (leader.IsLord ? " (lord)" : " (hired wanderer)") + " goes" : "nobody goes, the party waits to disband")}.");
         return false;
     }
 
+    private static bool IsFreeLord(Hero hero) => !ClanRules.IsHiredAiWanderer(hero) && !GovernorRules.IsNeededInFief(hero);
+
     // Vanilla's choice (1.4.8 and 1.5.7): the first hero in Clan.Heroes order who passes this filter.
-    private static Hero? FindLeader(Clan clan, bool skipHiredWanderers)
+    private static Hero? FindLeader(Clan clan, bool onlyFreeLords)
     {
         MBReadOnlyList<Hero> heroes = clan.Heroes;
         for (int i = 0; i < heroes.Count; i++)
@@ -73,7 +78,7 @@ internal static class DisbandPartyCampaignBehaviorOnPartyDisbandStartedPatch
             if (hero.PartyBelongedTo == null && hero.IsActive && hero.DeathMark == KillCharacterAction.KillCharacterActionDetail.None
                 && hero.CurrentSettlement != null && hero.GovernorOf == null
                 && (!hero.CurrentSettlement.IsUnderSiege || !hero.CurrentSettlement.IsUnderRaid)
-                && !(skipHiredWanderers && ClanRules.IsHiredAiWanderer(hero)))
+                && (!onlyFreeLords || IsFreeLord(hero)))
                 return hero;
         }
         return null;

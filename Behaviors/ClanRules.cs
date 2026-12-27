@@ -42,14 +42,10 @@ internal static class ClanRules
 
     private static bool IsLeaving(Hero hero) => WanderersInPartiesBehavior.Instance?.IsLeaving(hero) == true;
 
-    // A wanderer hired by an AI clan (the player's companions and raised wanderers, who are lords, are not). He never leads a party:
-    // his contract ends, and vanilla's party-leader code expects every hero of an AI clan to be a lord.
+    // A wanderer hired by an AI clan (the player's companions and raised wanderers, who are lords, are not). He may lead a party
+    // (WandererLeaders decides who), but never an army (WipArmyManagementCalculationModel).
     internal static bool IsHiredAiWanderer(Hero? hero) =>
         hero != null && hero.IsWanderer && hero.CompanionOf != null && hero.CompanionOf != Clan.PlayerClan;
-
-    // Replaces CharacterObject.IsHero in KillCharacterAction.MakeDead's search for the hero who takes over a dead leader's party.
-    internal static bool CanTakeOverParty(CharacterObject character) =>
-        character.IsHero && !IsHiredAiWanderer(character.HeroObject);
 
     // Snapshot of Clan.All, so clans may change while the caller works.
     internal static List<Clan> SnapshotClans() => new(Clan.All);

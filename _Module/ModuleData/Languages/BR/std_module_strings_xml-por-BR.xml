@@ -76,7 +76,7 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Preferir Andarilhos Que Ocupem uma Função" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Os lordes da IA só contratam um andarilho por um motivo: ele é mais habilidoso que qualquer membro do grupo em uma função (Cirurgião, Intendente, Batedor, Engenheiro, nesta ordem) ou é um lutador. Ligado: primeiro andarilhos de função, depois lutadores. Desligado: lutadores primeiro. As funções requerem Ativar Funções nos Grupos da IA. (Padrão: Ligado)" />
 		<string id="WP_MCM_NOBLES" text="Ativar Nobres nos Grupos" />
-		<string id="WP_MCM_NOBLES_HINT" text="Nobres ociosos do clã entram nos grupos do seu clã quando ocupam uma função no grupo ou são lutadores, e saem quando isso deixa de valer. O líder do clã, os governadores, o primeiro herdeiro, nobres grávidas, reféns e crianças nunca são movidos, e um lorde adulto sempre fica em casa. (Padrão: Ligado)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Nobres ociosos do clã entram nos grupos do seu clã quando ocupam uma função no grupo ou são lutadores, e saem quando isso deixa de valer. Os nobres necessários como governadores de um feudo vazio ficam em casa. O líder do clã, os governadores, o primeiro herdeiro, nobres grávidas, reféns e crianças nunca são movidos, e um lorde adulto sempre fica em casa. (Padrão: Ligado)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Entrar Mesmo Abaixo do Limite de Grupos" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Os nobres entram nos grupos mesmo quando o clã ainda poderia formar mais grupos. Desligado = só quando o limite de grupos do clã é atingido. (Padrão: Desligado)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Máx. de Nobres por Grupo" />
@@ -195,13 +195,13 @@
 		<string id="WIP_tFk2Twi" text="Parcela Máx. do Ouro por Contratação" />
 		<string id="WIP_xX2ZMuP" text="Um lorde da IA só contrata um andarilho se o preço for no máximo esta parcela do próprio ouro. A mesma regra vale quando um contrato é renovado. (Padrão: 50%)" />
 		<string id="WIP_0L35izH" text="Habilidade de Combate Mínima do Lutador" />
-		<string id="WIP_i45FEqu" text="Um andarilho ou nobre cuja melhor habilidade de combate (Uma Mão, Duas Mãos, Armas de Haste, Arco, Besta ou Arremesso) seja pelo menos este valor conta como lutador: um motivo para os lordes da IA o contratarem ou o levarem para um grupo. (Padrão: 100)" />
+		<string id="WIP_i45FEqu" text="Um andarilho ou nobre cuja melhor habilidade de combate (Uma Mão, Duas Mãos, Armas de Haste, Arco, Besta ou Arremesso) seja pelo menos este valor conta como lutador: um motivo para os lordes da IA o contratarem ou o levarem para um grupo. As mulheres nobres também precisam atingir Habilidade de Combate Mínima Para Mulheres Nobres para ir junto. (Padrão: 100)" />
 		<string id="WIP_0Bmry6j" text="Mostrar Mensagens de Contratação e Saída da IA" />
 		<string id="WIP_KwJ91zV" text="Mostra uma mensagem quando um lorde da IA contrata um andarilho ou quando um andarilho deixa um clã da IA. (Padrão: Desligado)" />
 		<string id="WIP_MgB2J6Y" text="Duração do Contrato (Anos)" />
-		<string id="WIP_C1Ize46" text="Os lordes da IA contratam andarilhos por este número de anos. No primeiro dia do verão, um contrato vencido é renovado e pago de novo se o andarilho tiver uma função no grupo ou for um lutador e o clã puder pagá-lo; caso contrário, ele volta para casa. (Padrão: 1)" />
+		<string id="WIP_C1Ize46" text="Os lordes da IA contratam andarilhos por este número de anos. No primeiro dia do verão, um contrato vencido é renovado e pago de novo se o andarilho tiver uma função no grupo, governar um feudo ou for um lutador e o clã puder pagá-lo; caso contrário, ele volta para casa. (Padrão: 1)" />
 		<string id="WIP_gjY0DpG" text="Dias sem Salário Antes de Sair" />
-		<string id="WIP_L3nnElm" text="No primeiro dia de cada estação, os andarilhos deixam um grupo da IA que não conseguiu pagar os salários em pelo menos este número de dias da estação passada. (Padrão: 7)" />
+		<string id="WIP_L3nnElm" text="No primeiro dia de cada estação, os andarilhos deixam um grupo da IA que não conseguiu pagar os salários em pelo menos este número de dias da estação passada. Os andarilhos que governam um feudo vão embora quando o líder do clã deixou de pagá-los por esse mesmo número de dias. (Padrão: 7)" />
 		<string id="WIP_zIdFB8f" text="Anos de Serviço" />
 		<string id="WIP_8zDItIZ" text="No primeiro dia do verão, cada líder de clã da IA pode elevar um de seus andarilhos à nobreza. O andarilho precisa de pelo menos este número de anos no clã. Vence o melhor histórico: mais batalhas vencidas, depois mais inimigos derrotados, depois o serviço mais longo. (Padrão: 3)" />
 		<string id="WIP_No9CuuL" text="Batalhas Vencidas" />
@@ -219,6 +219,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} deixou o serviço de {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} elevou {WANDERER} à nobreza de {CLAN}." />
 		<string id="WIP_xTWQy13" text="Não vou seguir você. Procure outra pessoa." />
+		<string id="WIP_Rv8mQ2d" text="Sou {CONVERSATION_HERO.FIRSTNAME}. Viajo por estas terras e vendo minhas habilidades a quem pagar por elas." />
 		<string id="WIP_kor3KeW" text="Ingressou na nobreza de {CLAN} por decisão de {LEADER} em {YEAR}, após {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}anos{?}ano{\?} de serviço, {?}{\?}{WON} {?WON_PLURAL}batalhas vencidas{?}batalha vencida{\?} e {DEFEATED} {?DEFEATED_PLURAL}inimigos derrotados{?}inimigo derrotado{\?}{?HAS_PLACE}, com destaque para a batalha perto de {PLACE}{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Derrotados:" />
 		<string id="WIP_8fH1tPQ" text="{TOTAL} (soldados {TROOPS}, bandidos {BANDITS}, mercenários {MERCENARIES}, heróis {HEROES})" />
@@ -242,5 +243,13 @@
 		<string id="WIP_f0LmS3t" text="Combatente" />
 		<string id="WIP_aR4nV7c" text="Todas as funções" />
 		<string id="WIP_oL8eH2m" text="Outras funções" />
+		<string id="WIP_h2Wn6Fc" text="Habilidade de Combate Mínima Para Mulheres Nobres" />
+		<string id="WIP_u7Kd3Xq" text="As mulheres nobres dos clãs da IA só acompanham os grupos como lutadoras a partir desta habilidade de combate; o mínimo geral para lutadores continua valendo quando é maior. As que ocupam uma função no grupo continuam indo junto, e liderar o próprio grupo não é afetado. (Padrão: 150)" />
+		<string id="WIP_g4Vr8Ts" text="Clãs da IA Nomeiam Governadores Adequados" />
+		<string id="WIP_m9Pb2Ja" text="Os clãs da IA escolhem governadores cujas vantagens e habilidades ajudam aquela cidade ou castelo, chamam de volta para um feudo vazio quem acompanha um grupo sem função e só deixam um governador liderar um grupo quando alguém pode substituí-lo. Desligado = o jogo escolhe. (Padrão: Ligado)" />
+		<string id="WIP_d6Qy5Le" text="Andarilhos Podem Ser Governadores" />
+		<string id="WIP_z3Hc7Ug" text="Os clãs da IA também nomeiam governadores entre os andarilhos que contrataram e contratam andarilhos para um feudo vazio. O líder do clã paga a eles um salário diário. Requer Clãs da IA Nomeiam Governadores Adequados. (Padrão: Ligado)" />
+		<string id="WIP_k4Wn8Rt" text="Andarilhos Podem Liderar Grupos" />
+		<string id="WIP_u7Fe3Lq" text="Quando nenhum lorde de um clã da IA pode assumir uma vaga de grupo livre, o melhor andarilho contratado lidera o grupo. Ele nunca inicia um exército e entrega o grupo a um lorde que se junte a ele. Desligado = nenhum grupo novo para andarilhos; quem já lidera um grupo o mantém. (Padrão: Ligado)" />
 	</strings>
 </base>

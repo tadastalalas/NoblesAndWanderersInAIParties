@@ -94,6 +94,8 @@ internal static class ModSettings
 
     internal static bool NoblesPartyLimit => _useMcm ? McmNoblesPartyLimit() : _xml.AiNobles.NoblesPartyLimit;
 
+    internal static int NoblewomenMinCombatSkill => _useMcm ? McmNoblewomenMinCombatSkill() : _xml.AiNobles.NoblewomenMinCombatSkill;
+
     internal static int NoblesMaxPerParty => _useMcm ? McmNoblesMaxPerParty() : _xml.AiNobles.NoblesMaxPerParty;
 
     internal static PartyMode NoblesWhichParty => _useMcm ? McmNoblesWhichParty() : _xml.AiNobles.NoblesWhichParty;
@@ -105,6 +107,12 @@ internal static class ModSettings
     internal static float NobleRoamChance => _useMcm ? McmNobleRoamChance() : _xml.AiNobles.NobleRoamChance;
 
     internal static int MaxRoamingNobles => _useMcm ? McmMaxRoamingNobles() : _xml.AiNobles.MaxRoamingNobles;
+
+    internal static bool AiGovernors => _useMcm ? McmAiGovernors() : _xml.AiNobles.AiGovernors;
+
+    internal static bool WandererGovernors => _useMcm ? McmWandererGovernors() : _xml.AiNobles.WandererGovernors;
+
+    internal static bool WandererPartyLeaders => _useMcm ? McmWandererPartyLeaders() : _xml.AiNobles.WandererPartyLeaders;
 
     internal static LeaveMode NoblesPartyLeave => _useMcm ? McmNoblesPartyLeave() : _xml.AiNoblesLeave.NoblesPartyLeave;
 
@@ -341,6 +349,9 @@ internal static class ModSettings
     private static bool McmNoblesPartyLimit() => MCMSettings.Instance?.NoblesPartyLimit ?? ModConfiguration.NoblesPartyLimitDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
+    private static int McmNoblewomenMinCombatSkill() => MCMSettings.Instance?.NoblewomenMinCombatSkill ?? ModConfiguration.NoblewomenMinCombatSkillDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private static int McmNoblesMaxPerParty() => MCMSettings.Instance?.NoblesMaxPerParty ?? ModConfiguration.NoblesMaxPerPartyDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -357,6 +368,15 @@ internal static class ModSettings
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static int McmMaxRoamingNobles() => MCMSettings.Instance?.MaxRoamingNobles ?? ModConfiguration.MaxRoamingNoblesDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmAiGovernors() => MCMSettings.Instance?.AiGovernors ?? ModConfiguration.AiGovernorsDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmWandererGovernors() => MCMSettings.Instance?.WandererGovernors ?? ModConfiguration.WandererGovernorsDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmWandererPartyLeaders() => MCMSettings.Instance?.WandererPartyLeaders ?? ModConfiguration.WandererPartyLeadersDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static LeaveMode McmNoblesPartyLeave() => MCMSettings.Instance is { } settings ? (LeaveMode)settings.NoblesPartyLeaveMode.SelectedIndex : ModConfiguration.NoblesPartyLeaveDefault;

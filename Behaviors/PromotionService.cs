@@ -9,7 +9,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: Yearly merit promotion: on the first day of summer each AI clan leader may raise his best-serving wanderer to the nobility (years of service, battles won, enemies defeated; a party role halves the battle requirements), below the clan's family size cap | gate: managed AI clans, one promotion per clan per year
+// WIP-FEATURE: Yearly merit promotion: on the first day of summer each AI clan leader may raise his best-serving wanderer to the nobility (years of service, battles won, enemies defeated; a party role or leading a party halves the battle requirements), below the clan's family size cap | gate: managed AI clans, one promotion per clan per year
 internal class PromotionService
 {
     private readonly EquipmentService _equipmentService;
@@ -52,10 +52,9 @@ internal class PromotionService
         return cap > 0 ? cap : Balance.Promotion.NobleCapBase + Balance.Promotion.NobleCapPerTier * clan.Tier;
     }
 
-    // TODO-WIP: doesn't skip a hero held in a prison while Active (PartyBelongedToAsPrisoner) or a Bellum Civile hostage.
     private static bool IsCandidate(Hero w, Clan clan, ServiceRecordsBehavior records, BattleRecordsBehavior battles)
     {
-        if (w.HeroState != Hero.CharacterStates.Active || w.IsChild || !EligibilityChecker.CanTransferHero(w)) return false;
+        if (w.HeroState != Hero.CharacterStates.Active || w.IsChild || !EligibilityChecker.CanTransferHero(w) || EligibilityChecker.IsHeld(w)) return false;
         if (ModSettings.PromoteSameCulture && w.Culture != clan.Culture) return false;
 
         records.EnsureContract(w);
@@ -63,7 +62,7 @@ internal class PromotionService
 
         int wonNeeded = ModSettings.PromotionBattlesWon;
         int defeatedNeeded = ModSettings.PromotionEnemiesDefeated;
-        if (ModSettings.PromotionRoleHalvesRequirements && HireReasons.HoldsPartyRole(w))
+        if (ModSettings.PromotionRoleHalvesRequirements && (w.IsPartyLeader || HireReasons.HoldsPartyRole(w)))
         {
             int divisor = Balance.Promotion.RoleRequirementDivisor;
             wonNeeded = (wonNeeded + divisor - 1) / divisor;
@@ -118,8 +117,17 @@ internal class PromotionService
 
     private void PromoteWandererToNoble(Hero wanderer, Clan clan)
     {
-        wanderer.CompanionOf = null;
-        wanderer.Clan = clan;
+        // Without a clan only between these two lines: no warning when he leads a party.
+        PartyIntegrity.IsPromoting = true;
+        try
+        {
+            wanderer.CompanionOf = null;
+            wanderer.Clan = clan;
+        }
+        finally
+        {
+            PartyIntegrity.IsPromoting = false;
+        }
 
         if (ModSettings.ChangeName)
             wanderer.SetName(wanderer.FirstName, wanderer.FirstName);

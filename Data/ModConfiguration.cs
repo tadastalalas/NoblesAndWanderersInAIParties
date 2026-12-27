@@ -76,6 +76,9 @@ public class ModConfiguration
     public const bool PreferRoleWanderersDefault = true;
     public const bool NoblesPartyDefault = true;
     public const bool NoblesPartyLimitDefault = false;
+    public const int NoblewomenMinCombatSkillDefault = 150;
+    public const int NoblewomenMinCombatSkillMin = 0;
+    public const int NoblewomenMinCombatSkillMax = 300;
     public const int NoblesMaxPerPartyDefault = 0;
     public const int NoblesMaxPerPartyMin = 0;
     public const int NoblesMaxPerPartyMax = 20;
@@ -88,6 +91,9 @@ public class ModConfiguration
     public const int MaxRoamingNoblesDefault = 3;
     public const int MaxRoamingNoblesMin = 1;
     public const int MaxRoamingNoblesMax = 20;
+    public const bool AiGovernorsDefault = true;
+    public const bool WandererGovernorsDefault = true;
+    public const bool WandererPartyLeadersDefault = true;
     public const LeaveMode NoblesPartyLeaveDefault = LeaveMode.NoFreeNoblesOrBetterCandidate;
     public const float NoblesPartyLeaveConsiderDefault = 0.0f;
     public const float NoblesPartyLeaveConsiderMin = 0.0f;
@@ -207,6 +213,7 @@ public class ModConfiguration
         AiWanderersEquipment.ItemCostMultiplier = ClampFloat(AiWanderersEquipment.ItemCostMultiplier, ItemCostMultiplierMin, ItemCostMultiplierMax, ItemCostMultiplierDefault);
         AiPartyRoles.AiRolesReassignIntervalDays = Math.Min(Math.Max(AiPartyRoles.AiRolesReassignIntervalDays, AiRolesReassignIntervalDaysMin), AiRolesReassignIntervalDaysMax);
         AiPartyRoles.AiRolesMinSkill = Math.Min(Math.Max(AiPartyRoles.AiRolesMinSkill, AiRolesMinSkillMin), AiRolesMinSkillMax);
+        AiNobles.NoblewomenMinCombatSkill = Math.Min(Math.Max(AiNobles.NoblewomenMinCombatSkill, NoblewomenMinCombatSkillMin), NoblewomenMinCombatSkillMax);
         AiNobles.NoblesMaxPerParty = Math.Min(Math.Max(AiNobles.NoblesMaxPerParty, NoblesMaxPerPartyMin), NoblesMaxPerPartyMax);
         if (!Enum.IsDefined(typeof(PartyMode), AiNobles.NoblesWhichParty)) AiNobles.NoblesWhichParty = NoblesWhichPartyDefault;
         if (!Enum.IsDefined(typeof(SwapMode), AiNobles.NoblesPartySwap)) AiNobles.NoblesPartySwap = NoblesPartySwapDefault;
@@ -292,12 +299,16 @@ public class ModConfiguration
     {
         public bool NoblesParty { get; set; } = NoblesPartyDefault;
         public bool NoblesPartyLimit { get; set; } = NoblesPartyLimitDefault;
+        public int NoblewomenMinCombatSkill { get; set; } = NoblewomenMinCombatSkillDefault;
         public int NoblesMaxPerParty { get; set; } = NoblesMaxPerPartyDefault;
         public PartyMode NoblesWhichParty { get; set; } = NoblesWhichPartyDefault;
         public SwapMode NoblesPartySwap { get; set; } = NoblesPartySwapDefault;
         public bool NoblesRoamTownCenter { get; set; } = NoblesRoamTownCenterDefault;
         public float NobleRoamChance { get; set; } = NobleRoamChanceDefault;
         public int MaxRoamingNobles { get; set; } = MaxRoamingNoblesDefault;
+        public bool AiGovernors { get; set; } = AiGovernorsDefault;
+        public bool WandererGovernors { get; set; } = WandererGovernorsDefault;
+    public bool WandererPartyLeaders { get; set; } = WandererPartyLeadersDefault;
     }
 
     public class AiNoblesLeaveSection

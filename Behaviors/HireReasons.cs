@@ -11,6 +11,10 @@ internal static class HireReasons
 
     internal static bool IsFighter(Hero hero) => BestCombatSkill(hero) >= ModSettings.FighterMinCombatSkill;
 
+    // A noble who rides along as a fighter: noblewomen need more, and the higher of the two minimums wins.
+    internal static bool IsRidingFighter(Hero noble) =>
+        IsFighter(noble) && (!noble.IsFemale || BestCombatSkill(noble) >= ModSettings.NoblewomenMinCombatSkill);
+
     // Rank of the first role (Surgeon, Quartermaster, Scout, Engineer) he beats everyone else in the party for, by at least 1;
     // RoleHireRanker.NoRole when none, or when he could not hold a role (AI party roles off, or a noble while nobles can't hold roles).
     internal static int RoleRank(Hero hero, MobileParty party, out int gain)
@@ -35,10 +39,10 @@ internal static class HireReasons
         return false;
     }
 
-    // A hero riding in a party still has a reason to be there: he is a fighter, holds a role, or still beats everyone else for one.
-    internal static bool HasReasonToStay(Hero hero)
+    // A noble riding in a party still has a reason to be there: he is a fighter, holds a role, or still beats everyone else for one.
+    internal static bool HasReasonToStay(Hero noble)
     {
-        MobileParty? party = hero.PartyBelongedTo;
-        return party != null && (IsFighter(hero) || HoldsPartyRole(hero) || FillsRoleGap(hero, party));
+        MobileParty? party = noble.PartyBelongedTo;
+        return party != null && (IsRidingFighter(noble) || HoldsPartyRole(noble) || FillsRoleGap(noble, party));
     }
 }

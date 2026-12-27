@@ -10,7 +10,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: AI lords hire wanderers for a reason (party role gap or fighter), at most one per party visit and one per lord per season, paying the wanderer the game's own price | gate: managed AI clan below its companion limit, party below its share
+// WIP-FEATURE: AI lords hire wanderers for a reason (party role gap, governor of an empty fief or fighter), at most one per party visit and one per lord per season, paying the wanderer the game's own price | gate: managed AI clan below its companion limit, party below its share
 internal class RecruitmentService
 {
     private readonly PartyManagementService _partyManagement;
@@ -27,6 +27,8 @@ internal class RecruitmentService
         internal int RoleGain;
         internal int CombatSkill;
         internal bool SameCulture;
+
+        internal bool FillsRole => RoleRank < RoleHireRanker.NoRole;
     }
 
     // Candidate groups, best first.
@@ -51,12 +53,19 @@ internal class RecruitmentService
         List<Candidate> candidates = [];
         AddCandidates(candidates, pool, clan, hiringParty);
         AddCandidates(candidates, villagePool, clan, hiringParty);
-        if (candidates.Count == 0) return null;
-
         candidates.Sort(CompareCandidates);
+
+        // A governor is hired before the first candidate who fills no party role.
+        bool governorTried = false;
         for (int i = 0; i < candidates.Count; i++)
         {
             Candidate c = candidates[i];
+            if (!c.FillsRole && !governorTried)
+            {
+                governorTried = true;
+                Hero? governor = TryHireGovernor(lord, clan, hiringParty, settlement, pool, villagePool, records);
+                if (governor != null) return governor;
+            }
             if (c.Group == GroupNone) break;
             if (HiringPrice.Refuses(c.Wanderer, lord)) continue;
 
@@ -66,7 +75,56 @@ internal class RecruitmentService
             Hire(lord, clan, c, price, settlement, records);
             return c.Wanderer;
         }
+        return governorTried ? null : TryHireGovernor(lord, clan, hiringParty, settlement, pool, villagePool, records);
+    }
+
+    // For the clan's most valuable empty fief that no free lord or hired wanderer could govern: the wanderer who helps it most.
+    private Hero? TryHireGovernor(Hero lord, Clan clan, MobileParty hiringParty, Settlement settlement, List<Hero> pool, List<Hero> villagePool,
+        ServiceRecordsBehavior records)
+    {
+        if (!ModSettings.WandererGovernors || !GovernorRules.IsActiveFor(clan) || clan.Fiefs.Count == 0) return null;
+
+        List<Town> fiefs = GovernorService.GetFiefsByValue(clan);
+        for (int i = 0; i < fiefs.Count; i++)
+        {
+            Town fief = fiefs[i];
+            if (!GovernorRules.IsOpen(fief) || GovernorRules.HasFreeCandidate(clan, fief)) continue;
+
+            Hero? best = null;
+            float bestScore = 0f;
+            int bestPrice = 0;
+            KeepBestGovernor(pool, fief, lord, hiringParty, ref best, ref bestScore, ref bestPrice);
+            KeepBestGovernor(villagePool, fief, lord, hiringParty, ref best, ref bestScore, ref bestPrice);
+            if (best == null) continue;
+
+            GiveGoldAction.ApplyBetweenCharacters(lord, best, bestPrice);
+            AddCompanionAction.Apply(clan, best);
+            best.UpdateHomeSettlement();
+            FinishHire(lord, clan, best, settlement, records);
+            ChangeGovernorAction.Apply(fief, best);
+            if (WipLog.IsDebugEnabled) WipLog.Debug($"{lord.Name} hired {best.Name} for {bestPrice} gold as governor of {fief.Name} (score {bestScore:0}).");
+            return best;
+        }
         return null;
+    }
+
+    private static void KeepBestGovernor(List<Hero> pool, Town fief, Hero lord, MobileParty hiringParty, ref Hero? best, ref float bestScore,
+        ref int bestPrice)
+    {
+        for (int i = 0; i < pool.Count; i++)
+        {
+            Hero w = pool[i];
+            float score = GovernorScore.Score(w, fief, out bool useful);
+            if (!useful || score <= bestScore || !Campaign.Current.Models.ClanPoliticsModel.CanHeroBeGovernor(w)
+                || EligibilityChecker.IsHeld(w) || HiringPrice.Refuses(w, lord))
+                continue;
+
+            int price = HiringPrice.GetAiPrice(w, lord, hiringParty);
+            if (!HiringPrice.CanAfford(lord, price)) continue;
+            best = w;
+            bestScore = score;
+            bestPrice = price;
+        }
     }
 
     // PreferRoleWanderers on: role gap first, then fighters. Off: fighters first, then role gap. Neither = not hired.
@@ -146,6 +204,14 @@ internal class RecruitmentService
         Hero wanderer = c.Wanderer;
         GiveGoldAction.ApplyBetweenCharacters(lord, wanderer, price);
         _partyManagement.JoinParty(wanderer, clan, c.Target);
+        FinishHire(lord, clan, wanderer, settlement, records);
+
+        if (WipLog.IsDebugEnabled)
+            WipLog.Debug($"{lord.Name} hired {wanderer.Name} for {price} gold ({(c.ByRole ? "role gap" : "fighter")}) into {c.Target.Name}.");
+    }
+
+    private void FinishHire(Hero lord, Clan clan, Hero wanderer, Settlement settlement, ServiceRecordsBehavior records)
+    {
         records.StartContract(wanderer, lord);
         records.MarkHired(lord);
 
@@ -155,8 +221,5 @@ internal class RecruitmentService
         if (ModSettings.ShowHireDepartureMessages)
             InformationManager.DisplayMessage(new InformationMessage(
                 Texts.RecruitMessage(lord.Name, wanderer.Name, settlement != null ? settlement.Name : Texts.UnknownLocation).ToString()));
-
-        if (WipLog.IsDebugEnabled)
-            WipLog.Debug($"{lord.Name} hired {wanderer.Name} for {price} gold ({(c.ByRole ? "role gap" : "fighter")}) into {c.Target.Name}.");
     }
 }

@@ -76,7 +76,7 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="优先招募可担任职务的流浪者" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI 领主只会因特定理由招募流浪者：他在某项职务上比队伍中任何人都更熟练（外科医生、军需官、斥候、工程师，依此顺序），或他是战士。启用：先招职务流浪者，再招战士。停用：先招战士。职务需要「启用 AI 队伍职务」。[ 预设：启用 ]" />
 		<string id="WP_MCM_NOBLES" text="启用贵族加入队伍" />
-		<string id="WP_MCM_NOBLES_HINT" text="闲置的家族贵族若能担任队伍职务或是战士，就会加入家族队伍，不再符合时便离开。家族领袖、总督、第一继承人、怀孕的贵族、人质和孩童绝不会被调动，且总有一名成年领主留守家中。[ 预设：启用 ]" />
+		<string id="WP_MCM_NOBLES_HINT" text="闲置的家族贵族若能担任队伍职务或是战士，就会加入家族队伍，不再符合时便离开。空缺封地需要其担任总督的贵族会留在家中。家族领袖、总督、第一继承人、怀孕的贵族、人质和孩童绝不会被调动，且总有一名成年领主留守家中。[ 预设：启用 ]" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="未达队伍上限也加入" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="即使家族还能组建更多队伍，贵族仍会加入队伍。停用则只在家族达到队伍上限时才加入。[ 预设：停用 ]" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="每支队伍贵族上限" />
@@ -195,13 +195,13 @@
 		<string id="WIP_tFk2Twi" text="单次招募的金钱占比上限" />
 		<string id="WIP_xX2ZMuP" text="只有当价格不超过 AI 领主自身金钱的这个比例时，他才会招募流浪者。续签合约时也适用同样的规则。[ 预设：50% ]" />
 		<string id="WIP_0L35izH" text="战士最低战斗技能" />
-		<string id="WIP_i45FEqu" text="最高战斗技能（单手、双手、长杆、弓、弩或投掷）至少达到此值的流浪者或贵族算作战士：这是 AI 领主招募他或让他加入队伍的理由。[ 预设：100 ]" />
+		<string id="WIP_i45FEqu" text="最高战斗技能（单手、双手、长杆、弓、弩或投掷）至少达到此值的流浪者或贵族算作战士：这是 AI 领主招募他或让他加入队伍的理由。女贵族还须达到「女贵族最低战斗技能」才会随队。[ 预设：100 ]" />
 		<string id="WIP_0Bmry6j" text="显示 AI 招募与离开讯息" />
 		<string id="WIP_KwJ91zV" text="AI 领主招募流浪者或流浪者离开 AI 家族时显示一则讯息。[ 预设：停用 ]" />
 		<string id="WIP_MgB2J6Y" text="合约期限（年）" />
-		<string id="WIP_C1Ize46" text="AI 领主招募流浪者的合约年数。每年夏季第一天，若流浪者担任队伍职务或是战士，且家族负担得起，到期的合约会续签并再次付款；否则他会回家。[ 预设：1 ]" />
+		<string id="WIP_C1Ize46" text="AI 领主招募流浪者的合约年数。每年夏季第一天，若流浪者担任队伍职务、治理封地或是战士，且家族负担得起，到期的合约会续签并再次付款；否则他会回家。[ 预设：1 ]" />
 		<string id="WIP_gjY0DpG" text="离开前的欠薪天数" />
-		<string id="WIP_L3nnElm" text="每个季节的第一天，若 AI 队伍在上一季中至少有这么多天付不出薪饷，流浪者就会离开该队伍。[ 预设：7 ]" />
+		<string id="WIP_L3nnElm" text="每个季节的第一天，若 AI 队伍在上一季中至少有这么多天付不出薪饷，流浪者就会离开该队伍。若家族领袖有同样多天付不出薪饷，治理封地的流浪者也会离开。[ 预设：7 ]" />
 		<string id="WIP_zIdFB8f" text="服役年数" />
 		<string id="WIP_8zDItIZ" text="每年夏季第一天，每位 AI 家族领袖可将其一名流浪者册封为贵族。该流浪者至少需要在家族中待满这么多年。战绩最佳者胜出：先比获胜战斗最多，再比击败敌人最多，最后比服役最久。[ 预设：3 ]" />
 		<string id="WIP_No9CuuL" text="获胜战斗" />
@@ -219,6 +219,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER}不再为{CLAN}效力。" />
 		<string id="WIP_3qYiic1" text="{LEADER}将{WANDERER}册封为{CLAN}的贵族。" />
 		<string id="WIP_xTWQy13" text="我不会追随你。去找别人吧。" />
+		<string id="WIP_Rv8mQ2d" text="我是{CONVERSATION_HERO.FIRSTNAME}。我游历这片土地，谁付钱，我就为谁效力。" />
 		<string id="WIP_kor3KeW" text="{YEAR}年，在{?HAS_YEARS}服役{YEARS}年、{?}{\?}赢得{WON}场战斗、击败{DEFEATED}名敌人{?HAS_PLACE}（尤其是在{PLACE}附近的战斗中）{?}{\?}之后，由{LEADER}册封为{CLAN}的贵族。" />
 		<string id="WIP_DGzHJu6" text="击败数：" />
 		<string id="WIP_8fH1tPQ" text="{TOTAL}（士兵 {TROOPS}，强盗 {BANDITS}，雇佣兵 {MERCENARIES}，英雄 {HEROES}）" />
@@ -242,5 +243,13 @@
 		<string id="WIP_f0LmS3t" text="战士" />
 		<string id="WIP_aR4nV7c" text="全部职务" />
 		<string id="WIP_oL8eH2m" text="其他职务" />
+		<string id="WIP_h2Wn6Fc" text="女贵族最低战斗技能" />
+		<string id="WIP_u7Kd3Xq" text="AI 家族的女贵族战斗技能达到此值，才会以战士身份随队；若战士的通用最低值更高，则以通用值为准。能担任队伍职务的女贵族仍会随队，自己率领队伍也不受影响。[ 预设：150 ]" />
+		<string id="WIP_g4Vr8Ts" text="AI 家族任命合适的总督" />
+		<string id="WIP_m9Pb2Ja" text="AI 家族会选择其专长和技能对该城镇或城堡有帮助的总督，为空缺的封地召回队伍中没有职务的成员，并且只有在有人能接替时才让总督率领队伍。禁用 = 由游戏选择。[ 预设：启用 ]" />
+		<string id="WIP_d6Qy5Le" text="流浪者可担任总督" />
+		<string id="WIP_z3Hc7Ug" text="AI 家族也会任命已招募的流浪者为总督，并为空缺的封地招募流浪者。家族领袖每天付给他们薪饷。需要启用「AI 家族任命合适的总督」。[ 预设：启用 ]" />
+		<string id="WIP_k4Wn8Rt" text="流浪者可率领部队" />
+		<string id="WIP_u7Fe3Lq" text="当 AI 家族有空余的部队名额而没有领主可以带队时，由已招募的最佳流浪者率领部队。他从不发起军团，并会把部队交给加入的领主。关闭 = 流浪者不再获得新部队；已在带队的流浪者保留部队。[ 预设：启用 ]" />
 	</strings>
 </base>
