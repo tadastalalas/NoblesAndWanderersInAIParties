@@ -110,6 +110,8 @@ internal static class ModSettings
 
     internal static bool AiGovernors => _useMcm ? McmAiGovernors() : _xml.AiNobles.AiGovernors;
 
+    internal static bool GovernorCulture => _useMcm ? McmGovernorCulture() : _xml.AiNobles.GovernorCulture;
+
     internal static bool WandererGovernors => _useMcm ? McmWandererGovernors() : _xml.AiNobles.WandererGovernors;
 
     internal static bool WandererPartyLeaders => _useMcm ? McmWandererPartyLeaders() : _xml.AiNobles.WandererPartyLeaders;
@@ -371,6 +373,9 @@ internal static class ModSettings
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmAiGovernors() => MCMSettings.Instance?.AiGovernors ?? ModConfiguration.AiGovernorsDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool McmGovernorCulture() => MCMSettings.Instance?.GovernorCulture ?? ModConfiguration.GovernorCultureDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmWandererGovernors() => MCMSettings.Instance?.WandererGovernors ?? ModConfiguration.WandererGovernorsDefault;

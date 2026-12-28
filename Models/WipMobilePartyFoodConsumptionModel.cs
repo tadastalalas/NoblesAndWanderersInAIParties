@@ -17,6 +17,8 @@ internal class WipMobilePartyFoodConsumptionModel : MobilePartyFoodConsumptionMo
         BaseModel.CalculateDailyFoodConsumptionf(party, baseConsumption);
 
     public override bool DoesPartyConsumeFood(MobileParty mobileParty) =>
-        BaseModel.DoesPartyConsumeFood(mobileParty)
-        || (mobileParty.IsActive && mobileParty.IsLordParty && ClanRules.IsHiredAiWanderer(mobileParty.LeaderHero));
+        BaseModel.DoesPartyConsumeFood(mobileParty) || IsLedByHiredWanderer(mobileParty);
+
+    internal static bool IsLedByHiredWanderer(MobileParty mobileParty) =>
+        mobileParty.IsActive && mobileParty.IsLordParty && ClanRules.IsHiredAiWanderer(mobileParty.LeaderHero);
 }

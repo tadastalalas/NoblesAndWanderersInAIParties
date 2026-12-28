@@ -1,4 +1,11 @@
-﻿WIP v1.5.7.7 :
+﻿WIP v1.5.7.8 :
+
+- New setting Prefer Governors of the Same Culture (AI Nobles, default On): AI clans prefer governors of the same culture as the town or castle. The governor's perks and skills still have to help that place. Needs AI Clans Appoint Proper Governors.
+- If you use Harvest and Production, its own choice of governors is now off while AI Clans Appoint Proper Governors (AI Nobles, default On) is on. Turn that setting off to let Harvest and Production choose.
+- The load order with Harvest and Production no longer matters: it can be above or below this mod.
+- Fixed: with Harvest and Production, its own food rules for parties (daily food, how much food AI parties buy, cold and heat) stopped working when it was above this mod.
+
+WIP v1.5.7.7 :
 
 - Fixed the conversation with a captured wanderer getting stuck: in a prison, after a battle, and when you find him as a prisoner of a defeated party.
 - Only if you also use Serve as Soldier: that mod could make a wanderer disappear from the map for good when you let him go after a battle. This mod now brings such wanderers back, also those already missing in your save. Serve as Soldier itself is fixed in its v1.5.7.9.

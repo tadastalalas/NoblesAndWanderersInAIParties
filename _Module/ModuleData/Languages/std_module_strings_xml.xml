@@ -251,5 +251,8 @@
 		<string id="WIP_z3Hc7Ug" text="AI clans also appoint their hired wanderers as governors and hire wanderers for an empty fief. The clan leader pays them a daily wage. Needs AI Clans Appoint Proper Governors. (Default: On)" />
 		<string id="WIP_k4Wn8Rt" text="Wanderers Can Lead Parties" />
 		<string id="WIP_u7Fe3Lq" text="When no lord of an AI clan can take a free party slot, its best hired wanderer leads the party. He never starts an army and hands the party over to a lord who joins it. Off = no new parties for wanderers; those who already lead one keep it. (Default: On)" />
+		<string id="WIP_e5Tb9Vn" text="{MOD}: the governor choice of Harvest And Production could not be turned off, so both mods may choose governors for AI clans. Please report this on the mod's page." />
+		<string id="WIP_r8Kd5Wm" text="Prefer Governors of the Same Culture" />
+		<string id="WIP_y2Nf6Cx" text="When AI clans choose a governor, they prefer someone of the same culture as that town or castle, but only when he is also good at the job. Off = culture doesn't matter. Needs AI Clans Appoint Proper Governors. (Default: On)" />
 	</strings>
 </base>

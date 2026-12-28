@@ -31,17 +31,11 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony and UIExtenderEx.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also decide [color=#e06666]who leads AI parties, who governs or which wanderers exist[/color] may get in its way. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.7 (since v1.5.7.6)[/size][/color]
-[color=#ffd966]   New: AI clans give a party to a hired wanderer when no lord of the clan can take it.[/color]
-[color=#93c47d]   When a party leader dies or leaves, a lord in the party takes over, else the best hired wanderer in it.[/color]
-[color=#ffd966]   Leading a party counts like a party role for a wanderer's contract and for becoming a lord.[/color]
-[color=#93c47d]   If you use Harvest And Production, put it above this mod in the launcher.[/color]
-[color=#ffd966]   Noblewomen of AI clans ride along as fighters only from combat skill 150 (new setting). Party roles and leading their own party are not affected.[/color]
-[color=#93c47d]   New: AI clans choose governors whose perks and skills help the town or castle, lords and hired wanderers alike.[/color]
-[color=#ffd966]   Empty towns and castles call somebody back from a party, or an AI lord hires a wanderer for the post.[/color]
-[color=#93c47d]   Wanderers who govern get a daily wage from their clan leader, and leave when he often can't pay.[/color]
-[color=#ffd966]   Fixed: conversations with a captured wanderer no longer get stuck.[/color]
-[color=#93c47d]   Only with Serve as Soldier: wanderers who disappeared after you let them go come back, also in your current save.[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.8 (since v1.5.7.7)[/size][/color]
+[color=#ffd966]   New setting "Prefer Governors of the Same Culture": AI clans prefer governors of the same culture as the town or castle.[/color]
+[color=#93c47d]   Harvest And Production no longer chooses governors while "AI Clans Appoint Proper Governors" is on.[/color]
+[color=#ffd966]   The load order with Harvest And Production no longer matters: it can be above or below this mod.[/color]
+[color=#93c47d]   Fixed: Harvest And Production's own food rules for parties stopped working when it was above this mod.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Most features have their own setting and are [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
@@ -76,9 +70,10 @@
 
 [color=#6fa8dc][size=3]AI Clans Appoint Proper Governors[/size][/color]
 [color=#ffd966]   AI clans choose governors whose perks and skills help that town or castle, lords and hired wanderers alike.[/color]
-[color=#93c47d]   For an empty post they call somebody back from a party, or hire a wanderer.[/color]
-[color=#ffd966]   A governor leaves to lead a party only when somebody can replace him, or when his clan has no party at all.[/color]
-[color=#93c47d]   Wanderers who govern get a daily wage from their clan leader.[/color]
+[color=#93c47d]   They prefer a governor of the same culture as the town or castle, but only when he is also good at the job. "Prefer Governors of the Same Culture" turns this off.[/color]
+[color=#ffd966]   For an empty post they call somebody back from a party, or hire a wanderer.[/color]
+[color=#93c47d]   A governor leaves to lead a party only when somebody can replace him, or when his clan has no party at all.[/color]
+[color=#ffd966]   Wanderers who govern get a daily wage from their clan leader.[/color]
 
 [color=#6fa8dc][size=3]Enable AI Party Roles[/size][/color]
 [color=#ffd966]   AI parties give the roles of scout, surgeon, engineer and quartermaster to the hero who is best at it, no longer always to the leader.[/color]
@@ -282,7 +277,8 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
    Uses Harmony patches for wanderers in taverns, party leaders and governors of AI clans, prisoners, battle counting, the party screen, tooltips, the encyclopedia and founding a clan for your lords.
    Companion limits, hiring prices, hero XP, food and who may start an army build on the game's own rules, so other mods that change them still work.
    Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6887]Bannerlord Expanded - Settlement Interactions[/url], see their sections above.
-   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url] when it is [color=#e06666]above this mod[/color] in the launcher.
+   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], [color=#93c47d]above or below this mod[/color] in the launcher.
+   Both mods can choose governors for AI clans. While [color=#ffd966]AI Clans Appoint Proper Governors[/color] is on, only this mod does. Turn it off to let Harvest And Production choose.
 
 [color=#ffff00][size=4]Requirements[/size][/color]
 [color=#e06666]   Required: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
@@ -293,7 +289,7 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
    Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
    Advisable to use [color=#ffd966]7zip[/color] to extract archive.
    Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
-   Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2102]UIExtenderEx[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] (if you use it) and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url] (if you use it) must be above it.
+   Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2102]UIExtenderEx[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] (if you use it) must be above it.
 
 [color=#ffff00][size=4]Found a problem?[/size][/color]
    Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]

@@ -10,14 +10,14 @@ using WanderersInParties.Core;
 namespace WanderersInParties.Behaviors;
 
 // How much a hero helps a fief as its governor: governor perks (the game's own list, War Sails and other mods' perks included)
-// that work in that kind of fief, plus Steward, Engineering and Medicine. The same for lords and wanderers.
+// that work in that kind of fief, plus Steward, Engineering, Medicine and the fief's own culture (setting:GovernorCulture). The same for lords and wanderers.
 internal static class GovernorScore
 {
     private static readonly List<PerkObject> Perks = [];
     private static readonly List<GovernorPerkScope> Scopes = [];
     private static Campaign? _campaign;
 
-    // useful: a perk that works here, or enough Steward or Engineering.
+    // useful: a perk that works here, or enough Steward or Engineering. Culture alone never makes a governor useful.
     internal static float Score(Hero hero, Town town, out bool useful)
     {
         EnsurePerks();
@@ -41,6 +41,7 @@ internal static class GovernorScore
         int steward = hero.GetSkillValue(DefaultSkills.Steward);
         int engineering = hero.GetSkillValue(DefaultSkills.Engineering);
         if (steward >= Balance.Governors.MinSteward || engineering >= Balance.Governors.MinEngineering) useful = true;
+        if (ModSettings.GovernorCulture && hero.Culture == town.Culture) score += Balance.Governors.SameCultureBonus;
 
         return score
                + steward * Balance.Governors.StewardWeight

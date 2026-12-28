@@ -9,5 +9,7 @@ namespace WanderersInParties.Patches;
 [HarmonyPatch(typeof(ClanVariablesCampaignBehavior), "UpdateGovernorsOfClan")]
 internal static class ClanVariablesCampaignBehaviorPatch
 {
+    // High: another mod's prefix that chooses governors itself is skipped once this one has chosen, whatever the load order.
+    [HarmonyPriority(Priority.High)]
     private static bool Prefix(Clan clan) => WanderersInPartiesBehavior.Instance?.Governors?.TryUpdate(clan) != true;
 }

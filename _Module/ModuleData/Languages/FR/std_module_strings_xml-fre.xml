@@ -251,5 +251,8 @@
 		<string id="WIP_z3Hc7Ug" text="Les clans IA nomment aussi gouverneurs les vagabonds qu'ils ont recrutés et en recrutent pour un fief vacant. Le chef de clan leur verse une solde quotidienne. Nécessite Les clans IA nomment de bons gouverneurs. (Par défaut : activé)" />
 		<string id="WIP_k4Wn8Rt" text="Les vagabonds peuvent mener des groupes" />
 		<string id="WIP_u7Fe3Lq" text="Quand aucun seigneur d'un clan IA ne peut prendre une place de groupe libre, son meilleur vagabond recruté mène le groupe. Il ne lève jamais d'armée et cède le groupe à un seigneur qui le rejoint. Désactivé = aucun nouveau groupe pour les vagabonds ; ceux qui en mènent déjà un le gardent. (Par défaut : activé)" />
+		<string id="WIP_e5Tb9Vn" text="{MOD} : le choix des gouverneurs de Harvest And Production n'a pas pu être désactivé ; les deux mods peuvent donc choisir des gouverneurs pour les clans IA. Merci de le signaler sur la page du mod." />
+		<string id="WIP_r8Kd5Wm" text="Préférer les gouverneurs de même culture" />
+		<string id="WIP_y2Nf6Cx" text="Quand les clans IA choisissent un gouverneur, ils préfèrent quelqu'un de la même culture que la ville ou le château, mais seulement s'il est aussi compétent. Désactivé = la culture ne compte pas. Nécessite Les clans IA nomment de bons gouverneurs. (Par défaut : activé)" />
 	</strings>
 </base>

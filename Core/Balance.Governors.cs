@@ -20,6 +20,9 @@ internal static partial class Balance
         internal const int MinSteward = 100;
         internal const int MinEngineering = 100;
 
+        // Bonus for a governor of the fief's own culture; alone it doesn't make a governor useful.
+        internal const float SameCultureBonus = 20f;
+
         // Bonus for a lord the clan doesn't need as a commander: a noncombatant, a weak one, or no party slot is free.
         internal const float NotNeededBonus = 20f;
 

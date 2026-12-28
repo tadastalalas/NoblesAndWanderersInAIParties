@@ -25,6 +25,9 @@ internal static class WipLog
         if (ModSettings.LoggingEnabled) Write("DEBUG", message);
     }
 
+    // Rare facts that explain a report, like another mod's feature being turned off: always written.
+    internal static void Info(string message) => Write("INFO", message);
+
     // Problems: always written.
     internal static void Warn(string message) => Write("WARN", message);
 

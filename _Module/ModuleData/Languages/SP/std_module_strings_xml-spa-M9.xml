@@ -251,5 +251,8 @@
 		<string id="WIP_z3Hc7Ug" text="Los clanes de la IA también nombran gobernadores a los vagabundos que contrataron y contratan vagabundos para un feudo vacante. El líder del clan les paga un salario diario. Requiere Los clanes de la IA nombran gobernadores adecuados. (Predeterminado: Activado)" />
 		<string id="WIP_k4Wn8Rt" text="Los vagabundos pueden liderar grupos" />
 		<string id="WIP_u7Fe3Lq" text="Cuando ningún señor de un clan de la IA puede ocupar una plaza de grupo libre, el mejor vagabundo contratado lidera el grupo. Nunca forma un ejército y cede el grupo a un señor que se una a él. Desactivado = no hay grupos nuevos para los vagabundos; los que ya lideran uno lo conservan. (Predeterminado: Activado)" />
+		<string id="WIP_e5Tb9Vn" text="{MOD}: no se pudo desactivar la elección de gobernadores de Harvest And Production, así que ambos mods pueden elegir gobernadores para los clanes de la IA. Avisa en la página del mod." />
+		<string id="WIP_r8Kd5Wm" text="Preferir gobernadores de la misma cultura" />
+		<string id="WIP_y2Nf6Cx" text="Al elegir un gobernador, los clanes de la IA prefieren a alguien de la misma cultura que la ciudad o el castillo, pero solo si también es apto para el cargo. Desactivado = la cultura no importa. Requiere Los clanes de la IA nombran gobernadores adecuados. (Predeterminado: Activado)" />
 	</strings>
 </base>

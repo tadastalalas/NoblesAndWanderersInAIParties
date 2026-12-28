@@ -23,6 +23,7 @@ internal static class Texts
         new TextObject(Ids.DepartureMessage).SetTextVariable("WANDERER", wanderer).SetTextVariable("CLAN", clan);
     internal static TextObject PromotionMessage(TextObject leader, TextObject wanderer, TextObject clan) =>
         new TextObject(Ids.PromotionMessage).SetTextVariable("LEADER", leader).SetTextVariable("WANDERER", wanderer).SetTextVariable("CLAN", clan);
+    internal static TextObject GovernorConflict() => new TextObject(Ids.GovernorConflict).SetTextVariable("MOD", ModName);
     #endregion
 
     #region Encyclopedia
@@ -225,6 +226,8 @@ internal static class Texts
         public const string MaxRoamingNoblesHint = "{=WIP_v4Ls8Qe}Most lords walking a town's streets at once. (Default: 3)";
         public const string AiGovernors = "{=WIP_g4Vr8Ts}AI Clans Appoint Proper Governors";
         public const string AiGovernorsHint = "{=WIP_m9Pb2Ja}AI clans choose governors whose perks and skills help that town or castle, call idle riders back to an empty fief, and let a governor lead a party only when someone can replace him. Off = the game chooses. (Default: On)";
+        public const string GovernorCulture = "{=WIP_r8Kd5Wm}Prefer Governors of the Same Culture";
+        public const string GovernorCultureHint = "{=WIP_y2Nf6Cx}When AI clans choose a governor, they prefer someone of the same culture as that town or castle, but only when he is also good at the job. Off = culture doesn't matter. Needs AI Clans Appoint Proper Governors. (Default: On)";
         public const string WandererGovernors = "{=WIP_d6Qy5Le}Wanderers Can Be Governors";
         public const string WandererGovernorsHint = "{=WIP_z3Hc7Ug}AI clans also appoint their hired wanderers as governors and hire wanderers for an empty fief. The clan leader pays them a daily wage. Needs AI Clans Appoint Proper Governors. (Default: On)";
         public const string WandererPartyLeaders = "{=WIP_k4Wn8Rt}Wanderers Can Lead Parties";
@@ -316,6 +319,7 @@ internal static class Texts
         public const string ClearDone = "{=wp_clear_done}Cleared {REMOVE} wanderers (kept {MAX}).";
         public const string DepartureMessage = "{=WIP_8wCZPjo}{WANDERER} left the service of {CLAN}.";
         public const string PromotionMessage = "{=WIP_3qYiic1}{LEADER} raised {WANDERER} to the nobility of {CLAN}.";
+        public const string GovernorConflict = "{=WIP_e5Tb9Vn}{MOD}: the governor choice of Harvest And Production could not be turned off, so both mods may choose governors for AI clans. Please report this on the mod's page.";
         #endregion
 
         #region Hire dialog

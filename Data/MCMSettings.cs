@@ -226,11 +226,15 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
     public bool AiGovernors { get; set; } = ModConfiguration.AiGovernorsDefault;
 
-    [SettingPropertyBool(Texts.Ids.WandererGovernors, Order = 16, RequireRestart = false, HintText = Texts.Ids.WandererGovernorsHint)]
+    [SettingPropertyBool(Texts.Ids.GovernorCulture, Order = 16, RequireRestart = false, HintText = Texts.Ids.GovernorCultureHint)]
+    [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
+    public bool GovernorCulture { get; set; } = ModConfiguration.GovernorCultureDefault;
+
+    [SettingPropertyBool(Texts.Ids.WandererGovernors, Order = 17, RequireRestart = false, HintText = Texts.Ids.WandererGovernorsHint)]
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
     public bool WandererGovernors { get; set; } = ModConfiguration.WandererGovernorsDefault;
 
-    [SettingPropertyBool(Texts.Ids.WandererPartyLeaders, Order = 17, RequireRestart = false, HintText = Texts.Ids.WandererPartyLeadersHint)]
+    [SettingPropertyBool(Texts.Ids.WandererPartyLeaders, Order = 18, RequireRestart = false, HintText = Texts.Ids.WandererPartyLeadersHint)]
     [SettingPropertyGroup(GroupAiNobles, GroupOrder = 4)]
     public bool WandererPartyLeaders { get; set; } = ModConfiguration.WandererPartyLeadersDefault;
 

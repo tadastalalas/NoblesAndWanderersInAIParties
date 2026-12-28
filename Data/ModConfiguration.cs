@@ -92,6 +92,7 @@ public class ModConfiguration
     public const int MaxRoamingNoblesMin = 1;
     public const int MaxRoamingNoblesMax = 20;
     public const bool AiGovernorsDefault = true;
+    public const bool GovernorCultureDefault = true;
     public const bool WandererGovernorsDefault = true;
     public const bool WandererPartyLeadersDefault = true;
     public const LeaveMode NoblesPartyLeaveDefault = LeaveMode.NoFreeNoblesOrBetterCandidate;
@@ -307,6 +308,7 @@ public class ModConfiguration
         public float NobleRoamChance { get; set; } = NobleRoamChanceDefault;
         public int MaxRoamingNobles { get; set; } = MaxRoamingNoblesDefault;
         public bool AiGovernors { get; set; } = AiGovernorsDefault;
+        public bool GovernorCulture { get; set; } = GovernorCultureDefault;
         public bool WandererGovernors { get; set; } = WandererGovernorsDefault;
     public bool WandererPartyLeaders { get; set; } = WandererPartyLeadersDefault;
     }

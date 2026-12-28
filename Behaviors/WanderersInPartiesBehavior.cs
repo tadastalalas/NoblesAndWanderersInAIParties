@@ -79,6 +79,8 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         CampaignEvents.OnNewGameCreatedEvent.AddNonSerializedListener(this, _startingWanderers.OnNewGameCreated);
         CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, _startingWanderers.OnHourlyTick);
         CampaignEvents.GameMenuOpened.AddNonSerializedListener(this, _partyMemberDialog.OnGameMenuOpened);
+        if (HarvestAndProductionCompat.IsWarningPending)
+            CampaignEvents.TickEvent.AddNonSerializedListener(this, HarvestAndProductionCompat.OnTick);
     }
 
     private void OnSessionLaunched(CampaignGameStarter starter)

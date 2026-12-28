@@ -251,5 +251,8 @@
 		<string id="WIP_z3Hc7Ug" text="KI-Clans ernennen auch ihre angeworbenen Wanderer zu Statthaltern und werben Wanderer für ein unbesetztes Lehen an. Das Clanoberhaupt zahlt ihnen einen täglichen Sold. Benötigt KI-Clans ernennen geeignete Statthalter. (Standard: An)" />
 		<string id="WIP_k4Wn8Rt" text="Wanderer können Trupps anführen" />
 		<string id="WIP_u7Fe3Lq" text="Wenn kein Lord eines KI-Clans einen freien Truppplatz übernehmen kann, führt der beste angeworbene Wanderer den Trupp an. Er stellt nie eine Armee auf und übergibt den Trupp an einen Lord, der sich ihm anschließt. Aus = keine neuen Trupps für Wanderer; wer schon einen anführt, behält ihn. (Standard: An)" />
+		<string id="WIP_e5Tb9Vn" text="{MOD}: Die Statthalterwahl von Harvest And Production konnte nicht abgeschaltet werden. Beide Mods wählen nun möglicherweise Statthalter für KI-Clans. Bitte melde das auf der Seite der Mod." />
+		<string id="WIP_r8Kd5Wm" text="Statthalter derselben Kultur bevorzugen" />
+		<string id="WIP_y2Nf6Cx" text="Wenn KI-Clans einen Statthalter wählen, bevorzugen sie jemanden mit der Kultur der Stadt oder Burg, aber nur, wenn er auch für das Amt taugt. Aus = die Kultur spielt keine Rolle. Benötigt KI-Clans ernennen geeignete Statthalter. (Standard: An)" />
 	</strings>
 </base>

@@ -61,6 +61,7 @@
         <NobleRoamChance>0.25</NobleRoamChance>  <!-- 0.0 to 1.0 = 0% to 100% -->
         <MaxRoamingNobles>3</MaxRoamingNobles>  <!-- 1 to 20 -->
         <AiGovernors>true</AiGovernors>
+        <GovernorCulture>true</GovernorCulture>
         <WandererGovernors>true</WandererGovernors>
         <WandererPartyLeaders>true</WandererPartyLeaders>
     </AiNobles>

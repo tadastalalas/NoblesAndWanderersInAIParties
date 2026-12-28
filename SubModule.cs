@@ -14,7 +14,7 @@ public class SubModule : MBSubModuleBase
 {
     private Harmony? _harmony;
     private UIExtender? _uiExtender;
-    private bool _bePatchesAttempted;
+    private bool _compatPatchesAttempted;
 
     protected override void OnSubModuleLoad()
     {
@@ -47,16 +47,18 @@ public class SubModule : MBSubModuleBase
         campaignGameStarter.AddModel(new WipCompanionHiringPriceCalculationModel());
         campaignGameStarter.AddModel(new WipClanTierModel());
         campaignGameStarter.AddModel(new WipArmyManagementCalculationModel());
-        campaignGameStarter.AddModel(new WipMobilePartyFoodConsumptionModel());
+        // WipMobilePartyFoodConsumptionModel must come after every other mod's: see MBGameManagerPatch.
     }
 
     protected override void OnBeforeInitialModuleScreenSetAsRoot()
     {
         base.OnBeforeInitialModuleScreenSetAsRoot();
-        if (_bePatchesAttempted || _harmony == null) return;
-        _bePatchesAttempted = true;
+        if (_compatPatchesAttempted || _harmony == null) return;
+        _compatPatchesAttempted = true;
 
         InnWanderersBehaviorCreateHeroForVillagePatch.TryApply(_harmony);
         InnWanderersBehaviorActivateInnWanderersAtVillagePatch.TryApply(_harmony);
+        HarvestAndProductionCompat.TryApply(_harmony);
+        HarvestAndProductionFoodCompat.TryApply(_harmony);
     }
 }
