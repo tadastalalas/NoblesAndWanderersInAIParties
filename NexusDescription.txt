@@ -217,6 +217,7 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
 [color=#ffd966]   Leadership Swap[/color] - Never / Command → Age / Age → Command, default [color=#93c47d]Command → Age[/color] (what decides whether a noble who joins takes over)
 [color=#ffd966]   Noble Roam Chance[/color] - 0% to 100%, default [color=#93c47d]25%[/color] (per visiting lord and day)
 [color=#ffd966]   Max Roaming Nobles Per Town[/color] - 1 to 20, default [color=#93c47d]3[/color]
+[color=#ffd966]   Prefer Governors of the Same Culture[/color] - default [color=#6aa84f]on[/color] (only works together with "AI Clans Appoint Proper Governors")
 [color=#ffd966]   Wanderers Can Be Governors[/color] - default [color=#6aa84f]on[/color] (only works together with "AI Clans Appoint Proper Governors")
 [color=#ffd966]   Wanderers Can Lead Parties[/color] - default [color=#6aa84f]on[/color] (off: those who already lead a party keep it)
 
