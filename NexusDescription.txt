@@ -32,6 +32,8 @@
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also decide [color=#e06666]who leads AI parties, who governs or which wanderers exist[/color] may get in its way. If you see something strange with another mod, tell me.
 
 [color=#ffff00][size=4]What's new in v1.5.7.8 (since v1.5.7.7)[/size][/color]
+[color=#ffd966]   The setting "Eligible Wanderer Gender" is back: AI clans hire only male or only female wanderers, if you want. Also for starting wanderers.[/color]
+[color=#93c47d]   Fixed: defending in a long siege added battles without a win to a hero's battle record. Battles without a winner no longer count.[/color]
 [color=#ffd966]   New setting "Prefer Governors of the Same Culture": AI clans prefer governors of the same culture as the town or castle.[/color]
 [color=#93c47d]   Harvest And Production no longer chooses governors while "AI Clans Appoint Proper Governors" is on.[/color]
 [color=#ffd966]   The load order with Harvest And Production no longer matters: it can be above or below this mod.[/color]
@@ -175,6 +177,7 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
 [color=#6fa8dc]   AI Wanderers[/color]
 [color=#ffd966]   Only Clan Leaders Can Hire[/color] - default [color=#e06666]off[/color]
 [color=#ffd966]   Hire Same Culture Only[/color] - default [color=#6aa84f]on[/color] (off: their own culture is still preferred)
+[color=#ffd966]   Eligible Wanderer Gender[/color] - Any / Male Only / Female Only, default [color=#93c47d]Any[/color] (for hiring and starting wanderers; those already hired stay)
 [color=#ffd966]   Hiring Price Multiplier[/color] - 0% to 1000%, default [color=#93c47d]100%[/color] (for AI lords and for you)
 [color=#ffd966]   Max Share Of Gold For One Hire[/color] - 0% to 100%, default [color=#93c47d]50%[/color]
 [color=#ffd966]   Fighter Minimum Combat Skill[/color] - 0 to 300, default [color=#93c47d]100[/color] (from here on a wanderer or noble counts as a good fighter)

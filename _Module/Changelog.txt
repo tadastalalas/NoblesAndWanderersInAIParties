@@ -1,9 +1,11 @@
 ﻿WIP v1.5.7.8 :
 
 - New setting Prefer Governors of the Same Culture (AI Nobles, default On): AI clans prefer governors of the same culture as the town or castle. The governor's perks and skills still have to help that place. Needs AI Clans Appoint Proper Governors.
+- The setting Eligible Wanderer Gender is back (AI Wanderers, default Any): let AI clans hire only male or only female wanderers. Also used for starting wanderers. Wanderers who are already hired stay.
 - If you use Harvest and Production, its own choice of governors is now off while AI Clans Appoint Proper Governors (AI Nobles, default On) is on. Turn that setting off to let Harvest and Production choose.
 - The load order with Harvest and Production no longer matters: it can be above or below this mod.
 - Fixed: with Harvest and Production, its own food rules for parties (daily food, how much food AI parties buy, cold and heat) stopped working when it was above this mod.
+- Fixed the battle record of a hero in the encyclopedia: defending in a long siege added a battle fought, but no win, each time the attackers retreated. Battles without a winner no longer count.
 
 WIP v1.5.7.7 :
 

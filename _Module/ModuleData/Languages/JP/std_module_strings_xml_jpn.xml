@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="放浪者を雇うのはクランリーダーのみで、他の領主は雇いません。(デフォルト: 無効)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="同じ文化のみ雇用" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="クランは自身と同じ文化の放浪者のみを雇います。無効の場合も、クランと同じ文化の放浪者が優先されます。(デフォルト: 有効)" />
+		<string id="WP_MCM_GENDER_ANY" text="指定なし" />
+		<string id="WP_MCM_GENDER_MALE" text="男性のみ" />
+		<string id="WP_MCM_GENDER_FEMALE" text="女性のみ" />
+		<string id="WP_MCM_GENDER" text="対象となる放浪者の性別" />
+		<string id="WP_MCM_GENDER_HINT" text="AIクランはこの性別の放浪者のみを雇います。開始時の放浪者にも適用されます。すでに雇われている放浪者は残ります。(デフォルト: 指定なし)" />
 		<string id="WP_MCM_PARTY_WHICH" text="加入する部隊" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="放浪者が加入するクランの部隊。各部隊はクランの仲間の上限のうち自分の割り当て分までしか抱えられません（クランリーダーの部隊はその2倍）。雇用した部隊: 雇った領主の部隊に加入します（その部隊が満員なら雇われません）。部隊を失った雇用済みの放浪者は、自分のいる拠点に次に来たクランの部隊に加入します。(デフォルト: 雇用した部隊)" />
 		<string id="WIP_s4Wn7Kp" text="部隊ごとの初期放浪者" />

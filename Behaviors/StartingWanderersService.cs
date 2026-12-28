@@ -10,7 +10,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: Starting wanderers: on a new campaign, AI kingdom lord parties get free new wanderers (ruling clan, then tier/renown order; clan companion limit and party share respected) | gate: setting:StartingWanderersPerParty (default 0 = off) | runs once on the first hourly tick, when every lord party exists
+// WIP-FEATURE: Starting wanderers: on a new campaign, AI kingdom lord parties get free new wanderers (ruling clan, then tier/renown order; clan companion limit, party share and Eligible Wanderer Gender respected) | gate: setting:StartingWanderersPerParty (default 0 = off) | runs once on the first hourly tick, when every lord party exists
 internal sealed class StartingWanderersService
 {
     private readonly EquipmentService _equipmentService;
@@ -134,7 +134,8 @@ internal sealed class StartingWanderersService
     private bool TryAddNewWanderer(Clan clan, MobileParty party)
     {
         CultureObject? culture = ModSettings.SameCulture ? clan.Culture : null;
-        CharacterObject? template = WandererFactory.SelectTemplate(culture, ModSettings.TavernUniqueWanderers, mainCulturesOnly: true);
+        CharacterObject? template = WandererFactory.SelectTemplate(culture, ModSettings.TavernUniqueWanderers, mainCulturesOnly: true,
+            gender: ModSettings.PartyGenderWanderer);
         if (template == null)
         {
             if (WipLog.IsDebugEnabled) WipLog.Debug($"Starting wanderers: no template left for {clan.Name}.");

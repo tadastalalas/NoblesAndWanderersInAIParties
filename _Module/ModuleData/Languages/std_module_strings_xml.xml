@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Only clan leaders hire wanderers; other lords never do. (Default: Off)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="Hire Same Culture Only" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Clans only hire wanderers of their own culture. When off, wanderers of the clan's culture are still preferred. (Default: On)" />
+		<string id="WP_MCM_GENDER_ANY" text="Any" />
+		<string id="WP_MCM_GENDER_MALE" text="Male Only" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Female Only" />
+		<string id="WP_MCM_GENDER" text="Eligible Wanderer Gender" />
+		<string id="WP_MCM_GENDER_HINT" text="AI clans only hire wanderers of this gender. Also applies to starting wanderers. Those already hired stay. (Default: Any)" />
 		<string id="WP_MCM_PARTY_WHICH" text="Which Party To Join" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Which clan party a wanderer joins. Each party holds at most its share of the clan's companion limit (the clan leader's party twice as much). Hiring Party: he joins the party of the lord who hired him (not hired if that party is full). A hired wanderer who lost his party joins the next clan party that comes to his settlement. (Default: Hiring Party)" />
 		<string id="WIP_s4Wn7Kp" text="Starting Wanderers Per Party" />

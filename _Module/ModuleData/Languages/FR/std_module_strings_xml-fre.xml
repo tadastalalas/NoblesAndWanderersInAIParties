@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Seuls les chefs de clan recrutent des vagabonds ; les autres seigneurs jamais. (Par défaut : désactivé)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="Recruter la même culture uniquement" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Les clans ne recrutent que des vagabonds de leur propre culture. Si désactivé, les vagabonds de la culture du clan restent privilégiés. (Par défaut : activé)" />
+		<string id="WP_MCM_GENDER_ANY" text="Tous" />
+		<string id="WP_MCM_GENDER_MALE" text="Hommes uniquement" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Femmes uniquement" />
+		<string id="WP_MCM_GENDER" text="Sexe des vagabonds éligibles" />
+		<string id="WP_MCM_GENDER_HINT" text="Les clans IA ne recrutent que des vagabonds de ce sexe. S'applique aussi aux vagabonds de départ. Ceux déjà recrutés restent. (Par défaut : Tous)" />
 		<string id="WP_MCM_PARTY_WHICH" text="Groupe à rejoindre" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Quel groupe du clan un vagabond rejoint. Chaque groupe accueille au plus sa part de la limite de compagnons du clan (le groupe du chef de clan, le double). Groupe recruteur : il rejoint le groupe du seigneur qui l'a recruté (pas de recrutement si ce groupe est plein). Un vagabond recruté qui a perdu son groupe rejoint le prochain groupe du clan qui vient dans sa colonie. (Par défaut : Groupe recruteur)" />
 		<string id="WIP_s4Wn7Kp" text="Vagabonds de départ par groupe" />

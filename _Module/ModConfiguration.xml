@@ -4,6 +4,7 @@
     <AiWanderers>
         <OnlyClanLeadersCanHireWanderers>false</OnlyClanLeadersCanHireWanderers>
         <SameCulture>true</SameCulture>
+        <PartyGenderWanderer>Any</PartyGenderWanderer>  <!-- Any | MaleOnly | FemaleOnly -->
         <HiringPriceMultiplier>1.0</HiringPriceMultiplier>  <!-- 0.0 to 10.0 = 0% to 1000% -->
         <MaxHireGoldShare>0.5</MaxHireGoldShare>  <!-- 0.0 to 1.0 = 0% to 100% -->
         <FighterMinCombatSkill>100</FighterMinCombatSkill>  <!-- 0 to 300 -->

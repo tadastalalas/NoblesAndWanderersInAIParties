@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="가문 수장만 방랑자를 고용하며, 다른 영주는 고용하지 않습니다. (기본값: 꺼짐)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="같은 문화만 고용" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="가문은 자신과 같은 문화의 방랑자만 고용합니다. 꺼져 있어도 가문과 같은 문화의 방랑자를 우선합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_GENDER_ANY" text="제한 없음" />
+		<string id="WP_MCM_GENDER_MALE" text="남성만" />
+		<string id="WP_MCM_GENDER_FEMALE" text="여성만" />
+		<string id="WP_MCM_GENDER" text="대상 방랑자 성별" />
+		<string id="WP_MCM_GENDER_HINT" text="AI 가문은 이 성별의 방랑자만 고용합니다. 시작 방랑자에게도 적용됩니다. 이미 고용된 방랑자는 남습니다. (기본값: 제한 없음)" />
 		<string id="WP_MCM_PARTY_WHICH" text="합류할 부대" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="방랑자가 합류할 가문 부대입니다. 각 부대는 가문 동료 한도 중 자기 몫까지만 보유합니다(가문 수장의 부대는 두 배). 고용한 부대: 자신을 고용한 영주의 부대에 합류합니다(그 부대가 가득 찼다면 고용되지 않음). 부대를 잃은 고용된 방랑자는 자신이 있는 정착지에 다음으로 오는 가문 부대에 합류합니다. (기본값: 고용한 부대)" />
 		<string id="WIP_s4Wn7Kp" text="부대당 시작 방랑자" />

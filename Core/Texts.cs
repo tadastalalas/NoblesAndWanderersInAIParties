@@ -131,6 +131,9 @@ internal static class Texts
         public const string PartyModeClanLeaderParty = "{=WP_MCM_MODE_CLAN_LEADER}Clan Leader's Party";
         public const string PartyModeBestRelation = "{=WP_MCM_MODE_RELATION}Best Relation";
         public const string PartyModeHiringParty = "{=WP_MCM_MODE_HIRING_PARTY}Hiring Party";
+        public const string GenderAny = "{=WP_MCM_GENDER_ANY}Any";
+        public const string GenderMaleOnly = "{=WP_MCM_GENDER_MALE}Male Only";
+        public const string GenderFemaleOnly = "{=WP_MCM_GENDER_FEMALE}Female Only";
         public const string LeaveNever = "{=WP_MCM_LEAVE_NEVER}Never";
         public const string LeaveNoFreeNobles = "{=WP_MCM_LEAVE_NO_FREE}No Free Nobles To Lead";
         public const string LeaveNoFreeNoblesOrBetterCandidate = "{=WP_MCM_LEAVE_NO_FREE_OR_BETTER}No Free Nobles Or Better Candidate";
@@ -142,6 +145,8 @@ internal static class Texts
         public const string OnlyClanLeadersCanHireWanderersHint = "{=WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT}Only clan leaders hire wanderers; other lords never do. (Default: Off)";
         public const string SameCulture = "{=WP_MCM_RECRUIT_CULTURE}Hire Same Culture Only";
         public const string SameCultureHint = "{=WP_MCM_RECRUIT_CULTURE_HINT}Clans only hire wanderers of their own culture. When off, wanderers of the clan's culture are still preferred. (Default: On)";
+        public const string PartyGenderWandererMode = "{=WP_MCM_GENDER}Eligible Wanderer Gender";
+        public const string PartyGenderWandererModeHint = "{=WP_MCM_GENDER_HINT}AI clans only hire wanderers of this gender. Also applies to starting wanderers. Those already hired stay. (Default: Any)";
         public const string HiringPriceMultiplier = "{=WIP_DY8fQsv}Hiring Price Multiplier";
         public const string HiringPriceMultiplierHint = "{=WIP_cMo7LA9}Multiplies the price of hiring a wanderer, for AI lords and for you. The base price is the game's own (gear value and level). Relation with the hirer changes it: -10 or worse +20%, +10 or better -20%, +20 or better -50%; at -20 or worse the wanderer refuses. (Default: 100%)";
         public const string MaxHireGoldShare = "{=WIP_tFk2Twi}Max Share Of Gold For One Hire";

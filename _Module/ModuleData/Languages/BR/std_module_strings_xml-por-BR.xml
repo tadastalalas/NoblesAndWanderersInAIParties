@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Só os líderes de clã contratam andarilhos; os outros lordes nunca contratam. (Padrão: Desligado)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="Contratar Só da Mesma Cultura" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Os clãs só contratam andarilhos da sua própria cultura. Quando desligado, andarilhos da cultura do clã ainda têm preferência. (Padrão: Ligado)" />
+		<string id="WP_MCM_GENDER_ANY" text="Qualquer" />
+		<string id="WP_MCM_GENDER_MALE" text="Apenas Homens" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Apenas Mulheres" />
+		<string id="WP_MCM_GENDER" text="Gênero dos Andarilhos Elegíveis" />
+		<string id="WP_MCM_GENDER_HINT" text="Os clãs da IA só contratam andarilhos deste gênero. Também vale para os andarilhos iniciais. Os já contratados ficam. (Padrão: Qualquer)" />
 		<string id="WP_MCM_PARTY_WHICH" text="Em Qual Grupo Entrar" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Em qual grupo do clã o andarilho entra. Cada grupo comporta no máximo sua parte do limite de companheiros do clã (o grupo do líder do clã, o dobro). Grupo Contratante: ele entra no grupo do lorde que o contratou (não é contratado se esse grupo estiver cheio). Um andarilho contratado que perdeu seu grupo entra no próximo grupo do clã que chegar ao seu assentamento. (Padrão: Grupo Contratante)" />
 		<string id="WIP_s4Wn7Kp" text="Andarilhos Iniciais por Grupo" />

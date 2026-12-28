@@ -27,6 +27,8 @@ internal static class ModSettings
 
     internal static bool SameCulture => _useMcm ? McmSameCulture() : _xml.AiWanderers.SameCulture;
 
+    internal static GenderFilter PartyGenderWanderer => _useMcm ? McmPartyGenderWanderer() : _xml.AiWanderers.PartyGenderWanderer;
+
     internal static float HiringPriceMultiplier => _useMcm ? McmHiringPriceMultiplier() : _xml.AiWanderers.HiringPriceMultiplier;
 
     internal static float MaxHireGoldShare => _useMcm ? McmMaxHireGoldShare() : _xml.AiWanderers.MaxHireGoldShare;
@@ -248,6 +250,9 @@ internal static class ModSettings
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool McmSameCulture() => MCMSettings.Instance?.SameCulture ?? ModConfiguration.SameCultureDefault;
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static GenderFilter McmPartyGenderWanderer() => MCMSettings.Instance is { } settings ? (GenderFilter)settings.PartyGenderWandererMode.SelectedIndex : ModConfiguration.PartyGenderWandererDefault;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static float McmHiringPriceMultiplier() => MCMSettings.Instance?.HiringPriceMultiplier ?? ModConfiguration.HiringPriceMultiplierDefault;

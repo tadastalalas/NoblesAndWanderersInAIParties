@@ -7,15 +7,17 @@ using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.ObjectSystem;
 using WanderersInParties.Core;
+using WanderersInParties.Data;
 
 namespace WanderersInParties.Behaviors;
 
 // Creates new wanderer heroes from vanilla wanderer templates (tavern spawns and starting wanderers).
 internal static class WandererFactory
 {
-    // Culture templates first; falls back to every allowed template when the culture has none.
+    // Culture templates first; falls back to every allowed template when the culture has none. The gender always counts.
     // mainCulturesOnly: with no preferred culture, pick only from main-culture templates (falls back to all).
-    internal static CharacterObject? SelectTemplate(CultureObject? preferredCulture, bool uniqueOnly, bool mainCulturesOnly = false)
+    internal static CharacterObject? SelectTemplate(CultureObject? preferredCulture, bool uniqueOnly, bool mainCulturesOnly = false,
+        GenderFilter gender = GenderFilter.Any)
     {
         List<CharacterObject> allTemplates = [];
         List<CharacterObject> preferredTemplates = [];
@@ -23,7 +25,8 @@ internal static class WandererFactory
 
         foreach (CharacterObject character in MBObjectManager.Instance.GetObjectTypeList<CharacterObject>())
         {
-            if (!character.IsTemplate || character.Occupation != Occupation.Wanderer || alive.Contains(character))
+            if (!character.IsTemplate || character.Occupation != Occupation.Wanderer || alive.Contains(character)
+                || !EligibilityChecker.MatchesGender(gender, character.IsFemale))
                 continue;
 
             // Story/DLC templates (e.g. lore_companion_*) have no backstory texts → broken tavern dialog.

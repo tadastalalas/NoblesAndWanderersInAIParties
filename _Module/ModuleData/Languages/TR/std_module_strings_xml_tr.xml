@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Gezginleri yalnızca klan liderleri işe alır; diğer lordlar asla almaz. (Varsayılan: Kapalı)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="Yalnızca Aynı Kültürden İşe Al" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Klanlar yalnızca kendi kültürlerinden gezginleri işe alır. Kapalıyken de klanın kültüründen gezginler yine tercih edilir. (Varsayılan: Açık)" />
+		<string id="WP_MCM_GENDER_ANY" text="Herhangi" />
+		<string id="WP_MCM_GENDER_MALE" text="Yalnızca Erkek" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Yalnızca Kadın" />
+		<string id="WP_MCM_GENDER" text="Uygun Gezgin Cinsiyeti" />
+		<string id="WP_MCM_GENDER_HINT" text="YZ klanları yalnızca bu cinsiyetten gezginleri işe alır. Başlangıç gezginleri için de geçerlidir. Zaten işe alınmış olanlar kalır. (Varsayılan: Herhangi)" />
 		<string id="WP_MCM_PARTY_WHICH" text="Hangi Gruba Katılsın" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Gezginin hangi klan grubuna katılacağı. Her grup, klanın yoldaş sınırından en fazla kendi payı kadar gezgin alır (klan liderinin grubu iki katı). İşe Alan Grup: gezgin, onu işe alan lordun grubuna katılır (o grup doluysa işe alınmaz). Grubunu kaybeden işe alınmış bir gezgin, bulunduğu yerleşim yerine gelen ilk klan grubuna katılır. (Varsayılan: İşe Alan Grup)" />
 		<string id="WIP_s4Wn7Kp" text="Grup Başına Başlangıç Gezginleri" />

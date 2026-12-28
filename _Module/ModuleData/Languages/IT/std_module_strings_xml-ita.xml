@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Solo i capiclan assumono vagabondi; gli altri signori mai. (Predefinito: Disattivato)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="Assumi solo stessa cultura" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="I clan assumono solo vagabondi della propria cultura. Se disattivato, i vagabondi della cultura del clan sono comunque preferiti. (Predefinito: Attivo)" />
+		<string id="WP_MCM_GENDER_ANY" text="Qualsiasi" />
+		<string id="WP_MCM_GENDER_MALE" text="Solo uomini" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Solo donne" />
+		<string id="WP_MCM_GENDER" text="Sesso dei vagabondi idonei" />
+		<string id="WP_MCM_GENDER_HINT" text="I clan IA assumono solo vagabondi di questo sesso. Vale anche per i vagabondi iniziali. Quelli già assunti restano. (Predefinito: Qualsiasi)" />
 		<string id="WP_MCM_PARTY_WHICH" text="Gruppo a cui unirsi" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="A quale gruppo del clan si unisce un vagabondo. Ogni gruppo accoglie al massimo la sua quota del limite compagni del clan (il gruppo del capoclan il doppio). Gruppo che assume: si unisce al gruppo del signore che lo ha assunto (nessuna assunzione se quel gruppo è pieno). Un vagabondo assunto che ha perso il suo gruppo si unisce al prossimo gruppo del clan che arriva nel suo insediamento. (Predefinito: Gruppo che assume)" />
 		<string id="WIP_s4Wn7Kp" text="Vagabondi iniziali per gruppo" />

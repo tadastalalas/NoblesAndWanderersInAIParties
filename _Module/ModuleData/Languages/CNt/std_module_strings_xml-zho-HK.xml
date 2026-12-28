@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="只有家族領袖會招募流浪者，其他領主一律不招募。[ 預設：停用 ]" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="僅招募同文化流浪者" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="家族只招募與自己同文化的流浪者。停用時，仍會優先招募與家族同文化的流浪者。[ 預設：啟用 ]" />
+		<string id="WP_MCM_GENDER_ANY" text="不限" />
+		<string id="WP_MCM_GENDER_MALE" text="僅男性" />
+		<string id="WP_MCM_GENDER_FEMALE" text="僅女性" />
+		<string id="WP_MCM_GENDER" text="可招募流浪者性別" />
+		<string id="WP_MCM_GENDER_HINT" text="AI 家族只招募此性別的流浪者。同樣適用於初始流浪者。已招募的流浪者會留下。[ 預設：不限 ]" />
 		<string id="WP_MCM_PARTY_WHICH" text="加入哪支隊伍" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="流浪者加入哪支家族隊伍。每支隊伍最多容納其應佔的家族同伴上限份額（家族領袖的隊伍為兩倍）。招募者的隊伍：加入招募他的領主的隊伍（該隊伍已滿則不會招募）。失去隊伍的已招募流浪者會加入下一支來到其所在定居點的家族隊伍。[ 預設：招募者的隊伍 ]" />
 		<string id="WIP_s4Wn7Kp" text="每支隊伍的初始流浪者" />

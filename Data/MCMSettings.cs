@@ -46,6 +46,8 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
 
     private static Dropdown<string> PartyModeDropdown(PartyMode selected) => new([Texts.Ids.PartyModeRandom, Texts.Ids.PartyModeFewestTroops, Texts.Ids.PartyModeFewestHeroes, Texts.Ids.PartyModeClanLeaderParty, Texts.Ids.PartyModeBestRelation, Texts.Ids.PartyModeHiringParty], (int)selected);
 
+    private static Dropdown<string> GenderFilterDropdown(GenderFilter selected) => new([Texts.Ids.GenderAny, Texts.Ids.GenderMaleOnly, Texts.Ids.GenderFemaleOnly], (int)selected);
+
     private static Dropdown<string> LeaveModeDropdown(LeaveMode selected) => new([Texts.Ids.LeaveNever, Texts.Ids.LeaveNoFreeNobles, Texts.Ids.LeaveNoFreeNoblesOrBetterCandidate, Texts.Ids.LeaveAlways], (int)selected);
 
     private static Dropdown<string> SwapModeDropdown(SwapMode selected) => new([Texts.Ids.SwapNever, Texts.Ids.SwapCommandThenAge, Texts.Ids.SwapAgeThenCommand], (int)selected);
@@ -58,31 +60,35 @@ internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public bool SameCulture { get; set; } = ModConfiguration.SameCultureDefault;
 
-    [SettingPropertyFloatingInteger(Texts.Ids.HiringPriceMultiplier, ModConfiguration.HiringPriceMultiplierMin, ModConfiguration.HiringPriceMultiplierMax, PercentFormat, Order = 2, RequireRestart = false, HintText = Texts.Ids.HiringPriceMultiplierHint)]
+    [SettingPropertyDropdown(Texts.Ids.PartyGenderWandererMode, Order = 2, RequireRestart = false, HintText = Texts.Ids.PartyGenderWandererModeHint)]
+    [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
+    public Dropdown<string> PartyGenderWandererMode { get; set; } = GenderFilterDropdown(ModConfiguration.PartyGenderWandererDefault);
+
+    [SettingPropertyFloatingInteger(Texts.Ids.HiringPriceMultiplier, ModConfiguration.HiringPriceMultiplierMin, ModConfiguration.HiringPriceMultiplierMax, PercentFormat, Order = 3, RequireRestart = false, HintText = Texts.Ids.HiringPriceMultiplierHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public float HiringPriceMultiplier { get; set; } = ModConfiguration.HiringPriceMultiplierDefault;
 
-    [SettingPropertyFloatingInteger(Texts.Ids.MaxHireGoldShare, ModConfiguration.MaxHireGoldShareMin, ModConfiguration.MaxHireGoldShareMax, PercentFormat, Order = 3, RequireRestart = false, HintText = Texts.Ids.MaxHireGoldShareHint)]
+    [SettingPropertyFloatingInteger(Texts.Ids.MaxHireGoldShare, ModConfiguration.MaxHireGoldShareMin, ModConfiguration.MaxHireGoldShareMax, PercentFormat, Order = 4, RequireRestart = false, HintText = Texts.Ids.MaxHireGoldShareHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public float MaxHireGoldShare { get; set; } = ModConfiguration.MaxHireGoldShareDefault;
 
-    [SettingPropertyInteger(Texts.Ids.FighterMinCombatSkill, ModConfiguration.FighterMinCombatSkillMin, ModConfiguration.FighterMinCombatSkillMax, WholeNumberFormat, Order = 4, RequireRestart = false, HintText = Texts.Ids.FighterMinCombatSkillHint)]
+    [SettingPropertyInteger(Texts.Ids.FighterMinCombatSkill, ModConfiguration.FighterMinCombatSkillMin, ModConfiguration.FighterMinCombatSkillMax, WholeNumberFormat, Order = 5, RequireRestart = false, HintText = Texts.Ids.FighterMinCombatSkillHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public int FighterMinCombatSkill { get; set; } = ModConfiguration.FighterMinCombatSkillDefault;
 
-    [SettingPropertyDropdown(Texts.Ids.WhichPartyMode, Order = 5, RequireRestart = false, HintText = Texts.Ids.WhichPartyModeHint)]
+    [SettingPropertyDropdown(Texts.Ids.WhichPartyMode, Order = 6, RequireRestart = false, HintText = Texts.Ids.WhichPartyModeHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public Dropdown<string> WhichPartyMode { get; set; } = PartyModeDropdown(ModConfiguration.WhichPartyDefault);
 
-    [SettingPropertyInteger(Texts.Ids.StartingWanderersPerParty, ModConfiguration.StartingWanderersPerPartyMin, ModConfiguration.StartingWanderersPerPartyMax, WholeNumberFormat, Order = 6, RequireRestart = false, HintText = Texts.Ids.StartingWanderersPerPartyHint)]
+    [SettingPropertyInteger(Texts.Ids.StartingWanderersPerParty, ModConfiguration.StartingWanderersPerPartyMin, ModConfiguration.StartingWanderersPerPartyMax, WholeNumberFormat, Order = 7, RequireRestart = false, HintText = Texts.Ids.StartingWanderersPerPartyHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public int StartingWanderersPerParty { get; set; } = ModConfiguration.StartingWanderersPerPartyDefault;
 
-    [SettingPropertyBool(Texts.Ids.StartingWanderersLeaderOnly, Order = 7, RequireRestart = false, HintText = Texts.Ids.StartingWanderersLeaderOnlyHint)]
+    [SettingPropertyBool(Texts.Ids.StartingWanderersLeaderOnly, Order = 8, RequireRestart = false, HintText = Texts.Ids.StartingWanderersLeaderOnlyHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public bool StartingWanderersLeaderOnly { get; set; } = ModConfiguration.StartingWanderersLeaderOnlyDefault;
 
-    [SettingPropertyBool(Texts.Ids.ShowHireDepartureMessages, Order = 8, RequireRestart = false, HintText = Texts.Ids.ShowHireDepartureMessagesHint)]
+    [SettingPropertyBool(Texts.Ids.ShowHireDepartureMessages, Order = 9, RequireRestart = false, HintText = Texts.Ids.ShowHireDepartureMessagesHint)]
     [SettingPropertyGroup(GroupAiWanderers, GroupOrder = 0)]
     public bool ShowHireDepartureMessages { get; set; } = ModConfiguration.ShowHireDepartureMessagesDefault;
 

@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Tylko przywódcy klanów zatrudniają wędrowców; pozostali lordowie nigdy. (Domyślnie: wył.)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="Zatrudniaj tylko z tej samej kultury" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Klany zatrudniają tylko wędrowców własnej kultury. Gdy wyłączone, wędrowcy kultury klanu nadal mają pierwszeństwo. (Domyślnie: wł.)" />
+		<string id="WP_MCM_GENDER_ANY" text="Dowolna" />
+		<string id="WP_MCM_GENDER_MALE" text="Tylko mężczyźni" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Tylko kobiety" />
+		<string id="WP_MCM_GENDER" text="Płeć wędrowców" />
+		<string id="WP_MCM_GENDER_HINT" text="Klany AI zatrudniają tylko wędrowców tej płci. Dotyczy też początkowych wędrowców. Już zatrudnieni zostają. (Domyślnie: Dowolna)" />
 		<string id="WP_MCM_PARTY_WHICH" text="Do której drużyny dołączyć" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Do której drużyny klanu dołącza wędrowiec. Każda drużyna mieści najwyżej swoją część limitu towarzyszy klanu (drużyna przywódcy klanu dwa razy więcej). Drużyna zatrudniająca: dołącza do drużyny lorda, który go zatrudnił (nie zostaje zatrudniony, jeśli ta drużyna jest pełna). Zatrudniony wędrowiec, który stracił drużynę, dołącza do następnej drużyny klanu, która przybędzie do jego osady. (Domyślnie: Drużyna zatrudniająca)" />
 		<string id="WIP_s4Wn7Kp" text="Początkowi wędrowcy na drużynę" />

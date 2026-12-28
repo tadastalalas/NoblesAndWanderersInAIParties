@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Nur Clanoberhäupter werben Wanderer an; andere Lords nie. (Standard: Aus)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="Nur gleiche Kultur anwerben" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Clans werben nur Wanderer ihrer eigenen Kultur an. Ist die Option aus, werden Wanderer der Kultur des Clans trotzdem bevorzugt. (Standard: An)" />
+		<string id="WP_MCM_GENDER_ANY" text="Beliebig" />
+		<string id="WP_MCM_GENDER_MALE" text="Nur Männer" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Nur Frauen" />
+		<string id="WP_MCM_GENDER" text="Zulässiges Geschlecht der Wanderer" />
+		<string id="WP_MCM_GENDER_HINT" text="KI-Clans werben nur Wanderer dieses Geschlechts an. Gilt auch für Start-Wanderer. Bereits angeworbene bleiben. (Standard: Beliebig)" />
 		<string id="WP_MCM_PARTY_WHICH" text="Welchem Trupp beitreten" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Welchem Clantrupp ein Wanderer beitritt. Jeder Trupp fasst höchstens seinen Anteil am Gefährtenlimit des Clans (der Trupp des Clanoberhaupts doppelt so viel). Anwerbender Trupp: Er tritt dem Trupp des Lords bei, der ihn angeworben hat (keine Anwerbung, wenn dieser Trupp voll ist). Ein angeworbener Wanderer, der seinen Trupp verloren hat, tritt dem nächsten Clantrupp bei, der in seine Siedlung kommt. (Standard: Anwerbender Trupp)" />
 		<string id="WIP_s4Wn7Kp" text="Start-Wanderer pro Trupp" />

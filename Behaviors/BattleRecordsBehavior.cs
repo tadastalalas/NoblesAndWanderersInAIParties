@@ -19,7 +19,7 @@ public sealed class BattleRecordsBehavior : CampaignBehaviorBase
     private Dictionary<string, int> _defeatedMercenaries = [];
     private Dictionary<string, int> _defeatedHeroes = [];
 
-    // Hero id -> counted battles fought / won.
+    // Hero id -> counted battles fought / won (only battles with a winner).
     private Dictionary<string, int> _battlesFought = [];
     private Dictionary<string, int> _battlesWon = [];
 
@@ -117,12 +117,16 @@ public sealed class BattleRecordsBehavior : CampaignBehaviorBase
     {
         if (mapEvent == null || !IsCountedBattle(mapEvent)) return;
 
+        // No winner: besiegers who retreat from an assault keep the siege and attack again (vanilla then ends the battle
+        // undecided, 1.4.8 and 1.5.7), or peace ended it. Not a battle won or lost, so it doesn't count for either side.
+        BattleSideEnum winner = mapEvent.WinningSide;
+        if (winner == BattleSideEnum.None) return;
+
         MapEventSide attacker = mapEvent.AttackerSide;
         MapEventSide defender = mapEvent.DefenderSide;
         int attackerTroops = attacker.HealthyTroopCountAtMapEventStart;
         int defenderTroops = defender.HealthyTroopCountAtMapEventStart;
         int size = attackerTroops + defenderTroops;
-        BattleSideEnum winner = mapEvent.WinningSide;
         Settlement? place = mapEvent.MapEventSettlement;
         if (place == null)
         {

@@ -35,6 +35,11 @@
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="Solo los líderes de clan contratan vagabundos; los demás señores nunca lo hacen. (Predeterminado: Desactivado)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="Contratar solo de la misma cultura" />
 		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="Los clanes solo contratan vagabundos de su propia cultura. Si está desactivado, los vagabundos de la cultura del clan siguen teniendo preferencia. (Predeterminado: Activado)" />
+		<string id="WP_MCM_GENDER_ANY" text="Cualquiera" />
+		<string id="WP_MCM_GENDER_MALE" text="Solo hombres" />
+		<string id="WP_MCM_GENDER_FEMALE" text="Solo mujeres" />
+		<string id="WP_MCM_GENDER" text="Género de vagabundos elegibles" />
+		<string id="WP_MCM_GENDER_HINT" text="Los clanes de la IA solo contratan vagabundos de este género. También se aplica a los vagabundos iniciales. Los ya contratados se quedan. (Predeterminado: Cualquiera)" />
 		<string id="WP_MCM_PARTY_WHICH" text="A qué grupo unirse" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="A qué grupo del clan se une un vagabundo. Cada grupo admite como máximo su parte del límite de compañeros del clan (el grupo del líder del clan, el doble). Grupo contratante: se une al grupo del señor que lo contrató (no se contrata si ese grupo está lleno). Un vagabundo contratado que perdió su grupo se une al siguiente grupo del clan que llegue a su asentamiento. (Predeterminado: Grupo contratante)" />
 		<string id="WIP_s4Wn7Kp" text="Vagabundos iniciales por grupo" />

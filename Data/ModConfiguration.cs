@@ -8,6 +8,7 @@ public class ModConfiguration
 {
     public const bool OnlyClanLeadersCanHireWanderersDefault = false;
     public const bool SameCultureDefault = true;
+    public const GenderFilter PartyGenderWandererDefault = GenderFilter.Any;
     public const float HiringPriceMultiplierDefault = 1.0f;
     public const float HiringPriceMultiplierMin = 0.0f;
     public const float HiringPriceMultiplierMax = 10.0f;
@@ -196,6 +197,7 @@ public class ModConfiguration
 
     internal void Clamp()
     {
+        if (!Enum.IsDefined(typeof(GenderFilter), AiWanderers.PartyGenderWanderer)) AiWanderers.PartyGenderWanderer = PartyGenderWandererDefault;
         AiWanderers.HiringPriceMultiplier = ClampFloat(AiWanderers.HiringPriceMultiplier, HiringPriceMultiplierMin, HiringPriceMultiplierMax, HiringPriceMultiplierDefault);
         AiWanderers.MaxHireGoldShare = ClampFloat(AiWanderers.MaxHireGoldShare, MaxHireGoldShareMin, MaxHireGoldShareMax, MaxHireGoldShareDefault);
         AiWanderers.FighterMinCombatSkill = Math.Min(Math.Max(AiWanderers.FighterMinCombatSkill, FighterMinCombatSkillMin), FighterMinCombatSkillMax);
@@ -246,6 +248,7 @@ public class ModConfiguration
     {
         public bool OnlyClanLeadersCanHireWanderers { get; set; } = OnlyClanLeadersCanHireWanderersDefault;
         public bool SameCulture { get; set; } = SameCultureDefault;
+        public GenderFilter PartyGenderWanderer { get; set; } = PartyGenderWandererDefault;
         public float HiringPriceMultiplier { get; set; } = HiringPriceMultiplierDefault;
         public float MaxHireGoldShare { get; set; } = MaxHireGoldShareDefault;
         public int FighterMinCombatSkill { get; set; } = FighterMinCombatSkillDefault;
