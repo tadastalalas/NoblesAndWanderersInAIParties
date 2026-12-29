@@ -16,7 +16,7 @@ internal static class HeroCleanupUtility
 {
     // False while his party is in a battle or siege: heroes are never moved then; the caller retries later.
     // False while he is a prisoner: he keeps his clan until he is free, because vanilla's AI reads the clan of every hero
-    // prisoner without a null check (AiVisitSettlementBehavior.AiHourlyTick, 1.4.8 and 1.5.7).
+    // prisoner without a null check (AiVisitSettlementBehavior.AiHourlyTick, 1.5.7).
     // False while he travels to a post: vanilla would still make him governor when he arrives, without a clan by then.
     // False while the party he leads is in an army or on the open sea: he hands it over later.
     // clanDestroyed: vanilla destroys the party right after, so nobody takes it over and it may be anywhere.
@@ -143,7 +143,7 @@ internal static class HeroCleanupUtility
     private static void RemoveFromClan(Hero hero) => hero.Clan = null;
 
     // Frees him the way vanilla frees a fired companion held prisoner (RemoveCompanionAction.ApplyByFire →
-    // EndCaptivityAction.ApplyByEscape, which already runs with his clan cleared; same in 1.4.8 and 1.5.7).
+    // EndCaptivityAction.ApplyByEscape, which already runs with his clan cleared; 1.5.7).
     // True when he is free; false while his captor is in a battle or siege: the caller retries later. One without a clan doesn't
     // wait: vanilla's AI also runs for a besieger and for the leader of a raid or assault, and crashes on him. Only the player's
     // own battle is never touched.

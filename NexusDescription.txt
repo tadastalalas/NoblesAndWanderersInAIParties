@@ -1,9 +1,9 @@
 [center][size=4]AI lords [color=#93c47d]hire wanderers[/color], take their [color=#93c47d]idle nobles[/color] along and put [color=#93c47d]the right people in charge[/color].[/size]
 [size=3]The wanderer you met in a tavern can become a surgeon, a governor, a party leader - and one day a lord.[/size]
 [size=3]Wanderers and visiting lords walk the town streets, and your own clan can walk with you.[/size]
-[i][color=#93c47d]The idea and original code are by [/color][color=#ffff00]cezar135[/color][color=#93c47d] - I keep it working on the latest game versions and add new features.[/color][/i]
+[i][color=#93c47d]The idea and original code are by [/color][url=https://www.nexusmods.com/profile/cezar135]cezar135[/url][color=#93c47d] - I keep it working on the latest game versions and add new features.[/color][/i]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8.[/size][/color]
+[color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color]
 
 [img]https://i.ibb.co/x8BJyC4p/Portrait-Clan-Icons.jpg[/img][/center]
 
@@ -31,13 +31,8 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony and UIExtenderEx.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also decide [color=#e06666]who leads AI parties, who governs or which wanderers exist[/color] may get in its way. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.8 (since v1.5.7.7)[/size][/color]
-[color=#ffd966]   The setting "Eligible Wanderer Gender" is back: AI clans hire only male or only female wanderers, if you want. Also for starting wanderers.[/color]
-[color=#93c47d]   Fixed: defending in a long siege added battles without a win to a hero's battle record. Battles without a winner no longer count.[/color]
-[color=#ffd966]   New setting "Prefer Governors of the Same Culture": AI clans prefer governors of the same culture as the town or castle.[/color]
-[color=#93c47d]   Harvest And Production no longer chooses governors while "AI Clans Appoint Proper Governors" is on.[/color]
-[color=#ffd966]   The load order with Harvest And Production no longer matters: it can be above or below this mod.[/color]
-[color=#93c47d]   Fixed: Harvest And Production's own food rules for parties stopped working when it was above this mod.[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.9 (since v1.5.7.8)[/size][/color]
+[color=#ffd966]   This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files".[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Most features have their own setting and are [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
@@ -167,7 +162,7 @@
 
 [center][color=#6fa8dc][size=4]Additional languages included (no extra file needed)[/size][/color]
 Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe
-简体中文 and 繁體中文 by [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url], the others using copilot ai translation.
+简体中文 and 繁體中文 by [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url], the others using AI translation.
 Want to translate or fix a translation? [color=#93c47d]You have the permission[/color].[/center]
 
 [color=#ffff00][size=4]Settings[/size][/color]
@@ -273,7 +268,7 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
 [color=#6fa8dc]   Updating:[/color] since version 1.5.7.3 the mod folder is [color=#f1c232]NoblesAndWanderersInAIParties[/color] instead of [color=#f1c232]WanderersInParties[/color]. Delete the old folder and [color=#e06666]never keep both[/color]. Mod Configuration Menu settings are kept. Without it, copy your changes from the old [color=#ffd966]ModConfiguration.xml[/color] first.
 
 [color=#ffff00][size=4]Game versions[/size][/color]
-[color=#93c47d]   1.5.7[/color], [color=#93c47d]1.4.8[/color] in the same download. The mod picks the right files for your game by itself. War Sails is optional.
+[color=#93c47d]   1.5.7[/color]. For 1.4.8, use the last version for it under "Old files". War Sails is optional.
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
    Can be added [color=#93c47d]anytime[/color]. It can be removed anytime, too; what it saved is then ignored.

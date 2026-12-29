@@ -33,7 +33,7 @@ internal static class AiVisitSettlementBehaviorPatch
             found++;
         }
 
-        // AiHourlyTick (1.4.8 and 1.5.7) tests IsLord exactly once. Anything else is another game version.
+        // AiHourlyTick (1.5.7) tests IsLord exactly once. Anything else is another game version.
         if (found != 1)
         {
             WipLog.Error($"AiVisitSettlementBehavior.AiHourlyTick not patched: expected one IsLord call, found {found}. Parties led by hired wanderers of clans without a kingdom don't visit settlements.");

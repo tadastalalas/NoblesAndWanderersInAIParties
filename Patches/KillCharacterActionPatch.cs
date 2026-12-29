@@ -37,7 +37,7 @@ internal static class KillCharacterActionPatch
             }
         }
 
-        // MakeDead (1.4.8 and 1.5.7) tests IsHero exactly once: in the search for the new leader. Anything else is another game version.
+        // MakeDead (1.5.7) tests IsHero exactly once: in the search for the new leader. Anything else is another game version.
         if (found != 1)
         {
             WipLog.Error($"KillCharacterAction.MakeDead not patched: expected one IsHero call, found {found}. A dead leader's party passes to its first other hero.");

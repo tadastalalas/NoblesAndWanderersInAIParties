@@ -21,7 +21,7 @@ namespace WanderersInParties.Diagnostics;
 
 // Party integrity diagnostics: log file only, never repairs anything. Finds parties whose state makes vanilla throw a
 // NullReferenceException in DefaultPartyWageModel.GetTotalWage (leader.Clan.Kingdom, troop.Culture.IsBandit, a garrison's
-// settlement Owner.Culture, SiegeEvent.BesiegerCamp; same in 1.4.8 and 1.5.7) or in AiVisitSettlementBehavior.AiHourlyTick
+// settlement Owner.Culture, SiegeEvent.BesiegerCamp; 1.5.7) or in AiVisitSettlementBehavior.AiHourlyTick
 // (MapFaction), and armies led by a wanderer hired by an AI clan. Records with a stack trace who left a party leader without a
 // clan or gave a party to a hero without one.
 internal static class PartyIntegrity

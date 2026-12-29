@@ -239,7 +239,7 @@ internal class ContractService
     }
 
     // Repair, on load, hourly and right after a capture: a wanderer held prisoner without a clan crashes vanilla's AI (AiVisitSettlementBehavior.AiHourlyTick
-    // reads the clan of every hero prisoner, 1.4.8 and 1.5.7). Older versions left departed prisoners so; he is freed and sent home.
+    // reads the clan of every hero prisoner, 1.5.7). Older versions left departed prisoners so; he is freed and sent home.
     internal void RepairClanlessPrisoners()
     {
         bool found = false;

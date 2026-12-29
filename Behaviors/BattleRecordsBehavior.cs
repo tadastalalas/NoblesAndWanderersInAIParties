@@ -118,7 +118,7 @@ public sealed class BattleRecordsBehavior : CampaignBehaviorBase
         if (mapEvent == null || !IsCountedBattle(mapEvent)) return;
 
         // No winner: besiegers who retreat from an assault keep the siege and attack again (vanilla then ends the battle
-        // undecided, 1.4.8 and 1.5.7), or peace ended it. Not a battle won or lost, so it doesn't count for either side.
+        // undecided, 1.5.7), or peace ended it. Not a battle won or lost, so it doesn't count for either side.
         BattleSideEnum winner = mapEvent.WinningSide;
         if (winner == BattleSideEnum.None) return;
 
@@ -150,10 +150,7 @@ public sealed class BattleRecordsBehavior : CampaignBehaviorBase
             case MapEvent.BattleTypes.SiegeOutside:
             case MapEvent.BattleTypes.BlockadeBattle:
             case MapEvent.BattleTypes.BlockadeSallyOutBattle:
-#if !LOWER_THAN_1_5
-            // 1.5.7 only: the type does not exist in 1.4.8.
             case MapEvent.BattleTypes.SiegeAmbush:
-#endif
                 return true;
             default:
                 return false;

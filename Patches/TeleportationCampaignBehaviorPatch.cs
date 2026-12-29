@@ -50,7 +50,7 @@ internal static class TeleportationCampaignBehaviorPatch
 
     private static bool MustNotLead(Hero hero) => ClanRules.IsHiredAiWanderer(hero) || GovernorRules.IsNeededInFief(hero);
 
-    // Vanilla's own conditions (1.4.8 and 1.5.7).
+    // Vanilla's own conditions (1.5.7).
     private static bool VanillaReplacesLeader(MobileParty? party) =>
         party != null && party.IsActive && party.Army == null && party.MapEvent == null
         && party.LeaderHero != null && party.LeaderHero.IsNoncombatant

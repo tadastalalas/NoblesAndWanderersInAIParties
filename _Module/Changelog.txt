@@ -1,4 +1,8 @@
-﻿WIP v1.5.7.8 :
+﻿WIP v1.5.7.9 :
+
+- This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files" on Nexus.
+
+WIP v1.5.7.8 :
 
 - New setting Prefer Governors of the Same Culture (AI Nobles, default On): AI clans prefer governors of the same culture as the town or castle. The governor's perks and skills still have to help that place. Needs AI Clans Appoint Proper Governors.
 - The setting Eligible Wanderer Gender is back (AI Wanderers, default Any): let AI clans hire only male or only female wanderers. Also used for starting wanderers. Wanderers who are already hired stay.

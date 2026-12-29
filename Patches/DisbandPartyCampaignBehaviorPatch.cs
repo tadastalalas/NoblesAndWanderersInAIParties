@@ -68,7 +68,7 @@ internal static class DisbandPartyCampaignBehaviorOnPartyDisbandStartedPatch
 
     private static bool IsFreeLord(Hero hero) => !ClanRules.IsHiredAiWanderer(hero) && !GovernorRules.IsNeededInFief(hero);
 
-    // Vanilla's choice (1.4.8 and 1.5.7): the first hero in Clan.Heroes order who passes this filter.
+    // Vanilla's choice (1.5.7): the first hero in Clan.Heroes order who passes this filter.
     private static Hero? FindLeader(Clan clan, bool onlyFreeLords)
     {
         MBReadOnlyList<Hero> heroes = clan.Heroes;

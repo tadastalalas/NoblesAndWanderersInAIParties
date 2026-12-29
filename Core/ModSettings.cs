@@ -1,7 +1,5 @@
 using System;
 using System.IO;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -14,197 +12,196 @@ namespace WanderersInParties.Core;
 // The only place mod code reads settings from. MCM loaded -> MCM (read live). MCM not loaded -> ModConfiguration.xml (cached).
 internal static class ModSettings
 {
-    private const string McmAssemblyName = "MCMv5";
-
     private static ModConfiguration _xml = new();
     private static XmlSerializer? _serializer;
-    private static bool _useMcm;
+    private static McmBridge? _mcm;
 
     // True when the settings come from MCM (MCM-only tools such as the Refresh/Clear buttons exist).
-    internal static bool UsesMcm => _useMcm;
+    internal static bool UsesMcm => _mcm != null;
 
-    internal static bool OnlyClanLeadersCanHireWanderers => _useMcm ? McmOnlyClanLeadersCanHireWanderers() : _xml.AiWanderers.OnlyClanLeadersCanHireWanderers;
+    internal static bool OnlyClanLeadersCanHireWanderers => _mcm != null ? _mcm.OnlyClanLeadersCanHireWanderers() : _xml.AiWanderers.OnlyClanLeadersCanHireWanderers;
 
-    internal static bool SameCulture => _useMcm ? McmSameCulture() : _xml.AiWanderers.SameCulture;
+    internal static bool SameCulture => _mcm != null ? _mcm.SameCulture() : _xml.AiWanderers.SameCulture;
 
-    internal static GenderFilter PartyGenderWanderer => _useMcm ? McmPartyGenderWanderer() : _xml.AiWanderers.PartyGenderWanderer;
+    internal static GenderFilter PartyGenderWanderer => _mcm != null ? _mcm.PartyGenderWanderer() : _xml.AiWanderers.PartyGenderWanderer;
 
-    internal static float HiringPriceMultiplier => _useMcm ? McmHiringPriceMultiplier() : _xml.AiWanderers.HiringPriceMultiplier;
+    internal static float HiringPriceMultiplier => _mcm != null ? _mcm.HiringPriceMultiplier() : _xml.AiWanderers.HiringPriceMultiplier;
 
-    internal static float MaxHireGoldShare => _useMcm ? McmMaxHireGoldShare() : _xml.AiWanderers.MaxHireGoldShare;
+    internal static float MaxHireGoldShare => _mcm != null ? _mcm.MaxHireGoldShare() : _xml.AiWanderers.MaxHireGoldShare;
 
-    internal static int FighterMinCombatSkill => _useMcm ? McmFighterMinCombatSkill() : _xml.AiWanderers.FighterMinCombatSkill;
+    internal static int FighterMinCombatSkill => _mcm != null ? _mcm.FighterMinCombatSkill() : _xml.AiWanderers.FighterMinCombatSkill;
 
-    internal static PartyMode WhichParty => _useMcm ? McmWhichParty() : _xml.AiWanderers.WhichParty;
+    internal static PartyMode WhichParty => _mcm != null ? _mcm.WhichParty() : _xml.AiWanderers.WhichParty;
 
-    internal static int StartingWanderersPerParty => _useMcm ? McmStartingWanderersPerParty() : _xml.AiWanderers.StartingWanderersPerParty;
+    internal static int StartingWanderersPerParty => _mcm != null ? _mcm.StartingWanderersPerParty() : _xml.AiWanderers.StartingWanderersPerParty;
 
-    internal static bool StartingWanderersLeaderOnly => _useMcm ? McmStartingWanderersLeaderOnly() : _xml.AiWanderers.StartingWanderersLeaderOnly;
+    internal static bool StartingWanderersLeaderOnly => _mcm != null ? _mcm.StartingWanderersLeaderOnly() : _xml.AiWanderers.StartingWanderersLeaderOnly;
 
-    internal static bool ShowHireDepartureMessages => _useMcm ? McmShowHireDepartureMessages() : _xml.AiWanderers.ShowHireDepartureMessages;
+    internal static bool ShowHireDepartureMessages => _mcm != null ? _mcm.ShowHireDepartureMessages() : _xml.AiWanderers.ShowHireDepartureMessages;
 
-    internal static int ContractYears => _useMcm ? McmContractYears() : _xml.AiWanderersContracts.ContractYears;
+    internal static int ContractYears => _mcm != null ? _mcm.ContractYears() : _xml.AiWanderersContracts.ContractYears;
 
-    internal static int UnpaidWageDays => _useMcm ? McmUnpaidWageDays() : _xml.AiWanderersContracts.UnpaidWageDays;
+    internal static int UnpaidWageDays => _mcm != null ? _mcm.UnpaidWageDays() : _xml.AiWanderersContracts.UnpaidWageDays;
 
-    internal static int PromotionYearsOfService => _useMcm ? McmPromotionYearsOfService() : _xml.AiWanderersPromotion.PromotionYearsOfService;
+    internal static int PromotionYearsOfService => _mcm != null ? _mcm.PromotionYearsOfService() : _xml.AiWanderersPromotion.PromotionYearsOfService;
 
-    internal static int PromotionBattlesWon => _useMcm ? McmPromotionBattlesWon() : _xml.AiWanderersPromotion.PromotionBattlesWon;
+    internal static int PromotionBattlesWon => _mcm != null ? _mcm.PromotionBattlesWon() : _xml.AiWanderersPromotion.PromotionBattlesWon;
 
-    internal static int PromotionEnemiesDefeated => _useMcm ? McmPromotionEnemiesDefeated() : _xml.AiWanderersPromotion.PromotionEnemiesDefeated;
+    internal static int PromotionEnemiesDefeated => _mcm != null ? _mcm.PromotionEnemiesDefeated() : _xml.AiWanderersPromotion.PromotionEnemiesDefeated;
 
-    internal static bool PromotionRoleHalvesRequirements => _useMcm ? McmPromotionRoleHalvesRequirements() : _xml.AiWanderersPromotion.PromotionRoleHalvesRequirements;
+    internal static bool PromotionRoleHalvesRequirements => _mcm != null ? _mcm.PromotionRoleHalvesRequirements() : _xml.AiWanderersPromotion.PromotionRoleHalvesRequirements;
 
-    internal static int NobleCapOverride => _useMcm ? McmNobleCapOverride() : _xml.AiWanderersPromotion.NobleCapOverride;
+    internal static int NobleCapOverride => _mcm != null ? _mcm.NobleCapOverride() : _xml.AiWanderersPromotion.NobleCapOverride;
 
-    internal static bool PromoteSameCulture => _useMcm ? McmPromoteSameCulture() : _xml.AiWanderersPromotion.PromoteSameCulture;
+    internal static bool PromoteSameCulture => _mcm != null ? _mcm.PromoteSameCulture() : _xml.AiWanderersPromotion.PromoteSameCulture;
 
-    internal static bool ChangeName => _useMcm ? McmChangeName() : _xml.AiWanderersPromotion.ChangeName;
+    internal static bool ChangeName => _mcm != null ? _mcm.ChangeName() : _xml.AiWanderersPromotion.ChangeName;
 
-    internal static bool ShowPromotionMessages => _useMcm ? McmShowPromotionMessages() : _xml.AiWanderersPromotion.ShowPromotionMessages;
+    internal static bool ShowPromotionMessages => _mcm != null ? _mcm.ShowPromotionMessages() : _xml.AiWanderersPromotion.ShowPromotionMessages;
 
-    internal static bool TroopKit => _useMcm ? McmTroopKit() : _xml.AiWanderersEquipment.TroopKit;
+    internal static bool TroopKit => _mcm != null ? _mcm.TroopKit() : _xml.AiWanderersEquipment.TroopKit;
 
-    internal static float BuyChancePerPiece => _useMcm ? McmBuyChancePerPiece() : _xml.AiWanderersEquipment.BuyChancePerPiece;
+    internal static float BuyChancePerPiece => _mcm != null ? _mcm.BuyChancePerPiece() : _xml.AiWanderersEquipment.BuyChancePerPiece;
 
-    internal static float UpgradeChancePerPiece => _useMcm ? McmUpgradeChancePerPiece() : _xml.AiWanderersEquipment.UpgradeChancePerPiece;
+    internal static float UpgradeChancePerPiece => _mcm != null ? _mcm.UpgradeChancePerPiece() : _xml.AiWanderersEquipment.UpgradeChancePerPiece;
 
-    internal static float MinValue => _useMcm ? McmMinValue() : _xml.AiWanderersEquipment.MinValue;
+    internal static float MinValue => _mcm != null ? _mcm.MinValue() : _xml.AiWanderersEquipment.MinValue;
 
-    internal static float MaxValue => _useMcm ? McmMaxValue() : _xml.AiWanderersEquipment.MaxValue;
+    internal static float MaxValue => _mcm != null ? _mcm.MaxValue() : _xml.AiWanderersEquipment.MaxValue;
 
-    internal static float ItemCostMultiplier => _useMcm ? McmItemCostMultiplier() : _xml.AiWanderersEquipment.ItemCostMultiplier;
+    internal static float ItemCostMultiplier => _mcm != null ? _mcm.ItemCostMultiplier() : _xml.AiWanderersEquipment.ItemCostMultiplier;
 
-    internal static bool RespectCulture => _useMcm ? McmRespectCulture() : _xml.AiWanderersEquipment.RespectCulture;
+    internal static bool RespectCulture => _mcm != null ? _mcm.RespectCulture() : _xml.AiWanderersEquipment.RespectCulture;
 
-    internal static bool NobleKitFullReplace => _useMcm ? McmNobleKitFullReplace() : _xml.AiWanderersEquipment.NobleKitFullReplace;
-    internal static bool DressNewWanderers => _useMcm ? McmDressNewWanderers() : _xml.AiWanderersEquipment.DressNewWanderers;
+    internal static bool NobleKitFullReplace => _mcm != null ? _mcm.NobleKitFullReplace() : _xml.AiWanderersEquipment.NobleKitFullReplace;
 
-    internal static bool EnableAiPartyRoles => _useMcm ? McmEnableAiPartyRoles() : _xml.AiPartyRoles.EnableAiPartyRoles;
+    internal static bool DressNewWanderers => _mcm != null ? _mcm.DressNewWanderers() : _xml.AiWanderersEquipment.DressNewWanderers;
 
-    internal static bool AiRolesAssignOnJoin => _useMcm ? McmAiRolesAssignOnJoin() : _xml.AiPartyRoles.AiRolesAssignOnJoin;
+    internal static bool EnableAiPartyRoles => _mcm != null ? _mcm.EnableAiPartyRoles() : _xml.AiPartyRoles.EnableAiPartyRoles;
 
-    internal static int AiRolesReassignIntervalDays => _useMcm ? McmAiRolesReassignIntervalDays() : _xml.AiPartyRoles.AiRolesReassignIntervalDays;
+    internal static bool AiRolesAssignOnJoin => _mcm != null ? _mcm.AiRolesAssignOnJoin() : _xml.AiPartyRoles.AiRolesAssignOnJoin;
 
-    internal static int AiRolesMinSkill => _useMcm ? McmAiRolesMinSkill() : _xml.AiPartyRoles.AiRolesMinSkill;
+    internal static int AiRolesReassignIntervalDays => _mcm != null ? _mcm.AiRolesReassignIntervalDays() : _xml.AiPartyRoles.AiRolesReassignIntervalDays;
 
-    internal static bool AiRolesAllowNobles => _useMcm ? McmAiRolesAllowNobles() : _xml.AiPartyRoles.AiRolesAllowNobles;
+    internal static int AiRolesMinSkill => _mcm != null ? _mcm.AiRolesMinSkill() : _xml.AiPartyRoles.AiRolesMinSkill;
 
-    internal static bool PreferRoleWanderers => _useMcm ? McmPreferRoleWanderers() : _xml.AiPartyRoles.PreferRoleWanderers;
+    internal static bool AiRolesAllowNobles => _mcm != null ? _mcm.AiRolesAllowNobles() : _xml.AiPartyRoles.AiRolesAllowNobles;
 
-    internal static bool NoblesParty => _useMcm ? McmNoblesParty() : _xml.AiNobles.NoblesParty;
+    internal static bool PreferRoleWanderers => _mcm != null ? _mcm.PreferRoleWanderers() : _xml.AiPartyRoles.PreferRoleWanderers;
 
-    internal static bool NoblesPartyLimit => _useMcm ? McmNoblesPartyLimit() : _xml.AiNobles.NoblesPartyLimit;
+    internal static bool NoblesParty => _mcm != null ? _mcm.NoblesParty() : _xml.AiNobles.NoblesParty;
 
-    internal static int NoblewomenMinCombatSkill => _useMcm ? McmNoblewomenMinCombatSkill() : _xml.AiNobles.NoblewomenMinCombatSkill;
+    internal static bool NoblesPartyLimit => _mcm != null ? _mcm.NoblesPartyLimit() : _xml.AiNobles.NoblesPartyLimit;
 
-    internal static int NoblesMaxPerParty => _useMcm ? McmNoblesMaxPerParty() : _xml.AiNobles.NoblesMaxPerParty;
+    internal static int NoblewomenMinCombatSkill => _mcm != null ? _mcm.NoblewomenMinCombatSkill() : _xml.AiNobles.NoblewomenMinCombatSkill;
 
-    internal static PartyMode NoblesWhichParty => _useMcm ? McmNoblesWhichParty() : _xml.AiNobles.NoblesWhichParty;
+    internal static int NoblesMaxPerParty => _mcm != null ? _mcm.NoblesMaxPerParty() : _xml.AiNobles.NoblesMaxPerParty;
 
-    internal static SwapMode NoblesPartySwap => _useMcm ? McmNoblesPartySwap() : _xml.AiNobles.NoblesPartySwap;
+    internal static PartyMode NoblesWhichParty => _mcm != null ? _mcm.NoblesWhichParty() : _xml.AiNobles.NoblesWhichParty;
 
-    internal static bool NoblesRoamTownCenter => _useMcm ? McmNoblesRoamTownCenter() : _xml.AiNobles.NoblesRoamTownCenter;
+    internal static SwapMode NoblesPartySwap => _mcm != null ? _mcm.NoblesPartySwap() : _xml.AiNobles.NoblesPartySwap;
 
-    internal static float NobleRoamChance => _useMcm ? McmNobleRoamChance() : _xml.AiNobles.NobleRoamChance;
+    internal static bool NoblesRoamTownCenter => _mcm != null ? _mcm.NoblesRoamTownCenter() : _xml.AiNobles.NoblesRoamTownCenter;
 
-    internal static int MaxRoamingNobles => _useMcm ? McmMaxRoamingNobles() : _xml.AiNobles.MaxRoamingNobles;
+    internal static float NobleRoamChance => _mcm != null ? _mcm.NobleRoamChance() : _xml.AiNobles.NobleRoamChance;
 
-    internal static bool AiGovernors => _useMcm ? McmAiGovernors() : _xml.AiNobles.AiGovernors;
+    internal static int MaxRoamingNobles => _mcm != null ? _mcm.MaxRoamingNobles() : _xml.AiNobles.MaxRoamingNobles;
 
-    internal static bool GovernorCulture => _useMcm ? McmGovernorCulture() : _xml.AiNobles.GovernorCulture;
+    internal static bool AiGovernors => _mcm != null ? _mcm.AiGovernors() : _xml.AiNobles.AiGovernors;
 
-    internal static bool WandererGovernors => _useMcm ? McmWandererGovernors() : _xml.AiNobles.WandererGovernors;
+    internal static bool GovernorCulture => _mcm != null ? _mcm.GovernorCulture() : _xml.AiNobles.GovernorCulture;
 
-    internal static bool WandererPartyLeaders => _useMcm ? McmWandererPartyLeaders() : _xml.AiNobles.WandererPartyLeaders;
+    internal static bool WandererGovernors => _mcm != null ? _mcm.WandererGovernors() : _xml.AiNobles.WandererGovernors;
 
-    internal static LeaveMode NoblesPartyLeave => _useMcm ? McmNoblesPartyLeave() : _xml.AiNoblesLeave.NoblesPartyLeave;
+    internal static bool WandererPartyLeaders => _mcm != null ? _mcm.WandererPartyLeaders() : _xml.AiNobles.WandererPartyLeaders;
 
-    internal static float NoblesPartyLeaveConsider => _useMcm ? McmNoblesPartyLeaveConsider() : _xml.AiNoblesLeave.NoblesPartyLeaveConsider;
+    internal static LeaveMode NoblesPartyLeave => _mcm != null ? _mcm.NoblesPartyLeave() : _xml.AiNoblesLeave.NoblesPartyLeave;
 
-    internal static bool TavernSpawn => _useMcm ? McmTavernSpawn() : _xml.TavernSpawns.TavernSpawn;
+    internal static float NoblesPartyLeaveConsider => _mcm != null ? _mcm.NoblesPartyLeaveConsider() : _xml.AiNoblesLeave.NoblesPartyLeaveConsider;
 
-    internal static int WanderersPerTown => _useMcm ? McmWanderersPerTown() : _xml.TavernSpawns.WanderersPerTown;
+    internal static bool TavernSpawn => _mcm != null ? _mcm.TavernSpawn() : _xml.TavernSpawns.TavernSpawn;
 
-    internal static bool TavernCultureMatch => _useMcm ? McmTavernCultureMatch() : _xml.TavernSpawns.TavernCultureMatch;
+    internal static int WanderersPerTown => _mcm != null ? _mcm.WanderersPerTown() : _xml.TavernSpawns.WanderersPerTown;
 
-    internal static bool TavernUniqueWanderers => _useMcm ? McmTavernUniqueWanderers() : _xml.TavernSpawns.TavernUniqueWanderers;
+    internal static bool TavernCultureMatch => _mcm != null ? _mcm.TavernCultureMatch() : _xml.TavernSpawns.TavernCultureMatch;
 
-    internal static bool WanderersRoamTownCenter => _useMcm ? McmWanderersRoamTownCenter() : _xml.TavernSpawns.WanderersRoamTownCenter;
+    internal static bool TavernUniqueWanderers => _mcm != null ? _mcm.TavernUniqueWanderers() : _xml.TavernSpawns.TavernUniqueWanderers;
 
-    internal static bool KeepMetWanderers => _useMcm ? McmKeepMetWanderers() : _xml.TavernSpawns.KeepMetWanderers;
+    internal static bool WanderersRoamTownCenter => _mcm != null ? _mcm.WanderersRoamTownCenter() : _xml.TavernSpawns.WanderersRoamTownCenter;
 
-    internal static bool WandererContinuity => _useMcm ? McmWandererContinuity() : _xml.TavernSpawns.WandererContinuity;
+    internal static bool KeepMetWanderers => _mcm != null ? _mcm.KeepMetWanderers() : _xml.TavernSpawns.KeepMetWanderers;
 
-    internal static bool EnableCompanions => _useMcm ? McmEnableCompanions() : _xml.Player.EnableCompanions;
+    internal static bool WandererContinuity => _mcm != null ? _mcm.WandererContinuity() : _xml.TavernSpawns.WandererContinuity;
 
-    internal static int MaxCompanions => _useMcm ? McmMaxCompanions() : _xml.Player.MaxCompanions;
+    internal static bool EnableCompanions => _mcm != null ? _mcm.EnableCompanions() : _xml.Player.EnableCompanions;
 
-    internal static int MaxCompanionsTier => _useMcm ? McmMaxCompanionsTier() : _xml.Player.MaxCompanionsTier;
+    internal static int MaxCompanions => _mcm != null ? _mcm.MaxCompanions() : _xml.Player.MaxCompanions;
 
-    internal static bool CompanionTransfer => _useMcm ? McmCompanionTransfer() : _xml.Player.CompanionTransfer;
+    internal static int MaxCompanionsTier => _mcm != null ? _mcm.MaxCompanionsTier() : _xml.Player.MaxCompanionsTier;
 
-    internal static bool FollowersEnterLordsHall => _useMcm ? McmFollowersEnterLordsHall() : _xml.Player.FollowersEnterLordsHall;
+    internal static bool CompanionTransfer => _mcm != null ? _mcm.CompanionTransfer() : _xml.Player.CompanionTransfer;
 
-    internal static bool EnableMakeFamilyDialogues => _useMcm ? McmEnableMakeFamilyDialogues() : _xml.PlayerDialogues.EnableMakeFamilyDialogues;
+    internal static bool FollowersEnterLordsHall => _mcm != null ? _mcm.FollowersEnterLordsHall() : _xml.Player.FollowersEnterLordsHall;
 
-    internal static bool EnableMakeNobleDialogue => _useMcm ? McmEnableMakeNobleDialogue() : _xml.PlayerDialogues.EnableMakeNobleDialogue;
+    internal static bool EnableMakeFamilyDialogues => _mcm != null ? _mcm.EnableMakeFamilyDialogues() : _xml.PlayerDialogues.EnableMakeFamilyDialogues;
 
-    internal static bool EnableHeroXpMultipliers => _useMcm ? McmEnableHeroXpMultipliers() : _xml.HeroExperience.EnableHeroXpMultipliers;
+    internal static bool EnableMakeNobleDialogue => _mcm != null ? _mcm.EnableMakeNobleDialogue() : _xml.PlayerDialogues.EnableMakeNobleDialogue;
 
-    internal static float XpPlayer => _useMcm ? McmXpPlayer() : _xml.HeroExperience.XpPlayer;
+    internal static bool EnableHeroXpMultipliers => _mcm != null ? _mcm.EnableHeroXpMultipliers() : _xml.HeroExperience.EnableHeroXpMultipliers;
 
-    internal static float XpPlayerClanCompanions => _useMcm ? McmXpPlayerClanCompanions() : _xml.HeroExperience.XpPlayerClanCompanions;
+    internal static float XpPlayer => _mcm != null ? _mcm.XpPlayer() : _xml.HeroExperience.XpPlayer;
 
-    internal static float XpPlayerClanNobles => _useMcm ? McmXpPlayerClanNobles() : _xml.HeroExperience.XpPlayerClanNobles;
+    internal static float XpPlayerClanCompanions => _mcm != null ? _mcm.XpPlayerClanCompanions() : _xml.HeroExperience.XpPlayerClanCompanions;
 
-    internal static float XpAiLords => _useMcm ? McmXpAiLords() : _xml.HeroExperience.XpAiLords;
+    internal static float XpPlayerClanNobles => _mcm != null ? _mcm.XpPlayerClanNobles() : _xml.HeroExperience.XpPlayerClanNobles;
 
-    internal static float XpAiWanderers => _useMcm ? McmXpAiWanderers() : _xml.HeroExperience.XpAiWanderers;
+    internal static float XpAiLords => _mcm != null ? _mcm.XpAiLords() : _xml.HeroExperience.XpAiLords;
 
-    internal static float XpMercenaries => _useMcm ? McmXpMercenaries() : _xml.HeroExperience.XpMercenaries;
+    internal static float XpAiWanderers => _mcm != null ? _mcm.XpAiWanderers() : _xml.HeroExperience.XpAiWanderers;
 
-    internal static bool EnableWandererDevelopment => _useMcm ? McmEnableWandererDevelopment() : _xml.WandererDevelopment.EnableWandererDevelopment;
+    internal static float XpMercenaries => _mcm != null ? _mcm.XpMercenaries() : _xml.HeroExperience.XpMercenaries;
 
-    internal static int WandererMinAge => _useMcm ? McmWandererMinAge() : _xml.WandererDevelopment.WandererMinAge;
+    internal static bool EnableWandererDevelopment => _mcm != null ? _mcm.EnableWandererDevelopment() : _xml.WandererDevelopment.EnableWandererDevelopment;
 
-    internal static int WandererMaxAge => _useMcm ? McmWandererMaxAge() : _xml.WandererDevelopment.WandererMaxAge;
+    internal static int WandererMinAge => _mcm != null ? _mcm.WandererMinAge() : _xml.WandererDevelopment.WandererMinAge;
 
-    internal static int WandererPrimarySkillBonus => _useMcm ? McmWandererPrimarySkillBonus() : _xml.WandererDevelopment.WandererPrimarySkillBonus;
+    internal static int WandererMaxAge => _mcm != null ? _mcm.WandererMaxAge() : _xml.WandererDevelopment.WandererMaxAge;
 
-    internal static int WandererSecondarySkillBonus => _useMcm ? McmWandererSecondarySkillBonus() : _xml.WandererDevelopment.WandererSecondarySkillBonus;
+    internal static int WandererPrimarySkillBonus => _mcm != null ? _mcm.WandererPrimarySkillBonus() : _xml.WandererDevelopment.WandererPrimarySkillBonus;
 
-    internal static int WandererSkillCap => _useMcm ? McmWandererSkillCap() : _xml.WandererDevelopment.WandererSkillCap;
+    internal static int WandererSecondarySkillBonus => _mcm != null ? _mcm.WandererSecondarySkillBonus() : _xml.WandererDevelopment.WandererSecondarySkillBonus;
 
-    internal static bool WandererAgeScaling => _useMcm ? McmWandererAgeScaling() : _xml.WandererDevelopment.WandererAgeScaling;
+    internal static int WandererSkillCap => _mcm != null ? _mcm.WandererSkillCap() : _xml.WandererDevelopment.WandererSkillCap;
 
-    internal static bool WandererAutoAttributes => _useMcm ? McmWandererAutoAttributes() : _xml.WandererDevelopment.WandererAutoAttributes;
+    internal static bool WandererAgeScaling => _mcm != null ? _mcm.WandererAgeScaling() : _xml.WandererDevelopment.WandererAgeScaling;
 
-    internal static bool RecruitBEVillageWanderers => _useMcm ? McmRecruitBEVillageWanderers() : _xml.Compatibility.RecruitBEVillageWanderers;
+    internal static bool WandererAutoAttributes => _mcm != null ? _mcm.WandererAutoAttributes() : _xml.WandererDevelopment.WandererAutoAttributes;
 
-    internal static int MaxTotalWanderers => _useMcm ? McmMaxTotalWanderers() : _xml.CleanupTools.MaxTotalWanderers;
+    internal static bool RecruitBEVillageWanderers => _mcm != null ? _mcm.RecruitBEVillageWanderers() : _xml.Compatibility.RecruitBEVillageWanderers;
 
-    internal static bool AllClans => _useMcm ? McmAllClans() : _xml.CleanupTools.AllClans;
+    internal static int MaxTotalWanderers => _mcm != null ? _mcm.MaxTotalWanderers() : _xml.CleanupTools.MaxTotalWanderers;
+
+    internal static bool AllClans => _mcm != null ? _mcm.AllClans() : _xml.CleanupTools.AllClans;
 
     internal static bool WanderersJoinInPerson => WhichParty == PartyMode.HiringParty;
 
     internal static bool NoblesJoinInPerson => NoblesWhichParty == PartyMode.HiringParty;
 
-    internal static bool LoggingEnabled => _useMcm ? McmLoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
+    internal static bool LoggingEnabled => _mcm != null ? _mcm.LoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
 
     private static XmlSerializer Serializer => _serializer ??= new XmlSerializer(typeof(ModConfiguration));
 
     // Called on every campaign start.
     internal static void Reload()
     {
-        _useMcm = false;
+        _mcm = null;
         _xml = new ModConfiguration();
 
-        if (IsMcmLoaded())
+        if (McmBridge.Current is { } mcm)
         {
-            if (McmHasSettings())
+            if (mcm.HasSettings())
             {
-                _useMcm = true;
+                _mcm = mcm;
                 return;
             }
 
@@ -217,281 +214,8 @@ internal static class ModSettings
     // MCM buttons (Refresh All Taverns Now, Clear Excess Wanderers). Without MCM there are no buttons.
     internal static void SetMcmButtons(Action refreshWanderers, Action clearWanderers)
     {
-        if (_useMcm) McmSetButtons(refreshWanderers, clearWanderers);
+        _mcm?.SetButtons(refreshWanderers, clearWanderers);
     }
-
-    private static bool IsMcmLoaded()
-    {
-        Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-        for (int i = 0; i < assemblies.Length; i++)
-        {
-            if (assemblies[i].GetName().Name == McmAssemblyName) return true;
-        }
-
-        return false;
-    }
-
-    // Every method that touches MCMSettings must be NoInlining and may only be called when MCM is loaded.
-    // Otherwise the game tries to load MCM's classes and crashes when MCM is not installed.
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmHasSettings() => MCMSettings.Instance != null;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void McmSetButtons(Action refreshWanderers, Action clearWanderers)
-    {
-        MCMSettings? settings = MCMSettings.Instance;
-        if (settings == null) return;
-        settings.RefreshWanderers = refreshWanderers;
-        settings.ClearWanderers = clearWanderers;
-    }
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmOnlyClanLeadersCanHireWanderers() => MCMSettings.Instance?.OnlyClanLeadersCanHireWanderers ?? ModConfiguration.OnlyClanLeadersCanHireWanderersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmSameCulture() => MCMSettings.Instance?.SameCulture ?? ModConfiguration.SameCultureDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static GenderFilter McmPartyGenderWanderer() => MCMSettings.Instance is { } settings ? (GenderFilter)settings.PartyGenderWandererMode.SelectedIndex : ModConfiguration.PartyGenderWandererDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmHiringPriceMultiplier() => MCMSettings.Instance?.HiringPriceMultiplier ?? ModConfiguration.HiringPriceMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmMaxHireGoldShare() => MCMSettings.Instance?.MaxHireGoldShare ?? ModConfiguration.MaxHireGoldShareDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmFighterMinCombatSkill() => MCMSettings.Instance?.FighterMinCombatSkill ?? ModConfiguration.FighterMinCombatSkillDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static PartyMode McmWhichParty() => MCMSettings.Instance is { } settings ? (PartyMode)settings.WhichPartyMode.SelectedIndex : ModConfiguration.WhichPartyDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmStartingWanderersPerParty() => MCMSettings.Instance?.StartingWanderersPerParty ?? ModConfiguration.StartingWanderersPerPartyDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmStartingWanderersLeaderOnly() => MCMSettings.Instance?.StartingWanderersLeaderOnly ?? ModConfiguration.StartingWanderersLeaderOnlyDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowHireDepartureMessages() => MCMSettings.Instance?.ShowHireDepartureMessages ?? ModConfiguration.ShowHireDepartureMessagesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmPromoteSameCulture() => MCMSettings.Instance?.PromoteSameCulture ?? ModConfiguration.PromoteSameCultureDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmChangeName() => MCMSettings.Instance?.ChangeName ?? ModConfiguration.ChangeNameDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmContractYears() => MCMSettings.Instance?.ContractYears ?? ModConfiguration.ContractYearsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmUnpaidWageDays() => MCMSettings.Instance?.UnpaidWageDays ?? ModConfiguration.UnpaidWageDaysDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmPromotionYearsOfService() => MCMSettings.Instance?.PromotionYearsOfService ?? ModConfiguration.PromotionYearsOfServiceDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmPromotionBattlesWon() => MCMSettings.Instance?.PromotionBattlesWon ?? ModConfiguration.PromotionBattlesWonDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmPromotionEnemiesDefeated() => MCMSettings.Instance?.PromotionEnemiesDefeated ?? ModConfiguration.PromotionEnemiesDefeatedDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmPromotionRoleHalvesRequirements() => MCMSettings.Instance?.PromotionRoleHalvesRequirements ?? ModConfiguration.PromotionRoleHalvesRequirementsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmNobleCapOverride() => MCMSettings.Instance?.NobleCapOverride ?? ModConfiguration.NobleCapOverrideDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowPromotionMessages() => MCMSettings.Instance?.ShowPromotionMessages ?? ModConfiguration.ShowPromotionMessagesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmTroopKit() => MCMSettings.Instance?.TroopKit ?? ModConfiguration.TroopKitDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmBuyChancePerPiece() => MCMSettings.Instance?.BuyChancePerPiece ?? ModConfiguration.BuyChancePerPieceDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmUpgradeChancePerPiece() => MCMSettings.Instance?.UpgradeChancePerPiece ?? ModConfiguration.UpgradeChancePerPieceDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmMinValue() => MCMSettings.Instance?.MinValue ?? ModConfiguration.MinValueDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmMaxValue() => MCMSettings.Instance?.MaxValue ?? ModConfiguration.MaxValueDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmItemCostMultiplier() => MCMSettings.Instance?.ItemCostMultiplier ?? ModConfiguration.ItemCostMultiplierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmRespectCulture() => MCMSettings.Instance?.RespectCulture ?? ModConfiguration.RespectCultureDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmNobleKitFullReplace() => MCMSettings.Instance?.NobleKitFullReplace ?? ModConfiguration.NobleKitFullReplaceDefault;
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmDressNewWanderers() => MCMSettings.Instance?.DressNewWanderers ?? ModConfiguration.DressNewWanderersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableAiPartyRoles() => MCMSettings.Instance?.EnableAiPartyRoles ?? ModConfiguration.EnableAiPartyRolesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAiRolesAssignOnJoin() => MCMSettings.Instance?.AiRolesAssignOnJoin ?? ModConfiguration.AiRolesAssignOnJoinDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmAiRolesReassignIntervalDays() => MCMSettings.Instance?.AiRolesReassignIntervalDays ?? ModConfiguration.AiRolesReassignIntervalDaysDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmAiRolesMinSkill() => MCMSettings.Instance?.AiRolesMinSkill ?? ModConfiguration.AiRolesMinSkillDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAiRolesAllowNobles() => MCMSettings.Instance?.AiRolesAllowNobles ?? ModConfiguration.AiRolesAllowNoblesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmPreferRoleWanderers() => MCMSettings.Instance?.PreferRoleWanderers ?? ModConfiguration.PreferRoleWanderersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmNoblesParty() => MCMSettings.Instance?.NoblesParty ?? ModConfiguration.NoblesPartyDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmNoblesPartyLimit() => MCMSettings.Instance?.NoblesPartyLimit ?? ModConfiguration.NoblesPartyLimitDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmNoblewomenMinCombatSkill() => MCMSettings.Instance?.NoblewomenMinCombatSkill ?? ModConfiguration.NoblewomenMinCombatSkillDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmNoblesMaxPerParty() => MCMSettings.Instance?.NoblesMaxPerParty ?? ModConfiguration.NoblesMaxPerPartyDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static PartyMode McmNoblesWhichParty() => MCMSettings.Instance is { } settings ? (PartyMode)settings.NoblesWhichPartyMode.SelectedIndex : ModConfiguration.NoblesWhichPartyDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static SwapMode McmNoblesPartySwap() => MCMSettings.Instance is { } settings ? (SwapMode)settings.NoblesPartySwapMode.SelectedIndex : ModConfiguration.NoblesPartySwapDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmNoblesRoamTownCenter() => MCMSettings.Instance?.NoblesRoamTownCenter ?? ModConfiguration.NoblesRoamTownCenterDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmNobleRoamChance() => MCMSettings.Instance?.NobleRoamChance ?? ModConfiguration.NobleRoamChanceDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmMaxRoamingNobles() => MCMSettings.Instance?.MaxRoamingNobles ?? ModConfiguration.MaxRoamingNoblesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAiGovernors() => MCMSettings.Instance?.AiGovernors ?? ModConfiguration.AiGovernorsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmGovernorCulture() => MCMSettings.Instance?.GovernorCulture ?? ModConfiguration.GovernorCultureDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmWandererGovernors() => MCMSettings.Instance?.WandererGovernors ?? ModConfiguration.WandererGovernorsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmWandererPartyLeaders() => MCMSettings.Instance?.WandererPartyLeaders ?? ModConfiguration.WandererPartyLeadersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static LeaveMode McmNoblesPartyLeave() => MCMSettings.Instance is { } settings ? (LeaveMode)settings.NoblesPartyLeaveMode.SelectedIndex : ModConfiguration.NoblesPartyLeaveDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmNoblesPartyLeaveConsider() => MCMSettings.Instance?.NoblesPartyLeaveConsider ?? ModConfiguration.NoblesPartyLeaveConsiderDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmTavernSpawn() => MCMSettings.Instance?.TavernSpawn ?? ModConfiguration.TavernSpawnDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmWanderersPerTown() => MCMSettings.Instance?.WanderersPerTown ?? ModConfiguration.WanderersPerTownDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmTavernCultureMatch() => MCMSettings.Instance?.TavernCultureMatch ?? ModConfiguration.TavernCultureMatchDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmTavernUniqueWanderers() => MCMSettings.Instance?.TavernUniqueWanderers ?? ModConfiguration.TavernUniqueWanderersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmWanderersRoamTownCenter() => MCMSettings.Instance?.WanderersRoamTownCenter ?? ModConfiguration.WanderersRoamTownCenterDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmKeepMetWanderers() => MCMSettings.Instance?.KeepMetWanderers ?? ModConfiguration.KeepMetWanderersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmWandererContinuity() => MCMSettings.Instance?.WandererContinuity ?? ModConfiguration.WandererContinuityDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableCompanions() => MCMSettings.Instance?.EnableCompanions ?? ModConfiguration.EnableCompanionsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmMaxCompanions() => MCMSettings.Instance?.MaxCompanions ?? ModConfiguration.MaxCompanionsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmMaxCompanionsTier() => MCMSettings.Instance?.MaxCompanionsTier ?? ModConfiguration.MaxCompanionsTierDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmCompanionTransfer() => MCMSettings.Instance?.CompanionTransfer ?? ModConfiguration.CompanionTransferDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmFollowersEnterLordsHall() => MCMSettings.Instance?.FollowersEnterLordsHall ?? ModConfiguration.FollowersEnterLordsHallDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableMakeFamilyDialogues() => MCMSettings.Instance?.EnableMakeFamilyDialogues ?? ModConfiguration.EnableMakeFamilyDialoguesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableMakeNobleDialogue() => MCMSettings.Instance?.EnableMakeNobleDialogue ?? ModConfiguration.EnableMakeNobleDialogueDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableHeroXpMultipliers() => MCMSettings.Instance?.EnableHeroXpMultipliers ?? ModConfiguration.EnableHeroXpMultipliersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmXpPlayer() => MCMSettings.Instance?.XpPlayer ?? ModConfiguration.XpPlayerDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmXpPlayerClanCompanions() => MCMSettings.Instance?.XpPlayerClanCompanions ?? ModConfiguration.XpPlayerClanCompanionsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmXpPlayerClanNobles() => MCMSettings.Instance?.XpPlayerClanNobles ?? ModConfiguration.XpPlayerClanNoblesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmXpAiLords() => MCMSettings.Instance?.XpAiLords ?? ModConfiguration.XpAiLordsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmXpAiWanderers() => MCMSettings.Instance?.XpAiWanderers ?? ModConfiguration.XpAiWanderersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmXpMercenaries() => MCMSettings.Instance?.XpMercenaries ?? ModConfiguration.XpMercenariesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmEnableWandererDevelopment() => MCMSettings.Instance?.EnableWandererDevelopment ?? ModConfiguration.EnableWandererDevelopmentDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmWandererMinAge() => MCMSettings.Instance?.WandererMinAge ?? ModConfiguration.WandererMinAgeDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmWandererMaxAge() => MCMSettings.Instance?.WandererMaxAge ?? ModConfiguration.WandererMaxAgeDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmWandererPrimarySkillBonus() => MCMSettings.Instance?.WandererPrimarySkillBonus ?? ModConfiguration.WandererPrimarySkillBonusDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmWandererSecondarySkillBonus() => MCMSettings.Instance?.WandererSecondarySkillBonus ?? ModConfiguration.WandererSecondarySkillBonusDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmWandererSkillCap() => MCMSettings.Instance?.WandererSkillCap ?? ModConfiguration.WandererSkillCapDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmWandererAgeScaling() => MCMSettings.Instance?.WandererAgeScaling ?? ModConfiguration.WandererAgeScalingDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmWandererAutoAttributes() => MCMSettings.Instance?.WandererAutoAttributes ?? ModConfiguration.WandererAutoAttributesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmRecruitBEVillageWanderers() => MCMSettings.Instance?.RecruitBEVillageWanderers ?? ModConfiguration.RecruitBEVillageWanderersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmMaxTotalWanderers() => MCMSettings.Instance?.MaxTotalWanderers ?? ModConfiguration.MaxTotalWanderersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAllClans() => MCMSettings.Instance?.AllClans ?? ModConfiguration.AllClansDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmLoggingEnabled() => MCMSettings.Instance?.LoggingEnabled ?? ModConfiguration.LoggingEnabledDefault;
 
     private static ModConfiguration LoadFromFile()
     {

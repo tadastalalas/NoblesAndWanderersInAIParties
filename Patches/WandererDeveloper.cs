@@ -15,8 +15,7 @@ namespace WanderersInParties.Patches;
 // Wanderer development applied to every newly created wanderer (see HeroCreatorPatch).
 internal static class WandererDeveloper
 {
-#if !LOWER_THAN_1_5
-    // 1.5.7: HeroDeveloper.CheckLevel(bool) became private.
+    // HeroDeveloper.CheckLevel(bool) is private.
     private static readonly MethodInfo? _checkLevelMethod = AccessTools.Method(typeof(HeroDeveloper), "CheckLevel", [typeof(bool)]);
     private static readonly Action<HeroDeveloper, bool>? _checkLevel =
         _checkLevelMethod != null ? AccessTools.MethodDelegate<Action<HeroDeveloper, bool>>(_checkLevelMethod) : null;
@@ -33,7 +32,6 @@ internal static class WandererDeveloper
         _checkLevelMissingLogged = true;
         WipLog.Error("HeroDeveloper.CheckLevel(bool) not found; wanderer levels are not rebuilt.");
     }
-#endif
 
     internal static void Apply(Hero hero)
     {
@@ -147,11 +145,7 @@ internal static class WandererDeveloper
         while (level < Balance.WandererDevelopment.MaxLevel && model.SkillsRequiredForLevel(level + 1) <= xp) level++;
         hero.Level = 0;
         dev.SetInitialLevel(level);
-#if LOWER_THAN_1_5
-        dev.CheckLevel(false);
-#else
         CheckLevel(dev);
-#endif
 
         const int focusPoint = Balance.WandererDevelopment.SkillPerFocusPoint;
         const int attributePoint = Balance.WandererDevelopment.SkillPerAttributePoint;

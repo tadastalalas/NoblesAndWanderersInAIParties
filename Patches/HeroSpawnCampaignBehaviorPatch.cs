@@ -35,7 +35,7 @@ internal static class HeroSpawnCampaignBehaviorPatch
         __result = other;
     }
 
-    // Vanilla's two searches (1.4.8 and 1.5.7): first those who can lead a party, then anyone.
+    // Vanilla's two searches (1.5.7): first those who can lead a party, then anyone.
     private static Hero? FindCommander(Clan clan, bool mustLead)
     {
         Hero? best = null;

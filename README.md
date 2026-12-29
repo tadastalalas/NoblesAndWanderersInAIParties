@@ -5,7 +5,7 @@ A mod for Mount & Blade II: Bannerlord. AI lords hire wanderers from taverns, an
 Based on the original mod by [cezary-1](https://github.com/cezary-1/Wanderers-In-AI-Parties-And-Nobles-).
 
 - **Download:** [Nexus Mods](https://www.nexusmods.com/mountandblade2bannerlord/mods/8600)
-- **Game versions:** 1.5.7 and 1.4.8
+- **Game version:** 1.5.7
 - **Required:** [Harmony](https://www.nexusmods.com/mountandblade2bannerlord/mods/2006), [UIExtenderEx](https://www.nexusmods.com/mountandblade2bannerlord/mods/2102)
 - **Optional:** [Mod Configuration Menu](https://www.nexusmods.com/mountandblade2bannerlord/mods/612), for changing the settings in game
 
@@ -15,13 +15,11 @@ All features, with their settings and source files, are listed in [FEATURES.md](
 
 ## Building
 
-Create a file named `supported-game-versions.txt` one folder above this one, with one game version per line, for example `v1.5.7`. Then run:
+Create a file `supported-game-versions.txt` one folder above this one, with the single line `v1.5.7`. Then:
 
 ```
-dotnet build -c Release
+dotnet build NoblesAndWanderersInAIParties.csproj -c Release
 ```
-
-This builds the mod for the version on the first line. For another version, add `-p:OverrideGameVersion=v1.4.8`.
 
 ## License
 

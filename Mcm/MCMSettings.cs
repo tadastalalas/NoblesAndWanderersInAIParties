@@ -1,13 +1,14 @@
-using System;
 using MCM.Abstractions.Attributes;
 using MCM.Abstractions.Attributes.v2;
 using MCM.Abstractions.Base.Global;
 using MCM.Common;
+using System;
 using WanderersInParties.Core;
+using WanderersInParties.Data;
 
-namespace WanderersInParties.Data;
+namespace WanderersInParties.Mcm;
 
-// Used only when MCM is loaded. The only file that may use MCM types.
+// Compiled into NoblesAndWanderersInAIParties.MCM.dll (Mcm.targets), which is loaded only when MCM is active. MCM types belong only in this folder.
 // Property names are saved by MCM: never rename them (a rename resets that setting for every player).
 internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
 {

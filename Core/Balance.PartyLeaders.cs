@@ -2,7 +2,7 @@ namespace WanderersInParties.Core;
 
 internal static partial class Balance
 {
-    // Copies of vanilla DisbandPartyCampaignBehavior private consts (same in 1.4.8 and 1.5.7), used where the mod repeats its
+    // Copies of vanilla DisbandPartyCampaignBehavior private consts (1.5.7), used where the mod repeats its
     // choice of a new leader for an AI party. Keep them equal to vanilla.
     internal static class PartyLeaders
     {
