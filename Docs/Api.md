@@ -5,7 +5,7 @@ Hiring, contracts and wages stay with Nobles and Wanderers in AI Parties.
 
 - Everything is in one public static class: `WanderersInParties.WanderersIntegration`, in the assembly `NoblesAndWanderersInAIParties`.
 - You do not need our DLL. The calls only use types of the game and of .NET, so you can find them by name. Without our mod your mod just goes on.
-- Calls may be added, but none is ever changed or removed. `ApiVersion` is 1 (since v1.5.7.10).
+- Calls may be added, but none is ever changed or removed. `ApiVersion` is 1 (since v1.5.8.0).
 - No call throws.
 
 ## Send a wanderer away
@@ -52,7 +52,7 @@ Your listener gets the kind, the wanderer, the clan and the reason.
 - After `Leaving` comes either `Left` or `ReleaseEnded`, never both.
 - For `Left` and `ReleaseEnded` the clan is the one he worked for. For `ReleaseEnded` it is `null` when that clan is gone.
 - There is no notice when a wanderer dies, unless he was leaving. The game has an event for that.
-- `ReleaseEnded` is also missing for wanderers who were already leaving in a save from before v1.5.7.10.
+- `ReleaseEnded` is also missing for wanderers who were already leaving in a save from before v1.5.8.0.
 - New kinds and reasons may come, so ignore a kind you do not know, and treat a reason you do not know like `Other`.
 
 ## Good to know

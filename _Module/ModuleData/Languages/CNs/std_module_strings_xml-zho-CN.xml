@@ -10,13 +10,13 @@
 		<string id="MCM_EQUIPMENT" text="装备" />
 		<string id="MCM_AI_ROLES" text="AI 队伍职务" />
 		<string id="MCM_NOBLES_IN_PARTIES" text="AI 贵族" />
-		<string id="MCM_NOBLES_LEAVE" text="离开设定" />
+		<string id="MCM_NOBLES_LEAVE" text="离开设置" />
 		<string id="MCM_TAVERN_SPAWNS" text="酒馆生成" />
 		<string id="MCM_PLAYER" text="玩家" />
 		<string id="MCM_DIALOGUES" text="对话" />
 		<string id="MCM_XP" text="英雄经验" />
 		<string id="MCM_WANDERER_DEV" text="流浪者养成" />
-		<string id="MCM_COMPATIBILITIES" text="相容性" />
+		<string id="MCM_COMPATIBILITIES" text="兼容性" />
 		<string id="MCM_CLEANUP" text="清理工具" />
 		<string id="WP_MCM_MODE_RANDOM" text="随机" />
 		<string id="WP_MCM_MODE_LOW_TROOPS" text="兵力最少" />
@@ -32,145 +32,145 @@
 		<string id="WP_MCM_SWAP_CMD_AGE" text="指挥→年龄" />
 		<string id="WP_MCM_SWAP_AGE_CMD" text="年龄→指挥" />
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="仅家族领袖可招募" />
-		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="只有家族领袖会招募流浪者，其他领主一律不招募。[ 预设：停用 ]" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="只有家族领袖会招募流浪者，其他领主一律不招募。[ 默认：禁用 ]" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="仅招募同文化流浪者" />
-		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="家族只招募与自己同文化的流浪者。停用时，仍会优先招募与家族同文化的流浪者。[ 预设：启用 ]" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="家族只招募与自己同文化的流浪者。禁用时，仍会优先招募与家族同文化的流浪者。[ 默认：启用 ]" />
 		<string id="WP_MCM_GENDER_ANY" text="不限" />
 		<string id="WP_MCM_GENDER_MALE" text="仅男性" />
 		<string id="WP_MCM_GENDER_FEMALE" text="仅女性" />
 		<string id="WP_MCM_GENDER" text="可招募流浪者性别" />
-		<string id="WP_MCM_GENDER_HINT" text="AI 家族只招募此性别的流浪者。同样适用于初始流浪者。已招募的流浪者会留下。[ 预设：不限 ]" />
+		<string id="WP_MCM_GENDER_HINT" text="AI 家族只招募此性别的流浪者。同样适用于初始流浪者。已招募的流浪者会留下。[ 默认：不限 ]" />
 		<string id="WP_MCM_PARTY_WHICH" text="加入哪支队伍" />
-		<string id="WP_MCM_PARTY_WHICH_HINT" text="流浪者加入哪支家族队伍。每支队伍最多容纳其应占的家族同伴上限份额（家族领袖的队伍为两倍）。招募者的队伍：加入招募他的领主的队伍（该队伍已满则不会招募）。失去队伍的已招募流浪者会加入下一支来到其所在定居点的家族队伍。[ 预设：招募者的队伍 ]" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="流浪者加入哪支家族队伍。每支队伍最多容纳其应占的家族同伴上限份额（家族领袖的队伍为两倍）。招募者的队伍：加入招募他的领主的队伍（该队伍已满则不会招募）。失去队伍的已招募流浪者会加入下一支来到其所在定居点的家族队伍。[ 默认：招募者的队伍 ]" />
 		<string id="WIP_s4Wn7Kp" text="每支队伍的初始流浪者" />
-		<string id="WIP_h2Tr9Qx" text="仅限新战役。AI 王国家族的每支领主队伍开局免费获得这么多新流浪者，不超过家族的同伴上限。统治家族和等级更高的家族优先。遵循“仅招募同文化流浪者”。0 = 关闭：AI 家族和你一样，开局没有流浪者。[ 预设：0 ]" />
+		<string id="WIP_h2Tr9Qx" text="仅限新战役。AI 王国家族的每支领主队伍开局免费获得这么多新流浪者，不超过家族的同伴上限。统治家族和等级更高的家族优先。遵循“仅招募同文化流浪者”。0 = 关闭：AI 家族和你一样，开局没有流浪者。[ 默认：0 ]" />
 		<string id="WIP_c8Lp3Vd" text="初始流浪者仅限家族首领" />
-		<string id="WIP_m5Jy6Bz" text="只有家族首领自己的队伍获得初始流浪者。[ 预设：停用 ]" />
+		<string id="WIP_m5Jy6Bz" text="只有家族首领自己的队伍获得初始流浪者。[ 默认：禁用 ]" />
 		<string id="WP_MCM_PROMOTE_CULTURE" text="仅晋升同文化流浪者" />
-		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="家族只将与自己同文化的流浪者册封为贵族。[ 预设：启用 ]" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="家族只将与自己同文化的流浪者册封为贵族。[ 默认：启用 ]" />
 		<string id="WP_MCM_CHANGE_NAME" text="晋升时移除绰号" />
-		<string id="WP_MCM_CHANGE_NAME_HINT" text="晋升的流浪者会去掉绰号（例如「迅捷者」）。[ 预设：启用 ]" />
+		<string id="WP_MCM_CHANGE_NAME_HINT" text="晋升的流浪者会去掉绰号（例如“迅捷者”）。[ 默认：启用 ]" />
 		<string id="WP_MCM_TROOP" text="加入时给予士兵装备" />
-		<string id="WP_MCM_TROOP_HINT" text="AI家族雇用流浪者时，其战斗装备会被替换为王国文化中3至5阶、符合其最高武器技能和骑术的士兵装备（若没有合适的，则使用佣兵或小派系士兵）。弓和弩附带2组弹药。旧装备价值的一半归家族首领所有。启用时，流浪者不会购买缺少的装备。[ 预设：停用 ]" />
+		<string id="WP_MCM_TROOP_HINT" text="AI家族雇用流浪者时，其战斗装备会被替换为王国文化中3至5阶、符合其最高武器技能和骑术的士兵装备（若没有合适的，则使用雇佣兵或小派系士兵）。弓和弩附带2组弹药。旧装备价值的一半归家族首领所有。启用时，流浪者不会购买缺少的装备。[ 默认：禁用 ]" />
 		<string id="WP_MCM_BUY" text="补购缺失装备几率" />
-		<string id="WP_MCM_BUY_HINT" text="队伍进入定居点时，每个空装备栏购买物品的几率。只购买流浪者能使用的装备；弓和弩会连同弹药一起购买，马匹只给骑手。启用加入时给予士兵装备时不生效。[ 预设：20% ]" />
+		<string id="WP_MCM_BUY_HINT" text="队伍进入定居点时，每个空装备栏购买物品的几率。只购买流浪者能使用的装备；弓和弩会连同弹药一起购买，马匹只给骑手。启用加入时给予士兵装备时不生效。[ 默认：20% ]" />
 		<string id="WP_MCM_UPGRADE" text="升级装备几率" />
-		<string id="WP_MCM_UPGRADE_HINT" text="队伍进入定居点时，每个已装备栏位升级物品的几率。[ 预设：10% ]" />
+		<string id="WP_MCM_UPGRADE_HINT" text="队伍进入定居点时，每个已装备栏位升级物品的几率。[ 默认：10% ]" />
 		<string id="WP_MCM_MIN_GOLD" text="最低物品价格（占领主金钱百分比）" />
-		<string id="WP_MCM_MIN_GOLD_HINT" text="纳入考虑的最便宜物品，以领主金钱的比例表示。[ 预设：2% ]" />
+		<string id="WP_MCM_MIN_GOLD_HINT" text="纳入考虑的最便宜物品，以领主金钱的比例表示。[ 默认：2% ]" />
 		<string id="WP_MCM_MAX_GOLD" text="最高物品价格（占领主金钱百分比）" />
-		<string id="WP_MCM_MAX_GOLD_HINT" text="纳入考虑的最贵物品，以领主金钱的比例表示。必须高于最低值，否则什么都不会买。[ 预设：25% ]" />
+		<string id="WP_MCM_MAX_GOLD_HINT" text="纳入考虑的最贵物品，以领主金钱的比例表示。必须高于最低值，否则什么都不会买。[ 默认：25% ]" />
 		<string id="WP_MCM_ITEM_COST" text="物品花费倍率" />
-		<string id="WP_MCM_ITEM_COST_HINT" text="购买或升级时对物品价值套用的倍率。[ 预设：1.0 ]" />
+		<string id="WP_MCM_ITEM_COST_HINT" text="购买或升级时对物品价值套用的倍率。[ 默认：1.0 ]" />
 		<string id="WP_MCM_CULTURE" text="仅限同文化装备" />
-		<string id="WP_MCM_CULTURE_HINT" text="只购买或升级属于流浪者所属文化或无文化的物品。[ 预设：启用 ]" />
+		<string id="WP_MCM_CULTURE_HINT" text="只购买或升级属于流浪者所属文化或无文化的物品。[ 默认：启用 ]" />
 		<string id="WIP_q7Hk2Nd" text="晋升时完全替换装备" />
-		<string id="WIP_v3Rm8Lc" text="流浪者成为领主时，其全部战斗装备会被替换为某位领主的装备，该领主空着的装备栏也会被清空。停用：只复制该领主已装备的栏位。被替换装备价值的一半归新领主所有。[ 预设：启用 ]" />
+		<string id="WIP_v3Rm8Lc" text="流浪者成为领主时，其全部战斗装备会被替换为某位领主的装备，该领主空着的装备栏也会被清空。禁用：只复制该领主已装备的栏位。被替换装备价值的一半归新领主所有。[ 默认：启用 ]" />
 		<string id="WIP_d6Nw4Rk" text="为新流浪者配装" />
-		<string id="WIP_k9Ds2Vy" text="每个新流浪者一开始就穿着本文化的士兵装备，与其最高武器技能和等级相符（3-5阶；只有骑术高于跑动时才有马）。仅限战斗装备。任务和剧情角色保留原有装备。启用“加入时给予士兵装备”时，AI家族雇佣他们后，只有家族文化不同才会更换装备。[ 预设：启用 ]" />
+		<string id="WIP_k9Ds2Vy" text="每个新流浪者一开始就穿着本文化的士兵装备，与其最高武器技能和等级相符（3-5阶；只有骑术高于跑动时才有马）。仅限战斗装备。任务和剧情角色保留原有装备。启用“加入时给予士兵装备”时，AI家族雇佣他们后，只有家族文化不同才会更换装备。[ 默认：启用 ]" />
 		<string id="WP_MCM_AI_ROLES" text="启用 AI 队伍职务" />
-		<string id="WP_MCM_AI_ROLES_HINT" text="AI 队伍会把斥候／外科医生／工程师／军需官交给技能最好的英雄，而不是队长。[ 预设：启用 ]" />
+		<string id="WP_MCM_AI_ROLES_HINT" text="AI 队伍会把斥候／外科医生／工程师／军需官交给技能最好的英雄，而不是队长。[ 默认：启用 ]" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="英雄加入时分配" />
-		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="英雄加入队伍时，立即重新评估职务。[ 预设：启用 ]" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="英雄加入队伍时，立即重新评估职务。[ 默认：启用 ]" />
 		<string id="WP_MCM_AI_ROLES_INTERVAL" text="重新分配间隔（天）" />
-		<string id="WP_MCM_AI_ROLES_INTERVAL_HINT" text="每隔 N 天重新评估职务。0 表示只在加入时评估。[ 预设：1 ]" />
+		<string id="WP_MCM_AI_ROLES_INTERVAL_HINT" text="每隔 N 天重新评估职务。0 表示只在加入时评估。[ 默认：1 ]" />
 		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="担任职务的最低技能" />
-		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="英雄的相关技能至少要达到此值，才能从队长手中接任职务。[ 预设：0 ]" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="英雄的相关技能至少要达到此值，才能从队长手中接任职务。[ 默认：0 ]" />
 		<string id="WP_MCM_AI_ROLES_NOBLES" text="贵族可担任职务" />
-		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="停用则只有流浪者会被考虑担任职务。[ 预设：启用 ]" />
+		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="禁用则只有流浪者会被考虑担任职务。[ 默认：启用 ]" />
 		<string id="WP_MCM_AI_ROLES_HIRE" text="优先招募可担任职务的流浪者" />
-		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI 领主只会因特定理由招募流浪者：他在某项职务上比队伍中任何人都更熟练（外科医生、军需官、斥候、工程师，依此顺序），或他是战士。启用：先招职务流浪者，再招战士。停用：先招战士。职务需要「启用 AI 队伍职务」。[ 预设：启用 ]" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI 领主只会因特定理由招募流浪者：他在某项职务上比队伍中任何人都更熟练（外科医生、军需官、斥候、工程师，依此顺序），或他是战士。启用：先招职务流浪者，再招战士。禁用：先招战士。职务需要“启用 AI 队伍职务”。[ 默认：启用 ]" />
 		<string id="WP_MCM_NOBLES" text="启用贵族加入队伍" />
-		<string id="WP_MCM_NOBLES_HINT" text="闲置的家族贵族若能担任队伍职务或是战士，就会加入家族队伍，不再符合时便离开。空缺封地需要其担任总督的贵族会留在家中。家族领袖、总督、第一继承人、怀孕的贵族、人质和孩童绝不会被调动，且总有一名成年领主留守家中。[ 预设：启用 ]" />
+		<string id="WP_MCM_NOBLES_HINT" text="闲置的家族贵族若能担任队伍职务或是战士，就会加入家族队伍，不再符合时便离开。空缺封地需要其担任总督的贵族会留在家中。家族领袖、总督、第一继承人、怀孕的贵族、人质和孩童绝不会被调动，且总有一名成年领主留守家中。[ 默认：启用 ]" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="未达队伍上限也加入" />
-		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="即使家族还能组建更多队伍，贵族仍会加入队伍。停用则只在家族达到队伍上限时才加入。[ 预设：停用 ]" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="即使家族还能组建更多队伍，贵族仍会加入队伍。禁用则只在家族达到队伍上限时才加入。[ 默认：禁用 ]" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="每支队伍贵族上限" />
-		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="单一队伍可容纳的非队长贵族数量上限。0 表示不限。[ 预设：0 ]" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="单一队伍可容纳的非队长贵族数量上限。0 表示不限。[ 默认：0 ]" />
 		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="加入哪支队伍" />
-		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="贵族加入哪支家族队伍。招募者的队伍：闲置贵族加入来到其所在定居点并接纳他的家族队伍。[ 预设：招募者的队伍 ]" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="贵族加入哪支家族队伍。招募者的队伍：闲置贵族加入来到其所在定居点并接纳他的家族队伍。[ 默认：招募者的队伍 ]" />
 		<string id="WP_MCM_NOBLES_SWAP" text="更换队长" />
-		<string id="WP_MCM_NOBLES_SWAP_HINT" text="加入的贵族接任队长时，采用游戏本身的队伍指挥分数判断。旧存档请重新选一次此选项。[ 预设：指挥→年龄 ]" />
+		<string id="WP_MCM_NOBLES_SWAP_HINT" text="加入的贵族接任队长时，采用游戏本身的队伍指挥分数判断。旧存档请重新选一次此选项。[ 默认：指挥→年龄 ]" />
 		<string id="WIP_n5Hd2Lp" text="贵族在城镇街道漫步" />
-		<string id="WIP_q8Zr3Mv" text="部分到访城镇的领主白天会在城镇中心走动，而不是在城堡主楼中等待。总督、城镇所有者和统治者会留在岗位上。[ 预设：启用 ]" />
+		<string id="WIP_q8Zr3Mv" text="部分到访城镇的领主白天会在城镇中心走动，而不是在城堡主楼中等待。总督、城镇所有者和统治者会留在岗位上。[ 默认：启用 ]" />
 		<string id="WIP_b3Tx9Kw" text="贵族漫步几率" />
-		<string id="WIP_y6Gm4Rd" text="每名到访领主每日上街走动的几率。[ 预设：25% ]" />
+		<string id="WIP_y6Gm4Rd" text="每名到访领主每日上街走动的几率。[ 默认：25% ]" />
 		<string id="WIP_c7Jp2Nf" text="每座城镇漫步贵族上限" />
-		<string id="WIP_v4Ls8Qe" text="同时在一座城镇街道上走动的领主上限。[ 预设：3 ]" />
+		<string id="WIP_v4Ls8Qe" text="同时在一座城镇街道上走动的领主上限。[ 默认：3 ]" />
 		<string id="WP_MCM_NOBLES_LEAVE" text="离开队伍的时机" />
-		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="随队的贵族在何时离开队伍，好让家族组建新队伍。仅在家族低于队伍上限时检查，游戏会在隔天生成该队伍。[ 预设：无空闲贵族或有更适合人选 ]" />
+		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="随队的贵族在何时离开队伍，好让家族组建新队伍。仅在家族低于队伍上限时检查，游戏会在隔天生成该队伍。[ 默认：无空闲贵族或有更适合人选 ]" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="队伍达此规模时考虑离开" />
-		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="队伍至少达到这个满员程度才会考虑离开。0% 表示不看规模。[ 预设：0% ]" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="队伍至少达到这个满员程度才会考虑离开。0% 表示不看规模。[ 默认：0% ]" />
 		<string id="WP_MCM_TAVERN_ENABLE" text="启用酒馆生成" />
-		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="模组让每座城镇的酒馆保持「每座城镇的流浪者」的数量。停用则使用游戏本身的流浪者数量。[ 预设：启用 ]" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="模组让每座城镇的酒馆保持“每座城镇的流浪者”的数量。禁用则使用游戏本身的流浪者数量。[ 默认：启用 ]" />
 		<string id="WP_MCM_TAVERN_CULTURE" text="依文化生成" />
-		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="生成的流浪者与城镇文化相符。对本模组与原版的生成都适用，若没有符合的模板，则改用任意文化。[ 预设：启用 ]" />
+		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="生成的流浪者与城镇文化相符。对本模组与原版的生成都适用，若没有符合的模板，则改用任意文化。[ 默认：启用 ]" />
 		<string id="WP_MCM_TAVERN_UNIQUE" text="仅限不重复流浪者" />
-		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="不会生成模板已有在世英雄的流浪者（避免重复）。若没有空闲模板，则跳过生成。[ 预设：停用 ]" />
+		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="不会生成模板已有在世英雄的流浪者（避免重复）。若没有空闲模板，则跳过生成。[ 默认：禁用 ]" />
 		<string id="WP_MCM_REFRESH_TAVERN" text="立即刷新所有酒馆" />
 		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="刷新" />
-		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="立即将每间酒馆补足到「每座城镇的流浪者」的数量。未启用「流浪者延续」时，也会移除多余的流浪者。" />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="立即将每间酒馆补足到“每座城镇的流浪者”的数量。未启用“流浪者延续”时，也会移除多余的流浪者。" />
 		<string id="WIP_Rt4vN8q" text="流浪者在城镇街道漫步" />
-		<string id="WIP_h2KcW7s" text="可招募的流浪者白天在城镇中心走动，夜间或遇到大雨和暴风雪时返回酒馆。[ 预设：启用 ]" />
+		<string id="WIP_h2KcW7s" text="可招募的流浪者白天在城镇中心走动，夜间或遇到大雨和暴风雪时返回酒馆。[ 默认：启用 ]" />
 		<string id="WIP_q7Lm2Xa" text="保留已结识的流浪者" />
-		<string id="WIP_Z9dk4Rf" text="你结识过的流浪者绝不会被移除：不受原版每日清理、酒馆每日削减或「清除多余流浪者」影响。[ 预设：启用 ]" />
+		<string id="WIP_Z9dk4Rf" text="你结识过的流浪者绝不会被移除：不受原版每日清理、酒馆每日削减或“清除多余流浪者”影响。[ 默认：启用 ]" />
 		<string id="WIP_c3Vt8Hn" text="流浪者延续" />
-		<string id="WIP_P5wq1Ld" text="流浪者绝不会无故被移除：没有随机移除、没有酒馆削减、没有每日生成，死亡的流浪者保留其百科全书条目。新游戏时填满酒馆；之后每个王国在每个季节的第一天获得一名新流浪者（见「每座城镇的流浪者」）。停用则每日补足与削减。[ 预设：启用 ]" />
+		<string id="WIP_P5wq1Ld" text="流浪者绝不会无故被移除：没有随机移除、没有酒馆削减、没有每日生成，死亡的流浪者保留其百科全书条目。新游戏时填满酒馆；之后每个王国在每个季节的第一天获得一名新流浪者（见“每座城镇的流浪者”）。禁用则每日补足与削减。[ 默认：启用 ]" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="覆写同伴上限" />
-		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="以下面两个数值取代原版的同伴上限，适用于你和每个 AI 家族（AI 领主招募也以同一上限为准）。[ 预设：启用 ]" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="以下面两个数值取代原版的同伴上限，适用于你和每个 AI 家族（AI 领主招募也以同一上限为准）。[ 默认：启用 ]" />
 		<string id="WP_MCM_PLAYER_MAX" text="基础同伴上限" />
-		<string id="WP_MCM_PLAYER_MAX_HINT" text="家族阶级 0 时的同伴名额。[ 预设：3（与原版相同） ]" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="家族阶级 0 时的同伴名额。[ 默认：3（与原版相同） ]" />
 		<string id="WP_MCM_PLAYER_TIER" text="每阶家族额外同伴" />
-		<string id="WP_MCM_PLAYER_TIER_HINT" text="家族每提升一阶额外增加的同伴名额。[ 预设：1（与原版相同） ]" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="家族每提升一阶额外增加的同伴名额。[ 默认：1（与原版相同） ]" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="允许在家族队伍间调动英雄" />
-		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="可在队伍画面中，把同伴与家人在你的家族队伍与驻军之间调动。[ 预设：启用 ]" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="可在队伍画面中，把同伴与家人在你的家族队伍与驻军之间调动。[ 默认：启用 ]" />
 		<string id="WIP_k9Wd5Hm" text="随从进入领主大厅" />
-		<string id="WIP_g2Rv7Xt" text="跟随你的家族领主和同伴也会进入领主大厅。他们仍不会进入竞技场。[ 预设：启用 ]" />
-		<string id="WP_MCM_DIAL_FAMILY" text="「收为家人」对话" />
-		<string id="WP_MCM_DIAL_FAMILY_HINT" text="新增一段对话，可将同伴收为家人。重新载入存档后生效。[ 预设：启用 ]" />
-		<string id="WP_MCM_DIAL_NOBLE" text="「册封贵族」对话" />
-		<string id="WP_MCM_DIAL_NOBLE_HINT" text="新增一段对话，可册封同伴为贵族。重新载入存档后生效。[ 预设：启用 ]" />
+		<string id="WIP_g2Rv7Xt" text="跟随你的家族领主和同伴也会进入领主大厅。他们仍不会进入竞技场。[ 默认：启用 ]" />
+		<string id="WP_MCM_DIAL_FAMILY" text="“收为家人”对话" />
+		<string id="WP_MCM_DIAL_FAMILY_HINT" text="新增一段对话，可将同伴收为家人。重新载入存档后生效。[ 默认：启用 ]" />
+		<string id="WP_MCM_DIAL_NOBLE" text="“册封贵族”对话" />
+		<string id="WP_MCM_DIAL_NOBLE_HINT" text="新增一段对话，可册封同伴为贵族。重新载入存档后生效。[ 默认：启用 ]" />
 		<string id="WP_MCM_XP_ENABLE" text="启用英雄经验倍率" />
-		<string id="WP_MCM_XP_ENABLE_HINT" text="依下方各类别，调整英雄获得的所有技能经验（战斗、围城、比武、藏身处、模拟战斗与非战斗技能）。[ 预设：停用 ]" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="依下方各类别，调整英雄获得的所有技能经验（战斗、围城、比武、藏身处、模拟战斗与非战斗技能）。[ 默认：禁用 ]" />
 		<string id="WP_MCM_XP_PLAYER" text="玩家" />
-		<string id="WP_MCM_XP_PLAYER_HINT" text="你自己角色的经验倍率。[ 预设：1.0 ]" />
+		<string id="WP_MCM_XP_PLAYER_HINT" text="你自己角色的经验倍率。[ 默认：1.0 ]" />
 		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="玩家家族同伴" />
-		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="你家族中流浪者的经验倍率。[ 预设：1.0 ]" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="你家族中流浪者的经验倍率。[ 默认：1.0 ]" />
 		<string id="WP_MCM_XP_PLAYER_NOBLES" text="玩家家族贵族" />
-		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="你家族中家人与贵族的经验倍率。[ 预设：1.0 ]" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="你家族中家人与贵族的经验倍率。[ 默认：1.0 ]" />
 		<string id="WP_MCM_XP_AI_LORDS" text="AI 领主" />
-		<string id="WP_MCM_XP_AI_LORDS_HINT" text="王国家族贵族的经验倍率。[ 预设：1.0 ]" />
+		<string id="WP_MCM_XP_AI_LORDS_HINT" text="王国家族贵族的经验倍率。[ 默认：1.0 ]" />
 		<string id="WP_MCM_XP_AI_WANDERERS" text="AI 流浪者" />
-		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="被 AI 王国家族招募的流浪者的经验倍率。[ 预设：1.0 ]" />
+		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="被 AI 王国家族招募的流浪者的经验倍率。[ 默认：1.0 ]" />
 		<string id="WP_MCM_XP_MERCENARIES" text="雇佣兵与小型势力" />
-		<string id="WP_MCM_XP_MERCENARIES_HINT" text="雇佣兵与小型势力家族的领主和流浪者的经验倍率。[ 预设：1.0 ]" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="雇佣兵与小型势力家族的领主和流浪者的经验倍率。[ 默认：1.0 ]" />
 		<string id="WP_MCM_DEV_ENABLE" text="启用流浪者养成" />
-		<string id="WP_MCM_DEV_ENABLE_HINT" text="生成时强化流浪者模板原有的技能（医者仍是医者），并推算出相应的专精、属性与等级。[ 预设：启用 ]" />
+		<string id="WP_MCM_DEV_ENABLE_HINT" text="生成时强化流浪者模板原有的技能（医者仍是医者），并推算出相应的专精、属性与等级。[ 默认：启用 ]" />
 		<string id="WP_MCM_DEV_MIN_AGE" text="最小年龄" />
-		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="年龄低于此值的流浪者会被重新抽选到范围内。[ 预设：22 ]" />
+		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="年龄低于此值的流浪者会被重新抽选到范围内。[ 默认：22 ]" />
 		<string id="WP_MCM_DEV_MAX_AGE" text="最大年龄" />
-		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="年龄高于此值的流浪者会被重新抽选到范围内。[ 预设：38 ]" />
+		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="年龄高于此值的流浪者会被重新抽选到范围内。[ 默认：38 ]" />
 		<string id="WP_MCM_DEV_PRIMARY" text="主要技能加成（%）" />
-		<string id="WP_MCM_DEV_PRIMARY_HINT" text="套用于流浪者模板中最强的 2 项技能的加成。[ 预设：30 ]" />
+		<string id="WP_MCM_DEV_PRIMARY_HINT" text="套用于流浪者模板中最强的 2 项技能的加成。[ 默认：30 ]" />
 		<string id="WP_MCM_DEV_SECONDARY" text="次要技能加成（%）" />
-		<string id="WP_MCM_DEV_SECONDARY_HINT" text="套用于接下来最强的 3 项技能的加成。[ 预设：15 ]" />
+		<string id="WP_MCM_DEV_SECONDARY_HINT" text="套用于接下来最强的 3 项技能的加成。[ 默认：15 ]" />
 		<string id="WP_MCM_DEV_CAP" text="技能上限" />
-		<string id="WP_MCM_DEV_CAP_HINT" text="加成不会让任何技能超过此值。[ 预设：200 ]" />
+		<string id="WP_MCM_DEV_CAP_HINT" text="加成不会让任何技能超过此值。[ 默认：200 ]" />
 		<string id="WP_MCM_DEV_AGE_SCALING" text="依年龄调整" />
-		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="加成随年龄调整：最小年龄只得一半加成，最大年龄得满额加成。[ 预设：启用 ]" />
+		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="加成随年龄调整：最小年龄只得一半加成，最大年龄得满额加成。[ 默认：启用 ]" />
 		<string id="WP_MCM_DEV_AUTO_ATTR" text="配合专精、属性与等级" />
-		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="提高专精点与属性，使每项技能都在其学习上限之内，并依技能重新计算等级。不会降低原版数值。[ 预设：启用 ]" />
+		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="提高专精点与属性，使每项技能都在其学习上限之内，并依技能重新计算等级。不会降低原版数值。[ 默认：启用 ]" />
 		<string id="WP_MCM_COMPAT_BE_INNS" text="招募 BE – Settlement Interactions 的村庄流浪者" />
-		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="若已安装 Bannerlord Expanded – Settlement Interactions，进入村庄的 AI 领主可招募该模组在村庄生成的流浪者。[ 预设：启用 ]" />
+		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="若已安装 Bannerlord Expanded – Settlement Interactions，进入村庄的 AI 领主可招募该模组在村庄生成的流浪者。[ 默认：启用 ]" />
 		<string id="WP_MCM_MAX_CLEAN" text="流浪者总数上限" />
-		<string id="WP_MCM_MAX_CLEAN_HINT" text="「清除多余流浪者」按钮的目标数量。[ 预设：200 ]" />
+		<string id="WP_MCM_MAX_CLEAN_HINT" text="“清除多余流浪者”按钮的目标数量。[ 默认：200 ]" />
 		<string id="WP_MCM_CLEAN_CLAN" text="计入家族流浪者" />
-		<string id="WP_MCM_CLEAN_CLAN_HINT" text="已被 AI 家族招募的流浪者也计入上述上限。[ 预设：停用 ]" />
+		<string id="WP_MCM_CLEAN_CLAN_HINT" text="已被 AI 家族招募的流浪者也计入上述上限。[ 默认：禁用 ]" />
 		<string id="WP_MCM_CLEAN" text="清除多余流浪者" />
 		<string id="WP_MCM_CLEAN_BTN" text="清除" />
 		<string id="WP_MCM_CLEAN_HINT" text="移除未被招募的流浪者，直到总数不超过上述上限。" />
 		<string id="WIP_t4Hn8Qe" text="技术设置" />
-		<string id="WIP_L2xw9Pk" text="除错日志" />
-		<string id="WIP_s7Gd3Vy" text="将模组活动写入模组 logs 文件夹中的日志文件（仅英文）。[ 预设：停用 ]" />
+		<string id="WIP_L2xw9Pk" text="调试日志" />
+		<string id="WIP_s7Gd3Vy" text="将模组活动写入模组 logs 文件夹中的日志文件（仅英文）。[ 默认：禁用 ]" />
 		<string id="wp_recruit_message" text="{LORD}在{SETTLEMENT}招募了{WANDERER}。" />
 		<string id="WIP_e5Kq1Zm" text="未知地点" />
 		<string id="wp_refresh_done" text="已清理{CLEAR}名流浪者，并在所有城镇生成{SPAWN}名新流浪者。" />
@@ -196,31 +196,31 @@
 		<string id="WP_TOOLTIP_ROLES" text="职务" />
 		<string id="WIP_fX0toXb" text="合约" />
 		<string id="WIP_DY8fQsv" text="招募价格倍率" />
-		<string id="WIP_cMo7LA9" text="招募流浪者价格的倍率，AI 领主和你都适用。基础价格为游戏原本的价格（装备价值与等级）。与招募者的关系会改变价格：-10 或更低 +20%，+10 或更高 -20%，+20 或更高 -50%；-20 或更低时流浪者会拒绝。[ 预设：100% ]" />
+		<string id="WIP_cMo7LA9" text="招募流浪者价格的倍率，AI 领主和你都适用。基础价格为游戏原本的价格（装备价值与等级）。与招募者的关系会改变价格：-10 或更低 +20%，+10 或更高 -20%，+20 或更高 -50%；-20 或更低时流浪者会拒绝。[ 默认：100% ]" />
 		<string id="WIP_tFk2Twi" text="单次招募的金钱占比上限" />
-		<string id="WIP_xX2ZMuP" text="只有当价格不超过 AI 领主自身金钱的这个比例时，他才会招募流浪者。续签合约时也适用同样的规则。[ 预设：50% ]" />
+		<string id="WIP_xX2ZMuP" text="只有当价格不超过 AI 领主自身金钱的这个比例时，他才会招募流浪者。续签合约时也适用同样的规则。[ 默认：50% ]" />
 		<string id="WIP_0L35izH" text="战士最低战斗技能" />
-		<string id="WIP_i45FEqu" text="最高战斗技能（单手、双手、长杆、弓、弩或投掷）至少达到此值的流浪者或贵族算作战士：这是 AI 领主招募他或让他加入队伍的理由。女贵族还须达到「女贵族最低战斗技能」才会随队。[ 预设：100 ]" />
-		<string id="WIP_0Bmry6j" text="显示 AI 招募与离开讯息" />
-		<string id="WIP_KwJ91zV" text="AI 领主招募流浪者或流浪者离开 AI 家族时显示一则讯息。[ 预设：停用 ]" />
+		<string id="WIP_i45FEqu" text="最高战斗技能（单手、双手、长杆、弓、弩或投掷）至少达到此值的流浪者或贵族算作战士：这是 AI 领主招募他或让他加入队伍的理由。女贵族还须达到“女贵族最低战斗技能”才会随队。[ 默认：100 ]" />
+		<string id="WIP_0Bmry6j" text="显示 AI 招募与离开消息" />
+		<string id="WIP_KwJ91zV" text="AI 领主招募流浪者或流浪者离开 AI 家族时显示一则消息。[ 默认：禁用 ]" />
 		<string id="WIP_MgB2J6Y" text="合约期限（年）" />
-		<string id="WIP_C1Ize46" text="AI 领主招募流浪者的合约年数。每年夏季第一天，若流浪者担任队伍职务、治理封地或是战士，且家族负担得起，到期的合约会续签并再次付款；否则他会回家。[ 预设：1 ]" />
+		<string id="WIP_C1Ize46" text="AI 领主招募流浪者的合约年数。每年夏季第一天，若流浪者担任队伍职务、治理封地或是战士，且家族负担得起，到期的合约会续签并再次付款；否则他会回家。[ 默认：1 ]" />
 		<string id="WIP_gjY0DpG" text="离开前的欠薪天数" />
-		<string id="WIP_L3nnElm" text="每个季节的第一天，若 AI 队伍在上一季中至少有这么多天付不出薪饷，流浪者就会离开该队伍。若家族领袖有同样多天付不出薪饷，治理封地的流浪者也会离开。[ 预设：7 ]" />
+		<string id="WIP_L3nnElm" text="每个季节的第一天，若 AI 队伍在上一季中至少有这么多天付不出薪饷，流浪者就会离开该队伍。若家族领袖有同样多天付不出薪饷，治理封地的流浪者也会离开。[ 默认：7 ]" />
 		<string id="WIP_zIdFB8f" text="服役年数" />
-		<string id="WIP_8zDItIZ" text="每年夏季第一天，每位 AI 家族领袖可将其一名流浪者册封为贵族。该流浪者至少需要在家族中待满这么多年。战绩最佳者胜出：先比获胜战斗最多，再比击败敌人最多，最后比服役最久。[ 预设：3 ]" />
+		<string id="WIP_8zDItIZ" text="每年夏季第一天，每位 AI 家族领袖可将其一名流浪者册封为贵族。该流浪者至少需要在家族中待满这么多年。战绩最佳者胜出：先比获胜战斗最多，再比击败敌人最多，最后比服役最久。[ 默认：3 ]" />
 		<string id="WIP_No9CuuL" text="获胜战斗" />
-		<string id="WIP_0Fhcs7w" text="流浪者被册封为贵族前必须赢得的战斗数。劫掠、藏身处以及对手少于 5 人的战斗不计。从安装本模组时开始计算。[ 预设：20 ]" />
+		<string id="WIP_0Fhcs7w" text="流浪者被册封为贵族前必须赢得的战斗数。劫掠、藏身处以及对手少于 5 人的战斗不计。从安装本模组时开始计算。[ 默认：20 ]" />
 		<string id="WIP_2qVpiNl" text="击败敌人数" />
-		<string id="WIP_oYqAG7n" text="流浪者被册封为贵族前必须杀死或击倒的敌人数。[ 预设：10 ]" />
+		<string id="WIP_oYqAG7n" text="流浪者被册封为贵族前必须杀死或击倒的敌人数。[ 默认：10 ]" />
 		<string id="WIP_GV3V6tZ" text="队伍职务减半战斗要求" />
-		<string id="WIP_4PFEBbv" text="担任队伍职务（外科医生、军需官、斥候、工程师……）的流浪者只需一半的获胜战斗和击败敌人数。[ 预设：启用 ]" />
+		<string id="WIP_4PFEBbv" text="担任队伍职务（外科医生、军需官、斥候、工程师……）的流浪者只需一半的获胜战斗和击败敌人数。[ 默认：启用 ]" />
 		<string id="WIP_Ok1BxZN" text="覆写贵族上限" />
-		<string id="WIP_02oyiSw" text="家族在世的领主（含孩童）达到此数量或更多时不会晋升。0 = 使用游戏本身的家族规模上限：4 + 4 × 家族阶级。[ 预设：0 ]" />
-		<string id="WIP_MB0Fmbs" text="显示晋升讯息" />
-		<string id="WIP_WPP1vWA" text="AI 家族将流浪者册封为贵族时显示一则讯息。[ 预设：启用 ]" />
+		<string id="WIP_02oyiSw" text="家族在世的领主（含孩童）达到此数量或更多时不会晋升。0 = 使用游戏本身的家族规模上限：4 + 4 × 家族阶级。[ 默认：0 ]" />
+		<string id="WIP_MB0Fmbs" text="显示晋升消息" />
+		<string id="WIP_WPP1vWA" text="AI 家族将流浪者册封为贵族时显示一则消息。[ 默认：启用 ]" />
 		<string id="WIP_Yqd8n8o" text="每座城镇的流浪者" />
-		<string id="WIP_p3Y5B3W" text="每座城镇酒馆中等待的流浪者数量。新游戏会把每座城镇填满到此数量。启用「流浪者延续」时，每个王国在每个季节的第一天获得一名新流浪者，出现在其首都或其最近一座低于此数量的城镇；未启用时，每间酒馆每日补足与削减。[ 预设：6 ]" />
+		<string id="WIP_p3Y5B3W" text="每座城镇酒馆中等待的流浪者数量。新游戏会把每座城镇填满到此数量。启用“流浪者延续”时，每个王国在每个季节的第一天获得一名新流浪者，出现在其首都或其最近一座低于此数量的城镇；未启用时，每间酒馆每日补足与削减。[ 默认：6 ]" />
 		<string id="WIP_8wCZPjo" text="{WANDERER}不再为{CLAN}效力。" />
 		<string id="WIP_3qYiic1" text="{LEADER}将{WANDERER}册封为{CLAN}的贵族。" />
 		<string id="WIP_xTWQy13" text="我不会追随你。去找别人吧。" />
@@ -249,16 +249,16 @@
 		<string id="WIP_aR4nV7c" text="全部职务" />
 		<string id="WIP_oL8eH2m" text="其他职务" />
 		<string id="WIP_h2Wn6Fc" text="女贵族最低战斗技能" />
-		<string id="WIP_u7Kd3Xq" text="AI 家族的女贵族战斗技能达到此值，才会以战士身份随队；若战士的通用最低值更高，则以通用值为准。能担任队伍职务的女贵族仍会随队，自己率领队伍也不受影响。[ 预设：150 ]" />
+		<string id="WIP_u7Kd3Xq" text="AI 家族的女贵族战斗技能达到此值，才会以战士身份随队；若战士的通用最低值更高，则以通用值为准。能担任队伍职务的女贵族仍会随队，自己率领队伍也不受影响。[ 默认：150 ]" />
 		<string id="WIP_g4Vr8Ts" text="AI 家族任命合适的总督" />
-		<string id="WIP_m9Pb2Ja" text="AI 家族会选择其专长和技能对该城镇或城堡有帮助的总督，为空缺的封地召回队伍中没有职务的成员，并且只有在有人能接替时才让总督率领队伍。禁用 = 由游戏选择。[ 预设：启用 ]" />
+		<string id="WIP_m9Pb2Ja" text="AI 家族会选择其专长和技能对该城镇或城堡有帮助的总督，为空缺的封地召回队伍中没有职务的成员，并且只有在有人能接替时才让总督率领队伍。禁用 = 由游戏选择。[ 默认：启用 ]" />
 		<string id="WIP_d6Qy5Le" text="流浪者可担任总督" />
-		<string id="WIP_z3Hc7Ug" text="AI 家族也会任命已招募的流浪者为总督，并为空缺的封地招募流浪者。家族领袖每天付给他们薪饷。需要启用「AI 家族任命合适的总督」。[ 预设：启用 ]" />
+		<string id="WIP_z3Hc7Ug" text="AI 家族也会任命已招募的流浪者为总督，并为空缺的封地招募流浪者。家族领袖每天付给他们薪饷。需要启用“AI 家族任命合适的总督”。[ 默认：启用 ]" />
 		<string id="WIP_k4Wn8Rt" text="流浪者可率领部队" />
-		<string id="WIP_u7Fe3Lq" text="当 AI 家族有空余的部队名额而没有领主可以带队时，由已招募的最佳流浪者率领部队。他从不发起军团，并会把部队交给加入的领主。关闭 = 流浪者不再获得新部队；已在带队的流浪者保留部队。[ 预设：启用 ]" />
+		<string id="WIP_u7Fe3Lq" text="当 AI 家族有空余的部队名额而没有领主可以带队时，由已招募的最佳流浪者率领部队。他从不发起军团，并会把部队交给加入的领主。关闭 = 流浪者不再获得新部队；已在带队的流浪者保留部队。[ 默认：启用 ]" />
 		<string id="WIP_e5Tb9Vn" text="{MOD}：无法关闭 Harvest And Production 的总督选择功能，因此两个模组可能都会为 AI 家族选择总督。请在模组页面上报告此问题。" />
 		<string id="WIP_r8Kd5Wm" text="优先选择相同文化的总督" />
-		<string id="WIP_y2Nf6Cx" text="AI 家族选择总督时，会优先选择与该城镇或城堡文化相同的人，但前提是他也能胜任。禁用 = 不考虑文化。需要启用「AI 家族任命合适的总督」。[ 预设：启用 ]" />
+		<string id="WIP_y2Nf6Cx" text="AI 家族选择总督时，会优先选择与该城镇或城堡文化相同的人，但前提是他也能胜任。禁用 = 不考虑文化。需要启用“AI 家族任命合适的总督”。[ 默认：启用 ]" />
 		<string id="WIP_q7Lw3Hd" text="{WANDERER}会尽快离开你的家族。" />
 	</strings>
 </base>

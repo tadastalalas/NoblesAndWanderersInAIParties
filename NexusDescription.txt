@@ -3,7 +3,7 @@
 [size=3]Wanderers and visiting lords walk the town streets, and your own clan can walk with you.[/size]
 [i][color=#93c47d]The idea and original code are by [/color][url=https://www.nexusmods.com/profile/cezar135]cezar135[/url][color=#93c47d] - I keep it working on the latest game versions and add new features.[/color][/i]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color]
+[color=#93c47d][size=3]Supported game versions: 1.5.8. And legacy 1.4.8.[/size][/color]
 
 [img]https://i.ibb.co/x8BJyC4p/Portrait-Clan-Icons.jpg[/img][/center]
 
@@ -32,12 +32,14 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony and UIExtenderEx.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also decide [color=#e06666]who leads AI parties, who governs or which wanderers exist[/color] may get in its way. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.10 (since v1.5.7.9)[/size][/color]
-[color=#ffd966]   A companion you dismiss goes home with his gear and can be hired again. Before, he was deleted from the world.[/color]
-[color=#93c47d]   A companion whose relation with you falls below -10 leaves in anger and goes home, instead of being deleted. The same now happens in AI clans.[/color]
-[color=#ffd966]   Whoever left a clan in anger doesn't work for it again for one year.[/color]
-[color=#93c47d]   When a companion who leads your party or caravan leaves you, somebody fit in it takes over.[/color]
-[color=#ffd966]   Harmony 2.4.3 or newer is now required.[/color]
+[color=#ffff00][size=4]What's new in v1.5.8.0 (since v1.5.7.9)[/size][/color]
+[color=#ffd966]   Updated for game version 1.5.8 (War Sails 1.3.8).[/color]
+[color=#93c47d]   A companion you dismiss goes home with his gear and can be hired again. Before, he was deleted from the world.[/color]
+[color=#ffd966]   A companion whose relation with you falls below -10 leaves in anger and goes home, instead of being deleted. The same now happens in AI clans.[/color]
+[color=#93c47d]   Whoever left a clan in anger doesn't work for it again for one year.[/color]
+[color=#ffd966]   When a companion who leads your party or caravan leaves you, somebody fit in it takes over.[/color]
+[color=#93c47d]   Harmony 2.4.3 or newer is now required.[/color]
+[color=#ffd966]   Improved the Simplified Chinese translation: it now uses the game's own words. Thanks to Cartoonist57.[/color]
 [color=#93c47d]   More fixes - see the Changelog tab.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
@@ -280,7 +282,7 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
 [color=#6fa8dc]   Updating:[/color] since version 1.5.7.3 the mod folder is [color=#f1c232]NoblesAndWanderersInAIParties[/color] instead of [color=#f1c232]WanderersInParties[/color]. Delete the old folder and [color=#e06666]never keep both[/color]. Mod Configuration Menu settings are kept. Without it, copy your changes from the old [color=#ffd966]ModConfiguration.xml[/color] first.
 
 [color=#ffff00][size=4]Game versions[/size][/color]
-[color=#93c47d]   1.5.7[/color]. For 1.4.8, use the last version for it under "Old files". War Sails is optional.
+[color=#93c47d]   1.5.8[/color]. For 1.4.8, use the last version for it under "Old files". War Sails is optional.
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
    Can be added [color=#93c47d]anytime[/color]. It can be removed anytime, too; what it saved is then ignored.
