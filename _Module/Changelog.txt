@@ -1,4 +1,16 @@
-﻿WIP v1.5.7.9 :
+﻿WIP v1.5.7.10 :
+
+- A companion you dismiss no longer vanishes from the world. He keeps his gear, goes home to his birth town and can be hired again, like wanderers who leave AI clans.
+- A companion whose relation with you falls below -10 no longer vanishes from the world either. He leaves your clan in anger and goes home. The same now happens to wanderers of AI clans.
+- A wanderer who left a clan in anger does not work for that clan again for one year. This counts for you and for AI lords.
+- When a companion who leads a party or caravan of yours leaves your clan, a lord of your clan in it takes over, or a fit companion. With nobody to take over, it disbands.
+- When a companion who runs an alley for you wants to leave, you get a notice and have 4 days to name another leader. After that the alley is lost.
+- A message now tells you when a companion wants to leave but has to wait, for example during a siege.
+- A wanderer who has to wait before he can leave (in a battle, a prison or on a journey) is now reported when he really leaves.
+- Harmony 2.4.3 or newer is now required.
+- Fixed: a wanderer who was raised to a lord while he waited to leave his clan was thrown out of it afterwards.
+
+WIP v1.5.7.9 :
 
 - This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files" on Nexus.
 

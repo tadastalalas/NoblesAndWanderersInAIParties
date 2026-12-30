@@ -113,6 +113,8 @@ internal class PromotionService
         }
 
         PromoteWandererToNoble(wanderer, clan);
+        WanderersInPartiesBehavior.Instance?.Contracts.EndRelease(wanderer, ReleaseEndReasons.BecameLord);
+        ServiceNotices.Raise(NoticeKinds.Promoted, wanderer, clan, countsForClanYear ? PromotionReasons.Merit : PromotionReasons.Chosen);
     }
 
     private void PromoteWandererToNoble(Hero wanderer, Clan clan)

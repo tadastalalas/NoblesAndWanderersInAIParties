@@ -21,6 +21,8 @@ internal static class Texts
         new TextObject(Ids.ClearDone).SetTextVariable("REMOVE", removed).SetTextVariable("MAX", max);
     internal static TextObject DepartureMessage(TextObject wanderer, TextObject clan) =>
         new TextObject(Ids.DepartureMessage).SetTextVariable("WANDERER", wanderer).SetTextVariable("CLAN", clan);
+    internal static TextObject LeavingSoonMessage(TextObject wanderer) =>
+        new TextObject(Ids.LeavingSoonMessage).SetTextVariable("WANDERER", wanderer);
     internal static TextObject PromotionMessage(TextObject leader, TextObject wanderer, TextObject clan) =>
         new TextObject(Ids.PromotionMessage).SetTextVariable("LEADER", leader).SetTextVariable("WANDERER", wanderer).SetTextVariable("CLAN", clan);
     internal static TextObject GovernorConflict() => new TextObject(Ids.GovernorConflict).SetTextVariable("MOD", ModName);
@@ -323,6 +325,7 @@ internal static class Texts
         public const string ExcessWanderers = "{=wp_excess_wanderers}No excess wanderers to clear ({COUNT}/{MAX}).";
         public const string ClearDone = "{=wp_clear_done}Cleared {REMOVE} wanderers (kept {MAX}).";
         public const string DepartureMessage = "{=WIP_8wCZPjo}{WANDERER} left the service of {CLAN}.";
+        public const string LeavingSoonMessage = "{=WIP_q7Lw3Hd}{WANDERER} will leave your clan as soon as possible.";
         public const string PromotionMessage = "{=WIP_3qYiic1}{LEADER} raised {WANDERER} to the nobility of {CLAN}.";
         public const string GovernorConflict = "{=WIP_e5Tb9Vn}{MOD}: the governor choice of Harvest And Production could not be turned off, so both mods may choose governors for AI clans. Please report this on the mod's page.";
         #endregion

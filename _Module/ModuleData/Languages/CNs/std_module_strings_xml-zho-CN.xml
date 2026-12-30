@@ -259,5 +259,6 @@
 		<string id="WIP_e5Tb9Vn" text="{MOD}：无法关闭 Harvest And Production 的总督选择功能，因此两个模组可能都会为 AI 家族选择总督。请在模组页面上报告此问题。" />
 		<string id="WIP_r8Kd5Wm" text="优先选择相同文化的总督" />
 		<string id="WIP_y2Nf6Cx" text="AI 家族选择总督时，会优先选择与该城镇或城堡文化相同的人，但前提是他也能胜任。禁用 = 不考虑文化。需要启用「AI 家族任命合适的总督」。[ 预设：启用 ]" />
+		<string id="WIP_q7Lw3Hd" text="{WANDERER}会尽快离开你的家族。" />
 	</strings>
 </base>

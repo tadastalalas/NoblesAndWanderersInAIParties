@@ -13,6 +13,8 @@ Based on the original mod by [cezary-1](https://github.com/cezary-1/Wanderers-In
 
 All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md).
 
+Other mods can talk to this one: see [Docs/Api.md](Docs/Api.md).
+
 ## Building
 
 Create a file `supported-game-versions.txt` one folder above this one, with the single line `v1.5.7`. Then:

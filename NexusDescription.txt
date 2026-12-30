@@ -15,6 +15,7 @@
 [color=#e06666]   Nobles without a party of their own wait in a town or castle. They never ride along with their relatives.[/color]
 [color=#ea9999]   A town or castle has no governor when no lord of the clan is free, and nobody looks at the perks of a governor.[/color]
 [color=#e06666]   About every ten days a free wanderer vanishes from the world at random, even one you have met and wanted to hire later.[/color]
+[color=#ea9999]   A companion you dismiss is deleted from the world, together with his gear. So is one who dislikes you too much.[/color]
 
 [color=#93c47d][size=4]   This mod changes all of that.[/size][/color]
 
@@ -31,8 +32,13 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony and UIExtenderEx.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also decide [color=#e06666]who leads AI parties, who governs or which wanderers exist[/color] may get in its way. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.9 (since v1.5.7.8)[/size][/color]
-[color=#ffd966]   This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files".[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.10 (since v1.5.7.9)[/size][/color]
+[color=#ffd966]   A companion you dismiss goes home with his gear and can be hired again. Before, he was deleted from the world.[/color]
+[color=#93c47d]   A companion whose relation with you falls below -10 leaves in anger and goes home, instead of being deleted. The same now happens in AI clans.[/color]
+[color=#ffd966]   Whoever left a clan in anger doesn't work for it again for one year.[/color]
+[color=#93c47d]   When a companion who leads your party or caravan leaves you, somebody fit in it takes over.[/color]
+[color=#ffd966]   Harmony 2.4.3 or newer is now required.[/color]
+[color=#93c47d]   More fixes - see the Changelog tab.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Most features have their own setting and are [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
@@ -52,7 +58,13 @@
 [color=#93c47d]   He leaves at the start of a season when his wages were often not paid.[/color]
 [color=#ffd966]   A clan with too many wanderers lets the least successful one go, one per season.[/color]
 [color=#93c47d]   Wanderers who leave go home to their birth town and look for new work there.[/color]
-[color=#f6b26b]   Your own companions have no contract and stay as always.[/color]
+[color=#f6b26b]   Your own companions have no contract.[/color]
+
+[color=#6fa8dc][size=3]Nobody vanishes when he leaves[/size][/color]
+[color=#f6b26b]   A companion you dismiss keeps his gear, goes home and can be hired again, by you or by an AI lord.[/color]
+[color=#93c47d]   A wanderer whose relation with the leader of his clan falls below -10 leaves in anger. This counts for your clan and for AI clans.[/color]
+[color=#ffd966]   He doesn't work for that clan again for one year.[/color]
+[color=#f6b26b]   If he leads a party or caravan of yours, a lord of your clan in it takes over, or a fit companion. Otherwise it disbands. If he runs an alley for you, you have 4 days to name another leader.[/color]
 
 [color=#6fa8dc][size=3]Wanderers become lords[/size][/color]
 [color=#ffd966]   Every summer an AI clan leader may raise his best wanderer to the nobility.[/color]
@@ -272,8 +284,8 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
    Can be added [color=#93c47d]anytime[/color]. It can be removed anytime, too; what it saved is then ignored.
-   Saves the service of wanderers (hire day, contract, promotion), battle records, wanderers who died in the service of AI clans and the heroes you set to Follow Me.
-   Uses Harmony patches for wanderers in taverns, party leaders and governors of AI clans, prisoners, battle counting, the party screen, tooltips, the encyclopedia and founding a clan for your lords.
+   Saves the service of wanderers (hire day, contract, promotion, who is about to leave), battle records, wanderers who died in the service of AI clans and the heroes you set to Follow Me.
+   Uses Harmony patches for wanderers in taverns, companions who leave you, party leaders and governors of AI clans, prisoners, battle counting, the party screen, tooltips, the encyclopedia and founding a clan for your lords.
    Companion limits, hiring prices, hero XP, food and who may start an army build on the game's own rules, so other mods that change them still work.
    Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10609]Bellum Civile[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6887]Bannerlord Expanded - Settlement Interactions[/url], see their sections above.
    Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9671]Harvest And Production[/url], [color=#93c47d]above or below this mod[/color] in the launcher.
@@ -293,6 +305,14 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
 [color=#ffff00][size=4]Found a problem?[/size][/color]
    Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
    Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]NoblesAndWanderersInAIParties[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
+
+[color=#ffff00][size=4]For mod authors[/size][/color]
+   Your mod can send a wanderer away and hear when one is hired, leaves or becomes a lord. You don't need my DLL for it, and your mod keeps working without mine. Calls may be added, but none is ever changed or removed, and no call throws an error into your mod.
+[color=#b6d7a8]   RequestRelease(modId, wanderer, inAnger)[/color] - he leaves his clan and goes home, at once or as soon as he can.
+[color=#b6d7a8]   IsLeaving(hero)[/color] - he waits to leave his clan.
+[color=#b6d7a8]   RegisterListener(modId, listener)[/color] - your mod hears about hires, departures and promotions, with the reason.
+[color=#b6d7a8]   RemoveListener(modId)[/color] - stop listening.
+   The guide with code to copy is [url=https://github.com/tadastalalas/NoblesAndWanderersInAIParties/blob/main/Docs/Api.md]on GitHub[/url].
 
 [color=#a4c2f4]General Credits:[/color]
    Thanks to [url=https://www.nexusmods.com/profile/cezar135]cezar135[/url], who made the original mod.

@@ -6,6 +6,7 @@ internal enum ServiceEventKind
     Hired = 0,
     Left = 1,
     Promoted = 2,
+    LeftInAnger = 3,
 }
 
 // One line of a wanderer's service history (encyclopedia hero page, right side). Lord = the hero he served or who raised him.

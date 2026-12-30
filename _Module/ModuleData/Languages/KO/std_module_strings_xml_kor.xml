@@ -259,5 +259,6 @@
 		<string id="WIP_e5Tb9Vn" text="{MOD}: Harvest And Production의 총독 선택 기능을 끌 수 없어 두 모드가 모두 AI 가문의 총독을 고를 수 있습니다. 모드 페이지에 알려 주세요." />
 		<string id="WIP_r8Kd5Wm" text="같은 문화의 총독 우선" />
 		<string id="WIP_y2Nf6Cx" text="AI 가문은 총독을 고를 때 해당 도시나 성과 같은 문화의 사람을 우선하지만, 총독 일에도 적합할 때만 그렇게 합니다. 꺼짐 = 문화를 고려하지 않습니다. 'AI 가문이 적합한 총독 임명'이 필요합니다. (기본값: 켜짐)" />
+		<string id="WIP_q7Lw3Hd" text="{WANDERER}이(가) 가능한 한 빨리 당신의 가문을 떠날 것입니다." />
 	</strings>
 </base>

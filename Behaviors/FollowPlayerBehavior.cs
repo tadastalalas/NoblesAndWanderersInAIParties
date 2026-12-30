@@ -27,8 +27,11 @@ public sealed class FollowPlayerBehavior : CampaignBehaviorBase
 
     public FollowPlayerBehavior() => Instance = this;
 
-    public override void RegisterEvents() =>
+    public override void RegisterEvents()
+    {
         CampaignEvents.HeroKilledEvent.AddNonSerializedListener(this, OnHeroKilled);
+        CampaignEvents.CompanionRemoved.AddNonSerializedListener(this, OnCompanionRemoved);
+    }
 
     // Keys: wip_followplayer_heroes
     public override void SyncData(IDataStore dataStore)
@@ -82,4 +85,12 @@ public sealed class FollowPlayerBehavior : CampaignBehaviorBase
 
     private void OnHeroKilled(Hero victim, Hero killer, KillCharacterAction.KillCharacterActionDetail detail, bool showNotification) =>
         _followers.Remove(victim);
+
+    // Vanilla keeps him in its own list until the player leaves the settlement, so one who left the clan while the player waits in
+    // a town would still walk with him in the next scene (ClanMemberRolesCampaignBehavior.BeforeMissionOpened, 1.5.7).
+    private void OnCompanionRemoved(Hero companion, RemoveCompanionAction.RemoveCompanionDetail detail)
+    {
+        _followers.Remove(companion);
+        Campaign.Current?.GetCampaignBehavior<ClanMemberRolesCampaignBehavior>()?.RemoveFollowingHero(companion);
+    }
 }

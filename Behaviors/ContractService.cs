@@ -2,25 +2,33 @@ using System;
 using System.Collections.Generic;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
+using TaleWorlds.CampaignSystem.GameState;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Party.PartyComponents;
 using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
+using TaleWorlds.MountAndBlade;
 using WanderersInParties.Compat;
 using WanderersInParties.Core;
 using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: Wanderer contracts: seasonal reviews (unpaid wages, clan over its companion limit), summer renewals (paid again by the lord who leads the clan party he rides with, else the clan leader, when the wanderer still has a reason, such as leading a party, and the payer can afford him), wanderers of minor factions and destroyed clans go home (a prisoner once he is free); no random or relation-based firing; repairs a wanderer held prisoner without a clan and one left with no party and no settlement (load + hourly) | gate: managed AI clans (player companions keep vanilla rules)
+// WIP-FEATURE: Wanderer contracts: seasonal reviews (unpaid wages, clan over its companion limit), summer renewals (paid again by the lord who leads the clan party he rides with, else the clan leader, when the wanderer still has a reason, such as leading a party, and the payer can afford him), wanderers of minor factions and destroyed clans go home (a prisoner once he is free); no random firing; repairs a wanderer held prisoner without a clan and one left with no party and no settlement (load + hourly) | gate: managed AI clans
+// WIP-FEATURE: One way out of a clan for every wanderer, the player's companions included (reviews, dismissal, bad relation, WanderersIntegration.RequestRelease): he keeps his gear and goes home, or waits until he can leave | gate: always
 internal class ContractService
 {
     private readonly PromotionService _promotionService;
     private readonly List<Hero> _limbo = [];
     private bool _clanlessPrisonerTaken;
+    private bool _retryNextTick;
 
+    // Those who wait to be sent home. Most still work for the clan they are leaving; one released by a destroyed clan has none.
     internal List<Hero> PendingCleanup { get; set; } = [];
+
+    // Hero id -> Departure, for those in PendingCleanup who still have a clan to leave. Missing for departures of older saves.
+    internal Dictionary<string, string> Departures { get; set; } = [];
 
     internal ContractService(PromotionService promotionService)
     {
@@ -44,7 +52,7 @@ internal class ContractService
             {
                 if (clan.IsMinorFaction)
                 {
-                    if (summer) SendAllHome(clan, records);
+                    if (summer) SendAllHome(clan);
                     continue;
                 }
 
@@ -54,7 +62,7 @@ internal class ContractService
                     RenewContracts(clan, records);
                     _promotionService.ReviewPromotion(clan);
                 }
-                TrimOverLimit(clan, records);
+                TrimOverLimit(clan);
             }
             catch (Exception e)
             {
@@ -106,11 +114,11 @@ internal class ContractService
         // Party leaders last, so that they don't hand the party to someone who leaves too.
         for (int i = 0; i < leaving.Count; i++)
         {
-            if (!leaving[i].IsPartyLeader) Depart(leaving[i], clan, records);
+            if (!leaving[i].IsPartyLeader) Depart(leaving[i], LeaveReasons.UnpaidWages);
         }
         for (int i = 0; i < leaving.Count; i++)
         {
-            if (leaving[i].IsPartyLeader) Depart(leaving[i], clan, records);
+            if (leaving[i].IsPartyLeader) Depart(leaving[i], LeaveReasons.UnpaidWages);
         }
     }
 
@@ -140,13 +148,13 @@ internal class ContractService
             }
 
             if (WipLog.IsDebugEnabled) WipLog.Debug($"Contract of {w.Name} with {clan.Name} not renewed (reason {reason}, price {price}, payer gold {payer.Gold}).");
-            Depart(w, clan, records);
+            Depart(w, LeaveReasons.ContractEnded);
         }
     }
 
     // A clan over its companion limit (e.g. a new leader without the perks) lets its lowest-merit wanderer go, one per review;
     // one who governs only when all others lead parties, a party leader only when there is nobody else.
-    private void TrimOverLimit(Clan clan, ServiceRecordsBehavior records)
+    private void TrimOverLimit(Clan clan)
     {
         List<Hero> wanderers = ClanRules.GetWanderers(clan);
         if (wanderers.Count <= clan.CompanionLimit) return;
@@ -160,14 +168,14 @@ internal class ContractService
         }
 
         Hero? worst = PromotionService.FindLowestMerit(offDuty.Count > 0 ? offDuty : notLeading.Count > 0 ? notLeading : wanderers);
-        if (worst != null) Depart(worst, clan, records);
+        if (worst != null) Depart(worst, LeaveReasons.OverLimit);
     }
 
-    private void SendAllHome(Clan clan, ServiceRecordsBehavior records)
+    private void SendAllHome(Clan clan)
     {
         List<Hero> wanderers = ClanRules.GetWanderers(clan);
         for (int i = 0; i < wanderers.Count; i++)
-            Depart(wanderers[i], clan, records);
+            Depart(wanderers[i], LeaveReasons.MinorFaction);
     }
 
     // When a clan is actually destroyed its wanderers go home. Vanilla then removes every hero still in the clan (DestroyClanAction:
@@ -190,53 +198,194 @@ internal class ContractService
                 continue;
             }
 
-            records.RecordDeparture(w, clan);
+            records.RecordDeparture(w, clan, GetDeparture(w).InAnger);
             records.EndService(w);
             if (HeroCleanupUtility.CleanupHeroRoles(w, clanDestroyed: true))
             {
                 PendingCleanup.Remove(w);
+                MarkLeft(w, clan, LeaveReasons.ClanDestroyed);
                 continue;
             }
 
             if (w.IsPartyLeader) w.PartyBelongedTo?.RemovePartyLeader();
             w.CompanionOf = null; // never a prisoner here (freed above)
+            MarkLeft(w, clan, LeaveReasons.ClanDestroyed);
             if (!PendingCleanup.Contains(w)) PendingCleanup.Add(w);
         }
     }
 
-    // Never moves a hero during a battle or siege, nor a prisoner, nor a leader whose party is in an army or at sea: he is retried hourly. One already waiting there doesn't leave twice.
-    private void Depart(Hero wanderer, Clan clan, ServiceRecordsBehavior records)
+    #region Departure
+    // True: he has left (or had no clan). False: he waits and is retried hourly, because heroes are never moved during a battle or
+    // siege and so on (HeroCleanupUtility.CleanupHeroRoles). While the player talks, fights or looks at another screen he isn't even
+    // tried: other code still works with him then, so he goes on the next map tick. nextTick: the same, for callers inside a game event.
+    // One who waits already doesn't leave twice; his anger is remembered.
+    internal bool Depart(Hero wanderer, string reason, bool inAnger = false, bool nextTick = false)
     {
-        if (PendingCleanup.Contains(wanderer)) return;
+        Clan? clan = wanderer.Clan;
+        if (clan == null) return true;
 
-        records.RecordDeparture(wanderer, clan);
-        records.EndService(wanderer);
-        if (!HeroCleanupUtility.CleanupHeroRoles(wanderer))
-            PendingCleanup.Add(wanderer);
+        if (PendingCleanup.Contains(wanderer))
+        {
+            if (!Departures.ContainsKey(wanderer.StringId))
+            {
+                Departures[wanderer.StringId] = new Departure(clan.StringId, reason, inAnger).ToString();
+            }
+            else if (inAnger)
+            {
+                Departures[wanderer.StringId] = GetDeparture(wanderer).Angry().ToString();
+            }
+            return false;
+        }
 
-        if (ModSettings.ShowHireDepartureMessages)
-            InformationManager.DisplayMessage(new InformationMessage(Texts.DepartureMessage(wanderer.Name, clan.Name).ToString()));
-        if (WipLog.IsDebugEnabled) WipLog.Debug($"{wanderer.Name} left {clan.Name}.");
+        Departure departure = new(clan.StringId, reason, inAnger);
+        if (!nextTick && !IsPlayerBusy() && TryLeave(wanderer, departure)) return true;
+
+        // Also when he was just tried: ProcessPending tells the player that he has to wait.
+        _retryNextTick = true;
+        PendingCleanup.Add(wanderer);
+        Departures[wanderer.StringId] = departure.ToString();
+        ServiceNotices.Raise(NoticeKinds.Leaving, wanderer, clan, reason);
+        if (WipLog.IsDebugEnabled) WipLog.Debug($"{wanderer.Name} wants to leave {clan.Name} ({reason}) and waits.");
+        return false;
     }
 
-    // A wanderer who left and waits to be sent home: no longer reviewed, counted or hired again by his clan.
+    // The history entry, the message and the notice come when he really leaves: he may die or be raised to a lord before.
+    private bool TryLeave(Hero wanderer, Departure departure)
+    {
+        Clan? clan = wanderer.Clan;
+        if (HeroCleanupUtility.RunsPlayerAlley(wanderer) && (departure.AlleyHour == Departure.NoAlley || CurrentHour < departure.AlleyHour)) return false;
+        if (!HeroCleanupUtility.CleanupHeroRoles(wanderer)) return false;
+
+        // Somebody else took him out of the clan while he waited, without telling anybody.
+        clan ??= FindClan(departure.ClanId);
+        ServiceRecordsBehavior? records = ServiceRecordsBehavior.Instance;
+        records?.RecordDeparture(wanderer, clan, departure.InAnger);
+        records?.EndService(wanderer);
+        if (clan == null) return true;
+
+        MarkLeft(wanderer, clan, departure.Reason);
+        // The player gets the game's own message about a companion (HeroCleanupUtility).
+        if (clan != Clan.PlayerClan && ModSettings.ShowHireDepartureMessages)
+            InformationManager.DisplayMessage(new InformationMessage(Texts.DepartureMessage(wanderer.Name, clan.Name).ToString()));
+        if (WipLog.IsDebugEnabled) WipLog.Debug($"{wanderer.Name} left {clan.Name} ({departure.Reason}{(departure.InAnger ? ", in anger" : string.Empty)}).");
+        return true;
+    }
+
+    // The only place that tells about "Left": without a saved departure nobody hears "ReleaseEnded" afterwards.
+    internal void MarkLeft(Hero wanderer, Clan clan, string reason)
+    {
+        Departures.Remove(wanderer.StringId);
+        ServiceNotices.Raise(NoticeKinds.Left, wanderer, clan, reason);
+    }
+
+    // He will not leave any more: he died, was raised to a lord or works for another clan.
+    internal void EndRelease(Hero hero, string reason)
+    {
+        PendingCleanup.Remove(hero);
+        if (!Departures.ContainsKey(hero.StringId)) return;
+
+        Clan? clan = FindClan(GetDeparture(hero).ClanId);
+        Departures.Remove(hero.StringId);
+        ServiceNotices.Raise(NoticeKinds.ReleaseEnded, hero, clan, reason);
+    }
+
+    // A wanderer who waits to be sent home: no longer reviewed, counted or hired again by his clan.
     internal bool IsLeaving(Hero hero) => PendingCleanup.Contains(hero);
 
-    // Hourly. A prisoner waits until he is free; one already left without a clan (older versions) is freed here.
+    // Hourly, and on the next tick after a departure that had to wait for the player. A prisoner waits until he is free; one already
+    // left without a clan (older versions) is freed here. Copy: other mods act on the events of a departure.
     internal void ProcessPendingCleanup()
     {
-        for (int i = PendingCleanup.Count - 1; i >= 0; i--)
+        if (PendingCleanup.Count == 0) return;
+        PendingCleanup.RemoveAll(h => h == null);
+
+        List<Hero> waiting = new(PendingCleanup);
+        for (int i = 0; i < waiting.Count; i++)
         {
-            Hero wanderer = PendingCleanup[i];
-            if (wanderer == null || !wanderer.IsAlive)
+            try
             {
-                PendingCleanup.RemoveAt(i);
-                continue;
+                ProcessPending(waiting[i]);
             }
-            if (wanderer.Clan == null) HeroCleanupUtility.TryReleasePrisoner(wanderer);
-            if (HeroCleanupUtility.CleanupHeroRoles(wanderer)) PendingCleanup.RemoveAt(i);
+            catch (Exception e)
+            {
+                WipLog.Error($"Error while sending {waiting[i].Name} home", e);
+            }
         }
     }
+
+    private void ProcessPending(Hero wanderer)
+    {
+        if (!PendingCleanup.Contains(wanderer)) return;
+
+        Departure departure = GetDeparture(wanderer);
+        Clan? clan = wanderer.Clan;
+        if (!wanderer.IsAlive)
+        {
+            EndRelease(wanderer, ReleaseEndReasons.Died);
+            return;
+        }
+        if (!wanderer.IsWanderer)
+        {
+            EndRelease(wanderer, ReleaseEndReasons.BecameLord);
+            return;
+        }
+        if (clan != null && departure.ClanId.Length > 0 && departure.ClanId != clan.StringId)
+        {
+            EndRelease(wanderer, ReleaseEndReasons.OtherClan);
+            return;
+        }
+        if (clan != null && IsPlayerBusy())
+        {
+            _retryNextTick = true;
+            return;
+        }
+
+        if (clan == null) HeroCleanupUtility.TryReleasePrisoner(wanderer);
+        if (TryLeave(wanderer, departure)) PendingCleanup.Remove(wanderer);
+        else if (clan == Clan.PlayerClan) TellPlayer(wanderer, departure);
+    }
+
+    // Once: he has to wait. One who runs an alley stays as long as the game keeps an alley whose leader died, so that the player can
+    // name another leader (then he goes at the next try). After that he leaves and the alley is lost.
+    private void TellPlayer(Hero wanderer, Departure departure)
+    {
+        bool startAlleyTime = departure.AlleyHour == Departure.NoAlley && HeroCleanupUtility.RunsPlayerAlley(wanderer);
+        if (departure.IsAnnounced && !startAlleyTime) return;
+
+        Departure told = departure.Announced();
+        if (startAlleyTime)
+            told = told.WithAlleyHour((int)(CampaignTime.Now + Campaign.Current.Models.AlleyModel.DestroyAlleyAfterDaysWhenLeaderIsDeath).ToHours);
+        Departures[wanderer.StringId] = told.ToString();
+
+        if (!departure.IsAnnounced)
+            MBInformationManager.AddQuickInformation(Texts.LeavingSoonMessage(wanderer.Name), 0, null, null, VanillaIds.RelationSound);
+        if (startAlleyTime) HeroCleanupUtility.NotifyAlleyWithoutLeader(wanderer);
+        if (WipLog.IsDebugEnabled) WipLog.Debug($"{wanderer.Name} has to wait before he leaves the player{(startAlleyTime ? $"; he gives up his alley at hour {told.AlleyHour} (now {CurrentHour})" : string.Empty)}.");
+    }
+
+    private static int CurrentHour => (int)CampaignTime.Now.ToHours;
+
+    // On load: a departure whose hero is gone from the save.
+    internal void DropLostDepartures()
+    {
+        if (Departures.Count == 0) return;
+        List<string> ids = new(Departures.Keys);
+        for (int i = 0; i < ids.Count; i++)
+        {
+            if (!PendingCleanup.Exists(h => h?.StringId == ids[i])) Departures.Remove(ids[i]);
+        }
+    }
+
+    // Anything but the open map (its menus included).
+    private static bool IsPlayerBusy() =>
+        Mission.Current != null || GameStateManager.Current?.ActiveState is not MapState
+        || Campaign.Current.ConversationManager.IsConversationInProgress;
+
+    private Departure GetDeparture(Hero hero) =>
+        Departures.TryGetValue(hero.StringId, out string record) ? Departure.Parse(record) : new Departure(string.Empty, LeaveReasons.Other, false);
+
+    private static Clan? FindClan(string id) => id.Length == 0 ? null : Campaign.Current.CampaignObjectManager.Find<Clan>(id);
+    #endregion
 
     // Repair, on load, hourly and right after a capture: a wanderer held prisoner without a clan crashes vanilla's AI (AiVisitSettlementBehavior.AiHourlyTick
     // reads the clan of every hero prisoner, 1.5.7). Older versions left departed prisoners so; he is freed and sent home.
@@ -265,6 +414,12 @@ internal class ContractService
 
     internal void OnTick(float dt)
     {
+        if (_retryNextTick && !IsPlayerBusy())
+        {
+            _retryNextTick = false;
+            ProcessPendingCleanup();
+        }
+
         if (!_clanlessPrisonerTaken) return;
         _clanlessPrisonerTaken = false;
         try

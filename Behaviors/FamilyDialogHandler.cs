@@ -252,5 +252,8 @@ internal class FamilyDialogHandler
         {
             npc.SetNewOccupation(Occupation.Lord);
         }
+
+        WanderersInPartiesBehavior.Instance?.Contracts.EndRelease(npc, ReleaseEndReasons.BecameLord);
+        ServiceNotices.Raise(NoticeKinds.Promoted, npc, Clan.PlayerClan, PromotionReasons.Family);
     }
 }

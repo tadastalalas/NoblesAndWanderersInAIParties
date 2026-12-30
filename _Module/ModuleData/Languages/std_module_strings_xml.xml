@@ -259,5 +259,6 @@
 		<string id="WIP_e5Tb9Vn" text="{MOD}: the governor choice of Harvest And Production could not be turned off, so both mods may choose governors for AI clans. Please report this on the mod's page." />
 		<string id="WIP_r8Kd5Wm" text="Prefer Governors of the Same Culture" />
 		<string id="WIP_y2Nf6Cx" text="When AI clans choose a governor, they prefer someone of the same culture as that town or castle, but only when he is also good at the job. Off = culture doesn't matter. Needs AI Clans Appoint Proper Governors. (Default: On)" />
+		<string id="WIP_q7Lw3Hd" text="{WANDERER} will leave your clan as soon as possible." />
 	</strings>
 </base>

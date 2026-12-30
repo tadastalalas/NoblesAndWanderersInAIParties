@@ -1,3 +1,5 @@
+using TaleWorlds.CampaignSystem;
+
 namespace WanderersInParties.Core;
 
 internal static partial class Balance
@@ -16,6 +18,11 @@ internal static partial class Balance
         internal const float DislikePriceFactor = 1.2f;
         internal const float LikePriceFactor = 0.8f;
         internal const float FriendPriceFactor = 0.5f;
+
+        // A wanderer leaves in anger when his relation with the leader of his clan falls below this (vanilla deletes a companion of
+        // the player at the same value), and doesn't work for that clan again for this many days.
+        internal const int LeaveRelation = -10;
+        internal static int AngerDays => CampaignTime.DaysInYear;
 
         // The clan leader's party may hold this many times the normal party share of wanderers.
         internal const int LeaderPartyShareFactor = 2;

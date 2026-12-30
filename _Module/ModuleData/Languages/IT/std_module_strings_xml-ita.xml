@@ -259,5 +259,6 @@
 		<string id="WIP_e5Tb9Vn" text="{MOD}: non è stato possibile disattivare la scelta dei governatori di Harvest And Production, quindi entrambe le mod possono scegliere i governatori dei clan IA. Segnalalo sulla pagina della mod." />
 		<string id="WIP_r8Kd5Wm" text="Preferisci governatori della stessa cultura" />
 		<string id="WIP_y2Nf6Cx" text="Quando i clan IA scelgono un governatore, preferiscono qualcuno della stessa cultura della città o del castello, ma solo se è anche adatto all'incarico. Disattivo = la cultura non conta. Richiede I clan IA nominano governatori adatti. (Predefinito: Attivo)" />
+		<string id="WIP_q7Lw3Hd" text="{WANDERER} lascerà il tuo clan appena possibile." />
 	</strings>
 </base>

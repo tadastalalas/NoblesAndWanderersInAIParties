@@ -259,5 +259,6 @@
 		<string id="WIP_e5Tb9Vn" text="{MOD}: no se pudo desactivar la elección de gobernadores de Harvest And Production, así que ambos mods pueden elegir gobernadores para los clanes de la IA. Avisa en la página del mod." />
 		<string id="WIP_r8Kd5Wm" text="Preferir gobernadores de la misma cultura" />
 		<string id="WIP_y2Nf6Cx" text="Al elegir un gobernador, los clanes de la IA prefieren a alguien de la misma cultura que la ciudad o el castillo, pero solo si también es apto para el cargo. Desactivado = la cultura no importa. Requiere Los clanes de la IA nombran gobernadores adecuados. (Predeterminado: Activado)" />
+		<string id="WIP_q7Lw3Hd" text="{WANDERER} dejará tu clan en cuanto sea posible." />
 	</strings>
 </base>

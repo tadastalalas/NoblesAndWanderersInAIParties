@@ -90,21 +90,45 @@ public sealed class ServiceRecordsBehavior : CampaignBehaviorBase
         if (hero == null || !hero.IsWanderer) return;
         _hireDay[hero.StringId] = Today;
         Clan? clan = hero.CompanionOf;
-        if (clan != null) AddHistory(hero, ServiceEventKind.Hired, (int)Today, clan.Leader, clan);
+        if (clan == null) return;
+        AddHistory(hero, ServiceEventKind.Hired, (int)Today, clan.Leader, clan);
+
+        // Hired while he still waited to leave another clan, or to go home.
+        WanderersInPartiesBehavior.Instance?.Contracts.EndRelease(hero, ReleaseEndReasons.OtherClan);
+        ServiceNotices.Raise(NoticeKinds.Hired, hero, clan, string.Empty);
     }
 
-    // Death has vanilla's own log line, a companion given his own clan has vanilla's; promotion writes its own event.
+    // The game or another mod took him out of the clan; our own departures are recorded by ContractService. Death has vanilla's
+    // own log line, a companion given his own clan has vanilla's; promotion writes its own event.
     private void OnCompanionRemoved(Hero hero, RemoveCompanionAction.RemoveCompanionDetail detail)
     {
-        if (hero == null) return;
-        if (detail != RemoveCompanionAction.RemoveCompanionDetail.Death
-            && detail != RemoveCompanionAction.RemoveCompanionDetail.ByTurningToLord) RecordDeparture(hero, null);
+        if (hero == null || hero == HeroCleanupUtility.Releasing) return;
+        if (detail == RemoveCompanionAction.RemoveCompanionDetail.Death)
+        {
+            EndService(hero);
+            return;
+        }
+
+        // The event doesn't name the clan. Without a recorded hire: the player's, because AI hires are recorded and the game raises
+        // the event for his companions only.
+        Clan? clan = GetHiringClan(hero) ?? Clan.PlayerClan;
+        if (detail != RemoveCompanionAction.RemoveCompanionDetail.ByTurningToLord) RecordDeparture(hero, null);
         EndService(hero);
+        // Still a wanderer here, also with ByTurningToLord: vanilla changes that right after the event.
+        if (clan != null && hero.IsWanderer)
+            WanderersInPartiesBehavior.Instance?.Contracts.MarkLeft(hero, clan, detail switch
+            {
+                RemoveCompanionAction.RemoveCompanionDetail.Fire => LeaveReasons.Dismissed,
+                RemoveCompanionAction.RemoveCompanionDetail.ByTurningToLord => LeaveReasons.BecameLord,
+                _ => LeaveReasons.Other
+            });
     }
 
     private void OnHeroKilled(Hero victim, Hero killer, KillCharacterAction.KillCharacterActionDetail detail, bool showNotification)
     {
-        if (victim != null) EndService(victim);
+        if (victim == null) return;
+        EndService(victim);
+        WanderersInPartiesBehavior.Instance?.Contracts.EndRelease(victim, ReleaseEndReasons.Died);
     }
 
     // Saves from before the contract system: every employed AI wanderer starts a contract today.
@@ -289,14 +313,41 @@ public sealed class ServiceRecordsBehavior : CampaignBehaviorBase
     }
 
     // Only after a recorded hire, so the paths that end a service never write it twice. clan: fallback without a recorded hire clan.
-    internal void RecordDeparture(Hero hero, Clan? clan)
+    // In anger always: he must refuse that clan, also when his hire was never recorded.
+    internal void RecordDeparture(Hero hero, Clan? clan, bool inAnger = false)
+    {
+        Clan? hiredBy = GetHiringClan(hero);
+        if (hiredBy == null && !inAnger && !IsLastEventHire(hero)) return;
+        Clan? from = hiredBy ?? clan;
+        if (from != null) AddHistory(hero, inAnger ? ServiceEventKind.LeftInAnger : ServiceEventKind.Left, (int)Today, null, from);
+    }
+
+    private bool IsLastEventHire(Hero hero)
     {
         List<ServiceEvent> events = GetHistory(hero);
-        if (events.Count == 0) return;
-        ServiceEvent last = events[events.Count - 1];
-        if (last.Kind != ServiceEventKind.Hired) return;
-        Clan? from = Campaign.Current.CampaignObjectManager.Find<Clan>(last.ClanId) ?? clan;
-        if (from != null) AddHistory(hero, ServiceEventKind.Left, (int)Today, null, from);
+        return events.Count > 0 && events[events.Count - 1].Kind == ServiceEventKind.Hired;
+    }
+
+    // The clan of his last recorded hire while that service lasts, else null.
+    private Clan? GetHiringClan(Hero hero)
+    {
+        List<ServiceEvent> events = GetHistory(hero);
+        return events.Count > 0 && events[events.Count - 1].Kind == ServiceEventKind.Hired
+            ? Campaign.Current.CampaignObjectManager.Find<Clan>(events[events.Count - 1].ClanId)
+            : null;
+    }
+
+    // He left this clan in anger less than Balance.Hiring.AngerDays ago.
+    internal bool LeftInAnger(Hero wanderer, Clan? clan)
+    {
+        if (clan == null) return false;
+        List<ServiceEvent> events = GetHistory(wanderer);
+        for (int i = events.Count - 1; i >= 0; i--)
+        {
+            if (events[i].Kind == ServiceEventKind.LeftInAnger && events[i].ClanId == clan.StringId)
+                return Today - events[i].Day < Balance.Hiring.AngerDays;
+        }
+        return false;
     }
 
     // Saves from before the history: an employed wanderer with a recorded hire day gets his hire event.

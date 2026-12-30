@@ -29,6 +29,14 @@ internal static class VanillaIds
     internal const string OkText = "str_ok";
     internal const string CancelText = "str_cancel";
 
+    // DefaultNotificationsCampaignBehavior.OnCompanionRemoved: the message about a dismissed companion, translated by the game.
+    internal const string CompanionLeftText = "{=4zdyeTGn}{COMPANION.NAME} left your clan.";
+
+    // AlleyCampaignBehavior.OnHeroKilled: the map notice about an alley without a leader, translated by the game.
+    internal const string AlleyWithoutLeaderText = "{=EAPYyktd}One of your alleys has lost its leader or is lacking troops";
+
+    internal const string RelationSound = "event:/ui/notification/relation";
+
     // Vanilla conversation tokens.
     internal const string HeroMainOptionsToken = "hero_main_options";
     internal const string LordPretalkToken = "lord_pretalk";

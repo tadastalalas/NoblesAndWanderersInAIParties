@@ -259,5 +259,6 @@
 		<string id="WIP_e5Tb9Vn" text="{MOD}: nie udało się wyłączyć wyboru namiestników z Harvest And Production, więc oba mody mogą wybierać namiestników dla klanów AI. Zgłoś to na stronie moda." />
 		<string id="WIP_r8Kd5Wm" text="Preferuj namiestników tej samej kultury" />
 		<string id="WIP_y2Nf6Cx" text="Wybierając namiestnika, klany AI wolą kogoś z kultury danego miasta lub zamku, ale tylko wtedy, gdy nadaje się też do tej funkcji. Wył. = kultura nie ma znaczenia. Wymaga opcji Klany AI mianują odpowiednich namiestników. (Domyślnie: wł.)" />
+		<string id="WIP_q7Lw3Hd" text="{WANDERER} odejdzie z twojego klanu, gdy tylko będzie to możliwe." />
 	</strings>
 </base>

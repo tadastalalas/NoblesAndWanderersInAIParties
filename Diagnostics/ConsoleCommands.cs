@@ -18,6 +18,9 @@ internal static class ConsoleCommands
     private const string CommandGroup = "wanderers";
     private const string TestCommand = "test";
     private const string TalkCommand = "talk";
+    private const string ReleaseCommand = "release";
+    private const string AngerArgument = "anger";
+    private const string ReleaseUsage = "Usage: " + CommandGroup + "." + ReleaseCommand + " <name or id of an employed wanderer> [" + AngerArgument + "]";
     private const string PrisonArgument = "prison";
     private const string CapturedArgument = "captured";
     private const string FreedArgument = "freed";
@@ -81,6 +84,46 @@ internal static class ConsoleCommands
             new ConversationCharacterData(CharacterObject.PlayerCharacter, PartyBase.MainParty),
             new ConversationCharacterData(hero.CharacterObject, null, noHorse: true, noWeapon: true));
         return $"Talking to {hero.Name} of {hero.Clan?.Name}. Close the console. {NoSaveWarning}";
+    }
+
+    // wanderers.release <name> [anger]: what another mod does through WanderersIntegration.RequestRelease.
+    [CommandLineFunctionality.CommandLineArgumentFunction(ReleaseCommand, CommandGroup)]
+    internal static string Release(List<string> args)
+    {
+        if (!CampaignCheats.CheckCheatUsage(ref CampaignCheats.ErrorType)) return CampaignCheats.ErrorType;
+
+        List<string> words = new(args);
+        bool inAnger = words.Count > 1 && string.Equals(words[words.Count - 1], AngerArgument, StringComparison.OrdinalIgnoreCase);
+        if (inAnger) words.RemoveAt(words.Count - 1);
+        string name = string.Join(" ", words).Trim();
+        if (name.Length == 0) return ReleaseUsage;
+
+        List<Hero> found = [];
+        MBReadOnlyList<Hero> heroes = Hero.AllAliveHeroes;
+        for (int i = 0; i < heroes.Count; i++)
+        {
+            Hero h = heroes[i];
+            if (!h.IsWanderer || h.Clan == null) continue;
+            if (h.StringId == name)
+            {
+                found.Clear();
+                found.Add(h);
+                break;
+            }
+            if (h.Name.ToString().IndexOf(name, StringComparison.CurrentCultureIgnoreCase) >= 0) found.Add(h);
+        }
+
+        if (found.Count == 0) return $"No employed wanderer is called {name}.";
+        if (found.Count > 1)
+        {
+            StringBuilder several = new("Several fit, use the id:");
+            for (int i = 0; i < found.Count; i++) several.AppendLine().Append($"- {found[i].StringId}: {found[i].Name}, {found[i].Clan?.Name}");
+            return several.ToString();
+        }
+
+        Clan? clan = found[0].Clan;
+        string answer = WanderersIntegration.RequestRelease(CommandGroup, found[0], inAnger);
+        return $"{found[0].Name} of {clan?.Name}: {answer}. Now in: {found[0].CurrentSettlement?.Name?.ToString() ?? "no settlement"}.";
     }
 
     private static string? FindBlocker()

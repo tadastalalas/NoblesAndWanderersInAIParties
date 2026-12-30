@@ -259,5 +259,6 @@
 		<string id="WIP_e5Tb9Vn" text="{MOD}: Harvest And Production modunun vali seçimi kapatılamadı, bu yüzden iki mod da YZ klanları için vali seçebilir. Lütfen bunu modun sayfasında bildirin." />
 		<string id="WIP_r8Kd5Wm" text="Aynı Kültürden Valileri Tercih Et" />
 		<string id="WIP_y2Nf6Cx" text="YZ klanları vali seçerken o kent veya kaleyle aynı kültürden birini tercih eder, ama yalnızca bu göreve de uygunsa. Kapalı = kültür önemsizdir. YZ Klanları Uygun Valiler Atar ayarını gerektirir. (Varsayılan: Açık)" />
+		<string id="WIP_q7Lw3Hd" text="{WANDERER}, mümkün olan en kısa sürede klanından ayrılacak." />
 	</strings>
 </base>

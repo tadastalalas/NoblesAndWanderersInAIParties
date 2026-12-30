@@ -259,5 +259,6 @@
 		<string id="WIP_e5Tb9Vn" text="{MOD}: não foi possível desligar a escolha de governadores do Harvest And Production, então os dois mods podem escolher governadores para os clãs da IA. Avise na página do mod." />
 		<string id="WIP_r8Kd5Wm" text="Preferir Governadores da Mesma Cultura" />
 		<string id="WIP_y2Nf6Cx" text="Ao escolher um governador, os clãs da IA preferem alguém da mesma cultura daquela cidade ou castelo, mas só quando ele também é bom na função. Desligado = a cultura não importa. Requer Clãs da IA Nomeiam Governadores Adequados. (Padrão: Ligado)" />
+		<string id="WIP_q7Lw3Hd" text="{WANDERER} deixará o seu clã assim que possível." />
 	</strings>
 </base>

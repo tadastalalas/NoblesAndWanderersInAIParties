@@ -1,0 +1,139 @@
+[center][size=4]Let your mod [color=#93c47d]talk to the wanderers[/color] of Calradia.[/size]
+[size=3]Send one away from his clan. Hear who is hired, who leaves and who becomes a lord.[/size]
+
+[color=#93c47d][size=3]For modders. API version 1.[/size][/color][/center]
+
+[color=#ffff00][size=4]What this is[/size][/color]
+   With [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/8600]Nobles and Wanderers in AI Parties[/url], AI clans hire wanderers too. This API lets your mod end such a service, also that of a companion of the player, and tells it what happens to wanderers.
+   Hiring, contracts and wages stay with my mod.
+
+[color=#ffff00][size=4]Why it is easy to use[/size][/color]
+[color=#ffd966]   You don't need my DLL. You find the calls by name, with the small class below.[/color]
+[color=#93c47d]   Your mod keeps working without mine. The calls are simply not there then.[/color]
+[color=#ffd966]   Calls may be added, but none is ever changed or removed.[/color]
+[color=#93c47d]   No call throws an error into your mod.[/color]
+
+[color=#ffff00][size=4]Step 1: copy this class[/size][/color]
+   Put it into your mod as it is. It needs C# 9 or newer (LangVersion in your csproj) and Nullable set to enable.
+
+[code]using System;
+using System.Linq;
+using System.Reflection;
+using TaleWorlds.CampaignSystem;
+
+// The calls of Nobles and Wanderers in AI Parties, found by name.
+// Each one is null when that mod is not there or does not have it.
+// Use it for the first time in OnGameStart or later, then all mods are loaded.
+internal static class Wanderers
+{
+    private static readonly Type? Api = AppDomain.CurrentDomain.GetAssemblies()
+        .FirstOrDefault(assembly => assembly.GetName().Name == "NoblesAndWanderersInAIParties")
+        ?.GetType("WanderersInParties.WanderersIntegration");
+
+    internal static readonly int? Version = Api?.GetField("ApiVersion")?.GetValue(null) as int?;
+
+    internal static readonly Func<string, Hero, bool, string>? RequestRelease =
+        Find<Func<string, Hero, bool, string>>("RequestRelease");
+
+    internal static readonly Func<Hero, bool>? IsLeaving =
+        Find<Func<Hero, bool>>("IsLeaving");
+
+    internal static readonly Func<string, Action<string, Hero, Clan, string>, bool>? RegisterListener =
+        Find<Func<string, Action<string, Hero, Clan, string>, bool>>("RegisterListener");
+
+    internal static readonly Func<string, bool>? RemoveListener =
+        Find<Func<string, bool>>("RemoveListener");
+
+    private static T? Find<T>(string name) where T : Delegate =>
+        Api?.GetMethod(name, BindingFlags.Public | BindingFlags.Static) is { } method
+            ? Delegate.CreateDelegate(typeof(T), method, throwOnBindFailure: false) as T
+            : null;
+}[/code]
+
+[color=#ffff00][size=4]Step 2: send a wanderer away[/size][/color]
+   Call RequestRelease with a name for your mod, the wanderer, and whether he leaves in anger. The answer is one of three words:
+
+[color=#b6d7a8]   Released[/color] - he has left, or he had no clan.
+[color=#b6d7a8]   Pending[/color] - he can't leave yet: he is in a battle, a prison, on a journey, runs an alley for the player, or the player talks to him. He leaves by himself as soon as he can.
+[color=#b6d7a8]   Refused[/color] - he is no wanderer, a child, dead, or leads a clan. Nothing happens.
+
+[color=#6fa8dc][size=3]What happens to him[/size][/color]
+[color=#ffd966]   He keeps his gear, his skills and his relations, goes home to his birth town, and anybody can hire him again.[/color]
+[color=#93c47d]   In anger he doesn't work for that clan again for one year.[/color]
+[color=#ffd966]   A party or caravan he leads goes to somebody fit in it, else it disbands.[/color]
+[color=#93c47d]   IsLeaving(hero) tells you that he still waits, also after a save was loaded.[/color]
+
+[color=#6fa8dc][size=3]Example: a companion walks out[/size][/color]
+[code]private static void WalkOut(Hero companion)
+{
+    Hero? leader = companion.Clan?.Leader;
+    string? answer = Wanderers.RequestRelease?.Invoke("MyLoyaltyMod", companion, true);
+    if (answer is "Released" or "Pending" && leader != null)
+        ChangeRelationAction.ApplyRelationChangeBetweenHeroes(companion, leader, -5);
+}[/code]
+   Ask for the release first and lower the relation afterwards. Below -10 he leaves by himself, and then the reason is not yours.
+
+[color=#ffff00][size=4]Step 3: listen[/size][/color]
+   Your function gets four things: what happened, the wanderer, the clan and the reason.
+
+[color=#b6d7a8]   Hired[/color] - a clan hired him, the player's included.
+[color=#b6d7a8]   Leaving[/color] - he will leave, but has to wait.
+[color=#b6d7a8]   Left[/color] - he has left that clan.
+[color=#b6d7a8]   Promoted[/color] - he was raised to a lord of the clan he worked for.
+[color=#b6d7a8]   ReleaseEnded[/color] - he was leaving, but it will not happen any more.
+
+[color=#6fa8dc][size=3]Example[/size][/color]
+   This goes into your SubModule class. Loyalty stands for a class of your own mod.
+
+[code]protected override void OnGameStart(Game game, IGameStarter starter)
+{
+    base.OnGameStart(game, starter);
+    if (game.GameType is Campaign) Wanderers.RegisterListener?.Invoke("MyLoyaltyMod", OnWanderer);
+}
+
+private static void OnWanderer(string kind, Hero wanderer, Clan clan, string reason)
+{
+    if (kind == "Left") Loyalty.Forget(wanderer);
+    if (kind == "Hired") Loyalty.Start(wanderer, clan);
+}[/code]
+
+   To stop it again, call RemoveListener with the same name, here "MyLoyaltyMod".
+
+[color=#ffff00][size=4]All reasons[/size][/color]
+   New ones may come, so treat a name you don't know like "some reason". Hired has no reason.
+
+[color=#6fa8dc][size=3]Leaving and Left[/size][/color]
+[color=#b6d7a8]   Request[/color] - a mod asked for it through this API. That can be yours.
+[color=#b6d7a8]   UnpaidWages[/color] - his wages were often not paid.
+[color=#b6d7a8]   ContractEnded[/color] - his contract was not renewed.
+[color=#b6d7a8]   OverLimit[/color] - his clan had too many wanderers.
+[color=#b6d7a8]   MinorFaction[/color] - minor factions don't keep wanderers.
+[color=#b6d7a8]   ClanDestroyed[/color] - his clan is gone.
+[color=#b6d7a8]   BadRelation[/color] - his relation with the leader of his clan fell below -10.
+[color=#b6d7a8]   Dismissed[/color] - the player sent him away.
+[color=#b6d7a8]   BecameLord[/color] - the player gave him a clan of his own.
+[color=#b6d7a8]   Other[/color] - another mod or a quest.
+
+[color=#6fa8dc][size=3]Promoted[/size][/color]
+[color=#b6d7a8]   Merit[/color] - raised by an AI clan.
+[color=#b6d7a8]   Chosen[/color] - raised by the player.
+[color=#b6d7a8]   Family[/color] - taken into the player's family.
+
+[color=#6fa8dc][size=3]ReleaseEnded[/size][/color]
+[color=#b6d7a8]   Died[/color], [color=#b6d7a8]BecameLord[/color], [color=#b6d7a8]OtherClan[/color] - he died, became a lord, or works for another clan now.
+
+[color=#ffff00][size=4]Good to know[/size][/color]
+[color=#ffd966]   Register in OnGameStart. In OnSubModuleLoad my DLL may not be loaded yet. Registering again with the same name replaces the first one, so doing it at every game start is fine.[/color]
+[color=#93c47d]   Your function is called on the map while time runs, and before every save. It is never called in the middle of an event, so you may ask for a release in it.[/color]
+[color=#ffd966]   After Leaving comes either Left or ReleaseEnded, never both. The clan of ReleaseEnded is null when that clan is gone.[/color]
+[color=#93c47d]   Call everything from the thread the campaign runs on.[/color]
+[color=#ffd966]   Your mod has its own rule for companions who dislike the player? With a prefix or transpiler on CompanionRolesCampaignBehavior.OnHeroRelationChanged yours counts, and mine is off.[/color]
+
+[color=#ffff00][size=4]Testing your mod[/size][/color]
+[color=#ffd966]   In cheat mode, the console command "wanderers.release name" does the same as RequestRelease. Add "anger" at the end for the last argument.[/color]
+[color=#93c47d]   Turn on "Logging for debugging" in the settings of my mod. Every request and every notice then has a line marked "api" in the log.[/color]
+[color=#ffd966]   When your function fails, the log gets one line about it, and it is not called again until you register again.[/color]
+
+[color=#ffff00][size=4]Something missing?[/size][/color]
+   Tell me what your mod needs and we'll find a way together. You find me on [url=https://discord.gg/NwS7yQgxvu]Discord[/url], or leave a comment here.
+   This guide is also [url=https://github.com/tadastalalas/NoblesAndWanderersInAIParties/blob/main/Docs/Api.md]on GitHub[/url].

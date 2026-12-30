@@ -259,5 +259,6 @@
 		<string id="WIP_e5Tb9Vn" text="{MOD}: Die Statthalterwahl von Harvest And Production konnte nicht abgeschaltet werden. Beide Mods wählen nun möglicherweise Statthalter für KI-Clans. Bitte melde das auf der Seite der Mod." />
 		<string id="WIP_r8Kd5Wm" text="Statthalter derselben Kultur bevorzugen" />
 		<string id="WIP_y2Nf6Cx" text="Wenn KI-Clans einen Statthalter wählen, bevorzugen sie jemanden mit der Kultur der Stadt oder Burg, aber nur, wenn er auch für das Amt taugt. Aus = die Kultur spielt keine Rolle. Benötigt KI-Clans ernennen geeignete Statthalter. (Standard: An)" />
+		<string id="WIP_q7Lw3Hd" text="{WANDERER} verlässt deinen Clan, sobald es möglich ist." />
 	</strings>
 </base>

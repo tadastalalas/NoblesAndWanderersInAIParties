@@ -16,14 +16,19 @@ internal static class WandererLeaders
     internal static bool CanBeChosenAsLeader(Hero hero) =>
         ModSettings.WandererPartyLeaders
         && ClanRules.IsHiredAiWanderer(hero) && ClanRules.IsManaged(hero.CompanionOf)
-        && hero.IsActive && IsFit(hero) && !hero.IsChild && !hero.IsPregnant && !hero.IsNoncombatant
-        && hero.GovernorOf == null && hero.CanLeadParty()
-        && !EligibilityChecker.IsHeld(hero)
-        && WanderersInPartiesBehavior.Instance?.IsLeaving(hero) != true
+        && IsAbleToLead(hero)
         && !GovernorRules.IsNeededInFief(hero)
         && BellumCompat.CanLead(hero);
 
-    // Who takes over from a leader who died or left: the best lord of the clan in the party, else the best hired wanderer in it.
+    // The same for a wanderer of any clan, the player's companions included.
+    private static bool IsAbleToLead(Hero hero) =>
+        hero.IsActive && IsFit(hero) && !hero.IsChild && !hero.IsPregnant && !hero.IsNoncombatant
+        && hero.GovernorOf == null && hero.CanLeadParty()
+        && !EligibilityChecker.IsHeld(hero)
+        && WanderersInPartiesBehavior.Instance?.IsLeaving(hero) != true;
+
+    // Who takes over from a leader who died or left: the best lord of the clan in the party, else the best wanderer in it. In the
+    // player's clan a companion may take over a caravan too; hired wanderers of AI clans lead only lord parties.
     internal static Hero? FindSuccessorInParty(MobileParty party, Hero? except)
     {
         Hero? bestLord = null, bestWanderer = null;
@@ -35,8 +40,9 @@ internal static class WandererLeaders
             Hero? hero = character.IsHero ? character.HeroObject : null;
             if (hero == null || hero == except || hero.Clan != party.ActualClan || !IsFit(hero) || hero.IsChild) continue;
 
-            if (!ClanRules.IsHiredAiWanderer(hero)) KeepBetter(hero, ref bestLord, ref lordScore);
-            else if (party.IsLordParty && CanBeChosenAsLeader(hero)) KeepBetter(hero, ref bestWanderer, ref wandererScore);
+            if (!hero.IsWanderer) KeepBetter(hero, ref bestLord, ref lordScore);
+            else if (hero.IsPlayerCompanion ? IsAbleToLead(hero) : party.IsLordParty && CanBeChosenAsLeader(hero))
+                KeepBetter(hero, ref bestWanderer, ref wandererScore);
         }
         return bestLord ?? bestWanderer;
     }

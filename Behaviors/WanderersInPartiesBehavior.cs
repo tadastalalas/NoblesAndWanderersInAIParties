@@ -1,14 +1,17 @@
 using System;
 using System.Collections.Generic;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using WanderersInParties.Compat;
 using WanderersInParties.Core;
 using WanderersInParties.Diagnostics;
+using WanderersInParties.Patches;
 
 namespace WanderersInParties.Behaviors;
 
+// WIP-FEATURE: A wanderer whose relation with the leader of his clan falls below -10 leaves in anger, with his gear, in every clan | gate: always, but not while another mod changes vanilla's CompanionRolesCampaignBehavior.OnHeroRelationChanged
 // WIP-FEATURE: AI lords hire wanderers on settlement entry, contracts and seasonal reviews, yearly promotion, daily noble/wanderer party upkeep, tavern spawns, starting wanderers, family/noble/party-member/hire-refusal dialogues, MCM cleanup buttons, repair of wanderers held prisoner without a clan or left with no party and no settlement (load + hourly) | gate: always (each part gated by its own setting); minor factions get no hiring, contracts, promotions or nobles-in-parties logic
 public class WanderersInPartiesBehavior : CampaignBehaviorBase
 {
@@ -28,6 +31,8 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
     private readonly PartyMemberDialogHandler _partyMemberDialog;
     private readonly HireRefusalDialogHandler _hireRefusalDialog;
     private readonly WandererIntroductionDialogHandler _wandererIntroductionDialog;
+
+    private readonly ServiceNotices _notices = new();
 
     private bool _sessionLaunched;
 
@@ -75,7 +80,9 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         CampaignEvents.OnClanDestroyedEvent.AddNonSerializedListener(this, _contractService.OnClanDestroyed);
         CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, OnHourlyTick);
         CampaignEvents.HeroPrisonerTaken.AddNonSerializedListener(this, _contractService.OnHeroPrisonerTaken);
-        CampaignEvents.TickEvent.AddNonSerializedListener(this, _contractService.OnTick);
+        CampaignEvents.TickEvent.AddNonSerializedListener(this, OnTick);
+        CampaignEvents.OnBeforeSaveEvent.AddNonSerializedListener(this, _notices.Deliver);
+        CampaignEvents.HeroRelationChanged.AddNonSerializedListener(this, OnHeroRelationChanged);
         CampaignEvents.OnNewGameCreatedEvent.AddNonSerializedListener(this, _startingWanderers.OnNewGameCreated);
         CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, _startingWanderers.OnHourlyTick);
         CampaignEvents.GameMenuOpened.AddNonSerializedListener(this, _partyMemberDialog.OnGameMenuOpened);
@@ -94,7 +101,34 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
     }
 
     // Save repair: a wanderer held prisoner without a clan crashes vanilla's AI; older versions of the mod could leave one.
-    private void OnGameLoaded(CampaignGameStarter starter) => RepairWanderers();
+    private void OnGameLoaded(CampaignGameStarter starter)
+    {
+        _contractService.DropLostDepartures();
+        RepairWanderers();
+    }
+
+    // Only while time runs. Departures first, so their notices go out at once.
+    private void OnTick(float dt)
+    {
+        _contractService.OnTick(dt);
+        _notices.Deliver();
+    }
+
+    // A wanderer and the leader of his clan have a relation of their own, in every clan. On the next tick: the caller may be in the
+    // middle of a list of heroes or a conversation.
+    private void OnHeroRelationChanged(Hero hero, Hero otherHero, int relationChange, bool showNotification,
+        ChangeRelationAction.ChangeRelationDetail detail, Hero originalHero, Hero originalOtherHero)
+    {
+        if (relationChange >= 0 || hero == null || otherHero == null) return;
+        Hero? wanderer = WorksFor(hero, otherHero) ? hero : WorksFor(otherHero, hero) ? otherHero : null;
+        if (wanderer == null || hero.GetRelation(otherHero) >= Balance.Hiring.LeaveRelation
+            || OtherPatches.Replace(CompanionRolesCampaignBehaviorOnHeroRelationChangedPatch.Target))
+            return;
+        _contractService.Depart(wanderer, LeaveReasons.BadRelation, inAnger: true, nextTick: true);
+    }
+
+    private static bool WorksFor(Hero wanderer, Hero leader) =>
+        wanderer.IsWanderer && wanderer.IsAlive && wanderer.CompanionOf != null && wanderer.CompanionOf.Leader == leader;
 
     private void OnHourlyTick()
     {
@@ -116,6 +150,8 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
     }
 
     internal ContractService Contracts => _contractService;
+
+    internal ServiceNotices Notices => _notices;
 
     // Null until the campaign runs: vanilla also appoints governors while a new game is still being created.
     internal GovernorService? Governors => _sessionLaunched ? _governorService : null;
@@ -285,12 +321,16 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
 
     internal bool DiedWhileEmployed(Hero hero) => _employedDeadWanderers.Contains(hero);
 
-    // Keys: WIP_PendingCleanup (old key, never rename), wip_EmployedDeadWanderers
+    // Keys: WIP_PendingCleanup (old key, never rename), wip_departures, wip_EmployedDeadWanderers
     public override void SyncData(IDataStore dataStore)
     {
         List<Hero> pending = _contractService.PendingCleanup;
         dataStore.SyncData("WIP_PendingCleanup", ref pending);
         _contractService.PendingCleanup = pending ?? [];
+
+        Dictionary<string, string> departures = _contractService.Departures;
+        dataStore.SyncData("wip_departures", ref departures);
+        _contractService.Departures = departures ?? [];
 
         dataStore.SyncData("wip_EmployedDeadWanderers", ref _employedDeadWanderers);
         _employedDeadWanderers ??= [];

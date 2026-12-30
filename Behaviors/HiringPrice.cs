@@ -46,8 +46,10 @@ internal static class HiringPrice
         return scaled < 0d ? 0 : (int)scaled;
     }
 
-    // The wanderer refuses a hirer he dislikes this much (AI lords and the player).
-    internal static bool Refuses(Hero wanderer, Hero hirer) => wanderer.GetRelation(hirer) <= Balance.Hiring.RefuseRelation;
+    // The wanderer refuses a hirer he dislikes this much, and for a year one whose clan he left in anger (AI lords and the player).
+    internal static bool Refuses(Hero wanderer, Hero hirer) =>
+        wanderer.GetRelation(hirer) <= Balance.Hiring.RefuseRelation
+        || ServiceRecordsBehavior.Instance?.LeftInAnger(wanderer, hirer.Clan) == true;
 
     // AI lords spend at most this share of their own gold on one hire (also on renewal).
     internal static bool CanAfford(Hero payer, int price) => price <= payer.Gold * ModSettings.MaxHireGoldShare;

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Unit tests of the built mod DLL with the real game DLLs, no game window. Build the mod first, then: bash .tests/run.sh
+       The game version is the one in supported-game-versions.txt in this folder. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net472</TargetFramework><LangVersion>latest</LangVersion><PlatformTarget>x64</PlatformTarget>
+    <Nullable>annotations</Nullable><AllowUnsafeBlocks>true</AllowUnsafeBlocks><NoWarn>CS0618;CS8632;CS0649;MSB3277;MSB3270;CS0436</NoWarn>
+    <GameVersion>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)supported-game-versions.txt').Trim().TrimStart('v'))</GameVersion>
+    <Game>D:\Modding\Bannerlord\Reference\GameFiles\$(GameVersion)\dll\</Game>
+    <ModDll>$(MSBuildThisFileDirectory)..\bin\Release\netstandard2.0\NoblesAndWanderersInAIParties.dll</ModDll>
+    <Har>D:\Gaming\Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\Bannerlord.Harmony\bin\Win64_Shipping_Client\</Har>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
+    <Reference Include="$(Game)TaleWorlds.*.dll;$(Game)SandBox*.dll" Exclude="$(Game)*Launcher*;$(Game)*Test*;$(Game)*Starter*" />
+    <Reference Include="$(ModDll)" />
+    <Reference Include="$(Har)0Harmony.dll;$(Har)Mono*.dll" />
+    <Reference Include="$(USERPROFILE)\.nuget\packages\bannerlord.uiextenderex\3.0.3\lib\netstandard2.0\Bannerlord.UIExtenderEx.dll" />
+    <Publicize Include="TaleWorlds.CampaignSystem;TaleWorlds.Core;TaleWorlds.MountAndBlade;SandBox;NoblesAndWanderersInAIParties" IncludeCompilerGeneratedMembers="true" IncludeVirtualMembers="false" />
+    <DoNotPublicize Include="TaleWorlds.Core:TaleWorlds.Core.MBInformationManager.FiringQuickInformation;TaleWorlds.Core:TaleWorlds.Core.MBInformationManager.OnAddMapNotice" />
+    <AssemblyMetadata Include="GameDlls" Value="$(Game)" />
+  </ItemGroup>
+</Project>

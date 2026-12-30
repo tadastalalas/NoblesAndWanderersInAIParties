@@ -3,7 +3,7 @@ using WanderersInParties.Core;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: A wanderer who dislikes you (relation -20 or worse) refuses to be hired | gate: always | dialogue line above vanilla's hire answer
+// WIP-FEATURE: A wanderer who dislikes you (relation -20 or worse), or who left your clan in anger less than a year ago, refuses to be hired | gate: always | dialogue line above vanilla's hire answer
 internal class HireRefusalDialogHandler
 {
     private const string RefusalId = "wip_companion_hire_refuse";
