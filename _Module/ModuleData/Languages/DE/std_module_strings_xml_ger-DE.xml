@@ -193,6 +193,9 @@
 		<string id="wp_other_hero_menu_npc" text="Sehr wohl – mit wem möchtet Ihr sprechen?" />
 		<string id="WIP_Fq3kT9z" text="Folge mir" />
 		<string id="WIP_mL7xP2c" text="Dieser Held begleitet dich durch Stadt-, Burg- und Dorfszenen (Straßen und Taverne)." />
+		<string id="WIP_G8N3v8p" text="Verheiratet mit {PARTNER}." />
+		<string id="WIP_0stIDNc" text="Verheiratet mit {PARTNER}. Die beiden können nur gemeinsam angeworben werden." />
+		<string id="WIP_EUjEYUe" text="Verheiratet mit {PARTNER}. Die beiden bleiben oder gehen gemeinsam." />
 		<string id="WP_TOOLTIP_ROLES" text="Rollen" />
 		<string id="WIP_fX0toXb" text="Verträge" />
 		<string id="WIP_DY8fQsv" text="Anwerbepreis-Multiplikator" />
@@ -224,6 +227,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} hat den Dienst bei {CLAN} verlassen." />
 		<string id="WIP_3qYiic1" text="{LEADER} hat {WANDERER} in den Adelsstand von {CLAN} erhoben." />
 		<string id="WIP_xTWQy13" text="Ich folge Euch nicht. Sucht Euch jemand anderen." />
+		<string id="WIP_m4Tq8Vb" text="Wenn ich gehe, kommt {PARTNER} mit mir. Wir haben gelobt, uns nie zu trennen. Haben wir etwas falsch gemacht?[ib:closed]" />
 		<string id="WIP_Rv8mQ2d" text="Ich bin {CONVERSATION_HERO.FIRSTNAME}. Ich ziehe durch diese Lande und verkaufe meine Dienste an jeden, der dafür bezahlt." />
 		<string id="WIP_kor3KeW" text="Im Jahr {YEAR} von {LEADER} in den Adelsstand von {CLAN} erhoben, nach {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}Jahren{?}Jahr{\?} Dienst, {?}{\?}{WON} gewonnenen {?WON_PLURAL}Schlachten{?}Schlacht{\?} und {DEFEATED} besiegten {?DEFEATED_PLURAL}Feinden{?}Feind{\?}{?HAS_PLACE}, vor allem in der Schlacht bei {PLACE}{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Besiegt:" />

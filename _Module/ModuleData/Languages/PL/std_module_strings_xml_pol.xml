@@ -193,6 +193,9 @@
 		<string id="wp_other_hero_menu_npc" text="Dobrze – z kim chcesz porozmawiać?" />
 		<string id="WIP_Fq3kT9z" text="Chodź za mną" />
 		<string id="WIP_mL7xP2c" text="Ten bohater chodzi z tobą po miastach, zamkach i wioskach (ulice i karczma)." />
+		<string id="WIP_G8N3v8p" text="Małżeństwo z: {PARTNER}." />
+		<string id="WIP_0stIDNc" text="Małżeństwo z: {PARTNER}. Można ich zatrudnić tylko razem." />
+		<string id="WIP_EUjEYUe" text="Małżeństwo z: {PARTNER}. Zostają lub odchodzą razem." />
 		<string id="WP_TOOLTIP_ROLES" text="Role" />
 		<string id="WIP_fX0toXb" text="Kontrakty" />
 		<string id="WIP_DY8fQsv" text="Mnożnik ceny zatrudnienia" />
@@ -224,6 +227,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} odchodzi ze służby klanu {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} nadaje {WANDERER} szlachectwo klanu {CLAN}." />
 		<string id="WIP_xTWQy13" text="Nie pójdę za tobą. Znajdź kogoś innego." />
+		<string id="WIP_m4Tq8Vb" text="Jeśli odejdę, {PARTNER} odejdzie ze mną. Ślubowaliśmy, że się nie rozstaniemy. Czy zrobiliśmy coś złego?[ib:closed]" />
 		<string id="WIP_Rv8mQ2d" text="Jestem {CONVERSATION_HERO.FIRSTNAME}. Wędruję po tych ziemiach i sprzedaję swoje umiejętności każdemu, kto za nie zapłaci." />
 		<string id="WIP_kor3KeW" text="Szlachectwo klanu {CLAN} nadane przez {LEADER} w roku {YEAR} za zasługi: {?HAS_YEARS}lat służby — {YEARS}, {?}{\?}wygranych bitew — {WON}, pokonanych wrogów — {DEFEATED}{?HAS_PLACE}; najważniejsza bitwa — {PLACE} (okolice){?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Pokonani:" />

@@ -5,7 +5,7 @@ Hiring, contracts and wages stay with Nobles and Wanderers in AI Parties.
 
 - Everything is in one public static class: `WanderersInParties.WanderersIntegration`, in the assembly `NoblesAndWanderersInAIParties`.
 - You do not need our DLL. The calls only use types of the game and of .NET, so you can find them by name. Without our mod your mod just goes on.
-- Calls may be added, but none is ever changed or removed. `ApiVersion` is 1 (since v1.5.8.0).
+- Calls may be added, but none is ever changed or removed. `ApiVersion` is 2 (since v1.5.8.2). Version 1 (v1.5.8.0) had no settings to ask for.
 - No call throws.
 
 ## Send a wanderer away
@@ -31,6 +31,8 @@ bool IsLeaving(Hero hero)
 - `inAnger`: he does not work for that clan again for one year. **Ask for the release first and lower the relation afterwards.** Below -10 he would leave by himself, and then
   the reason is `BadRelation` and not `Request`.
 - Asking twice does no harm. A second call in anger makes him angry.
+- **Married wanderers** (since `ApiVersion` 2): a spouse hired by the same clan leaves with him, on the same day and to the same town. `Released` means both have left, `Pending` that one of them can't leave yet, so both wait.
+  Each gets notices of his own with the same reason. Only the one you asked for is angry. Children are left to the mod that made the marriage.
 
 ## Listen
 
@@ -46,8 +48,8 @@ Your listener gets the kind, the wanderer, the clan and the reason.
 | `Hired` | A clan hired him, the player's included. | empty |
 | `Leaving` | He will leave but has to wait. Nothing is sent when he can go at once. | as for `Left` |
 | `Left` | His clan is gone now. | `Request` (this API), `UnpaidWages`, `ContractEnded`, `OverLimit` (his clan had too many wanderers), `MinorFaction`, `ClanDestroyed`, `BadRelation`, `Dismissed`, `BecameLord` (the player gave him a clan of his own), `Other` (another mod or a quest) |
-| `Promoted` | He was raised to a lord of the clan he worked for. | `Merit` (an AI clan), `Chosen` (by the player), `Family` (the player's family) |
-| `ReleaseEnded` | He was leaving, but it will not happen any more. | `Died`, `BecameLord`, `OtherClan` (another clan has him now) |
+| `Promoted` | He was raised to a lord of the clan he worked for. | `Merit` (an AI clan), `Chosen` (by the player), `Family` (the player's family), `Partner` (his spouse was raised) |
+| `ReleaseEnded` | He was leaving, but it will not happen any more. | `Died`, `BecameLord`, `OtherClan` (another clan has him now), `PartnerIsNoble` (his spouse is a noble of the clan now, so he stays) |
 
 - After `Leaving` comes either `Left` or `ReleaseEnded`, never both.
 - When `Left` comes he is already in the town he went to: `wanderer.CurrentSettlement`. It is `null` when somebody hired him in the meantime, or when another mod or a quest took him out of the clan and he is on his way.
@@ -55,6 +57,18 @@ Your listener gets the kind, the wanderer, the clan and the reason.
 - There is no notice when a wanderer dies, unless he was leaving. The game has an event for that.
 - `ReleaseEnded` is also missing for wanderers who were already leaving in a save from before v1.5.8.0.
 - New kinds and reasons may come, so ignore a kind you do not know, and treat a reason you do not know like `Other`.
+
+## Ask for our settings
+
+```csharp
+bool IsWandererContinuityEnabled()
+bool IsTavernCultureMatchEnabled()
+```
+
+For mods that move or remove free wanderers. Both tell you what the player has set right now, so ask each time. Since `ApiVersion` 2.
+
+- `IsWandererContinuityEnabled`: no free wanderer disappears by himself while this is on. Please don't remove any either.
+- `IsTavernCultureMatchEnabled`: we replace the game's random swap of wanderers between towns (`CompanionsCampaignBehavior.SwapCompanions`). They move to towns of their own culture instead, and patches on that method may not run.
 
 ## Good to know
 
@@ -94,6 +108,8 @@ internal static class Wanderers
         Find<Func<string, Action<string, Hero, Clan, string>, bool>>("RegisterListener");
 
     internal static readonly Func<string, bool>? RemoveListener = Find<Func<string, bool>>("RemoveListener");
+    internal static readonly Func<bool>? IsWandererContinuityEnabled = Find<Func<bool>>("IsWandererContinuityEnabled");
+    internal static readonly Func<bool>? IsTavernCultureMatchEnabled = Find<Func<bool>>("IsTavernCultureMatchEnabled");
 
     private static T? Find<T>(string name) where T : Delegate =>
         Api?.GetMethod(name, BindingFlags.Public | BindingFlags.Static) is { } method ? Delegate.CreateDelegate(typeof(T), method, throwOnBindFailure: false) as T : null;

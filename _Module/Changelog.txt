@@ -1,4 +1,17 @@
-﻿WIP v1.5.8.1 :
+﻿WIP v1.5.8.2 :
+
+- Married wanderers now stay together. Bellum Civile lets them marry.
+   AI lords hire both or nobody. They need room and gold for both, but one useful partner is enough.
+   When one leaves a clan, the other goes too, on the same day and to the same town. If one of them has to wait, both wait.
+   When an AI lord raises a wanderer to the nobility, his or her spouse becomes a noble too. The same happens when you do it.
+   A wanderer who is married to a noble of the clan stays there, unless you dismiss them.
+- A married companion tells you that the partner leaves too, before you dismiss them.
+- Married wanderers now have a marriage icon on their portrait in the town menu, and couples stand side by side. Point at one to see to whom they are married.
+   Your married companions have the same icon in the clan screen.
+- When you give a companion a clan of their own, the spouse goes with them.
+- Children of hired wanderers no longer keep an AI clan from raising wanderers to the nobility.
+
+WIP v1.5.8.1 :
 
 - Ready for the companion loyalty of Bellum Civile 1.5.11.
    While its loyalty system is on, it decides when your companions leave you. Wanderers of AI clans then leave when their relation with the clan leader falls below -40.

@@ -47,6 +47,10 @@ internal static class VanillaIds
     // LordConversationsCampaignBehavior: the wanderer's answer to "I can use someone like you in my company."
     internal const string CompanionHireToken = "companion_hire";
 
+    // CompanionRolesCampaignBehavior: the companion's answer to a dismissal, and what the player can say then.
+    internal const string CompanionFireToken = "companion_fire";
+    internal const string CompanionFireAnswerToken = "companion_fire2";
+
     // War Sails (NavalDLC NavalPerks): governor perks that don't work in every town and castle.
     internal const string MasterShipwrightPerk = "MasterShipwright";
     internal const string SalvagePerk = "Salvage";

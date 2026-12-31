@@ -9,7 +9,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: Yearly merit promotion: on the first day of summer each AI clan leader may raise his best-serving wanderer to the nobility (years of service, battles won, enemies defeated; a party role or leading a party halves the battle requirements), below the clan's family size cap | gate: managed AI clans, one promotion per clan per year
+// WIP-FEATURE: Yearly merit promotion: on the first day of summer each AI clan leader may raise his best-serving wanderer to the nobility (years of service, battles won, enemies defeated; a party role or leading a party halves the battle requirements), below the clan's family size cap; a hired spouse is raised, too | gate: managed AI clans, one promotion per clan per year
 internal class PromotionService
 {
     private readonly EquipmentService _equipmentService;
@@ -25,7 +25,7 @@ internal class PromotionService
         BattleRecordsBehavior? battles = BattleRecordsBehavior.Instance;
         Hero leader = clan.Leader;
         if (records == null || battles == null || leader == null || !leader.IsAlive || leader.IsChild) return;
-        if (records.PromotedThisYear(clan) || clan.AliveLords.Count >= GetNobleCap(clan)) return;
+        if (records.PromotedThisYear(clan) || CountNobles(clan) >= GetNobleCap(clan)) return;
 
         Hero? best = null;
         List<Hero> wanderers = ClanRules.GetWanderers(clan);
@@ -43,6 +43,17 @@ internal class PromotionService
 
         if (ModSettings.ShowPromotionMessages)
             InformationManager.DisplayMessage(new InformationMessage(Texts.PromotionMessage(leader.Name, fullName, clan.Name).ToString()));
+    }
+
+    // Without the children of hired wanderers, whom Bellum Civile makes lords, too.
+    private static int CountNobles(Clan clan)
+    {
+        int count = 0;
+        for (int i = 0; i < clan.AliveLords.Count; i++)
+        {
+            if (!Households.IsChildOfHired(clan.AliveLords[i])) count++;
+        }
+        return count;
     }
 
     // Living lords of the clan, children included, must stay below this (vanilla's birth soft cap unless overridden).
@@ -99,8 +110,21 @@ internal class PromotionService
         return worst;
     }
 
-    // AI and player promotions write the same record (encyclopedia line). The contract ends.
+    // AI and player promotions write the same record (encyclopedia line). The contract ends. A hired spouse becomes a noble with him;
+    // one who is held or in a battle right now stays a wanderer of the clan.
     internal void Promote(Hero wanderer, Clan clan, Hero leader, bool countsForClanYear)
+    {
+        Hero? partner = Households.GetHiredPartner(wanderer);
+        PromoteOne(wanderer, clan, leader, countsForClanYear, countsForClanYear ? PromotionReasons.Merit : PromotionReasons.Chosen);
+        if (partner == null || !partner.IsActive || partner.IsChild || !EligibilityChecker.CanTransferHero(partner) || EligibilityChecker.IsHeld(partner)) return;
+
+        TextObject partnerName = partner.Name;
+        PromoteOne(partner, clan, leader, false, PromotionReasons.Partner);
+        if (clan == Clan.PlayerClan || ModSettings.ShowPromotionMessages)
+            InformationManager.DisplayMessage(new InformationMessage(Texts.PromotionMessage(leader.Name, partnerName, clan.Name).ToString()));
+    }
+
+    private void PromoteOne(Hero wanderer, Clan clan, Hero leader, bool countsForClanYear, string reason)
     {
         ServiceRecordsBehavior? records = ServiceRecordsBehavior.Instance;
         BattleRecordsBehavior? battles = BattleRecordsBehavior.Instance;
@@ -114,7 +138,7 @@ internal class PromotionService
 
         PromoteWandererToNoble(wanderer, clan);
         WanderersInPartiesBehavior.Instance?.Contracts.EndRelease(wanderer, ReleaseEndReasons.BecameLord);
-        ServiceNotices.Raise(NoticeKinds.Promoted, wanderer, clan, countsForClanYear ? PromotionReasons.Merit : PromotionReasons.Chosen);
+        ServiceNotices.Raise(NoticeKinds.Promoted, wanderer, clan, reason);
     }
 
     private void PromoteWandererToNoble(Hero wanderer, Clan clan)

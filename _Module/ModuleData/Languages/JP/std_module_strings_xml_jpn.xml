@@ -193,6 +193,9 @@
 		<string id="wp_other_hero_menu_npc" text="わかりました。誰と話しますか？" />
 		<string id="WIP_Fq3kT9z" text="ついて来い" />
 		<string id="WIP_mL7xP2c" text="この英雄は都市、城、村のシーン（街路と酒場）であなたと一緒に歩きます。" />
+		<string id="WIP_G8N3v8p" text="{PARTNER}と結婚しています。" />
+		<string id="WIP_0stIDNc" text="{PARTNER}と結婚しています。二人は一緒にしか雇えません。" />
+		<string id="WIP_EUjEYUe" text="{PARTNER}と結婚しています。二人は残るのも去るのも一緒です。" />
 		<string id="WP_TOOLTIP_ROLES" text="役職" />
 		<string id="WIP_fX0toXb" text="契約" />
 		<string id="WIP_DY8fQsv" text="雇用価格倍率" />
@@ -224,6 +227,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER}が{CLAN}を去りました。" />
 		<string id="WIP_3qYiic1" text="{LEADER}が{WANDERER}を{CLAN}の貴族に昇格させました。" />
 		<string id="WIP_xTWQy13" text="あなたには従わない。他を当たってくれ。" />
+		<string id="WIP_m4Tq8Vb" text="私が去るなら、{PARTNER}も一緒に行きます。決して離れないと誓い合ったのです。私たちが何か間違ったことをしましたか？[ib:closed]" />
 		<string id="WIP_Rv8mQ2d" text="{CONVERSATION_HERO.FIRSTNAME}だ。この地を渡り歩き、金を払う者に腕を売っている。" />
 		<string id="WIP_kor3KeW" text="{YEAR}年、{?HAS_YEARS}{YEARS}年の奉仕、{?}{\?}{WON}回の戦闘勝利、{DEFEATED}人の敵の撃破{?HAS_PLACE}（特に{PLACE}付近の戦い）{?}{\?}を経て、{LEADER}により{CLAN}の貴族に昇格した。" />
 		<string id="WIP_DGzHJu6" text="撃破数:" />

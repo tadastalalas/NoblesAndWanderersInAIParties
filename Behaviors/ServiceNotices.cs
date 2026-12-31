@@ -36,6 +36,7 @@ internal static class ReleaseEndReasons
     internal const string Died = "Died";
     internal const string BecameLord = "BecameLord";
     internal const string OtherClan = "OtherClan";
+    internal const string PartnerIsNoble = "PartnerIsNoble";
 }
 
 // Part of the public API: never rename.
@@ -44,6 +45,7 @@ internal static class PromotionReasons
     internal const string Merit = "Merit";
     internal const string Chosen = "Chosen";
     internal const string Family = "Family";
+    internal const string Partner = "Partner";
 }
 
 // WIP-FEATURE: Other mods hear about hires, departures and promotions of wanderers (WanderersIntegration.RegisterListener) | gate: always

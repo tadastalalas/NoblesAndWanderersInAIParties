@@ -9,6 +9,9 @@ internal static class Texts
     public static readonly TextObject ModName = new(Ids.ModName);
     #endregion
 
+    // Set for {PARTNER} in Ids.PartnerLeavesToo and Ids.Married*.
+    internal const string PartnerVariable = "PARTNER";
+
     #region Notifications
     internal static TextObject RecruitMessage(TextObject lord, TextObject wanderer, TextObject settlement) =>
         new TextObject(Ids.RecruitMessage).SetTextVariable("LORD", lord).SetTextVariable("WANDERER", wanderer).SetTextVariable("SETTLEMENT", settlement);
@@ -85,6 +88,12 @@ internal static class Texts
     #region Clan screen
     public static readonly TextObject FollowMe = new(Ids.FollowMe);
     public static readonly TextObject FollowMeHint = new(Ids.FollowMeHint);
+    #endregion
+
+    #region Married wanderers
+    internal static TextObject MarriedTo(TextObject partner) => new TextObject(Ids.MarriedTo).SetTextVariable(PartnerVariable, partner);
+    internal static TextObject MarriedHiredTogether(TextObject partner) => new TextObject(Ids.MarriedHiredTogether).SetTextVariable(PartnerVariable, partner);
+    internal static TextObject MarriedStayTogether(TextObject partner) => new TextObject(Ids.MarriedStayTogether).SetTextVariable(PartnerVariable, partner);
     #endregion
 
     #region Party tooltip
@@ -334,6 +343,10 @@ internal static class Texts
         public const string HireRefusal = "{=WIP_xTWQy13}I won't follow you. Find someone else.";
         #endregion
 
+        #region Dismissal
+        public const string PartnerLeavesToo = "{=WIP_m4Tq8Vb}If I go, {PARTNER} goes with me. We made a vow not to part. Did we do something wrong?[ib:closed]";
+        #endregion
+
         #region Wanderer introduction
         public const string WandererIntroduction = "{=WIP_Rv8mQ2d}I am {CONVERSATION_HERO.FIRSTNAME}. I travel these lands and sell my skills to whoever pays for them.";
         #endregion
@@ -399,6 +412,12 @@ internal static class Texts
         #region Clan screen
         public const string FollowMe = "{=WIP_Fq3kT9z}Follow Me";
         public const string FollowMeHint = "{=WIP_mL7xP2c}This hero walks with you through town, castle and village scenes (streets and tavern).";
+        #endregion
+
+        #region Married wanderers
+        public const string MarriedTo = "{=WIP_G8N3v8p}Married to {PARTNER}.";
+        public const string MarriedHiredTogether = "{=WIP_0stIDNc}Married to {PARTNER}. They can only be hired together.";
+        public const string MarriedStayTogether = "{=WIP_EUjEYUe}Married to {PARTNER}. They stay or leave together.";
         #endregion
 
         #region Party tooltip

@@ -193,6 +193,9 @@
 		<string id="wp_other_hero_menu_npc" text="很好——您想和誰交談？" />
 		<string id="WIP_Fq3kT9z" text="跟我來" />
 		<string id="WIP_mL7xP2c" text="這名英雄會陪你走過城鎮、城堡和村莊場景（街道和酒館）。" />
+		<string id="WIP_G8N3v8p" text="配偶：{PARTNER}。" />
+		<string id="WIP_0stIDNc" text="配偶：{PARTNER}。兩人只能一起招募。" />
+		<string id="WIP_EUjEYUe" text="配偶：{PARTNER}。兩人同去同留。" />
 		<string id="WP_TOOLTIP_ROLES" text="職務" />
 		<string id="WIP_fX0toXb" text="合約" />
 		<string id="WIP_DY8fQsv" text="招募價格倍率" />
@@ -224,6 +227,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER}不再為{CLAN}效力。" />
 		<string id="WIP_3qYiic1" text="{LEADER}將{WANDERER}冊封為{CLAN}的貴族。" />
 		<string id="WIP_xTWQy13" text="我不會追隨你。去找別人吧。" />
+		<string id="WIP_m4Tq8Vb" text="我若離開，{PARTNER}也會跟我一起走。我們發過誓永不分離。是我們做錯了什麼嗎？[ib:closed]" />
 		<string id="WIP_Rv8mQ2d" text="我是{CONVERSATION_HERO.FIRSTNAME}。我遊歷這片土地，誰付錢，我就為誰效力。" />
 		<string id="WIP_kor3KeW" text="{YEAR}年，在{?HAS_YEARS}服役{YEARS}年、{?}{\?}贏得{WON}場戰鬥、擊敗{DEFEATED}名敵人{?HAS_PLACE}（尤其是在{PLACE}附近的戰鬥中）{?}{\?}之後，由{LEADER}冊封為{CLAN}的貴族。" />
 		<string id="WIP_DGzHJu6" text="擊敗數：" />

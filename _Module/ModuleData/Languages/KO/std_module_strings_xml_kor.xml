@@ -193,6 +193,9 @@
 		<string id="wp_other_hero_menu_npc" text="좋습니다. 누구와 이야기하시겠습니까?" />
 		<string id="WIP_Fq3kT9z" text="따라오시오" />
 		<string id="WIP_mL7xP2c" text="이 영웅은 도시, 성, 마을 장면(거리와 선술집)에서 당신과 함께 걷습니다." />
+		<string id="WIP_G8N3v8p" text="배우자: {PARTNER}." />
+		<string id="WIP_0stIDNc" text="배우자: {PARTNER}. 두 사람은 함께만 고용할 수 있습니다." />
+		<string id="WIP_EUjEYUe" text="배우자: {PARTNER}. 두 사람은 남든 떠나든 함께합니다." />
 		<string id="WP_TOOLTIP_ROLES" text="역할" />
 		<string id="WIP_fX0toXb" text="계약" />
 		<string id="WIP_DY8fQsv" text="고용 가격 배율" />
@@ -224,6 +227,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER}이(가) {CLAN}을(를) 떠났습니다." />
 		<string id="WIP_3qYiic1" text="{LEADER}이(가) {WANDERER}을(를) {CLAN}의 귀족으로 승격시켰습니다." />
 		<string id="WIP_xTWQy13" text="당신을 따르지 않겠습니다. 다른 사람을 찾아보세요." />
+		<string id="WIP_m4Tq8Vb" text="제가 떠나면 {PARTNER}도 함께 떠납니다. 우리는 헤어지지 않기로 맹세했습니다. 저희가 뭔가 잘못했습니까?[ib:closed]" />
 		<string id="WIP_Rv8mQ2d" text="저는 {CONVERSATION_HERO.FIRSTNAME}입니다. 이 땅을 떠돌며 값을 치르는 이에게 제 솜씨를 팝니다." />
 		<string id="WIP_kor3KeW" text="{YEAR}년, {?HAS_YEARS}{YEARS}년의 복무, {?}{\?}{WON}번의 전투 승리, {DEFEATED}명의 적 격파{?HAS_PLACE}(특히 {PLACE} 근처 전투){?}{\?} 끝에 {LEADER}에 의해 {CLAN}의 귀족으로 승격되었다." />
 		<string id="WIP_DGzHJu6" text="쓰러뜨린 적:" />

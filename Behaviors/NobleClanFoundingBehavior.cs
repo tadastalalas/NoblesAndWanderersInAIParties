@@ -11,7 +11,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: A lord of the player's clan who is not the player's family can found his own clan through vanilla's "I wish to reward you for your services"; his spouse and descendants in the player's clan go with him, and the player's clan members in the parties that leave return to the main party | gate: always (any clan vanilla creates for a former companion of the player)
+// WIP-FEATURE: A lord of the player's clan who is not the player's family can found his own clan through vanilla's "I wish to reward you for your services"; his spouse and descendants in the player's clan go with him, a spouse who is a companion of the player becomes a noble, and the player's clan members in the parties that leave return to the main party | gate: always (any clan vanilla creates for a former companion of the player)
 public sealed class NobleClanFoundingBehavior : CampaignBehaviorBase
 {
     public override void RegisterEvents() =>
@@ -87,6 +87,13 @@ public sealed class NobleClanFoundingBehavior : CampaignBehaviorBase
             if (home != null) EnterSettlementAction.ApplyForCharacterOnly(hero, home);
         }
 
+        if (hero.IsPlayerCompanion)
+        {
+            // As the game does it with the founder.
+            HeroCleanupUtility.AbandonAlleys(hero);
+            RemoveCompanionAction.ApplyByByTurningToLord(Clan.PlayerClan, hero);
+            hero.SetNewOccupation(Occupation.Lord);
+        }
         hero.Clan = clan;
     }
 

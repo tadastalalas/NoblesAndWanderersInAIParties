@@ -26,6 +26,9 @@ internal static partial class Balance
         internal const int LeaveRelationWithBellum = -40;
         internal static int AngerDays => CampaignTime.DaysInYear;
 
+        // Companion slots a married couple needs.
+        internal const int CoupleSlots = 2;
+
         // The clan leader's party may hold this many times the normal party share of wanderers.
         internal const int LeaderPartyShareFactor = 2;
     }

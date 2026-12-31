@@ -16,7 +16,7 @@ using WanderersInParties.Diagnostics;
 namespace WanderersInParties.Behaviors;
 
 // WIP-FEATURE: Wanderer contracts: seasonal reviews (unpaid wages, clan over its companion limit), summer renewals (paid again by the lord who leads the clan party he rides with, else the clan leader, when the wanderer still has a reason, such as leading a party, and the payer can afford him), wanderers of minor factions and destroyed clans go home (a prisoner once he is free); no random firing; repairs a wanderer held prisoner without a clan and one left with no party and no settlement (load + hourly) | gate: managed AI clans
-// WIP-FEATURE: One way out of a clan for every wanderer, the player's companions included (reviews, dismissal, bad relation, WanderersIntegration.RequestRelease): he keeps his gear and goes home, or waits until he can leave | gate: always
+// WIP-FEATURE: One way out of a clan for every wanderer, the player's companions included (reviews, dismissal, bad relation, WanderersIntegration.RequestRelease): he keeps his gear and goes home, or waits until he can leave; a couple leaves together, on the same day and to the same town | gate: always
 internal class ContractService
 {
     private readonly PromotionService _promotionService;
@@ -122,52 +122,101 @@ internal class ContractService
         }
     }
 
+    private readonly struct Renewal(Hero wanderer, Hero payer, int price)
+    {
+        internal Hero Wanderer { get; } = wanderer;
+        internal Hero Payer { get; } = payer;
+        internal int Price { get; } = price;
+    }
+
     // Expired contracts: renewed and paid again when the wanderer leads a party, holds a party role, governs a fief or is a fighter, the lord
     // he serves now (leader of the clan party he rides with; the clan leader when that is no lord or he rides in none) can afford him under the gold-share rule
     // and he doesn't refuse; otherwise he goes home. No fallback to the clan leader when the party leader can't pay.
+    // A couple is judged once: the reason of one is enough for both, and whoever pays for both must afford both.
     private void RenewContracts(Clan clan, ServiceRecordsBehavior records)
     {
         List<Hero> wanderers = ClanRules.GetWanderers(clan);
         for (int i = 0; i < wanderers.Count; i++)
         {
             Hero w = wanderers[i];
-            records.EnsureContract(w);
-            if (!records.IsContractExpired(w)) continue;
+            // He may have left with his partner a moment ago.
+            if (w.CompanionOf != clan || IsLeaving(w)) continue;
 
-            Hero? payer = ServiceRecordsBehavior.GetServedLord(w) ?? clan.Leader;
-            if (payer == null) continue;
+            // One who is leaving takes his partner along at his next try: nobody is paid again.
+            Hero? partner = Households.GetHiredPartner(w);
+            if (partner != null && IsLeaving(partner)) continue;
 
-            bool reason = w.IsPartyLeader || HireReasons.HoldsPartyRole(w) || GovernorRules.IsOnDuty(w) || HireReasons.IsFighter(w);
-            int price = HiringPrice.GetAiPrice(w, payer, payer.PartyBelongedTo ?? w.PartyBelongedTo);
-            if (reason && !HiringPrice.Refuses(w, payer) && HiringPrice.CanAfford(payer, price))
+            List<Renewal> due = [];
+            AddIfExpired(due, w, clan, records);
+            if (partner != null) AddIfExpired(due, partner, clan, records);
+            if (due.Count == 0) continue;
+
+            bool reason = HasReasonToRenew(w) || (partner != null && HasReasonToRenew(partner));
+            if (reason && CanRenew(due))
             {
-                GiveGoldAction.ApplyBetweenCharacters(payer, w, price);
-                records.RenewContract(w);
-                if (WipLog.IsDebugEnabled) WipLog.Debug($"{payer.Name} renewed the contract of {w.Name} for {price} gold.");
+                for (int j = 0; j < due.Count; j++)
+                {
+                    GiveGoldAction.ApplyBetweenCharacters(due[j].Payer, due[j].Wanderer, due[j].Price);
+                    records.RenewContract(due[j].Wanderer);
+                    if (WipLog.IsDebugEnabled) WipLog.Debug($"{due[j].Payer.Name} renewed the contract of {due[j].Wanderer.Name} for {due[j].Price} gold.");
+                }
                 continue;
             }
 
-            if (WipLog.IsDebugEnabled) WipLog.Debug($"Contract of {w.Name} with {clan.Name} not renewed (reason {reason}, price {price}, payer gold {payer.Gold}).");
-            Depart(w, LeaveReasons.ContractEnded);
+            Renewal first = due[0];
+            if (WipLog.IsDebugEnabled) WipLog.Debug($"Contract of {first.Wanderer.Name} with {clan.Name} not renewed (reason {reason}, price {first.Price}, payer gold {first.Payer.Gold}, contracts ended {due.Count}).");
+            Depart(first.Wanderer, LeaveReasons.ContractEnded);
         }
     }
 
+    private static void AddIfExpired(List<Renewal> due, Hero w, Clan clan, ServiceRecordsBehavior records)
+    {
+        records.EnsureContract(w);
+        Hero? payer = ServiceRecordsBehavior.GetServedLord(w) ?? clan.Leader;
+        if (payer == null || !records.IsContractExpired(w)) return;
+        due.Add(new Renewal(w, payer, HiringPrice.GetAiPrice(w, payer, payer.PartyBelongedTo ?? w.PartyBelongedTo)));
+    }
+
+    private static bool HasReasonToRenew(Hero w) =>
+        w.IsPartyLeader || HireReasons.HoldsPartyRole(w) || GovernorRules.IsOnDuty(w) || HireReasons.IsFighter(w);
+
+    private static bool CanRenew(List<Renewal> due)
+    {
+        for (int i = 0; i < due.Count; i++)
+        {
+            Hero payer = due[i].Payer;
+            long sum = 0;
+            for (int j = 0; j < due.Count; j++)
+            {
+                if (due[j].Payer == payer) sum += due[j].Price;
+            }
+            if (HiringPrice.Refuses(due[i].Wanderer, payer) || !HiringPrice.CanAfford(payer, sum)) return false;
+        }
+        return true;
+    }
+
     // A clan over its companion limit (e.g. a new leader without the perks) lets its lowest-merit wanderer go, one per review;
-    // one who governs only when all others lead parties, a party leader only when there is nobody else.
+    // one who governs only when all others lead parties, a party leader only when there is nobody else. A couple counts as its better
+    // member and with the duties of both; one married to a noble of the clan is never chosen.
     private void TrimOverLimit(Clan clan)
     {
         List<Hero> wanderers = ClanRules.GetWanderers(clan);
         if (wanderers.Count <= clan.CompanionLimit) return;
 
-        List<Hero> offDuty = [], notLeading = [];
+        List<Hero> all = [], offDuty = [], notLeading = [];
         for (int i = 0; i < wanderers.Count; i++)
         {
-            if (wanderers[i].IsPartyLeader) continue;
-            notLeading.Add(wanderers[i]);
-            if (!GovernorRules.IsOnDuty(wanderers[i])) offDuty.Add(wanderers[i]);
+            Hero w = wanderers[i];
+            Hero? partner = Households.GetHiredPartner(w);
+            if (Households.IsMarriedToNoble(w) || (partner != null && PromotionService.FindLowestMerit([partner, w]) == w)) continue;
+
+            all.Add(w);
+            if (w.IsPartyLeader || partner?.IsPartyLeader == true) continue;
+            notLeading.Add(w);
+            if (!GovernorRules.IsOnDuty(w) && (partner == null || !GovernorRules.IsOnDuty(partner))) offDuty.Add(w);
         }
 
-        Hero? worst = PromotionService.FindLowestMerit(offDuty.Count > 0 ? offDuty : notLeading.Count > 0 ? notLeading : wanderers);
+        Hero? worst = PromotionService.FindLowestMerit(offDuty.Count > 0 ? offDuty : notLeading.Count > 0 ? notLeading : all);
         if (worst != null) Depart(worst, LeaveReasons.OverLimit);
     }
 
@@ -219,6 +268,8 @@ internal class ContractService
     // siege and so on (HeroCleanupUtility.CleanupHeroRoles). While the player talks, fights or looks at another screen he isn't even
     // tried: other code still works with him then, so he goes on the next map tick. nextTick: the same, for callers inside a game event.
     // One who waits already doesn't leave twice; his anger is remembered.
+    // His partner in the same clan leaves with him: if one of them can't, both wait. One married to a noble of the clan stays, unless
+    // the player or another mod sends him away.
     internal bool Depart(Hero wanderer, string reason, bool inAnger = false, bool nextTick = false)
     {
         Clan? clan = wanderer.Clan;
@@ -237,25 +288,69 @@ internal class ContractService
             return false;
         }
 
+        if (StaysWithNoble(wanderer, reason))
+        {
+            if (WipLog.IsDebugEnabled) WipLog.Debug($"{wanderer.Name} stays in {clan.Name} ({reason}): married to {wanderer.Spouse.Name}.");
+            return false;
+        }
+
         Departure departure = new(clan.StringId, reason, inAnger);
         if (!nextTick && !IsPlayerBusy() && TryLeave(wanderer, departure)) return true;
 
         // Also when he was just tried: ProcessPending tells the player that he has to wait.
         _retryNextTick = true;
-        PendingCleanup.Add(wanderer);
-        Departures[wanderer.StringId] = departure.ToString();
-        ServiceNotices.Raise(NoticeKinds.Leaving, wanderer, clan, reason);
-        if (WipLog.IsDebugEnabled) WipLog.Debug($"{wanderer.Name} wants to leave {clan.Name} ({reason}) and waits.");
+        Wait(wanderer, clan, departure);
+        WaitWithPartner(wanderer, clan, reason);
         return false;
     }
+
+    private void Wait(Hero wanderer, Clan clan, Departure departure)
+    {
+        PendingCleanup.Add(wanderer);
+        Departures[wanderer.StringId] = departure.ToString();
+        ServiceNotices.Raise(NoticeKinds.Leaving, wanderer, clan, departure.Reason);
+        if (WipLog.IsDebugEnabled) WipLog.Debug($"{wanderer.Name} wants to leave {clan.Name} ({departure.Reason}) and waits.");
+    }
+
+    // The partner has an entry of his own (told, alley); his anger is his own, too.
+    private void WaitWithPartner(Hero wanderer, Clan clan, string reason)
+    {
+        Hero? partner = Households.GetHiredPartner(wanderer);
+        if (partner != null && !PendingCleanup.Contains(partner)) Wait(partner, clan, new Departure(clan.StringId, reason, false));
+    }
+
+    private static bool StaysWithNoble(Hero wanderer, string reason) =>
+        reason is LeaveReasons.ContractEnded or LeaveReasons.UnpaidWages or LeaveReasons.OverLimit or LeaveReasons.BadRelation or LeaveReasons.MinorFaction
+        && Households.IsMarriedToNoble(wanderer);
 
     // The history entry, the message and the notice come when he really leaves: he may die or be raised to a lord before.
     private bool TryLeave(Hero wanderer, Departure departure)
     {
+        Hero? partner = Households.GetHiredPartner(wanderer);
+        if (partner == null) return CanGo(wanderer, departure) && Leave(wanderer, departure);
+
+        Departure partnerDeparture = PendingCleanup.Contains(partner) ? GetDeparture(partner) : new Departure(departure.ClanId, departure.Reason, false);
+        if (!CanGo(wanderer, departure) || !CanGo(partner, partnerDeparture)) return false;
+
+        // The leader of a party last, so that he doesn't hand it to the one who leaves with him. The second follows the first
+        // to his town (HeroCleanupUtility.FindHome).
+        bool partnerFirst = wanderer.IsPartyLeader;
+        if (partnerFirst) Leave(partner, partnerDeparture);
+        bool left = Leave(wanderer, departure);
+        if (!partnerFirst) Leave(partner, partnerDeparture);
+        return left;
+    }
+
+    private static bool CanGo(Hero wanderer, Departure departure) =>
+        (!HeroCleanupUtility.RunsPlayerAlley(wanderer) || (departure.AlleyHour != Departure.NoAlley && CurrentHour >= departure.AlleyHour))
+        && HeroCleanupUtility.CanLeaveNow(wanderer);
+
+    private bool Leave(Hero wanderer, Departure departure)
+    {
         Clan? clan = wanderer.Clan;
-        if (HeroCleanupUtility.RunsPlayerAlley(wanderer) && (departure.AlleyHour == Departure.NoAlley || CurrentHour < departure.AlleyHour)) return false;
         if (!HeroCleanupUtility.CleanupHeroRoles(wanderer)) return false;
 
+        PendingCleanup.Remove(wanderer);
         // Somebody else took him out of the clan while he waited, without telling anybody.
         clan ??= FindClan(departure.ClanId);
         ServiceRecordsBehavior? records = ServiceRecordsBehavior.Instance;
@@ -334,6 +429,11 @@ internal class ContractService
             EndRelease(wanderer, ReleaseEndReasons.OtherClan);
             return;
         }
+        if (clan != null && StaysWithNoble(wanderer, departure.Reason))
+        {
+            EndRelease(wanderer, ReleaseEndReasons.PartnerIsNoble);
+            return;
+        }
         if (clan != null && IsPlayerBusy())
         {
             _retryNextTick = true;
@@ -341,8 +441,10 @@ internal class ContractService
         }
 
         if (clan == null) HeroCleanupUtility.TryReleasePrisoner(wanderer);
-        if (TryLeave(wanderer, departure)) PendingCleanup.Remove(wanderer);
-        else if (clan == Clan.PlayerClan) TellPlayer(wanderer, departure);
+        if (TryLeave(wanderer, departure)) return;
+        // Married while he waited, or a save from before couples left together.
+        if (clan != null) WaitWithPartner(wanderer, clan, departure.Reason);
+        if (clan == Clan.PlayerClan) TellPlayer(wanderer, departure);
     }
 
     // Once: he has to wait. One who runs an alley stays as long as the game keeps an alley whose leader died, so that the player can

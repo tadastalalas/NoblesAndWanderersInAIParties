@@ -193,6 +193,9 @@
 		<string id="wp_other_hero_menu_npc" text="Très bien – à qui voulez-vous parler ?" />
 		<string id="WIP_Fq3kT9z" text="Suivez-moi" />
 		<string id="WIP_mL7xP2c" text="Ce héros vous accompagne dans les scènes de ville, de château et de village (rues et taverne)." />
+		<string id="WIP_G8N3v8p" text="Mariage avec {PARTNER}." />
+		<string id="WIP_0stIDNc" text="Mariage avec {PARTNER}. Ils ne peuvent être recrutés qu'ensemble." />
+		<string id="WIP_EUjEYUe" text="Mariage avec {PARTNER}. Ils restent ou partent ensemble." />
 		<string id="WP_TOOLTIP_ROLES" text="Rôles" />
 		<string id="WIP_fX0toXb" text="Contrats" />
 		<string id="WIP_DY8fQsv" text="Multiplicateur du prix de recrutement" />
@@ -224,6 +227,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} a quitté le service de {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} a élevé {WANDERER} au rang de noble de {CLAN}." />
 		<string id="WIP_xTWQy13" text="Je ne vous suivrai pas. Trouvez quelqu'un d'autre." />
+		<string id="WIP_m4Tq8Vb" text="Si je pars, {PARTNER} part avec moi. Nous avons fait le serment de ne jamais nous quitter. Avons-nous fait quelque chose de mal ?[ib:closed]" />
 		<string id="WIP_Rv8mQ2d" text="Je suis {CONVERSATION_HERO.FIRSTNAME}. Je parcours ces terres et vends mes talents à quiconque veut bien les payer." />
 		<string id="WIP_kor3KeW" text="A rejoint la noblesse de {CLAN} sur décision de {LEADER} en {YEAR}, après {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}ans{?}an{\?} de service, {?}{\?}{WON} {?WON_PLURAL}batailles gagnées{?}bataille gagnée{\?} et {DEFEATED} {?DEFEATED_PLURAL}ennemis vaincus{?}ennemi vaincu{\?}{?HAS_PLACE}, notamment lors de la bataille près de {PLACE}{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Vaincus :" />

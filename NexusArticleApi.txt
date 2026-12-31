@@ -1,7 +1,7 @@
 [center][size=4]Let your mod [color=#93c47d]talk to the wanderers[/color] of Calradia.[/size]
 [size=3]Send one away from his clan. Hear who is hired, who leaves and who becomes a lord.[/size]
 
-[color=#93c47d][size=3]For modders. API version 1.[/size][/color][/center]
+[color=#93c47d][size=3]For modders. API version 2.[/size][/color][/center]
 
 [color=#ffff00][size=4]What this is[/size][/color]
    With [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/8600]Nobles and Wanderers in AI Parties[/url], AI clans hire wanderers too. This API lets your mod end such a service, also that of a companion of the player, and tells it what happens to wanderers.
@@ -44,6 +44,12 @@ internal static class Wanderers
     internal static readonly Func<string, bool>? RemoveListener =
         Find<Func<string, bool>>("RemoveListener");
 
+    internal static readonly Func<bool>? IsWandererContinuityEnabled =
+        Find<Func<bool>>("IsWandererContinuityEnabled");
+
+    internal static readonly Func<bool>? IsTavernCultureMatchEnabled =
+        Find<Func<bool>>("IsTavernCultureMatchEnabled");
+
     private static T? Find<T>(string name) where T : Delegate =>
         Api?.GetMethod(name, BindingFlags.Public | BindingFlags.Static) is { } method
             ? Delegate.CreateDelegate(typeof(T), method, throwOnBindFailure: false) as T
@@ -62,6 +68,7 @@ internal static class Wanderers
 [color=#93c47d]   In anger he doesn't work for that clan again for one year.[/color]
 [color=#ffd966]   A party or caravan he leads goes to somebody fit in it, else it disbands.[/color]
 [color=#93c47d]   IsLeaving(hero) tells you that he still waits, also after a save was loaded.[/color]
+[color=#ffd966]   A spouse hired by the same clan leaves with him. Released means both have left, Pending that one of them can't leave yet, so both wait. Each gets notices of his own. New in API version 2.[/color]
 
 [color=#6fa8dc][size=3]Example: a companion walks out[/size][/color]
 [code]private static void WalkOut(Hero companion)
@@ -99,6 +106,12 @@ private static void OnWanderer(string kind, Hero wanderer, Clan clan, string rea
 
    To stop it again, call RemoveListener with the same name, here "MyLoyaltyMod".
 
+[color=#ffff00][size=4]Does your mod move or remove free wanderers?[/size][/color]
+   Then ask for two settings of the player first. Ask each time, the player can change them. New in API version 2.
+
+[color=#b6d7a8]   IsWandererContinuityEnabled()[/color] - no free wanderer disappears by himself while this is on. Please don't remove any either.
+[color=#b6d7a8]   IsTavernCultureMatchEnabled()[/color] - wanderers move to towns of their own culture instead of the game's random swap. Patches on CompanionsCampaignBehavior.SwapCompanions may not run then.
+
 [color=#ffff00][size=4]All reasons[/size][/color]
    New ones may come, so treat a name you don't know like "some reason". Hired has no reason.
 
@@ -118,9 +131,11 @@ private static void OnWanderer(string kind, Hero wanderer, Clan clan, string rea
 [color=#b6d7a8]   Merit[/color] - raised by an AI clan.
 [color=#b6d7a8]   Chosen[/color] - raised by the player.
 [color=#b6d7a8]   Family[/color] - taken into the player's family.
+[color=#b6d7a8]   Partner[/color] - his spouse was raised, and he with her.
 
 [color=#6fa8dc][size=3]ReleaseEnded[/size][/color]
 [color=#b6d7a8]   Died[/color], [color=#b6d7a8]BecameLord[/color], [color=#b6d7a8]OtherClan[/color] - he died, became a lord, or works for another clan now.
+[color=#b6d7a8]   PartnerIsNoble[/color] - his spouse is a noble of the clan now, so he stays.
 
 [color=#ffff00][size=4]Good to know[/size][/color]
 [color=#ffd966]   Register in OnGameStart. In OnSubModuleLoad my DLL may not be loaded yet. Registering again with the same name replaces the first one, so doing it at every game start is fine.[/color]

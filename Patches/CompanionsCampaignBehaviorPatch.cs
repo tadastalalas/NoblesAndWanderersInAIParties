@@ -135,7 +135,7 @@ internal static class CompanionsCampaignBehaviorTryKillCompanionPatch
         for (int i = 0; i < heroes.Count; i++)
         {
             Hero h = heroes[i];
-            if (h.Template == template && h.IsWanderer && !h.HasMet && !BellumCompat.HasFreeFamily(h))
+            if (h.Template == template && h.IsWanderer && !h.HasMet && !Households.HasFreeFamily(h))
             {
                 hero = h;
                 break;
@@ -179,7 +179,7 @@ internal static class CompanionsCampaignBehaviorSwapCompanionsPatch
             foreach (Hero hero in town.Settlement.HeroesWithoutParty)
             {
                 if (hero.IsWanderer && hero.CompanionOf == null && town.Settlement.Culture != hero.Culture
-                    && !BellumCompat.HasFreeFamily(hero))
+                    && !Households.HasFreeFamily(hero))
                     candidates.Add((hero, town.Settlement));
             }
         }

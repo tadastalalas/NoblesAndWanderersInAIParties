@@ -193,6 +193,9 @@
 		<string id="wp_other_hero_menu_npc" text="Molto bene – con chi desiderate parlare?" />
 		<string id="WIP_Fq3kT9z" text="Seguimi" />
 		<string id="WIP_mL7xP2c" text="Questo eroe cammina con te nelle scene di città, castello e villaggio (strade e taverna)." />
+		<string id="WIP_G8N3v8p" text="Coniuge: {PARTNER}." />
+		<string id="WIP_0stIDNc" text="Coniuge: {PARTNER}. Possono essere assunti solo insieme." />
+		<string id="WIP_EUjEYUe" text="Coniuge: {PARTNER}. Restano o se ne vanno insieme." />
 		<string id="WP_TOOLTIP_ROLES" text="Ruoli" />
 		<string id="WIP_fX0toXb" text="Contratti" />
 		<string id="WIP_DY8fQsv" text="Moltiplicatore prezzo di assunzione" />
@@ -224,6 +227,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} ha lasciato il servizio di {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} ha elevato {WANDERER} alla nobiltà di {CLAN}." />
 		<string id="WIP_xTWQy13" text="Non vi seguirò. Trovatevi qualcun altro." />
+		<string id="WIP_m4Tq8Vb" text="Se me ne vado io, {PARTNER} viene con me. Abbiamo fatto voto di non separarci. Abbiamo fatto qualcosa di sbagliato?[ib:closed]" />
 		<string id="WIP_Rv8mQ2d" text="Sono {CONVERSATION_HERO.FIRSTNAME}. Viaggio per queste terre e vendo le mie capacità a chiunque le paghi." />
 		<string id="WIP_kor3KeW" text="Ha ottenuto la nobiltà di {CLAN} da {LEADER} nel {YEAR}, dopo {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}anni{?}anno{\?} di servizio, {?}{\?}{WON} {?WON_PLURAL}battaglie vinte{?}battaglia vinta{\?} e {DEFEATED} {?DEFEATED_PLURAL}nemici sconfitti{?}nemico sconfitto{\?}{?HAS_PLACE}, in particolare nella battaglia presso {PLACE}{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Sconfitti:" />

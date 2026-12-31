@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.CampaignSystem.ViewModelCollection;
 using TaleWorlds.Core.ViewModelCollection.Information;
 using TaleWorlds.Library;
@@ -63,6 +64,7 @@ internal static class TooltipRefresherCollectionPatch
     }
 }
 
+// WIP-FEATURE: Hero tooltip tells to whom a wanderer is married | gate: always (player knows his details or stands in the same settlement)
 // WIP-FEATURE: Hero tooltip (clan page, encyclopedia, nameplates) shows the party the hero rides in and his roles there | gate: always (hero alive in a party, player knows his details) | Postfix: appends Party and Role rows to vanilla's hero tooltip
 [HarmonyPatch(typeof(TooltipRefresherCollection), nameof(TooltipRefresherCollection.RefreshHeroTooltip))]
 internal static class TooltipRefresherCollectionRefreshHeroTooltipPatch
@@ -71,8 +73,13 @@ internal static class TooltipRefresherCollectionRefreshHeroTooltipPatch
     {
         if (propertyBasedTooltipVM == null || args == null || args.Length == 0) return;
         if (args[0] is not Hero hero || !hero.IsAlive || Campaign.Current == null) return;
+        bool isKnown = Campaign.Current.Models.InformationRestrictionModel.DoesPlayerKnowDetailsOf(hero);
+        Settlement? settlement = hero.CurrentSettlement;
+        if ((isKnown || (settlement != null && settlement == Hero.MainHero?.CurrentSettlement)) && CoupleMarks.GetText(hero) is TextObject married)
+            propertyBasedTooltipVM.AddProperty("", married.ToString(), 0, TooltipProperty.TooltipPropertyFlags.MultiLine);
+
         MobileParty? party = hero.PartyBelongedTo;
-        if (party == null || !Campaign.Current.Models.InformationRestrictionModel.DoesPlayerKnowDetailsOf(hero)) return;
+        if (party == null || !isKnown) return;
 
         List<TextObject> roles = [];
         if (party.LeaderHero == hero) roles.Add(Texts.RoleLeader);

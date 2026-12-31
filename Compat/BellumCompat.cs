@@ -11,7 +11,7 @@ namespace WanderersInParties.Compat;
 // WIP-FEATURE: Bellum Civile hostages are never moved into or out of parties | gate: Bellum Civile installed and its public BellumIntegration.GetHostageStatus present (probed; missing in older builds = no hostages known)
 // WIP-FEATURE: A hired wanderer leads a party only when Bellum Civile's clan can pay for him, and a party Bellum Civile retires gets no new leader | gate: Bellum Civile installed and its LordshipBehavior present and ready (probed; missing = no such check)
 // WIP-FEATURE: Bellum Civile's loyalty system decides when a companion of the player leaves over a bad relation, see BadRelationRule | gate: Bellum Civile installed and its public BellumIntegration.IsCompanionLoyaltyEnabled present (probed; missing = no loyalty system)
-// WIP-FEATURE: A free wanderer with a family is never hired alone, moved or removed; Bellum Civile takes care of the family | gate: Bellum Civile installed and its public BellumIntegration.GetRetainerHousehold present (probed; missing = no families known)
+// WIP-FEATURE: A free wanderer with a family is never hired without them, moved or removed; Bellum Civile takes care of the family | gate: Bellum Civile installed and its public BellumIntegration.GetRetainerHousehold present (probed; missing = no families known)
 internal static class BellumCompat
 {
     // The id of Bellum Civile's Harmony patches.
@@ -75,24 +75,25 @@ internal static class BellumCompat
         }
     }
 
-    // A wanderer without a clan whose spouse or children wait for work together with him.
-    internal static bool HasFreeFamily(Hero hero)
+    // The spouse and children who wait for work together with a wanderer without a clan.
+    internal static List<Hero> GetFreeFamily(Hero hero)
     {
+        List<Hero> family = [];
         Resolve();
-        if (_getHousehold == null || hero == null || hero.Clan != null) return false;
+        if (_getHousehold == null || hero == null || hero.Clan != null) return family;
         try
         {
             foreach (Hero member in _getHousehold(hero))
             {
-                if (member != hero) return true;
+                if (member != null && member != hero) family.Add(member);
             }
-            return false;
+            return family;
         }
         catch (Exception ex)
         {
             _getHousehold = null;
             WipLog.Error($"Bellum Civile {HouseholdMethodName} failed; families of free wanderers are not known any more.", ex);
-            return false;
+            return family;
         }
     }
 

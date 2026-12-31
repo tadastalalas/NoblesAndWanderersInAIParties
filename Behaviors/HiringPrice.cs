@@ -52,7 +52,8 @@ internal static class HiringPrice
         || ServiceRecordsBehavior.Instance?.LeftInAnger(wanderer, hirer.Clan) == true;
 
     // AI lords spend at most this share of their own gold on one hire (also on renewal).
-    internal static bool CanAfford(Hero payer, int price) => price <= payer.Gold * ModSettings.MaxHireGoldShare;
+    // long: the prices of a couple together.
+    internal static bool CanAfford(Hero payer, long price) => price <= payer.Gold * ModSettings.MaxHireGoldShare;
 
     private static float RelationFactor(int relation)
     {

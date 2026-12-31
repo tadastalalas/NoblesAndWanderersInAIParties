@@ -30,7 +30,7 @@ static class World {
     PlayerClan = NewClan("player_faction", "Playerclan"); C.PlayerDefaultFaction = PlayerClan; AiClan = NewClan("clan_ai", "Aiclan");
     Player = NewHero("main_hero", "Player", Occupation.Lord); game.PlayerTroop = Player.CharacterObject; Player.Clan = PlayerClan; PlayerClan._leader = Player;
     AiLeader = NewHero("lord_ai", "Ailord", Occupation.Lord); AiLeader.Clan = AiClan; AiClan._leader = AiLeader;
-    Home = NewTown("town_home", "Hometown"); Other = NewTown("town_other", "Othertown");
+    Home = NewTown("town_home", "Hometown"); Other = NewTown("town_other", "Othertown"); C._towns = new MBList<Town> { Home.Town, Other.Town }; C._castles = new MBList<Town>();
     Main = NewParty(PlayerClan, Player); C.MainParty = Main;
     var alley = new AlleyCampaignBehavior();
     var list = new List<CampaignBehaviorBase> { new ServiceRecordsBehavior(), new BattleRecordsBehavior(), new WanderersInPartiesBehavior(), new FollowPlayerBehavior(), alley, new CompanionRolesCampaignBehavior(), new CompanionDismissCampaignBehavior(), new HeroSpawnCampaignBehavior(), new ClanMemberRolesCampaignBehavior(), new PartyRolesCampaignBehavior(), new DefaultNotificationsCampaignBehavior(), new PartyConfigurationCampaignBehavior() };
@@ -67,6 +67,12 @@ static class World {
   public static void Siege(MobileParty p, bool on) { if (!on) { p._besiegerCamp = null; return; } var camp = Raw<BesiegerCamp>(); Set(camp, "SiegeEvent", Raw<SiegeEvent>()); p._besiegerCamp = camp; }
   public static void Tick() { C.MapTimeTracker.Tick(1f); C.CampaignEvents.Tick(0.1f); }
   public static void Hours(int n) { for (int i = 0; i < n; i++) { C.MapTimeTracker.Tick(3600f); C.CampaignEvents.Tick(0.1f); WanderersInPartiesBehavior.Instance.OnHourlyTick(); C.CampaignEvents.Tick(0.1f); } }
+  public static List<CampaignBehaviorBase> Ours() => ((CampaignBehaviorManager)C._campaignBehaviorManager)._campaignBehaviors.Where(b => b.GetType().Assembly == typeof(WanderersInPartiesBehavior).Assembly).ToList();
+  // First load with the mod: new behaviors, the save knows nothing of them, then the real event of the game.
+  public static void LoadWithoutOurData() {
+    var m = (CampaignBehaviorManager)C._campaignBehaviorManager; var fresh = m._campaignBehaviors.ToList(); var store = new CampaignBehaviorDataStore();
+    foreach (var b in Ours()) { C.CampaignEvents.RemoveListeners(b); var n = (CampaignBehaviorBase)Activator.CreateInstance(b.GetType()); store.LoadBehaviorData(n); n.RegisterEvents(); fresh[fresh.IndexOf(b)] = n; }
+    m._campaignBehaviors = fresh; foreach (var n in Ours()) AccessTools.Method(n.GetType(), "OnGameLoaded")?.Invoke(n, new object[] { null }); WanderersInPartiesBehavior.Instance._tavernManagement.OnGameLoaded(null); }
   // Save and load with the game's own store: new behaviors, filled from the saved data, the old ones no longer listen.
   public static void SaveAndLoad() {
     C.CampaignEvents.OnBeforeSave(); var store = new CampaignBehaviorDataStore(); var old = C._campaignBehaviorManager; var list = ((CampaignBehaviorManager)old)._campaignBehaviors;

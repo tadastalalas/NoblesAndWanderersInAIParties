@@ -29,6 +29,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
     private readonly NoblePromotionDialogHandler _nobleDialog;
     private readonly PartyMemberDialogHandler _partyMemberDialog;
     private readonly HireRefusalDialogHandler _hireRefusalDialog;
+    private readonly PartnerDialogHandler _partnerDialog;
     private readonly WandererIntroductionDialogHandler _wandererIntroductionDialog;
 
     private readonly ServiceNotices _notices = new();
@@ -59,6 +60,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         _nobleDialog = new NoblePromotionDialogHandler(_promotionService);
         _partyMemberDialog = new PartyMemberDialogHandler();
         _hireRefusalDialog = new HireRefusalDialogHandler();
+        _partnerDialog = new PartnerDialogHandler();
         _wandererIntroductionDialog = new WandererIntroductionDialogHandler();
 
         ModSettings.SetMcmButtons(_tavernManagement.RefreshAllTavernWanderers, _tavernManagement.ClearExcessWanderers);
@@ -95,6 +97,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         _nobleDialog.RegisterDialogs(starter);
         _partyMemberDialog.RegisterDialogs(starter);
         _hireRefusalDialog.RegisterDialogs(starter);
+        _partnerDialog.RegisterDialogs(starter);
         _wandererIntroductionDialog.RegisterDialogs(starter);
         _sessionLaunched = true;
     }
@@ -162,6 +165,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         try
         {
             GovernorCensus.LogDaily();
+            Households.ReuniteFreeCouples();
             if (ServiceRecordsBehavior.Instance?.TryStartSeasonReview() != true) return;
             _contractService.RunSeasonalReview();
             PartyIntegrity.ScanAll("right after the seasonal review");
@@ -203,7 +207,7 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         && (hero == hero.Clan.Leader || !ModSettings.OnlyClanLeadersCanHireWanderers)
         && !IsHostileOrRaiding(party, settlement) && !hero.Clan.IsRebelClan;
 
-    // At most one hire per visit: tavern/settlement wanderers and BE-SI village inn wanderers compete for it.
+    // At most one hire (or a married couple) per visit: tavern/settlement wanderers and BE-SI village inn wanderers compete for it.
     private void TryHire(Hero lord, MobileParty party, Settlement settlement)
     {
         Clan clan = lord.Clan;
@@ -232,8 +236,10 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
         if (pool.Count == 0 && villagePool.Count == 0) return;
 
         Hero? hired = _recruitmentService.TryHire(lord, party, settlement, pool, villagePool);
-        if (hired != null && useVillagePool && villagePool.Contains(hired))
-            BEInnsCompat.RemoveFromPool(settlement.Village, hired);
+        if (hired == null || !useVillagePool) return;
+        if (villagePool.Contains(hired)) BEInnsCompat.RemoveFromPool(settlement.Village, hired);
+        Hero? partner = Households.GetHiredPartner(hired);
+        if (partner != null) BEInnsCompat.RemoveFromPool(settlement.Village, partner);
     }
 
     // BE-SI village wanderers are never "met", rendering dark portraits. Mark met on entry.

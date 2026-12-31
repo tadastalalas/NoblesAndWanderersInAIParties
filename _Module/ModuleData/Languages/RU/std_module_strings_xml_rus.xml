@@ -193,6 +193,9 @@
 		<string id="wp_other_hero_menu_npc" text="Хорошо. С кем ты хочешь поговорить?" />
 		<string id="WIP_Fq3kT9z" text="Следуй за мной" />
 		<string id="WIP_mL7xP2c" text="Этот герой сопровождает вас в городе, замке и деревне (на улицах и в таверне)." />
+		<string id="WIP_G8N3v8p" text="Брачный союз: {PARTNER}." />
+		<string id="WIP_0stIDNc" text="Брачный союз: {PARTNER}. Нанять их можно только вместе." />
+		<string id="WIP_EUjEYUe" text="Брачный союз: {PARTNER}. Они остаются или уходят только вместе." />
 		<string id="WP_TOOLTIP_ROLES" text="Роли" />
 		<string id="WIP_fX0toXb" text="Контракты" />
 		<string id="WIP_DY8fQsv" text="Множитель цены найма" />
@@ -224,6 +227,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} покидает службу в клане {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} возводит {WANDERER} в дворянство клана {CLAN}." />
 		<string id="WIP_xTWQy13" text="Я за вами не пойду. Поищите кого-нибудь другого." />
+		<string id="WIP_m4Tq8Vb" text="Если уйду я, {PARTNER} уйдёт со мной. Мы дали обет не расставаться. Мы сделали что-то не так?[ib:closed]" />
 		<string id="WIP_Rv8mQ2d" text="Я {CONVERSATION_HERO.FIRSTNAME}. Я странствую по этим землям и продаю своё умение тому, кто за него платит." />
 		<string id="WIP_kor3KeW" text="Дворянство клана {CLAN} пожаловано главой клана {LEADER} в {YEAR} году за заслуги: {?HAS_YEARS}лет службы — {YEARS}, {?}{\?}выигранных битв — {WON}, побеждённых врагов — {DEFEATED}{?HAS_PLACE}; памятная битва — {PLACE} (окрестности){?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Побеждено:" />

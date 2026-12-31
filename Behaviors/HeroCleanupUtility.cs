@@ -17,12 +17,13 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: A wanderer who leaves his clan goes home: his birth town, else the nearest town of his culture, else the nearest town (never one under siege); a prisoner leaves once he is free. For a companion of the player the game is told as if a quest ended his service: message, quests, party roles, town scene; one who runs an alley waits until the player names another leader, at most as long as the game keeps an alley whose leader died, then the alley is given up | gate: always
+// WIP-FEATURE: A wanderer who leaves his clan goes home: where his free spouse waits, else his birth town, else the nearest town of his culture, else the nearest town (never one under siege); a prisoner leaves once he is free. For a companion of the player the game is told as if a quest ended his service: message, quests, party roles, town scene; one who runs an alley waits until the player names another leader, at most as long as the game keeps an alley whose leader died, then the alley is given up | gate: always
 internal static class HeroCleanupUtility
 {
     // The companion of the player we take out of the clan right now: the game's CompanionRemoved event is ours, not a dismissal.
     internal static Hero? Releasing { get; private set; }
 
+    // Asks only, changes nothing.
     // False while his party is in a battle or siege: heroes are never moved then; the caller retries later.
     // False while he is a prisoner: he keeps his clan until he is free, because vanilla's AI reads the clan of every hero
     // prisoner without a null check (AiVisitSettlementBehavior.AiHourlyTick, 1.5.7).
@@ -30,7 +31,7 @@ internal static class HeroCleanupUtility
     // False while the party he leads is in an army or on the open sea: he hands it over later.
     // False while he solves an issue for the player (the game still counts on him) or is a hostage of Bellum Civile.
     // clanDestroyed: vanilla destroys the party right after, so nobody takes it over and it may be anywhere.
-    internal static bool CleanupHeroRoles(Hero hero, bool clanDestroyed = false)
+    internal static bool CanLeaveNow(Hero hero, bool clanDestroyed = false)
     {
         if (hero == null) return false;
         if (hero.IsPrisoner || hero.PartyBelongedToAsPrisoner != null) return false;
@@ -43,6 +44,13 @@ internal static class HeroCleanupUtility
         if (party != null && !clanDestroyed && party.LeaderHero == hero
             && (party.Army != null || (party.IsCurrentlyAtSea && party.CurrentSettlement == null)))
             return false;
+        return true;
+    }
+
+    // Takes him out of everything and sends him home. False: he can't leave now, nothing has changed.
+    internal static bool CleanupHeroRoles(Hero hero, bool clanDestroyed = false)
+    {
+        if (!CanLeaveNow(hero, clanDestroyed)) return false;
 
         // Measured from where he is now, before he leaves his party.
         Settlement? home = FindHome(hero);
@@ -59,6 +67,9 @@ internal static class HeroCleanupUtility
 
     internal static Settlement? FindHome(Hero hero)
     {
+        Settlement? partnerTown = Households.GetTownOfFreeSpouse(hero);
+        if (partnerTown != null) return partnerTown;
+
         Settlement? born = hero.BornSettlement;
         if (born != null && born.IsTown && !born.IsUnderSiege) return born;
 
@@ -157,7 +168,7 @@ internal static class HeroCleanupUtility
     }
 
     // The game frees an alley only from a dead leader (AlleyCampaignBehavior); one who left would run it for the player for good.
-    private static void AbandonAlleys(Hero hero)
+    internal static void AbandonAlleys(Hero hero)
     {
         IAlleyCampaignBehavior? alleys = Campaign.Current.GetCampaignBehavior<IAlleyCampaignBehavior>();
         List<Alley> run = GetAlleysRunBy(hero);
@@ -191,7 +202,7 @@ internal static class HeroCleanupUtility
         return run;
     }
 
-    private static bool IsSolvingIssue(Hero hero)
+    internal static bool IsSolvingIssue(Hero hero)
     {
         foreach (Hero solver in Campaign.Current.IssueManager.IssueSolvingCompanionList)
         {

@@ -1,15 +1,16 @@
 using System;
 using TaleWorlds.CampaignSystem;
 using WanderersInParties.Behaviors;
+using WanderersInParties.Core;
 using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties;
 
-// WIP-FEATURE: Public API for other mods (found by name, see Docs\Api.md): send a wanderer away, hear about hires, departures and promotions | gate: always
+// WIP-FEATURE: Public API for other mods (found by name, see Docs\Api.md): send a wanderer away, hear about hires, departures and promotions, ask for two settings about free wanderers | gate: always
 // Released: never change or remove a member, only add. Only types of the game and of .NET. No call throws.
 public static class WanderersIntegration
 {
-    public static readonly int ApiVersion = 1;
+    public static readonly int ApiVersion = 2;
 
     private const string Released = "Released";
     private const string Pending = "Pending";
@@ -54,4 +55,23 @@ public static class WanderersIntegration
     public static bool RegisterListener(string modId, Action<string, Hero, Clan, string> listener) => ServiceNotices.Register(modId, listener);
 
     public static bool RemoveListener(string modId) => ServiceNotices.Remove(modId);
+
+    // The setting Wanderer Continuity as it is now: on = no free wanderer disappears by himself. When it can't be read: on, so nobody is removed.
+    public static bool IsWandererContinuityEnabled() => Read(nameof(IsWandererContinuityEnabled), static () => ModSettings.WandererContinuity, true);
+
+    // The setting Culture-Matched Spawns as it is now: on = we move free wanderers to towns of their culture instead of the game's random swap.
+    public static bool IsTavernCultureMatchEnabled() => Read(nameof(IsTavernCultureMatchEnabled), static () => ModSettings.TavernCultureMatch, false);
+
+    private static bool Read(string call, Func<bool> setting, bool fallback)
+    {
+        try
+        {
+            return setting();
+        }
+        catch (Exception e)
+        {
+            WipLog.Error($"[api] {call} failed", e);
+            return fallback;
+        }
+    }
 }

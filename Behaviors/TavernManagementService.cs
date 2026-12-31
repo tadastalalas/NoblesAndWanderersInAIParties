@@ -164,7 +164,7 @@ internal sealed class TavernManagementService
         for (int i = 0; i < wanderers.Count && removed < removeCount; i++)
         {
             Hero victim = wanderers[i];
-            if ((ModSettings.KeepMetWanderers && victim.HasMet) || BellumCompat.HasFreeFamily(victim))
+            if ((ModSettings.KeepMetWanderers && victim.HasMet) || Households.HasFreeFamily(victim))
                 continue;
 
             if (victim.CurrentSettlement != null)
@@ -267,7 +267,7 @@ internal sealed class TavernManagementService
                         && h.Issue == null
                         && !(ModSettings.KeepMetWanderers && h.HasMet)
                         && EligibilityChecker.CanTransferHero(h)
-                        && !BellumCompat.HasFreeFamily(h))
+                        && !Households.HasFreeFamily(h) && Households.GetHiredPartner(h) == null)
             .ToList();
 
         int max = ModSettings.MaxTotalWanderers;

@@ -193,6 +193,9 @@
 		<string id="wp_other_hero_menu_npc" text="Very well - who would you like to talk to?" />
 		<string id="WIP_Fq3kT9z" text="Follow Me" />
 		<string id="WIP_mL7xP2c" text="This hero walks with you through town, castle and village scenes (streets and tavern)." />
+		<string id="WIP_G8N3v8p" text="Married to {PARTNER}." />
+		<string id="WIP_0stIDNc" text="Married to {PARTNER}. They can only be hired together." />
+		<string id="WIP_EUjEYUe" text="Married to {PARTNER}. They stay or leave together." />
 		<string id="WP_TOOLTIP_ROLES" text="Roles" />
 		<string id="WIP_fX0toXb" text="Contracts" />
 		<string id="WIP_DY8fQsv" text="Hiring Price Multiplier" />
@@ -224,6 +227,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER} left the service of {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} raised {WANDERER} to the nobility of {CLAN}." />
 		<string id="WIP_xTWQy13" text="I won't follow you. Find someone else." />
+		<string id="WIP_m4Tq8Vb" text="If I go, {PARTNER} goes with me. We made a vow not to part. Did we do something wrong?[ib:closed]" />
 		<string id="WIP_Rv8mQ2d" text="I am {CONVERSATION_HERO.FIRSTNAME}. I travel these lands and sell my skills to whoever pays for them." />
 		<string id="WIP_kor3KeW" text="Raised to the nobility of {CLAN} by {LEADER} in {YEAR}, after {?HAS_YEARS}{YEARS} {?YEARS_PLURAL}years{?}year{\?} of service, {?}{\?}{WON} {?WON_PLURAL}battles{?}battle{\?} won and {DEFEATED} {?DEFEATED_PLURAL}enemies{?}enemy{\?} defeated{?HAS_PLACE}, notably at the battle near {PLACE}{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Defeated:" />

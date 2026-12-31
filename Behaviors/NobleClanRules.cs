@@ -18,6 +18,7 @@ internal static class NobleClanRules
         && IsFreeToLeave(hero) && !IsPlayerFamily(hero, GetLineage(Hero.MainHero));
 
     // The founder's spouse and descendants with their spouses who are lords of the player's clan and not the player's family.
+    // A spouse may also be a companion of the player.
     internal static List<Hero> GetHousehold(Hero founder)
     {
         HashSet<Hero> playerLine = GetLineage(Hero.MainHero);
@@ -27,7 +28,8 @@ internal static class NobleClanRules
         for (int i = 0; i < open.Count; i++)
         {
             Hero h = open[i];
-            if (h.Spouse != null && seen.Add(h.Spouse) && IsMovable(h.Spouse, playerLine)) result.Add(h.Spouse);
+            if (h.Spouse != null && seen.Add(h.Spouse)
+                && (IsMovable(h.Spouse, playerLine) || IsMovableCompanion(h.Spouse, playerLine))) result.Add(h.Spouse);
             foreach (Hero child in h.Children)
             {
                 if (!seen.Add(child)) continue;
@@ -46,6 +48,11 @@ internal static class NobleClanRules
 
     private static bool IsMovable(Hero hero, HashSet<Hero> playerLine) =>
         hero.IsAlive && hero.Clan == Clan.PlayerClan && hero.CompanionOf == null && !IsPlayerFamily(hero, playerLine);
+
+    // Not while the player still counts on him: solving an issue, on the way to a post or in a battle.
+    private static bool IsMovableCompanion(Hero hero, HashSet<Hero> playerLine) =>
+        hero.IsAlive && hero.IsWanderer && hero.IsPlayerCompanion && !IsPlayerFamily(hero, playerLine)
+        && !hero.IsTraveling && !HeroCleanupUtility.IsSolvingIssue(hero) && EligibilityChecker.CanTransferHero(hero);
 
     // Blood relatives of the player (a shared ancestor; ancestors and descendants included; Make Family sets parents too)
     // and their spouses, the player's own spouse included.

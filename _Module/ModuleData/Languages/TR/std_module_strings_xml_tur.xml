@@ -193,6 +193,9 @@
 		<string id="wp_other_hero_menu_npc" text="Pekâlâ, kiminle konuşmak istersin?" />
 		<string id="WIP_Fq3kT9z" text="Beni Takip Et" />
 		<string id="WIP_mL7xP2c" text="Bu kahraman şehir, kale ve köy sahnelerinde (sokaklar ve taverna) sizinle birlikte yürür." />
+		<string id="WIP_G8N3v8p" text="{PARTNER} ile evli." />
+		<string id="WIP_0stIDNc" text="{PARTNER} ile evli. İkisi yalnızca birlikte işe alınabilir." />
+		<string id="WIP_EUjEYUe" text="{PARTNER} ile evli. İkisi ya birlikte kalır ya da birlikte gider." />
 		<string id="WP_TOOLTIP_ROLES" text="Roller" />
 		<string id="WIP_fX0toXb" text="Sözleşmeler" />
 		<string id="WIP_DY8fQsv" text="İşe Alma Fiyatı Çarpanı" />
@@ -224,6 +227,7 @@
 		<string id="WIP_8wCZPjo" text="{WANDERER}, {CLAN} klanının hizmetinden ayrıldı." />
 		<string id="WIP_3qYiic1" text="{LEADER}, {WANDERER} adlı gezgini {CLAN} klanının soyluluğuna yükseltti." />
 		<string id="WIP_xTWQy13" text="Seni takip etmeyeceğim. Başka birini bul." />
+		<string id="WIP_m4Tq8Vb" text="Ben gidersem {PARTNER} de benimle gelir. Ayrılmamaya yemin ettik. Yanlış bir şey mi yaptık?[ib:closed]" />
 		<string id="WIP_Rv8mQ2d" text="Ben {CONVERSATION_HERO.FIRSTNAME}. Bu toprakları dolaşır, becerilerimi parasını ödeyene satarım." />
 		<string id="WIP_kor3KeW" text="{YEAR} yılında, {?HAS_YEARS}{YEARS} yıllık hizmet, {?}{\?}{WON} kazanılan savaş ve {DEFEATED} yenilen düşmanın ardından {LEADER} tarafından {CLAN} klanının soyluluğuna yükseltildi{?HAS_PLACE}; özellikle {PLACE} yakınındaki savaşta öne çıktı{?}{\?}." />
 		<string id="WIP_DGzHJu6" text="Yenilen:" />
