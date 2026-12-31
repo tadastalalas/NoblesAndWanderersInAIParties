@@ -52,17 +52,15 @@ internal static class CompanionRolesCampaignBehaviorCompanionFireOnConsequencePa
     }
 }
 
-// WIP-FEATURE: A companion who dislikes the player (relation below -10) leaves in anger instead of being deleted from the world, see WanderersInPartiesBehavior.OnHeroRelationChanged | gate: a wanderer; not while another mod changes the method | Prefix: vanilla calls KillCharacterAction.ApplyByRemove here, and only for the player's companions
+// WIP-FEATURE: A companion who dislikes the player (relation below -10) leaves in anger instead of being deleted from the world, see WanderersInPartiesBehavior.OnHeroRelationChanged | gate: a wanderer, BadRelationRule (off while Bellum Civile's loyalty system or another mod decides) | Prefix: vanilla calls KillCharacterAction.ApplyByRemove here, and only for the player's companions
 [HarmonyPatch(typeof(CompanionRolesCampaignBehavior), "OnHeroRelationChanged")]
 internal static class CompanionRolesCampaignBehaviorOnHeroRelationChangedPatch
 {
-    internal static readonly MethodBase? Target = AccessTools.Method(typeof(CompanionRolesCampaignBehavior), "OnHeroRelationChanged");
-
     private static bool Prefix(Hero effectiveHero, Hero effectiveHeroGainedRelationWith, int relationChange)
     {
         if (relationChange >= 0 || effectiveHero == null || effectiveHeroGainedRelationWith == null) return true;
         bool ours = (effectiveHero.IsPlayerCompanion && effectiveHero.IsWanderer)
                     || (effectiveHeroGainedRelationWith.IsPlayerCompanion && effectiveHeroGainedRelationWith.IsWanderer);
-        return !ours || OtherPatches.Replace(Target);
+        return !ours || BadRelationRule.GetLimit(Clan.PlayerClan) == null;
     }
 }

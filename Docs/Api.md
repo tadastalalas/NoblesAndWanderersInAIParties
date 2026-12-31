@@ -50,6 +50,7 @@ Your listener gets the kind, the wanderer, the clan and the reason.
 | `ReleaseEnded` | He was leaving, but it will not happen any more. | `Died`, `BecameLord`, `OtherClan` (another clan has him now) |
 
 - After `Leaving` comes either `Left` or `ReleaseEnded`, never both.
+- When `Left` comes he is already in the town he went to: `wanderer.CurrentSettlement`. It is `null` when somebody hired him in the meantime, or when another mod or a quest took him out of the clan and he is on his way.
 - For `Left` and `ReleaseEnded` the clan is the one he worked for. For `ReleaseEnded` it is `null` when that clan is gone.
 - There is no notice when a wanderer dies, unless he was leaving. The game has an event for that.
 - `ReleaseEnded` is also missing for wanderers who were already leaving in a save from before v1.5.8.0.
@@ -66,6 +67,7 @@ Your listener gets the kind, the wanderer, the clan and the reason.
 - **Bad relation.** In every clan a wanderer whose relation with the leader falls below -10 leaves in anger. The game itself deletes a companion of the player then, in
   `CompanionRolesCampaignBehavior.OnHeroRelationChanged`. If your mod has a prefix or transpiler on that method, our rule is off, for AI clans too, and yours counts. Call `RequestRelease` when
   you want him to go. The same holds for `companion_fire_on_consequence`, where the player dismisses a companion.
+  Bellum Civile is the exception for the bad relation: we ask it. While its loyalty system is on, it decides for the player's clan and wanderers of AI clans leave below -40. While it is off, our rule is on.
 - To test without your mod: `wanderers.release <name> [anger]` in the console (cheat mode). With "Logging for debugging" on, our log has a line `[api]` for every request and every notice.
 
 ## Code to copy

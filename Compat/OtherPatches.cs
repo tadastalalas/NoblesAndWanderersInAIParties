@@ -13,23 +13,25 @@ internal static class OtherPatches
 {
     private static readonly HashSet<MethodBase> Logged = [];
 
-    internal static bool Replace(MethodBase? method)
+    // except: the Harmony id of a mod whose patch the caller handles himself.
+    internal static bool Replace(MethodBase? method, string? except = null)
     {
         if (method == null) return false;
         HarmonyLib.Patches? info = Harmony.GetPatchInfo(method);
         if (info == null) return false;
 
-        string? owner = FindOther(info.Prefixes) ?? FindOther(info.Transpilers);
+        string? owner = FindOther(info.Prefixes, except) ?? FindOther(info.Transpilers, except);
         if (owner == null) return false;
         if (Logged.Add(method)) WipLog.Info($"{method.DeclaringType?.Name}.{method.Name} is changed by {owner}: this mod leaves it alone.");
         return true;
     }
 
-    private static string? FindOther(ReadOnlyCollection<Patch> patches)
+    private static string? FindOther(ReadOnlyCollection<Patch> patches, string? except)
     {
         for (int i = 0; i < patches.Count; i++)
         {
-            if (patches[i].owner != ModInfo.HarmonyId) return patches[i].owner;
+            string owner = patches[i].owner;
+            if (owner != ModInfo.HarmonyId && owner != except) return owner;
         }
         return null;
     }

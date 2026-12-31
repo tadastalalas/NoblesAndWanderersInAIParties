@@ -109,7 +109,7 @@ private static void OnWanderer(string kind, Hero wanderer, Clan clan, string rea
 [color=#b6d7a8]   OverLimit[/color] - his clan had too many wanderers.
 [color=#b6d7a8]   MinorFaction[/color] - minor factions don't keep wanderers.
 [color=#b6d7a8]   ClanDestroyed[/color] - his clan is gone.
-[color=#b6d7a8]   BadRelation[/color] - his relation with the leader of his clan fell below -10.
+[color=#b6d7a8]   BadRelation[/color] - his relation with the leader of his clan fell below -10 (-40 in AI clans while the loyalty system of Bellum Civile is on).
 [color=#b6d7a8]   Dismissed[/color] - the player sent him away.
 [color=#b6d7a8]   BecameLord[/color] - the player gave him a clan of his own.
 [color=#b6d7a8]   Other[/color] - another mod or a quest.
@@ -126,8 +126,9 @@ private static void OnWanderer(string kind, Hero wanderer, Clan clan, string rea
 [color=#ffd966]   Register in OnGameStart. In OnSubModuleLoad my DLL may not be loaded yet. Registering again with the same name replaces the first one, so doing it at every game start is fine.[/color]
 [color=#93c47d]   Your function is called on the map while time runs, and before every save. It is never called in the middle of an event, so you may ask for a release in it.[/color]
 [color=#ffd966]   After Leaving comes either Left or ReleaseEnded, never both. The clan of ReleaseEnded is null when that clan is gone.[/color]
-[color=#93c47d]   Call everything from the thread the campaign runs on.[/color]
-[color=#ffd966]   Your mod has its own rule for companions who dislike the player? With a prefix or transpiler on CompanionRolesCampaignBehavior.OnHeroRelationChanged yours counts, and mine is off.[/color]
+[color=#93c47d]   When Left comes he is already in the town he went to, see wanderer.CurrentSettlement. It is null when somebody hired him in the meantime, or when another mod or a quest sent him away and he is still on his way.[/color]
+[color=#ffd966]   Call everything from the thread the campaign runs on.[/color]
+[color=#93c47d]   Your mod has its own rule for companions who dislike the player? With a prefix or transpiler on CompanionRolesCampaignBehavior.OnHeroRelationChanged yours counts, and mine is off. Only Bellum Civile is asked directly.[/color]
 
 [color=#ffff00][size=4]Testing your mod[/size][/color]
 [color=#ffd966]   In cheat mode, the console command "wanderers.release name" does the same as RequestRelease. Add "anger" at the end for the last argument.[/color]

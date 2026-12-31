@@ -8,10 +8,12 @@ namespace WanderersInParties.Behaviors;
 
 internal static class EligibilityChecker
 {
-    // AI hiring: adults only, never pregnant, own culture with Hire Same Culture Only, the gender of Eligible Wanderer Gender.
+    // AI hiring: adults only, never pregnant, own culture with Hire Same Culture Only, the gender of Eligible Wanderer Gender,
+    // nobody whose family would stay behind.
     internal static bool IsHireable(Hero hero, Clan clan) =>
         !hero.IsChild && !hero.IsPregnant && (!ModSettings.SameCulture || hero.Culture == clan.Culture)
-        && MatchesGender(ModSettings.PartyGenderWanderer, hero.IsFemale);
+        && MatchesGender(ModSettings.PartyGenderWanderer, hero.IsFemale)
+        && !BellumCompat.HasFreeFamily(hero);
 
     internal static bool MatchesGender(GenderFilter filter, bool isFemale) =>
         filter == GenderFilter.Any || (filter == GenderFilter.FemaleOnly) == isFemale;

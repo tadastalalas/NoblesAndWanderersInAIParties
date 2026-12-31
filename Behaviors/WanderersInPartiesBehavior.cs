@@ -7,11 +7,10 @@ using TaleWorlds.CampaignSystem.Settlements;
 using WanderersInParties.Compat;
 using WanderersInParties.Core;
 using WanderersInParties.Diagnostics;
-using WanderersInParties.Patches;
 
 namespace WanderersInParties.Behaviors;
 
-// WIP-FEATURE: A wanderer whose relation with the leader of his clan falls below -10 leaves in anger, with his gear, in every clan | gate: always, but not while another mod changes vanilla's CompanionRolesCampaignBehavior.OnHeroRelationChanged
+// WIP-FEATURE: A wanderer whose relation with the leader of his clan falls below -10 leaves in anger, with his gear, in every clan; with Bellum Civile's loyalty system on: AI clans below -40, the player's clan is left to it | gate: BadRelationRule (off while another mod changes vanilla's CompanionRolesCampaignBehavior.OnHeroRelationChanged)
 // WIP-FEATURE: AI lords hire wanderers on settlement entry, contracts and seasonal reviews, yearly promotion, daily noble/wanderer party upkeep, tavern spawns, starting wanderers, family/noble/party-member/hire-refusal dialogues, MCM cleanup buttons, repair of wanderers held prisoner without a clan or left with no party and no settlement (load + hourly) | gate: always (each part gated by its own setting); minor factions get no hiring, contracts, promotions or nobles-in-parties logic
 public class WanderersInPartiesBehavior : CampaignBehaviorBase
 {
@@ -121,9 +120,8 @@ public class WanderersInPartiesBehavior : CampaignBehaviorBase
     {
         if (relationChange >= 0 || hero == null || otherHero == null) return;
         Hero? wanderer = WorksFor(hero, otherHero) ? hero : WorksFor(otherHero, hero) ? otherHero : null;
-        if (wanderer == null || hero.GetRelation(otherHero) >= Balance.Hiring.LeaveRelation
-            || OtherPatches.Replace(CompanionRolesCampaignBehaviorOnHeroRelationChangedPatch.Target))
-            return;
+        if (wanderer == null || hero.GetRelation(otherHero) >= Balance.Hiring.LeaveRelation) return;
+        if (BadRelationRule.GetLimit(wanderer.CompanionOf) is not int limit || hero.GetRelation(otherHero) >= limit) return;
         _contractService.Depart(wanderer, LeaveReasons.BadRelation, inAnger: true, nextTick: true);
     }
 

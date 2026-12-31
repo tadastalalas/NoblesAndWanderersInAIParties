@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
@@ -9,14 +10,23 @@ namespace WanderersInParties.Compat;
 
 // WIP-FEATURE: Bellum Civile hostages are never moved into or out of parties | gate: Bellum Civile installed and its public BellumIntegration.GetHostageStatus present (probed; missing in older builds = no hostages known)
 // WIP-FEATURE: A hired wanderer leads a party only when Bellum Civile's clan can pay for him, and a party Bellum Civile retires gets no new leader | gate: Bellum Civile installed and its LordshipBehavior present and ready (probed; missing = no such check)
+// WIP-FEATURE: Bellum Civile's loyalty system decides when a companion of the player leaves over a bad relation, see BadRelationRule | gate: Bellum Civile installed and its public BellumIntegration.IsCompanionLoyaltyEnabled present (probed; missing = no loyalty system)
+// WIP-FEATURE: A free wanderer with a family is never hired alone, moved or removed; Bellum Civile takes care of the family | gate: Bellum Civile installed and its public BellumIntegration.GetRetainerHousehold present (probed; missing = no families known)
 internal static class BellumCompat
 {
+    // The id of Bellum Civile's Harmony patches.
+    internal const string HarmonyId = "com.bellumcivile.patch";
+
     private const string IntegrationTypeName = "BellumCivile.BellumIntegration";
     private const string HostageStatusMethodName = "GetHostageStatus";
+    private const string LoyaltyEnabledMethodName = "IsCompanionLoyaltyEnabled";
+    private const string HouseholdMethodName = "GetRetainerHousehold";
 
     private static bool _resolved;
     private static MethodInfo? _getHostageStatus;
     private static bool _callFailureLogged;
+    private static Func<bool>? _isLoyaltyEnabled;
+    private static Func<Hero, IEnumerable<Hero>>? _getHousehold;
 
     private const string LordshipTypeName = "BellumCivile.Behaviors.LordshipBehavior";
 
@@ -45,6 +55,44 @@ internal static class BellumCompat
                 WipLog.Error("Bellum Civile GetHostageStatus failed; heroes are treated as hostages (not moved).", ex);
             }
             return true;
+        }
+    }
+
+    // Null without Bellum Civile, or with a version that has no loyalty system.
+    internal static bool? IsLoyaltyEnabled()
+    {
+        Resolve();
+        if (_isLoyaltyEnabled == null) return null;
+        try
+        {
+            return _isLoyaltyEnabled();
+        }
+        catch (Exception ex)
+        {
+            _isLoyaltyEnabled = null;
+            WipLog.Error($"Bellum Civile {LoyaltyEnabledMethodName} failed; not asked again.", ex);
+            return null;
+        }
+    }
+
+    // A wanderer without a clan whose spouse or children wait for work together with him.
+    internal static bool HasFreeFamily(Hero hero)
+    {
+        Resolve();
+        if (_getHousehold == null || hero == null || hero.Clan != null) return false;
+        try
+        {
+            foreach (Hero member in _getHousehold(hero))
+            {
+                if (member != hero) return true;
+            }
+            return false;
+        }
+        catch (Exception ex)
+        {
+            _getHousehold = null;
+            WipLog.Error($"Bellum Civile {HouseholdMethodName} failed; families of free wanderers are not known any more.", ex);
+            return false;
         }
     }
 
@@ -132,6 +180,10 @@ internal static class BellumCompat
 #pragma warning restore BHA0003
         if (integration == null) return;
 
+        // Newer than the hostage call: v1.5.10 does not have them.
+        _isLoyaltyEnabled = Bind<Func<bool>>(integration, LoyaltyEnabledMethodName, Type.EmptyTypes);
+        _getHousehold = Bind<Func<Hero, IEnumerable<Hero>>>(integration, HouseholdMethodName, [typeof(Hero)]);
+
         MethodInfo? method = AccessTools.Method(integration, HostageStatusMethodName, [typeof(Hero)]);
         if (method == null || !method.IsStatic || method.ReturnType == typeof(void))
         {
@@ -141,5 +193,14 @@ internal static class BellumCompat
 
         _getHostageStatus = method;
         if (WipLog.IsDebugEnabled) WipLog.Debug("Bellum Civile hostage status API found.");
+    }
+
+    private static T? Bind<T>(Type type, string name, Type[] parameters) where T : Delegate
+    {
+        T? call = AccessTools.Method(type, name, parameters) is { IsStatic: true } method
+            ? Delegate.CreateDelegate(typeof(T), method, throwOnBindFailure: false) as T
+            : null;
+        WipLog.Info($"Bellum Civile {name}: {(call != null ? "found" : "not in this version")}.");
+        return call;
     }
 }

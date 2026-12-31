@@ -22,6 +22,8 @@ internal static partial class Balance
         // A wanderer leaves in anger when his relation with the leader of his clan falls below this (vanilla deletes a companion of
         // the player at the same value), and doesn't work for that clan again for this many days.
         internal const int LeaveRelation = -10;
+        // AI clans while Bellum Civile's loyalty system is on: from there on companions of the player may leave (its CompanionLoyaltyBehavior).
+        internal const int LeaveRelationWithBellum = -40;
         internal static int AngerDays => CampaignTime.DaysInYear;
 
         // The clan leader's party may hold this many times the normal party share of wanderers.

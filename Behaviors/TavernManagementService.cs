@@ -8,6 +8,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
+using WanderersInParties.Compat;
 using WanderersInParties.Core;
 using WanderersInParties.Diagnostics;
 
@@ -163,7 +164,7 @@ internal sealed class TavernManagementService
         for (int i = 0; i < wanderers.Count && removed < removeCount; i++)
         {
             Hero victim = wanderers[i];
-            if (ModSettings.KeepMetWanderers && victim.HasMet)
+            if ((ModSettings.KeepMetWanderers && victim.HasMet) || BellumCompat.HasFreeFamily(victim))
                 continue;
 
             if (victim.CurrentSettlement != null)
@@ -265,7 +266,8 @@ internal sealed class TavernManagementService
                         && h.CompanionOf != Clan.PlayerClan
                         && h.Issue == null
                         && !(ModSettings.KeepMetWanderers && h.HasMet)
-                        && EligibilityChecker.CanTransferHero(h))
+                        && EligibilityChecker.CanTransferHero(h)
+                        && !BellumCompat.HasFreeFamily(h))
             .ToList();
 
         int max = ModSettings.MaxTotalWanderers;
