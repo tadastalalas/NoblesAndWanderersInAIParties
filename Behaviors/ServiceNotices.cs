@@ -37,6 +37,7 @@ internal static class ReleaseEndReasons
     internal const string BecameLord = "BecameLord";
     internal const string OtherClan = "OtherClan";
     internal const string PartnerIsNoble = "PartnerIsNoble";
+    internal const string Bound = "Bound";
 }
 
 // Part of the public API: never rename.
@@ -74,6 +75,19 @@ internal sealed class ServiceNotices
     // clan can only be null for ReleaseEnded, when the clan he was leaving is gone.
     internal static void Raise(string kind, Hero hero, Clan? clan, string reason) =>
         WanderersInPartiesBehavior.Instance?.Notices._queue.Enqueue(new Notice(kind, hero, clan, reason));
+
+    // He left his clan this very moment, and the other mods haven't heard it yet. Nobody hires him before they have: Bellum Civile
+    // brings the children only to parents who are still free then.
+    internal static bool IsLeaveUntold(Hero hero)
+    {
+        ServiceNotices? notices = WanderersInPartiesBehavior.Instance?.Notices;
+        if (notices == null || notices._queue.Count == 0) return false;
+        foreach (Notice notice in notices._queue)
+        {
+            if (notice.Hero == hero && notice.Kind == NoticeKinds.Left) return true;
+        }
+        return false;
+    }
 
     internal void Deliver()
     {

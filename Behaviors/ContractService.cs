@@ -16,7 +16,7 @@ using WanderersInParties.Diagnostics;
 namespace WanderersInParties.Behaviors;
 
 // WIP-FEATURE: Wanderer contracts: seasonal reviews (unpaid wages, clan over its companion limit), summer renewals (paid again by the lord who leads the clan party he rides with, else the clan leader, when the wanderer still has a reason, such as leading a party, and the payer can afford him), wanderers of minor factions and destroyed clans go home (a prisoner once he is free); no random firing; repairs a wanderer held prisoner without a clan and one left with no party and no settlement (load + hourly) | gate: managed AI clans
-// WIP-FEATURE: One way out of a clan for every wanderer, the player's companions included (reviews, dismissal, bad relation, WanderersIntegration.RequestRelease): he keeps his gear and goes home, or waits until he can leave; a couple leaves together, on the same day and to the same town | gate: always
+// WIP-FEATURE: One way out of a clan for every wanderer, the player's companions included (reviews, dismissal, bad relation, WanderersIntegration.RequestRelease): he keeps his gear and goes home, or waits until he can leave; a couple leaves together, on the same day and to the same town; our own reviews and the bad relation rule keep one who is married to a noble of the clan or bound by Bellum Civile | gate: always
 internal class ContractService
 {
     private readonly PromotionService _promotionService;
@@ -197,7 +197,7 @@ internal class ContractService
 
     // A clan over its companion limit (e.g. a new leader without the perks) lets its lowest-merit wanderer go, one per review;
     // one who governs only when all others lead parties, a party leader only when there is nobody else. A couple counts as its better
-    // member and with the duties of both; one married to a noble of the clan is never chosen.
+    // member and with the duties of both; one who would stay anyway (GetReasonToStay) is never chosen.
     private void TrimOverLimit(Clan clan)
     {
         List<Hero> wanderers = ClanRules.GetWanderers(clan);
@@ -208,7 +208,7 @@ internal class ContractService
         {
             Hero w = wanderers[i];
             Hero? partner = Households.GetHiredPartner(w);
-            if (Households.IsMarriedToNoble(w) || (partner != null && PromotionService.FindLowestMerit([partner, w]) == w)) continue;
+            if (GetReasonToStay(w, LeaveReasons.OverLimit) != null || (partner != null && PromotionService.FindLowestMerit([partner, w]) == w)) continue;
 
             all.Add(w);
             if (w.IsPartyLeader || partner?.IsPartyLeader == true) continue;
@@ -268,8 +268,7 @@ internal class ContractService
     // siege and so on (HeroCleanupUtility.CleanupHeroRoles). While the player talks, fights or looks at another screen he isn't even
     // tried: other code still works with him then, so he goes on the next map tick. nextTick: the same, for callers inside a game event.
     // One who waits already doesn't leave twice; his anger is remembered.
-    // His partner in the same clan leaves with him: if one of them can't, both wait. One married to a noble of the clan stays, unless
-    // the player or another mod sends him away.
+    // His partner in the same clan leaves with him: if one of them can't, both wait. Some stay when it is only our own idea (GetReasonToStay).
     internal bool Depart(Hero wanderer, string reason, bool inAnger = false, bool nextTick = false)
     {
         Clan? clan = wanderer.Clan;
@@ -285,12 +284,17 @@ internal class ContractService
             {
                 Departures[wanderer.StringId] = GetDeparture(wanderer).Angry().ToString();
             }
+            if (!IsOwnReason(reason))
+            {
+                ReplaceOwnReason(wanderer, reason);
+                ReplaceOwnReason(Households.GetHiredPartner(wanderer), reason);
+            }
             return false;
         }
 
-        if (StaysWithNoble(wanderer, reason))
+        if (GetReasonToStay(wanderer, reason) is string stays)
         {
-            if (WipLog.IsDebugEnabled) WipLog.Debug($"{wanderer.Name} stays in {clan.Name} ({reason}): married to {wanderer.Spouse.Name}.");
+            if (WipLog.IsDebugEnabled) WipLog.Debug($"{wanderer.Name} stays in {clan.Name} ({reason}): {stays}.");
             return false;
         }
 
@@ -319,13 +323,35 @@ internal class ContractService
         if (partner != null && !PendingCleanup.Contains(partner)) Wait(partner, clan, new Departure(clan.StringId, reason, false));
     }
 
-    private static bool StaysWithNoble(Hero wanderer, string reason) =>
-        reason is LeaveReasons.ContractEnded or LeaveReasons.UnpaidWages or LeaveReasons.OverLimit or LeaveReasons.BadRelation or LeaveReasons.MinorFaction
-        && Households.IsMarriedToNoble(wanderer);
+    // The player or another mod wants him gone while he waits only because of our own idea: from now on their word counts, and what
+    // held him back from our own idea doesn't any more (GetReasonToStay, BellumCompat.CanLeave).
+    private void ReplaceOwnReason(Hero? wanderer, string reason)
+    {
+        if (wanderer == null || !PendingCleanup.Contains(wanderer)) return;
+        Departure waiting = GetDeparture(wanderer);
+        if (!IsOwnReason(waiting.Reason)) return;
+
+        Departures[wanderer.StringId] = waiting.WithReason(reason).ToString();
+        _retryNextTick = true;
+    }
+
+    // Our own idea: a review, a minor faction, a bad relation. Not the player, another mod or the end of the clan.
+    private static bool IsOwnReason(string reason) =>
+        reason is LeaveReasons.ContractEnded or LeaveReasons.UnpaidWages or LeaveReasons.OverLimit or LeaveReasons.BadRelation or LeaveReasons.MinorFaction;
+
+    // Why we don't send him away, null when we may: he is married to a noble of the clan, or Bellum Civile binds him or his partner.
+    private static string? GetReasonToStay(Hero wanderer, string reason)
+    {
+        if (!IsOwnReason(reason)) return null;
+        if (Households.IsMarriedToNoble(wanderer)) return ReleaseEndReasons.PartnerIsNoble;
+        return BellumCompat.IsBound(wanderer) ? ReleaseEndReasons.Bound : null;
+    }
 
     // The history entry, the message and the notice come when he really leaves: he may die or be raised to a lord before.
     private bool TryLeave(Hero wanderer, Departure departure)
     {
+        if (IsOwnReason(departure.Reason) && !BellumCompat.CanLeave(wanderer)) return false;
+
         Hero? partner = Households.GetHiredPartner(wanderer);
         if (partner == null) return CanGo(wanderer, departure) && Leave(wanderer, departure);
 
@@ -429,9 +455,9 @@ internal class ContractService
             EndRelease(wanderer, ReleaseEndReasons.OtherClan);
             return;
         }
-        if (clan != null && StaysWithNoble(wanderer, departure.Reason))
+        if (clan != null && GetReasonToStay(wanderer, departure.Reason) is string stays)
         {
-            EndRelease(wanderer, ReleaseEndReasons.PartnerIsNoble);
+            EndRelease(wanderer, stays);
             return;
         }
         if (clan != null && IsPlayerBusy())

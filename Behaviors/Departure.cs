@@ -21,6 +21,8 @@ internal readonly struct Departure(string clanId, string reason, bool inAnger, b
 
     internal Departure Angry() => new(ClanId, Reason, true, IsAnnounced, AlleyHour);
 
+    internal Departure WithReason(string newReason) => new(ClanId, newReason, InAnger, IsAnnounced, AlleyHour);
+
     internal Departure Announced() => new(ClanId, Reason, InAnger, true, AlleyHour);
 
     internal Departure WithAlleyHour(int hour) => new(ClanId, Reason, InAnger, IsAnnounced, hour);

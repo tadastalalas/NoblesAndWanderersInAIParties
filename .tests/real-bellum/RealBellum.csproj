@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Both real mods together in the test world: our built DLL and Bellum Civile's. Run it with run.sh of this folder. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net472</TargetFramework><LangVersion>latest</LangVersion><PlatformTarget>x64</PlatformTarget>
+    <Nullable>annotations</Nullable><AllowUnsafeBlocks>true</AllowUnsafeBlocks><NoWarn>CS0618;CS8632;CS0649;MSB3277;MSB3270;CS0436</NoWarn>
+    <GameVersion>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\supported-game-versions.txt').Trim().TrimStart('v'))</GameVersion>
+    <Game>D:\Modding\Bannerlord\Reference\GameFiles\$(GameVersion)\dll\</Game>
+    <Repo>$(MSBuildThisFileDirectory)..\..\</Repo>
+    <Modules>D:\Gaming\Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\</Modules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\World.cs" Link="World.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
+    <Reference Include="$(Game)TaleWorlds.*.dll;$(Game)SandBox*.dll" Exclude="$(Game)*Launcher*;$(Game)*Test*;$(Game)*Starter*" />
+    <Reference Include="$(Repo)bin\Release\netstandard2.0\NoblesAndWanderersInAIParties.dll" />
+    <Reference Include="$(BcDll)" />
+    <Reference Include="$(Modules)Bannerlord.Harmony\bin\Win64_Shipping_Client\0Harmony.dll;$(Modules)Bannerlord.Harmony\bin\Win64_Shipping_Client\Mono*.dll" />
+    <Reference Include="$(Modules)Bannerlord.MBOptionScreen\bin\Win64_Shipping_Client\MCMv5.dll" />
+    <Reference Include="$(Modules)Bannerlord.UIExtenderEx\bin\Win64_Shipping_Client\Bannerlord.UIExtenderEx.dll" />
+    <Publicize Include="TaleWorlds.CampaignSystem;TaleWorlds.Core;TaleWorlds.MountAndBlade;SandBox;NoblesAndWanderersInAIParties;BellumCivile" IncludeCompilerGeneratedMembers="true" IncludeVirtualMembers="false" />
+    <DoNotPublicize Include="TaleWorlds.Core:TaleWorlds.Core.MBInformationManager.FiringQuickInformation;TaleWorlds.Core:TaleWorlds.Core.MBInformationManager.OnAddMapNotice" />
+    <AssemblyMetadata Include="Dirs" Value="$(Game);$(Modules)Bannerlord.MBOptionScreen\bin\Win64_Shipping_Client\;$(Modules)Bannerlord.ButterLib\bin\Win64_Shipping_Client\" />
+  </ItemGroup>
+</Project>

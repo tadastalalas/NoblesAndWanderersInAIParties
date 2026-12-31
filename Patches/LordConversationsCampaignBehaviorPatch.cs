@@ -1,6 +1,7 @@
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CampaignBehaviors;
+using WanderersInParties.Behaviors;
 
 namespace WanderersInParties.Patches;
 
@@ -46,7 +47,7 @@ internal static class LordConversationsCampaignBehaviorConversationLiberateUnmet
     }
 }
 
-// WIP-FEATURE: Wanderers serving an AI clan cannot be hired by the player | gate: always | Postfix: vanilla's hire condition turned off for wanderers that belong to a clan other than the player's
+// WIP-FEATURE: Wanderers serving an AI clan cannot be hired by the player, nor one who left a clan this very moment (other mods don't know it yet; the same for AI lords, see Households.CanBeHired) | gate: always | Postfix: vanilla's hire condition turned off for both
 [HarmonyPatch(typeof(LordConversationsCampaignBehavior), "conversation_hero_hire_on_condition")]
 internal static class LordConversationsCampaignBehaviorConversationHeroHireOnConditionPatch
 {
@@ -57,7 +58,7 @@ internal static class LordConversationsCampaignBehaviorConversationHeroHireOnCon
             Hero? hero = Hero.OneToOneConversationHero;
             if (hero != null
                 && !hero.IsPlayerCompanion
-                && hero.Clan != null)
+                && (hero.Clan != null || ServiceNotices.IsLeaveUntold(hero)))
             {
                 __result = false;
             }

@@ -4,6 +4,7 @@ using System.Reflection;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
+using WanderersInParties.Behaviors;
 using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties.Compat;
@@ -11,7 +12,8 @@ namespace WanderersInParties.Compat;
 // WIP-FEATURE: Bellum Civile hostages are never moved into or out of parties | gate: Bellum Civile installed and its public BellumIntegration.GetHostageStatus present (probed; missing in older builds = no hostages known)
 // WIP-FEATURE: A hired wanderer leads a party only when Bellum Civile's clan can pay for him, and a party Bellum Civile retires gets no new leader | gate: Bellum Civile installed and its LordshipBehavior present and ready (probed; missing = no such check)
 // WIP-FEATURE: Bellum Civile's loyalty system decides when a companion of the player leaves over a bad relation, see BadRelationRule | gate: Bellum Civile installed and its public BellumIntegration.IsCompanionLoyaltyEnabled present (probed; missing = no loyalty system)
-// WIP-FEATURE: A free wanderer with a family is never hired without them, moved or removed; Bellum Civile takes care of the family | gate: Bellum Civile installed and its public BellumIntegration.GetRetainerHousehold present (probed; missing = no families known)
+// WIP-FEATURE: A free wanderer with a family is never hired without them, moved or removed; Bellum Civile takes care of the family | gate: Bellum Civile installed and its public BellumIntegration.GetRetainerHousehold and IsPendingHouseholdDeparture present (probed; missing = no families known)
+// WIP-FEATURE: Our reviews and the bad relation rule send nobody away whom Bellum Civile binds to his clan, and wait while his family can't travel | gate: Bellum Civile installed, its LordshipBehavior ready and its public BellumIntegration.IsRetainer, HasHouseholdIndenture and CanLeaveService present (probed; missing = no such check)
 internal static class BellumCompat
 {
     // The id of Bellum Civile's Harmony patches.
@@ -21,12 +23,20 @@ internal static class BellumCompat
     private const string HostageStatusMethodName = "GetHostageStatus";
     private const string LoyaltyEnabledMethodName = "IsCompanionLoyaltyEnabled";
     private const string HouseholdMethodName = "GetRetainerHousehold";
+    private const string FamilyPendingMethodName = "IsPendingHouseholdDeparture";
+    private const string RetainerMethodName = "IsRetainer";
+    private const string ContractMethodName = "HasHouseholdIndenture";
+    private const string CanLeaveMethodName = "CanLeaveService";
 
     private static bool _resolved;
     private static MethodInfo? _getHostageStatus;
     private static bool _callFailureLogged;
     private static Func<bool>? _isLoyaltyEnabled;
     private static Func<Hero, IEnumerable<Hero>>? _getHousehold;
+    private static Func<Hero, bool>? _isFamilyPending;
+    private static Func<Hero, bool>? _isRetainer;
+    private static Func<Hero, bool>? _hasContract; // his own or his spouse's
+    private static Func<Hero, bool>? _canLeave;
 
     private const string LordshipTypeName = "BellumCivile.Behaviors.LordshipBehavior";
 
@@ -36,6 +46,8 @@ internal static class BellumCompat
     private static MethodInfo? _getCommanderPreference; // returns an enum, 0 = Unavailable: the clan can't pay for him
     private static MethodInfo? _ensureCommandSupport;   // signs and pays; false = refused
     private static MethodInfo? _blocksReplacement;
+    private static MethodInfo? _getGrant;               // the lordship he holds, or null
+    private static FieldInfo? _isMarriageSettlement;    // it came with a marriage and is for life
     private static bool _lordshipFailureLogged;
 
     // Non-null status = a reservation, pledge or custody Bellum Civile tracks. A failing call counts as hostage (never move).
@@ -97,6 +109,50 @@ internal static class BellumCompat
         }
     }
 
+    // A wanderer without a clan whose family is not complete yet: a child is still in prison, his spouse on the way.
+    internal static bool IsFamilyPending(Hero hero)
+    {
+        Resolve();
+        return hero != null && hero.Clan == null && Ask(ref _isFamilyPending, FamilyPendingMethodName, hero, false);
+    }
+
+    // A contract, or a lordship for life that came with a marriage, keeps him and his partner in the clan. Any other lordship ends when he leaves.
+    internal static bool IsBound(Hero hero) =>
+        KnowsService(hero)
+        && (Ask(ref _hasContract, ContractMethodName, hero, false) || HoldsMarriageLordship(hero) || HoldsMarriageLordship(Households.GetHiredPartner(hero)));
+
+    // False while he, his spouse or a child of theirs can't travel: a prisoner, pregnant, at sea, the leader of a party in an army.
+    internal static bool CanLeave(Hero hero) => !KnowsService(hero) || Ask(ref _canLeave, CanLeaveMethodName, hero, true);
+
+    // Bellum Civile answers "can't leave" for everybody it doesn't count as a retainer (all wanderers of minor factions) and while its
+    // lordship system is not ready. Then it isn't asked, or he could never leave.
+    private static bool KnowsService(Hero hero)
+    {
+        Resolve();
+        return _hasContract != null && _canLeave != null && GetLordship() != null && Ask(ref _isRetainer, RetainerMethodName, hero, false);
+    }
+
+    // There is no public call for it. When it can't be read he waits as long as Bellum Civile says that he can't leave.
+    private static bool HoldsMarriageLordship(Hero? hero) =>
+        hero != null && _isMarriageSettlement != null && GetLordship() is object lordship
+        && InvokeLordship(_getGrant!, lordship, hero) is object grant && _isMarriageSettlement.GetValue(grant) is true;
+
+    // Missing in this version, or failed before: the fallback.
+    private static bool Ask(ref Func<Hero, bool>? call, string name, Hero hero, bool fallback)
+    {
+        if (call == null) return fallback;
+        try
+        {
+            return call(hero);
+        }
+        catch (Exception ex)
+        {
+            call = null;
+            WipLog.Error($"Bellum Civile {name} failed; not asked again.", ex);
+            return fallback;
+        }
+    }
+
     // No side effects.
     internal static bool CanLead(Hero hero) =>
         GetLordship() is not object lordship || Convert.ToInt32(InvokeLordship(_getCommanderPreference!, lordship, hero) ?? 0) != 0;
@@ -143,7 +199,7 @@ internal static class BellumCompat
     {
         if (_lordshipFailureLogged) return;
         _lordshipFailureLogged = true;
-        WipLog.Error("Bellum Civile's lordship system failed; its hired wanderers get no parties.", ex);
+        WipLog.Error("Bellum Civile's lordship system failed (logged once); hired wanderers may get no parties.", ex);
     }
 
     private static void ResolveLordship()
@@ -168,7 +224,9 @@ internal static class BellumCompat
         }
 
         _getInstance = getInstance;
-        if (WipLog.IsDebugEnabled) WipLog.Debug("Bellum Civile lordship system found.");
+        _getGrant = AccessTools.Method(lordship, "GetGrant", [typeof(Hero)]);
+        _isMarriageSettlement = _getGrant == null ? null : AccessTools.Field(_getGrant.ReturnType, "IsMarriageSettlement");
+        WipLog.Info($"Bellum Civile lordship system: found; marriage lordships: {(_isMarriageSettlement != null ? "found" : "not in this version")}.");
     }
 
     private static void Resolve()
@@ -184,6 +242,10 @@ internal static class BellumCompat
         // Newer than the hostage call: v1.5.10 does not have them.
         _isLoyaltyEnabled = Bind<Func<bool>>(integration, LoyaltyEnabledMethodName, Type.EmptyTypes);
         _getHousehold = Bind<Func<Hero, IEnumerable<Hero>>>(integration, HouseholdMethodName, [typeof(Hero)]);
+        _isFamilyPending = Bind<Func<Hero, bool>>(integration, FamilyPendingMethodName, [typeof(Hero)]);
+        _isRetainer = Bind<Func<Hero, bool>>(integration, RetainerMethodName, [typeof(Hero)]);
+        _hasContract = Bind<Func<Hero, bool>>(integration, ContractMethodName, [typeof(Hero)]);
+        _canLeave = Bind<Func<Hero, bool>>(integration, CanLeaveMethodName, [typeof(Hero)]);
 
         MethodInfo? method = AccessTools.Method(integration, HostageStatusMethodName, [typeof(Hero)]);
         if (method == null || !method.IsStatic || method.ReturnType == typeof(void))

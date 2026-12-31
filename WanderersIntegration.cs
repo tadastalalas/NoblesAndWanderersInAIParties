@@ -6,7 +6,7 @@ using WanderersInParties.Diagnostics;
 
 namespace WanderersInParties;
 
-// WIP-FEATURE: Public API for other mods (found by name, see Docs\Api.md): send a wanderer away, hear about hires, departures and promotions, ask for two settings about free wanderers | gate: always
+// WIP-FEATURE: Public API for other mods (found by name, see Docs\Api.md): send a wanderer away, hear about hires, departures and promotions, ask whether a wanderer refuses an employer, ask for two settings about free wanderers | gate: always
 // Released: never change or remove a member, only add. Only types of the game and of .NET. No call throws.
 public static class WanderersIntegration
 {
@@ -56,17 +56,22 @@ public static class WanderersIntegration
 
     public static bool RemoveListener(string modId) => ServiceNotices.Remove(modId);
 
+    // He would not work for this employer: he left that clan in anger less than a year ago, or the relation of the two is too bad.
+    // The same rule for AI lords and the player. Ask for each one of a couple: AI lords hire both or nobody.
+    public static bool RefusesToServe(Hero wanderer, Hero employer) =>
+        Read(nameof(RefusesToServe), () => Campaign.Current != null && wanderer != null && employer != null && HiringPrice.Refuses(wanderer, employer), false);
+
     // The setting Wanderer Continuity as it is now: on = no free wanderer disappears by himself. When it can't be read: on, so nobody is removed.
     public static bool IsWandererContinuityEnabled() => Read(nameof(IsWandererContinuityEnabled), static () => ModSettings.WandererContinuity, true);
 
     // The setting Culture-Matched Spawns as it is now: on = we move free wanderers to towns of their culture instead of the game's random swap.
     public static bool IsTavernCultureMatchEnabled() => Read(nameof(IsTavernCultureMatchEnabled), static () => ModSettings.TavernCultureMatch, false);
 
-    private static bool Read(string call, Func<bool> setting, bool fallback)
+    private static bool Read(string call, Func<bool> answer, bool fallback)
     {
         try
         {
-            return setting();
+            return answer();
         }
         catch (Exception e)
         {

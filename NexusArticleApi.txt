@@ -44,6 +44,9 @@ internal static class Wanderers
     internal static readonly Func<string, bool>? RemoveListener =
         Find<Func<string, bool>>("RemoveListener");
 
+    internal static readonly Func<Hero, Hero, bool>? RefusesToServe =
+        Find<Func<Hero, Hero, bool>>("RefusesToServe");
+
     internal static readonly Func<bool>? IsWandererContinuityEnabled =
         Find<Func<bool>>("IsWandererContinuityEnabled");
 
@@ -69,6 +72,7 @@ internal static class Wanderers
 [color=#ffd966]   A party or caravan he leads goes to somebody fit in it, else it disbands.[/color]
 [color=#93c47d]   IsLeaving(hero) tells you that he still waits, also after a save was loaded.[/color]
 [color=#ffd966]   A spouse hired by the same clan leaves with him. Released means both have left, Pending that one of them can't leave yet, so both wait. Each gets notices of his own. New in API version 2.[/color]
+[color=#93c47d]   He already waits for another reason? Then your request takes its place, and Left comes with the reason Request.[/color]
 
 [color=#6fa8dc][size=3]Example: a companion walks out[/size][/color]
 [code]private static void WalkOut(Hero companion)
@@ -106,6 +110,11 @@ private static void OnWanderer(string kind, Hero wanderer, Clan clan, string rea
 
    To stop it again, call RemoveListener with the same name, here "MyLoyaltyMod".
 
+[color=#ffff00][size=4]Does your mod have a hiring talk of its own?[/size][/color]
+   Then ask first whether he would work for this employer. New in API version 2.
+
+[color=#b6d7a8]   RefusesToServe(wanderer, employer)[/color] - true when he left that clan in anger less than a year ago, or when their relation is -20 or worse. The same rule holds for the player and AI lords. Ask for each one of a married couple.
+
 [color=#ffff00][size=4]Does your mod move or remove free wanderers?[/size][/color]
    Then ask for two settings of the player first. Ask each time, the player can change them. New in API version 2.
 
@@ -136,14 +145,16 @@ private static void OnWanderer(string kind, Hero wanderer, Clan clan, string rea
 [color=#6fa8dc][size=3]ReleaseEnded[/size][/color]
 [color=#b6d7a8]   Died[/color], [color=#b6d7a8]BecameLord[/color], [color=#b6d7a8]OtherClan[/color] - he died, became a lord, or works for another clan now.
 [color=#b6d7a8]   PartnerIsNoble[/color] - his spouse is a noble of the clan now, so he stays.
+[color=#b6d7a8]   Bound[/color] - a contract or a marriage in Bellum Civile binds him or his spouse to the clan now, so he stays.
 
 [color=#ffff00][size=4]Good to know[/size][/color]
 [color=#ffd966]   Register in OnGameStart. In OnSubModuleLoad my DLL may not be loaded yet. Registering again with the same name replaces the first one, so doing it at every game start is fine.[/color]
 [color=#93c47d]   Your function is called on the map while time runs, and before every save. It is never called in the middle of an event, so you may ask for a release in it.[/color]
 [color=#ffd966]   After Leaving comes either Left or ReleaseEnded, never both. The clan of ReleaseEnded is null when that clan is gone.[/color]
-[color=#93c47d]   When Left comes he is already in the town he went to, see wanderer.CurrentSettlement. It is null when somebody hired him in the meantime, or when another mod or a quest sent him away and he is still on his way.[/color]
+[color=#93c47d]   When Left comes he is already in the town he went to, see wanderer.CurrentSettlement. Nobody can hire him before that. With ClanDestroyed, BecameLord and Other it can be null: he is still on his way, or he didn't go home.[/color]
 [color=#ffd966]   Call everything from the thread the campaign runs on.[/color]
 [color=#93c47d]   Your mod has its own rule for companions who dislike the player? With a prefix or transpiler on CompanionRolesCampaignBehavior.OnHeroRelationChanged yours counts, and mine is off. Only Bellum Civile is asked directly.[/color]
+[color=#ffd966]   Bellum Civile can bind a wanderer or his spouse to a clan, with a contract or a marriage. Then my mod doesn't send him away for a reason of its own. Your RequestRelease, a dismissal by the player and the end of the clan are stronger.[/color]
 
 [color=#ffff00][size=4]Testing your mod[/size][/color]
 [color=#ffd966]   In cheat mode, the console command "wanderers.release name" does the same as RequestRelease. Add "anger" at the end for the last argument.[/color]

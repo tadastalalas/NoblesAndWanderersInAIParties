@@ -48,14 +48,15 @@ internal static class Households
     private static bool WorksFor(Hero? hero, Clan? clan) =>
         hero != null && clan != null && hero.IsAlive && hero.IsWanderer && hero.CompanionOf == clan;
 
-    // A free wanderer with a spouse or children: never moved or removed alone.
-    internal static bool HasFreeFamily(Hero hero) => GetFreePartner(hero) != null || BellumCompat.GetFreeFamily(hero).Count > 0;
+    // A free wanderer with a spouse or children, also with a child who has yet to come: never moved or removed alone.
+    internal static bool HasFreeFamily(Hero hero) =>
+        GetFreePartner(hero) != null || BellumCompat.GetFreeFamily(hero).Count > 0 || BellumCompat.IsFamilyPending(hero);
 
     // A free wanderer who can be hired now, together with his partner if he has one. Not while a grown-up of the family would stay behind.
     internal static bool CanBeHired(Hero hero)
     {
         Hero? partner = GetFreePartner(hero);
-        if (partner != null && !IsReadyBeside(partner, hero)) return false;
+        if (IsStillLeaving(hero) || (partner != null && (IsStillLeaving(partner) || !IsReadyBeside(partner, hero)))) return false;
 
         List<Hero> family = BellumCompat.GetFreeFamily(hero);
         for (int i = 0; i < family.Count; i++)
@@ -64,6 +65,9 @@ internal static class Households
         }
         return true;
     }
+
+    // Out of his clan, but the other mods don't know it yet, or Bellum Civile still brings his family together.
+    private static bool IsStillLeaving(Hero hero) => ServiceNotices.IsLeaveUntold(hero) || BellumCompat.IsFamilyPending(hero);
 
     // Daily: a free couple in two towns (sent home one by one by an older version) meets in one of them, never out of or into the
     // settlement the player is in. Bellum Civile moves the families it knows.

@@ -10,6 +10,7 @@
     <Har>D:\Gaming\Steam\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\Bannerlord.Harmony\bin\Win64_Shipping_Client\</Har>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="real-bellum\**" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
     <Reference Include="$(Game)TaleWorlds.*.dll;$(Game)SandBox*.dll" Exclude="$(Game)*Launcher*;$(Game)*Test*;$(Game)*Starter*" />

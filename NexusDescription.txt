@@ -38,6 +38,7 @@
 [color=#ffd966]   A married companion tells you that the partner leaves too, before you dismiss them.[/color]
 [color=#93c47d]   Married wanderers have a marriage icon in the town menu and the clan screen, and couples stand side by side in the town menu.[/color]
 [color=#ffd966]   Children of hired wanderers no longer keep an AI clan from raising wanderers to the nobility.[/color]
+[color=#93c47d]   A wanderer under a contract of Bellum Civile stays in the clan until it ends, unless you dismiss them.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Most features have their own setting and are [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
@@ -166,12 +167,19 @@
 [color=#93c47d]   A hired wanderer leads a party only when his clan can support him there.[/color]
 [color=#ffd966]   In the encyclopedia, the line about how a wanderer became a lord comes after its own description of him.[/color]
 
-[color=#6fa8dc][size=3]Companion loyalty and families (Bellum Civile 1.5.11 or newer)[/size][/color]
+[color=#6fa8dc][size=3]Companion loyalty (Bellum Civile 1.5.11 or newer)[/size][/color]
 [color=#ffd966]   While its loyalty system is on, it decides when your companions leave you. Wanderers of AI clans leave when their relation with the clan leader falls below -40.[/color]
-[color=#93c47d]   A free wanderer with a family is not hired without them, moved or removed by this mod.[/color]
+
+[color=#6fa8dc][size=3]Contracts (Bellum Civile 1.5.11 or newer)[/size][/color]
+[color=#ffd966]   A wanderer under a contract there stays in the clan until it ends. This mod doesn't send them away over unpaid wages, a bad relation or too many wanderers.[/color]
+[color=#93c47d]   The spouse stays too. You can still dismiss them.[/color]
+
+[color=#6fa8dc][size=3]Couples and families (Bellum Civile 1.5.11 or newer)[/size][/color]
 [color=#ffd966]   AI lords hire a married couple together or not at all. They need room for two and gold for both, but one useful partner is enough.[/color]
-[color=#93c47d]   When one leaves a clan, the other goes too, on the same day and to the same town. If one is in prison or in a battle, both wait.[/color]
-[color=#ffd966]   A wanderer who is married to a noble of the clan stays there, unless you dismiss them.[/color]
+[color=#93c47d]   No AI lord hires them while a child of theirs is still in prison or on the way.[/color]
+[color=#ffd966]   When one leaves a clan, the other goes too, on the same day and to the same town. If one is in prison or in a battle, both wait.[/color]
+[color=#93c47d]   A wanderer who is married to a noble of the clan stays there, unless you dismiss them.[/color]
+[color=#ffd966]   A free wanderer with a family is not hired without them, moved or removed by this mod.[/color]
 [color=#f6b26b]   Your married companion tells you that the partner leaves too, before you dismiss them.[/color]
 
 [color=#ffff00][size=4]With Bannerlord Expanded - Settlement Interactions[/size][/color]
@@ -320,6 +328,7 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
 [color=#b6d7a8]   IsLeaving(hero)[/color] - he waits to leave his clan.
 [color=#b6d7a8]   RegisterListener(modId, listener)[/color] - your mod hears about hires, departures and promotions, with the reason.
 [color=#b6d7a8]   RemoveListener(modId)[/color] - stop listening.
+[color=#b6d7a8]   RefusesToServe(wanderer, employer)[/color] - this wanderer would not work for this employer, for mods with a hiring talk of their own.
 [color=#b6d7a8]   IsWandererContinuityEnabled(), IsTavernCultureMatchEnabled()[/color] - what the player has set, for mods that move or remove free wanderers.
    The guide with code to copy is [url=https://github.com/tadastalalas/NoblesAndWanderersInAIParties/blob/main/Docs/Api.md]on GitHub[/url].
 
