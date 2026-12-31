@@ -12,6 +12,7 @@
 - A wanderer under a contract of Bellum Civile (1.5.11 or newer) now stays in the clan until it ends, together with the spouse. Unpaid wages, a bad relation or too many wanderers no longer send them away. You can still dismiss them.
 - AI lords hire no parents while a child of theirs is still in prison or on the way (Bellum Civile 1.5.11 or newer).
 - Children of hired wanderers no longer keep an AI clan from raising wanderers to the nobility.
+- Fixed AI lords paying wanderers for a governor post they never got (with Bellum Civile). They now hire a governor only when their clan has a free village for him.
 
 WIP v1.5.8.1 :
 

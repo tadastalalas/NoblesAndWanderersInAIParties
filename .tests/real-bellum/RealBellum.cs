@@ -22,7 +22,7 @@ static class RealBellum {
     World.Create(); var all = ((CampaignBehaviorManager)C._campaignBehaviorManager)._campaignBehaviors;
     Lordship = new LordshipBehavior(); Loyalty = new CompanionLoyaltyBehavior(); all.Add(new MarriageOfferCampaignBehavior()); all.Add(new BellumIntegrationBehavior()); all.Add(new HostagePactBehavior()); all.Add(Lordship); all.Add(Loyalty);
     Lordship.RegisterEvents(); Lordship._ready = true; Loyalty.RegisterEvents(); Loyalty.ConnectWanderers(WandererEmployment.FindApi());
-    HouseholdMembership.Invalidate(); Fresh(); }
+    World.Set(C._gameModels, "ClanPoliticsModel", new BellumClanPoliticsModel(C._gameModels.ClanPoliticsModel)); HouseholdMembership.Invalidate(); Fresh(); }
 
   static (Hero, Hero) Couple(Clan clan, MobileParty party, Settlement at = null) { var a = Wanderer("Adam", clan, party, at); var b = Wanderer("Berta", clan, party, at); b.IsFemale = true; a.Spouse = b; foreach (var x in new[] { a, b }) x.Level = 10; return (a, b); }
   static Hero Child(Hero father, Hero mother, Settlement at = null) { var k = NewHero("kid", "Kid", Occupation.Lord); k._birthDay = CampaignTime.Now - CampaignTime.Years(5); k._defaultAge = 5f; k.Clan = father.Clan; k.Father = father; if (mother != null) k.Mother = mother; k.StayingInSettlement = at ?? Other; HouseholdMembership.Invalidate(); return k; }
@@ -32,13 +32,15 @@ static class RealBellum {
   static PersonalLordshipRecord Grant(Hero holder, bool marriage) { var village = new Settlement(new TextObject("Village"), null, null); village.StringId = "village_1"; var v = Raw<Village>(); village.Village = v; Set(village, "SettlementComponent", v); Set(v, "_owner", village.Party); v._bound = Other; Other.Town._ownerClan = AiClan;
     var grant = new PersonalLordshipRecord { Holder = holder, Village = village, Parent = Other, GrantingClan = AiClan, IsMarriageSettlement = marriage }; Lordship._grants.Add(grant); Lordship.Reindex(); return grant; }
   // Every call we look for by name; a call that throws is dropped (null) or noted, and we go on without it.
-  static void Connected() { foreach (var f in new[] { "_getHostageStatus", "_isLoyaltyEnabled", "_getHousehold", "_isFamilyPending", "_isRetainer", "_hasContract", "_canLeave", "_getGrant", "_isMarriageSettlement", "_getInstance", "_getReady", "_getCommanderPreference", "_ensureCommandSupport", "_blocksReplacement" }) Is(typeof(BellumCompat).GetField(f, BindingFlags.Static | BindingFlags.NonPublic).GetValue(null) != null, f); Is(!BellumCompat._callFailureLogged && !BellumCompat._lordshipFailureLogged, "no call failed"); }
+  static void Connected() { foreach (var f in new[] { "_getHostageStatus", "_isLoyaltyEnabled", "_getHousehold", "_isFamilyPending", "_isRetainer", "_hasContract", "_canLeave", "_getGrant", "_isMarriageSettlement", "_getInstance", "_getReady", "_getCommanderPreference", "_ensureCommandSupport", "_blocksReplacement", "_findVacancy" }) Is(typeof(BellumCompat).GetField(f, BindingFlags.Static | BindingFlags.NonPublic).GetValue(null) != null, f); Is(!BellumCompat._callFailureLogged && !BellumCompat._lordshipFailureLogged, "no call failed"); }
+  static void FreeVillage(Settlement town, string id) { var village = new Settlement(new TextObject("Village"), null, null); village.StringId = id; var v = Raw<Village>(); village.Village = v; Set(village, "SettlementComponent", v); Set(v, "_owner", village.Party); v._bound = town; town._boundVillages.Add(v); }
   static bool Home_(Hero h) => h.IsAlive && h.Clan == null && h.CurrentSettlement == Home;
 
   public static int Run() {
     ModSettings._xml.TechnicalSettings.LoggingEnabled = true;
     var harmony = new Harmony(ModInfo.HarmonyId); int n = 0; foreach (var t in AccessTools.GetTypesFromAssembly(typeof(WanderersInParties.SubModule).Assembly).Where(x => x.Namespace != "WanderersInParties.Compat")) n += harmony.CreateClassProcessor(t).Patch()?.Count ?? 0;
     var theirs = new Harmony("com.bellumcivile.patch"); foreach (var name in new[] { "CompanyDesertion", "CompanyDismissal", "CompanyRehire" }) n += theirs.CreateClassProcessor(typeof(BC).Assembly.GetType("BellumCivile.Patches." + name, true)).Patch()?.Count ?? 0;
+    BellumCivile.Patches.LordshipAppointmentPatches.Initialize(); // who may govern or lead a party
     new Harmony("tests").Patch(AccessTools.Method(typeof(TaleWorlds.CampaignSystem.GameComponents.DefaultPartySizeLimitModel), "GetPartyMemberSizeLimit"), prefix: new HarmonyMethod(typeof(RealBellum), nameof(PartySize)));
     new Harmony("tests").Patch(AccessTools.PropertyGetter(typeof(Campaign), "CurrentMenuContext"), prefix: new HarmonyMethod(typeof(RealBellum), nameof(NoMenu)));
     Console.WriteLine($"{n} patches; Bellum Civile {typeof(BC).Assembly.Location}");
@@ -93,7 +95,19 @@ static class RealBellum {
       Is(CompanionLoyaltyBehavior.Enabled && BellumCompat.IsLoyaltyEnabled() == true, "test: on"); var mine = Wanderer("Mia", PlayerClan, Main); ChangeRelationAction.ApplyRelationChangeBetweenHeroes(mine, Player, -50); Hours(2); Is(mine.IsAlive && mine.CompanionOf == PlayerClan && !WanderersIntegration.IsLeaving(mine), "yours stays");
       AiLeader._gold = 20000; var p = NewParty(AiClan, AiLeader); var h = Wanderer("Hans", AiClan, p); var g = Wanderer("Gert", AiClan, p); Lordship.EnsureNpcCommandSupport(g); foreach (var x in new[] { h, g }) ChangeRelationAction.ApplyRelationChangeBetweenHeroes(x, AiLeader, -45); Hours(2); Is(Home_(h), "he leaves"); Is(g.CompanionOf == AiClan && !WanderersIntegration.IsLeaving(g), "one under contract stays"); });
 
-    Case("11 no call of Bellum Civile failed in all these cases", Connected);
+    foreach (var (villages, first, second) in new[] { (2, true, true), (1, true, false), (0, false, false), (-1, true, true) }) Case($"11 AI lords hire governors: {(villages < 0 ? "its lordships are not ready" : villages + " free villages")}", () => {
+      Fief(AiClan, Home); Fief(AiClan, Other); Home.Town.Prosperity = 5000; for (int i = 0; i < villages; i++) FreeVillage(Home, "village_" + i); if (villages < 0) Lordship._ready = false; ModSettings._xml.AiWanderers.MaxHireGoldShare = 1f;
+      AbleLord(AiLeader); var brother = AbleLord(NewHero("brother", "Brother", Occupation.Lord)); brother.Clan = AiClan; brother.Father = AiLeader.Father = NewHero("father", "Father", Occupation.Lord); var gus = Steward("Gus", 150, Home); var hugo = Steward("Hugo", 140, Other); var his = NewParty(AiClan, AiLeader); var brothers = NewParty(AiClan, brother); HouseholdMembership.Invalidate(); Fresh(); Is(!BC.IsRetainer(brother), "test: the brother is family");
+      Visit(AiLeader, his, Home); Visit(brother, brothers, Other); Tick();
+      foreach (var (man, lord, town, yes) in new[] { (gus, AiLeader, Home, first), (hugo, brother, Other, second) }) { Is(man.CompanionOf == (yes ? AiClan : null), man.Name + (yes ? " hired" : " not hired")); Is(lord.Gold == (yes ? 99900 : 100000), yes ? "paid" : "nothing paid"); Is(town.Town.Governor == (yes ? man : null), yes ? "he governs" : "no governor"); Is(BC.HoldsLordship(man) == (yes && villages > 0), "his village"); }
+      if (villages >= 0) { Lordship.OnClanDay(AiClan); Is(Home.Town.Governor == (first ? gus : null) && Other.Town.Governor == (second ? hugo : null), "the same on the next day"); } });
+
+    foreach (var village in new[] { true, false }) Case($"11b a married governor, {(village ? "one free village" : "no free village")}", () => { Fief(AiClan, Home); if (village) FreeVillage(Home, "village_0"); ModSettings._xml.AiWanderers.MaxHireGoldShare = 1f; AbleLord(AiLeader);
+      var gus = Steward("Gus", 150, Home); var wife = Steward("Gerda", 10, Home); wife.IsFemale = true; gus.Spouse = wife; var his = NewParty(AiClan, AiLeader); HouseholdMembership.Invalidate(); Fresh(); Visit(AiLeader, his, Home); Tick(); if (village) Lordship.OnClanDay(AiClan);
+      if (village) { Is(gus.CompanionOf == AiClan && Home.Town.Governor == gus && BC.HoldsLordship(gus), "he governs"); Is(wife.CompanionOf == AiClan && wife.PartyBelongedTo == his && !BC.HoldsLordship(wife), "she rides along"); Is(AiLeader.Gold == 99800, "both paid once"); }
+      else Is(Home_(gus) && Home_(wife) && Home.Town.Governor == null && AiLeader.Gold == 100000, "nobody hired, nothing paid"); });
+
+    Case("12 no call of Bellum Civile failed in all these cases", Connected);
 
     Console.WriteLine($"{_ok} checks passed, {_bad} failed"); return _bad == 0 ? 0 : 1; }
   static bool NoMenu(ref TaleWorlds.CampaignSystem.GameState.MenuContext __result) { __result = null; return false; } // no menu is open

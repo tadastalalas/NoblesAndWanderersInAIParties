@@ -11,6 +11,7 @@ namespace WanderersInParties.Compat;
 
 // WIP-FEATURE: Bellum Civile hostages are never moved into or out of parties | gate: Bellum Civile installed and its public BellumIntegration.GetHostageStatus present (probed; missing in older builds = no hostages known)
 // WIP-FEATURE: A hired wanderer leads a party only when Bellum Civile's clan can pay for him, and a party Bellum Civile retires gets no new leader | gate: Bellum Civile installed and its LordshipBehavior present and ready (probed; missing = no such check)
+// WIP-FEATURE: AI lords hire a wanderer as governor only when Bellum Civile's clan has a village left for him, or it would refuse the post after he was paid | gate: Bellum Civile installed, its LordshipBehavior ready and its FindVacancy present (probed; missing = no such check)
 // WIP-FEATURE: Bellum Civile's loyalty system decides when a companion of the player leaves over a bad relation, see BadRelationRule | gate: Bellum Civile installed and its public BellumIntegration.IsCompanionLoyaltyEnabled present (probed; missing = no loyalty system)
 // WIP-FEATURE: A free wanderer with a family is never hired without them, moved or removed; Bellum Civile takes care of the family | gate: Bellum Civile installed and its public BellumIntegration.GetRetainerHousehold and IsPendingHouseholdDeparture present (probed; missing = no families known)
 // WIP-FEATURE: Our reviews and the bad relation rule send nobody away whom Bellum Civile binds to his clan, and wait while his family can't travel | gate: Bellum Civile installed, its LordshipBehavior ready and its public BellumIntegration.IsRetainer, HasHouseholdIndenture and CanLeaveService present (probed; missing = no such check)
@@ -48,6 +49,7 @@ internal static class BellumCompat
     private static MethodInfo? _blocksReplacement;
     private static MethodInfo? _getGrant;               // the lordship he holds, or null
     private static FieldInfo? _isMarriageSettlement;    // it came with a marriage and is for life
+    private static MethodInfo? _findVacancy;            // a village the clan can still give away, or null
     private static bool _lordshipFailureLogged;
 
     // Non-null status = a reservation, pledge or custody Bellum Civile tracks. A failing call counts as hostage (never move).
@@ -157,6 +159,11 @@ internal static class BellumCompat
     internal static bool CanLead(Hero hero) =>
         GetLordship() is not object lordship || Convert.ToInt32(InvokeLordship(_getCommanderPreference!, lordship, hero) ?? 0) != 0;
 
+    // A hired wanderer governs only with a village of the clan or a contract, and AI clans sign contracts only for party leaders. Bellum
+    // Civile gives him a free village together with the post; without one it refuses the post silently. No side effects.
+    internal static bool CanSupportGovernor(Clan clan) =>
+        GetLordship() is not object lordship || _findVacancy == null || InvokeLordship(_findVacancy, lordship, clan) != null;
+
     // Signs and pays for him where Bellum Civile asks for it. Call right before he gets the party, while he is still free or a rider.
     internal static bool TrySupport(Hero hero) =>
         GetLordship() is not object lordship || InvokeLordship(_ensureCommandSupport!, lordship, hero) is true;
@@ -199,7 +206,7 @@ internal static class BellumCompat
     {
         if (_lordshipFailureLogged) return;
         _lordshipFailureLogged = true;
-        WipLog.Error("Bellum Civile's lordship system failed (logged once); hired wanderers may get no parties.", ex);
+        WipLog.Error("Bellum Civile's lordship system failed (logged once); hired wanderers may get no parties or governor posts.", ex);
     }
 
     private static void ResolveLordship()
@@ -226,7 +233,8 @@ internal static class BellumCompat
         _getInstance = getInstance;
         _getGrant = AccessTools.Method(lordship, "GetGrant", [typeof(Hero)]);
         _isMarriageSettlement = _getGrant == null ? null : AccessTools.Field(_getGrant.ReturnType, "IsMarriageSettlement");
-        WipLog.Info($"Bellum Civile lordship system: found; marriage lordships: {(_isMarriageSettlement != null ? "found" : "not in this version")}.");
+        _findVacancy = AccessTools.Method(lordship, "FindVacancy", [typeof(Clan)]);
+        WipLog.Info($"Bellum Civile lordship system: found; marriage lordships: {(_isMarriageSettlement != null ? "found" : "not in this version")}; free villages: {(_findVacancy != null ? "found" : "not in this version")}.");
     }
 
     private static void Resolve()

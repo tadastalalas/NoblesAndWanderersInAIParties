@@ -4,6 +4,7 @@ using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Library;
+using WanderersInParties.Compat;
 using WanderersInParties.Core;
 using WanderersInParties.Data;
 using WanderersInParties.Diagnostics;
@@ -122,6 +123,7 @@ internal class RecruitmentService
     }
 
     // For the clan's most valuable empty fief that no free lord or hired wanderer could govern: the wanderer who helps it most.
+    // Nobody when Bellum Civile would refuse him the post: he would be paid for nothing, and the next lord would hire one more.
     private Hero? TryHireGovernor(Hero lord, Clan clan, MobileParty hiringParty, Settlement settlement, List<Hero> pool, List<Hero> villagePool,
         int slots, ServiceRecordsBehavior records)
     {
@@ -132,6 +134,7 @@ internal class RecruitmentService
         {
             Town fief = fiefs[i];
             if (!GovernorRules.IsOpen(fief) || GovernorRules.HasFreeCandidate(clan, fief)) continue;
+            if (!BellumCompat.CanSupportGovernor(clan)) return null;
 
             Hero? best = null;
             float bestScore = 0f;
