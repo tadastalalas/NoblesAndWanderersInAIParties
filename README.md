@@ -11,7 +11,7 @@ Based on the original mod by [cezary-1](https://github.com/cezary-1/Wanderers-In
 
 ## Features
 
-All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md).
+All features are described on the [Nexus page](https://www.nexusmods.com/mountandblade2bannerlord/mods/8600).
 
 Other mods can talk to this one: see [Docs/Api.md](Docs/Api.md).
 
