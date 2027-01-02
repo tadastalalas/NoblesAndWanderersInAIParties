@@ -1,4 +1,10 @@
-﻿WIP v1.5.8.2 :
+﻿WIP v1.5.8.3 :
+
+- All translations now use the same words as the game itself, for example for party, town, tier and the names of skills.
+- Fixed wrong or mixed words in the translations.
+- Corrected words in the Chinese translations. Thanks to Cartoonist57.
+
+WIP v1.5.8.2 :
 
 - Married wanderers now stay together. Bellum Civile lets them marry.
    AI lords hire both or nobody. They need room and gold for both, but one useful partner is enough.

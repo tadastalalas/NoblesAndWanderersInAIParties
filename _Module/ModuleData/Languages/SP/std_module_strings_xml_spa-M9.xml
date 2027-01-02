@@ -41,9 +41,9 @@
 		<string id="WP_MCM_GENDER" text="Género de vagabundos elegibles" />
 		<string id="WP_MCM_GENDER_HINT" text="Los clanes de la IA solo contratan vagabundos de este género. También se aplica a los vagabundos iniciales. Los ya contratados se quedan. (Predeterminado: Cualquiera)" />
 		<string id="WP_MCM_PARTY_WHICH" text="A qué grupo unirse" />
-		<string id="WP_MCM_PARTY_WHICH_HINT" text="A qué grupo del clan se une un vagabundo. Cada grupo admite como máximo su parte del límite de compañeros del clan (el grupo del líder del clan, el doble). Grupo contratante: se une al grupo del señor que lo contrató (no se contrata si ese grupo está lleno). Un vagabundo contratado que perdió su grupo se une al siguiente grupo del clan que llegue a su asentamiento. (Predeterminado: Grupo contratante)" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="A qué grupo del clan se une un vagabundo. Cada grupo admite como máximo su parte del límite de acompañantes del clan (el grupo del líder del clan, el doble). Grupo contratante: se une al grupo del señor que lo contrató (no se contrata si ese grupo está lleno). Un vagabundo contratado que perdió su grupo se une al siguiente grupo del clan que llegue a su asentamiento. (Predeterminado: Grupo contratante)" />
 		<string id="WIP_s4Wn7Kp" text="Vagabundos iniciales por grupo" />
-		<string id="WIP_h2Tr9Qx" text="Solo campañas nuevas. Cada grupo de señor de un clan de reino de la IA empieza gratis con esta cantidad de vagabundos nuevos, hasta el límite de compañeros del clan. Los clanes gobernantes y los de mayor nivel se llenan primero. Usa Contratar solo de la misma cultura. 0 = desactivado: los clanes de la IA empiezan sin vagabundos, como tú. (Predeterminado: 0)" />
+		<string id="WIP_h2Tr9Qx" text="Solo campañas nuevas. Cada grupo de señor de un clan de reino de la IA empieza gratis con esta cantidad de vagabundos nuevos, hasta el límite de acompañantes del clan. Los clanes gobernantes y los de mayor categoría se llenan primero. Usa Contratar solo de la misma cultura. 0 = desactivado: los clanes de la IA empiezan sin vagabundos, como tú. (Predeterminado: 0)" />
 		<string id="WIP_c8Lp3Vd" text="Vagabundos iniciales solo para líderes de clan" />
 		<string id="WIP_m5Jy6Bz" text="Solo el grupo del propio líder del clan recibe vagabundos iniciales. (Predeterminado: Desactivado)" />
 		<string id="WP_MCM_PROMOTE_CULTURE" text="Ascender solo de la misma cultura" />
@@ -51,7 +51,7 @@
 		<string id="WP_MCM_CHANGE_NAME" text="Quitar apodo al ascender" />
 		<string id="WP_MCM_CHANGE_NAME_HINT" text="Los vagabundos ascendidos pierden su apodo (p. ej., 'el Veloz'). (Predeterminado: Activado)" />
 		<string id="WP_MCM_TROOP" text="Dar equipo de tropa al unirse" />
-		<string id="WP_MCM_TROOP_HINT" text="Cuando un clan de la IA contrata a un vagabundo, su equipo de batalla se sustituye por el de una tropa de nivel 3 a 5 de la cultura del reino que encaje con su mejor habilidad de armas y con la equitación (tropas mercenarias o de facciones menores si ninguna encaja). Los arcos y ballestas vienen con 2 montones de munición. La mitad del valor del equipo antiguo va al líder del clan. Activado, los vagabundos no compran el equipo que les falta. (Predeterminado: Desactivado)" />
+		<string id="WP_MCM_TROOP_HINT" text="Cuando un clan de la IA contrata a un vagabundo, su equipo de batalla se sustituye por el de una tropa de categoría 3 a 5 de la cultura del reino que encaje con su mejor habilidad de armas y con la equitación (tropas mercenarias o de facciones menores si ninguna encaja). Los arcos y ballestas vienen con 2 montones de munición. La mitad del valor del equipo antiguo va al líder del clan. Activado, los vagabundos no compran el equipo que les falta. (Predeterminado: Desactivado)" />
 		<string id="WP_MCM_BUY" text="Probabilidad de comprar equipo faltante" />
 		<string id="WP_MCM_BUY_HINT" text="Probabilidad por cada espacio vacío de comprar un objeto cuando el grupo entra en un asentamiento. Solo equipo que el vagabundo puede usar; arcos y ballestas con munición, caballos solo para jinetes. No se usa con el equipo de tropa al unirse activado. (Predeterminado: 20%)" />
 		<string id="WP_MCM_UPGRADE" text="Probabilidad de mejorar el equipo" />
@@ -67,7 +67,7 @@
 		<string id="WIP_q7Hk2Nd" text="Sustitución completa del equipo al ascender" />
 		<string id="WIP_v3Rm8Lc" text="Cuando un vagabundo se convierte en señor, todo su equipo de batalla se sustituye por el de un señor, y los espacios vacíos del señor también se vacían. Desactivado: solo se copian los espacios ocupados del señor. La mitad del valor del equipo sustituido va al nuevo señor. (Predeterminado: Activado)" />
 		<string id="WIP_d6Nw4Rk" text="Vestir a los nuevos vagabundos" />
-		<string id="WIP_k9Ds2Vy" text="Cada nuevo vagabundo empieza con un equipo de tropa de su propia cultura, acorde a su mejor habilidad de armas y a su nivel (rango 3-5; caballo solo si Equitación es mayor que Atletismo). Solo equipo de batalla. Los personajes de misiones y de la historia conservan su equipo. Cuando un clan de la IA los contrata con Dar equipo de tropa al unirse activado, el equipo solo se cambia si la cultura del clan es distinta. (Predeterminado: Activado)" />
+		<string id="WIP_k9Ds2Vy" text="Cada nuevo vagabundo empieza con un equipo de tropa de su propia cultura, acorde a su mejor habilidad de armas y a su nivel (categoría 3-5; caballo solo si Equitación es mayor que Atletismo). Solo equipo de batalla. Los personajes de misiones y de la historia conservan su equipo. Cuando un clan de la IA los contrata con Dar equipo de tropa al unirse activado, el equipo solo se cambia si la cultura del clan es distinta. (Predeterminado: Activado)" />
 		<string id="WP_MCM_AI_ROLES" text="Activar roles en grupos de la IA" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="Los grupos de la IA asignan explorador/cirujano/ingeniero/intendente al héroe con mejor habilidad en lugar del líder. (Predeterminado: Activado)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Asignar cuando se une un héroe" />
@@ -79,9 +79,9 @@
 		<string id="WP_MCM_AI_ROLES_NOBLES" text="Los nobles pueden tener roles" />
 		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Desactivado = solo se consideran vagabundos para los roles. (Predeterminado: Activado)" />
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Preferir vagabundos que cubran un rol" />
-		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Los señores de la IA solo contratan a un vagabundo por un motivo: es más hábil que cualquiera del grupo en un rol (cirujano, intendente, explorador, ingeniero, en este orden) o es un luchador. Activado: primero vagabundos de rol, luego luchadores. Desactivado: primero luchadores. Los roles requieren 'Activar roles en grupos de la IA'. (Predeterminado: Activado)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Los señores de la IA solo contratan a un vagabundo por un motivo: es más hábil que cualquiera del grupo en un rol (cirujano, intendente, explorador, ingeniero, en este orden) o es un combatiente. Activado: primero vagabundos de rol, luego combatientes. Desactivado: primero combatientes. Los roles requieren 'Activar roles en grupos de la IA'. (Predeterminado: Activado)" />
 		<string id="WP_MCM_NOBLES" text="Activar nobles en grupos" />
-		<string id="WP_MCM_NOBLES_HINT" text="Los nobles inactivos del clan se unen a los grupos de su clan cuando cubren un rol del grupo o son luchadores, y se van cuando ya no es así. Los nobles que un feudo vacante necesita como gobernadores se quedan en casa. El líder del clan, los gobernadores, el primer heredero, las nobles embarazadas, los rehenes y los niños nunca se mueven, y un señor adulto siempre se queda en casa. (Predeterminado: Activado)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Los nobles inactivos del clan se unen a los grupos de su clan cuando cubren un rol del grupo o son combatientes, y se van cuando ya no es así. Los nobles que un feudo vacante necesita como administradores se quedan en casa. El líder del clan, los administradores, el primer heredero, las nobles embarazadas, los rehenes y los niños nunca se mueven, y un señor adulto siempre se queda en casa. (Predeterminado: Activado)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Unirse aun bajo el límite de grupos" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Los nobles se unen a grupos aunque el clan aún pueda formar más grupos. Desactivado = solo cuando se alcanza el límite de grupos del clan. (Predeterminado: Desactivado)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Máx. nobles por grupo" />
@@ -91,49 +91,49 @@
 		<string id="WP_MCM_NOBLES_SWAP" text="Cambio de liderazgo" />
 		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Cuándo un noble que se une toma el mando del grupo, según la puntuación de mando del propio juego. Partidas antiguas: vuelve a seleccionar esta opción. (Predeterminado: Mando → Edad)" />
 		<string id="WIP_n5Hd2Lp" text="Los nobles pasean por las calles" />
-		<string id="WIP_q8Zr3Mv" text="Algunos señores que visitan una ciudad pasean por el centro durante el día en lugar de esperar en el torreón. El gobernador, el dueño de la ciudad y el gobernante permanecen en sus puestos. (Predeterminado: Activado)" />
+		<string id="WIP_q8Zr3Mv" text="Algunos señores que visitan un pueblo pasean por el centro durante el día en lugar de esperar en el torreón. El administrador, el dueño del pueblo y el gobernante permanecen en sus puestos. (Predeterminado: Activado)" />
 		<string id="WIP_b3Tx9Kw" text="Probabilidad de paseo de nobles" />
 		<string id="WIP_y6Gm4Rd" text="Probabilidad diaria de que cada señor de visita salga a pasear por las calles. (Predeterminado: 25%)" />
-		<string id="WIP_c7Jp2Nf" text="Máx. nobles paseando por ciudad" />
-		<string id="WIP_v4Ls8Qe" text="Máximo de señores que pasean a la vez por las calles de una ciudad. (Predeterminado: 3)" />
+		<string id="WIP_c7Jp2Nf" text="Máx. nobles paseando por pueblo" />
+		<string id="WIP_v4Ls8Qe" text="Máximo de señores que pasean a la vez por las calles de un pueblo. (Predeterminado: 3)" />
 		<string id="WP_MCM_NOBLES_LEAVE" text="Dejar el grupo cuando" />
 		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Cuándo un noble que viaja en un grupo lo deja para que el clan pueda formar un nuevo grupo. Solo se comprueba mientras el clan está por debajo de su límite de grupos; el juego crea el grupo al día siguiente. (Predeterminado: Sin nobles libres o hay mejor candidato)" />
-		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Considerar salida según ocupación" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Considerar salida según tamaño del grupo" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="Solo considera salir cuando el grupo está al menos así de lleno. 0% = ignorar el tamaño. (Predeterminado: 0%)" />
 		<string id="WP_MCM_TAVERN_ENABLE" text="Activar aparición en tabernas" />
-		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="El mod mantiene 'Vagabundos por ciudad' en cada taberna de ciudad. Desactivado = la cantidad de vagabundos del propio juego. (Predeterminado: Activado)" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="El mod mantiene 'Vagabundos por pueblo' en cada taberna de pueblo. Desactivado = la cantidad de vagabundos del propio juego. (Predeterminado: Activado)" />
 		<string id="WP_MCM_TAVERN_CULTURE" text="Aparición según cultura" />
-		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="Los vagabundos que aparecen coinciden con la cultura de la ciudad. Se aplica a las apariciones del mod y del juego base; si no existe una plantilla adecuada, se usa cualquier cultura. (Predeterminado: Activado)" />
+		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="Los vagabundos que aparecen coinciden con la cultura del pueblo. Se aplica a las apariciones del mod y del juego base; si no existe una plantilla adecuada, se usa cualquier cultura. (Predeterminado: Activado)" />
 		<string id="WP_MCM_TAVERN_UNIQUE" text="Solo vagabundos únicos" />
 		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="Nunca crea un vagabundo cuya plantilla ya tenga un héroe vivo (evita duplicados). Se omite la aparición si no hay plantillas libres. (Predeterminado: Desactivado)" />
 		<string id="WP_MCM_REFRESH_TAVERN" text="Actualizar todas las tabernas ahora" />
 		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="Actualizar" />
-		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Llena ahora cada taberna hasta 'Vagabundos por ciudad'. Sin 'Continuidad de vagabundos', también se eliminan los vagabundos sobrantes." />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Llena ahora cada taberna hasta 'Vagabundos por pueblo'. Sin 'Continuidad de vagabundos', también se eliminan los vagabundos sobrantes." />
 		<string id="WIP_Rt4vN8q" text="Los vagabundos pasean por las calles" />
-		<string id="WIP_h2KcW7s" text="Los vagabundos contratables pasean por el centro de la ciudad durante el día y vuelven a la taberna de noche o con lluvia intensa y ventiscas. (Predeterminado: Activado)" />
+		<string id="WIP_h2KcW7s" text="Los vagabundos contratables pasean por el centro del pueblo durante el día y vuelven a la taberna de noche o con lluvia intensa y ventiscas. (Predeterminado: Activado)" />
 		<string id="WIP_q7Lm2Xa" text="Conservar vagabundos conocidos" />
 		<string id="WIP_Z9dk4Rf" text="Los vagabundos que conociste nunca se eliminan: ni por la limpieza diaria del juego base, ni por el recorte diario de las tabernas, ni por 'Eliminar vagabundos sobrantes'. (Predeterminado: Activado)" />
 		<string id="WIP_c3Vt8Hn" text="Continuidad de vagabundos" />
-		<string id="WIP_P5wq1Ld" text="Los vagabundos nunca se eliminan sin motivo: sin eliminaciones aleatorias, sin recorte de tabernas, sin apariciones diarias, y los vagabundos muertos conservan su entrada en la enciclopedia. Las tabernas se llenan al iniciar una partida nueva; después, cada reino recibe un vagabundo nuevo el primer día de cada estación (ver 'Vagabundos por ciudad'). Desactivado = reposición y recorte diarios. (Predeterminado: Activado)" />
-		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Cambiar el límite de compañeros" />
-		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Usa los dos valores de abajo en lugar del límite de compañeros del juego base, para ti y para cada clan de la IA (los señores de la IA contratan hasta el mismo límite). (Predeterminado: Activado)" />
-		<string id="WP_MCM_PLAYER_MAX" text="Máx. base de compañeros" />
-		<string id="WP_MCM_PLAYER_MAX_HINT" text="Espacios para compañeros con nivel de clan 0. (Juego base y predeterminado: 3)" />
-		<string id="WP_MCM_PLAYER_TIER" text="Compañeros extra por nivel de clan" />
-		<string id="WP_MCM_PLAYER_TIER_HINT" text="Espacios extra para compañeros por cada nivel de clan. (Juego base y predeterminado: 1)" />
+		<string id="WIP_P5wq1Ld" text="Los vagabundos nunca se eliminan sin motivo: sin eliminaciones aleatorias, sin recorte de tabernas, sin apariciones diarias, y los vagabundos muertos conservan su entrada en la enciclopedia. Las tabernas se llenan al iniciar una partida nueva; después, cada reino recibe un vagabundo nuevo el primer día de cada temporada (ver 'Vagabundos por pueblo'). Desactivado = reposición y recorte diarios. (Predeterminado: Activado)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Cambiar el límite de acompañantes" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Usa los dos valores de abajo en lugar del límite de acompañantes del juego base, para ti y para cada clan de la IA (los señores de la IA contratan hasta el mismo límite). (Predeterminado: Activado)" />
+		<string id="WP_MCM_PLAYER_MAX" text="Máx. base de acompañantes" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="Espacios para acompañantes con categoría de clan 0. (Juego base y predeterminado: 3)" />
+		<string id="WP_MCM_PLAYER_TIER" text="Acompañantes extra por categoría de clan" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="Espacios extra para acompañantes por cada categoría de clan. (Juego base y predeterminado: 1)" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Transferir héroes entre grupos del clan" />
-		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Mueve compañeros y familiares entre los grupos y guarniciones de tu clan desde la pantalla del grupo. (Predeterminado: Activado)" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Mueve acompañantes y familiares entre los grupos y guarniciones de tu clan desde la pantalla del grupo. (Predeterminado: Activado)" />
 		<string id="WIP_k9Wd5Hm" text="Tus acompañantes entran al salón del señor" />
-		<string id="WIP_g2Rv7Xt" text="Los señores de tu clan y los compañeros que te siguen también entran al salón del señor. Siguen sin entrar a la arena. (Predeterminado: Activado)" />
+		<string id="WIP_g2Rv7Xt" text="Los señores de tu clan y los acompañantes que te siguen también entran al salón del señor. Siguen sin entrar a la arena. (Predeterminado: Activado)" />
 		<string id="WP_MCM_DIAL_FAMILY" text="Diálogo 'Hacer familia'" />
-		<string id="WP_MCM_DIAL_FAMILY_HINT" text="Añade un diálogo para adoptar a un compañero en tu familia. Surte efecto tras recargar la partida. (Predeterminado: Activado)" />
+		<string id="WP_MCM_DIAL_FAMILY_HINT" text="Añade un diálogo para adoptar a un acompañante en tu familia. Surte efecto tras recargar la partida. (Predeterminado: Activado)" />
 		<string id="WP_MCM_DIAL_NOBLE" text="Diálogo 'Hacer noble'" />
-		<string id="WP_MCM_DIAL_NOBLE_HINT" text="Añade un diálogo para ennoblecer a un compañero. Surte efecto tras recargar la partida. (Predeterminado: Activado)" />
+		<string id="WP_MCM_DIAL_NOBLE_HINT" text="Añade un diálogo para ennoblecer a un acompañante. Surte efecto tras recargar la partida. (Predeterminado: Activado)" />
 		<string id="WP_MCM_XP_ENABLE" text="Activar multiplicadores de XP de héroes" />
 		<string id="WP_MCM_XP_ENABLE_HINT" text="Ajusta toda la XP de habilidades que ganan los héroes (batallas, asedios, torneos, escondites, batallas simuladas y habilidades no de combate) según las categorías de abajo. (Predeterminado: Desactivado)" />
 		<string id="WP_MCM_XP_PLAYER" text="Jugador" />
 		<string id="WP_MCM_XP_PLAYER_HINT" text="Multiplicador de XP para tu propio personaje. (Predeterminado: 1.0)" />
-		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="Compañeros del clan del jugador" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="Acompañantes del clan del jugador" />
 		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="Multiplicador de XP para los vagabundos de tu clan. (Predeterminado: 1.0)" />
 		<string id="WP_MCM_XP_PLAYER_NOBLES" text="Nobles del clan del jugador" />
 		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="Multiplicador de XP para familiares y nobles de tu clan. (Predeterminado: 1.0)" />
@@ -173,7 +173,7 @@
 		<string id="WIP_s7Gd3Vy" text="Escribe la actividad del mod en un archivo de registro en la carpeta logs del mod (solo en inglés). (Predeterminado: Desactivado)" />
 		<string id="wp_recruit_message" text="{LORD} contrató a {WANDERER} en {SETTLEMENT}." />
 		<string id="WIP_e5Kq1Zm" text="un lugar desconocido" />
-		<string id="wp_refresh_done" text="Se eliminaron {CLEAR} y aparecieron {SPAWN} vagabundos en todas las ciudades." />
+		<string id="wp_refresh_done" text="Se eliminaron {CLEAR} y aparecieron {SPAWN} vagabundos en todos los pueblos." />
 		<string id="wp_excess_wanderers" text="No hay vagabundos sobrantes que eliminar ({COUNT}/{MAX})." />
 		<string id="wp_clear_done" text="Se eliminaron {REMOVE} vagabundos (se conservan {MAX})." />
 		<string id="wp_family_root" text="Quiero que formes parte de mi familia." />
@@ -192,7 +192,7 @@
 		<string id="wp_other_hero_root" text="Quiero hablar con otro miembro de tu grupo." />
 		<string id="wp_other_hero_menu_npc" text="Muy bien. ¿Con quién quieres hablar?" />
 		<string id="WIP_Fq3kT9z" text="Sígueme" />
-		<string id="WIP_mL7xP2c" text="Este héroe camina contigo por las escenas de ciudad, castillo y aldea (calles y taberna)." />
+		<string id="WIP_mL7xP2c" text="Este héroe camina contigo por las escenas de pueblo, castillo y aldea (calles y taberna)." />
 		<string id="WIP_G8N3v8p" text="Cónyuge: {PARTNER}." />
 		<string id="WIP_0stIDNc" text="Cónyuge: {PARTNER}. Solo se los puede contratar juntos." />
 		<string id="WIP_EUjEYUe" text="Cónyuge: {PARTNER}. Se quedan o se van juntos." />
@@ -202,14 +202,14 @@
 		<string id="WIP_cMo7LA9" text="Multiplica el precio de contratar a un vagabundo, para los señores de la IA y para ti. El precio base es el del propio juego (valor del equipo y nivel). La relación con quien contrata lo cambia: -10 o peor +20%, +10 o mejor -20%, +20 o mejor -50%; con -20 o peor, el vagabundo se niega. (Predeterminado: 100%)" />
 		<string id="WIP_tFk2Twi" text="Parte máx. del oro por contratación" />
 		<string id="WIP_xX2ZMuP" text="Un señor de la IA solo contrata a un vagabundo si el precio es como máximo esta parte de su propio oro. La misma regla se aplica cuando se renueva un contrato. (Predeterminado: 50%)" />
-		<string id="WIP_0L35izH" text="Habilidad de combate mín. de luchador" />
-		<string id="WIP_i45FEqu" text="Un vagabundo o noble cuya mejor habilidad de combate (Una mano, Dos manos, Armas de asta, Arco, Ballesta o Lanzamiento) sea al menos este valor cuenta como luchador: un motivo para que los señores de la IA lo contraten o lo lleven en un grupo. Para acompañar a un grupo, las mujeres nobles también deben alcanzar la Habilidad de combate mínima para mujeres nobles. (Predeterminado: 100)" />
+		<string id="WIP_0L35izH" text="Habilidad de combate mín. de combatiente" />
+		<string id="WIP_i45FEqu" text="Un vagabundo o noble cuya mejor habilidad de combate (Una mano, Dos manos, Armas de asta, Arco, Ballesta o Lanzamiento) sea al menos este valor cuenta como combatiente: un motivo para que los señores de la IA lo contraten o lo lleven en un grupo. Para acompañar a un grupo, las mujeres nobles también deben alcanzar la Habilidad de combate mínima para mujeres nobles. (Predeterminado: 100)" />
 		<string id="WIP_0Bmry6j" text="Mostrar mensajes de contratación y salida de la IA" />
 		<string id="WIP_KwJ91zV" text="Muestra un mensaje cuando un señor de la IA contrata a un vagabundo o un vagabundo deja un clan de la IA. (Predeterminado: Desactivado)" />
 		<string id="WIP_MgB2J6Y" text="Duración del contrato (años)" />
-		<string id="WIP_C1Ize46" text="Los señores de la IA contratan vagabundos por esta cantidad de años. El primer día del verano, un contrato vencido se renueva y se vuelve a pagar si el vagabundo ocupa un rol en el grupo, gobierna un feudo o es un luchador y el clan puede pagarlo; si no, se va a casa. (Predeterminado: 1)" />
+		<string id="WIP_C1Ize46" text="Los señores de la IA contratan vagabundos por esta cantidad de años. El primer día del verano, un contrato vencido se renueva y se vuelve a pagar si el vagabundo ocupa un rol en el grupo, gobierna un feudo o es un combatiente y el clan puede pagarlo; si no, se va a casa. (Predeterminado: 1)" />
 		<string id="WIP_gjY0DpG" text="Días sin paga antes de irse" />
-		<string id="WIP_L3nnElm" text="El primer día de cada estación, los vagabundos dejan un grupo de la IA que no pudo pagar los salarios en al menos esta cantidad de días de la estación anterior. Los vagabundos que gobiernan un feudo se van cuando el líder del clan no pudo pagarles durante esa misma cantidad de días. (Predeterminado: 7)" />
+		<string id="WIP_L3nnElm" text="El primer día de cada temporada, los vagabundos dejan un grupo de la IA que no pudo pagar los salarios en al menos esta cantidad de días de la temporada anterior. Los vagabundos que gobiernan un feudo se van cuando el líder del clan no pudo pagarles durante esa misma cantidad de días. (Predeterminado: 7)" />
 		<string id="WIP_zIdFB8f" text="Años de servicio" />
 		<string id="WIP_8zDItIZ" text="El primer día del verano, cada líder de clan de la IA puede elevar a la nobleza a uno de sus vagabundos. El vagabundo necesita al menos esta cantidad de años en el clan. Gana el mejor historial: más batallas ganadas, luego más enemigos derrotados, luego el servicio más largo. (Predeterminado: 3)" />
 		<string id="WIP_No9CuuL" text="Batallas ganadas" />
@@ -219,11 +219,11 @@
 		<string id="WIP_GV3V6tZ" text="El rol en el grupo reduce a la mitad los requisitos de batalla" />
 		<string id="WIP_4PFEBbv" text="Un vagabundo que ocupa un rol en el grupo (cirujano, intendente, explorador, ingeniero...) solo necesita la mitad de batallas ganadas y enemigos derrotados. (Predeterminado: Activado)" />
 		<string id="WIP_Ok1BxZN" text="Cambiar el límite de nobles" />
-		<string id="WIP_02oyiSw" text="No hay ascensos mientras el clan tenga esta cantidad de señores vivos o más, incluidos los niños. 0 = el límite de tamaño de familia del propio juego: 4 + 4 × nivel del clan. (Predeterminado: 0)" />
+		<string id="WIP_02oyiSw" text="No hay ascensos mientras el clan tenga esta cantidad de señores vivos o más, incluidos los niños. 0 = el límite de tamaño de familia del propio juego: 4 + 4 × categoría del clan. (Predeterminado: 0)" />
 		<string id="WIP_MB0Fmbs" text="Mostrar mensajes de ascenso" />
 		<string id="WIP_WPP1vWA" text="Muestra un mensaje cuando un clan de la IA eleva a un vagabundo a la nobleza. (Predeterminado: Activado)" />
-		<string id="WIP_Yqd8n8o" text="Vagabundos por ciudad" />
-		<string id="WIP_p3Y5B3W" text="Vagabundos que esperan en la taberna de cada ciudad. Una partida nueva llena cada ciudad hasta este número. Con 'Continuidad de vagabundos', cada reino recibe un vagabundo nuevo el primer día de cada estación, en su capital o en su ciudad más cercana por debajo de este número; sin ella, todas las tabernas se reponen y recortan a diario. (Predeterminado: 6)" />
+		<string id="WIP_Yqd8n8o" text="Vagabundos por pueblo" />
+		<string id="WIP_p3Y5B3W" text="Vagabundos que esperan en la taberna de cada pueblo. Una partida nueva llena cada pueblo hasta este número. Con 'Continuidad de vagabundos', cada reino recibe un vagabundo nuevo el primer día de cada temporada, en su capital o en su pueblo más cercano por debajo de este número; sin ella, todas las tabernas se reponen y recortan a diario. (Predeterminado: 6)" />
 		<string id="WIP_8wCZPjo" text="{WANDERER} dejó el servicio de {CLAN}." />
 		<string id="WIP_3qYiic1" text="{LEADER} elevó a {WANDERER} a la nobleza de {CLAN}." />
 		<string id="WIP_xTWQy13" text="No voy a seguirte. Busca a alguien más." />
@@ -247,22 +247,22 @@
 		<string id="WIP_c3PzR6y" text="{WANDERER} entró al servicio de {LORD} de {CLAN}." />
 		<string id="WIP_q7RbT4x" text="Historial de batallas" />
 		<string id="WIP_W1sFx5h" text="Grupo" />
-		<string id="WIP_j6QaU9n" text="Función" />
+		<string id="WIP_j6QaU9n" text="Rol" />
 		<string id="WIP_Y2dKo8v" text="Líder" />
 		<string id="WIP_f0LmS3t" text="Combatiente" />
-		<string id="WIP_aR4nV7c" text="Todas las funciones" />
-		<string id="WIP_oL8eH2m" text="Otras funciones" />
+		<string id="WIP_aR4nV7c" text="Todos los roles" />
+		<string id="WIP_oL8eH2m" text="Otros roles" />
 		<string id="WIP_h2Wn6Fc" text="Habilidad de combate mínima para mujeres nobles" />
-		<string id="WIP_u7Kd3Xq" text="Las mujeres nobles de los clanes de la IA solo acompañan a un grupo como luchadoras a partir de esta habilidad de combate; el mínimo general para luchadores sigue contando cuando es más alto. Las que cubren un rol del grupo lo acompañan igualmente, y liderar su propio grupo no se ve afectado. (Predeterminado: 150)" />
-		<string id="WIP_g4Vr8Ts" text="Los clanes de la IA nombran gobernadores adecuados" />
-		<string id="WIP_m9Pb2Ja" text="Los clanes de la IA eligen gobernadores cuyas ventajas y habilidades ayudan a esa ciudad o castillo, llaman de vuelta a un feudo vacante a quienes acompañan a un grupo sin un rol y solo dejan que un gobernador lidere un grupo cuando alguien puede reemplazarlo. Desactivado = elige el juego. (Predeterminado: Activado)" />
-		<string id="WIP_d6Qy5Le" text="Los vagabundos pueden ser gobernadores" />
-		<string id="WIP_z3Hc7Ug" text="Los clanes de la IA también nombran gobernadores a los vagabundos que contrataron y contratan vagabundos para un feudo vacante. El líder del clan les paga un salario diario. Requiere Los clanes de la IA nombran gobernadores adecuados. (Predeterminado: Activado)" />
+		<string id="WIP_u7Kd3Xq" text="Las mujeres nobles de los clanes de la IA solo acompañan a un grupo como combatientes a partir de esta habilidad de combate; el mínimo general para combatientes sigue contando cuando es más alto. Las que cubren un rol del grupo lo acompañan igualmente, y liderar su propio grupo no se ve afectado. (Predeterminado: 150)" />
+		<string id="WIP_g4Vr8Ts" text="Los clanes de la IA nombran administradores adecuados" />
+		<string id="WIP_m9Pb2Ja" text="Los clanes de la IA eligen administradores cuyas ventajas y habilidades ayudan a ese pueblo o castillo, llaman de vuelta a un feudo vacante a quienes acompañan a un grupo sin un rol y solo dejan que un administrador lidere un grupo cuando alguien puede reemplazarlo. Desactivado = elige el juego. (Predeterminado: Activado)" />
+		<string id="WIP_d6Qy5Le" text="Los vagabundos pueden ser administradores" />
+		<string id="WIP_z3Hc7Ug" text="Los clanes de la IA también nombran administradores a los vagabundos que contrataron y contratan vagabundos para un feudo vacante. El líder del clan les paga un salario diario. Requiere Los clanes de la IA nombran administradores adecuados. (Predeterminado: Activado)" />
 		<string id="WIP_k4Wn8Rt" text="Los vagabundos pueden liderar grupos" />
 		<string id="WIP_u7Fe3Lq" text="Cuando ningún señor de un clan de la IA puede ocupar una plaza de grupo libre, el mejor vagabundo contratado lidera el grupo. Nunca forma un ejército y cede el grupo a un señor que se una a él. Desactivado = no hay grupos nuevos para los vagabundos; los que ya lideran uno lo conservan. (Predeterminado: Activado)" />
-		<string id="WIP_e5Tb9Vn" text="{MOD}: no se pudo desactivar la elección de gobernadores de Harvest And Production, así que ambos mods pueden elegir gobernadores para los clanes de la IA. Avisa en la página del mod." />
-		<string id="WIP_r8Kd5Wm" text="Preferir gobernadores de la misma cultura" />
-		<string id="WIP_y2Nf6Cx" text="Al elegir un gobernador, los clanes de la IA prefieren a alguien de la misma cultura que la ciudad o el castillo, pero solo si también es apto para el cargo. Desactivado = la cultura no importa. Requiere Los clanes de la IA nombran gobernadores adecuados. (Predeterminado: Activado)" />
+		<string id="WIP_e5Tb9Vn" text="{MOD}: no se pudo desactivar la elección de administradores de Harvest And Production, así que ambos mods pueden elegir administradores para los clanes de la IA. Avisa en la página del mod." />
+		<string id="WIP_r8Kd5Wm" text="Preferir administradores de la misma cultura" />
+		<string id="WIP_y2Nf6Cx" text="Al elegir un administrador, los clanes de la IA prefieren a alguien de la misma cultura que el pueblo o el castillo, pero solo si también es apto para el cargo. Desactivado = la cultura no importa. Requiere Los clanes de la IA nombran administradores adecuados. (Predeterminado: Activado)" />
 		<string id="WIP_q7Lw3Hd" text="{WANDERER} dejará tu clan en cuanto sea posible." />
 	</strings>
 </base>

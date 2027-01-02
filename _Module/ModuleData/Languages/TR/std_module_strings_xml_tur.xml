@@ -4,14 +4,14 @@
 		<tag language="Türkçe" />
 	</tags>
 	<strings>
-		<string id="WP_WANDERERS_IN_PARTIES" text="Yapay Zekâ Gruplarında Soylular ve Gezginler" />
+		<string id="WP_WANDERERS_IN_PARTIES" text="Yapay Zekâ Birliklerinde Soylular ve Gezginler" />
 		<string id="MCM_GENERAL" text="YZ Gezginleri" />
 		<string id="MCM_PROMOTION" text="Terfi" />
-		<string id="MCM_EQUIPMENT" text="Teçhizat" />
-		<string id="MCM_AI_ROLES" text="YZ Grup Rolleri" />
+		<string id="MCM_EQUIPMENT" text="Ekipman" />
+		<string id="MCM_AI_ROLES" text="YZ Birlik Rolleri" />
 		<string id="MCM_NOBLES_IN_PARTIES" text="YZ Soyluları" />
 		<string id="MCM_NOBLES_LEAVE" text="Ayrılma Ayarları" />
-		<string id="MCM_TAVERN_SPAWNS" text="Tavernada Belirme" />
+		<string id="MCM_TAVERN_SPAWNS" text="Handa Belirme" />
 		<string id="MCM_PLAYER" text="Oyuncu" />
 		<string id="MCM_DIALOGUES" text="Diyaloglar" />
 		<string id="MCM_XP" text="Kahraman Deneyimi" />
@@ -21,9 +21,9 @@
 		<string id="WP_MCM_MODE_RANDOM" text="Rastgele" />
 		<string id="WP_MCM_MODE_LOW_TROOPS" text="En Az Asker" />
 		<string id="WP_MCM_MODE_LOW_HEROES" text="En Az Kahraman" />
-		<string id="WP_MCM_MODE_CLAN_LEADER" text="Klan Liderinin Grubu" />
+		<string id="WP_MCM_MODE_CLAN_LEADER" text="Klan Liderinin Birliği" />
 		<string id="WP_MCM_MODE_RELATION" text="En İyi İlişki" />
-		<string id="WP_MCM_MODE_HIRING_PARTY" text="İşe Alan Grup" />
+		<string id="WP_MCM_MODE_HIRING_PARTY" text="İşe Alan Birlik" />
 		<string id="WP_MCM_LEAVE_NEVER" text="Asla" />
 		<string id="WP_MCM_LEAVE_NO_FREE" text="Komuta Edecek Boşta Soylu Yok" />
 		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="Boşta Soylu Yok veya Daha İyi Aday Var" />
@@ -40,89 +40,89 @@
 		<string id="WP_MCM_GENDER_FEMALE" text="Yalnızca Kadın" />
 		<string id="WP_MCM_GENDER" text="Uygun Gezgin Cinsiyeti" />
 		<string id="WP_MCM_GENDER_HINT" text="YZ klanları yalnızca bu cinsiyetten gezginleri işe alır. Başlangıç gezginleri için de geçerlidir. Zaten işe alınmış olanlar kalır. (Varsayılan: Herhangi)" />
-		<string id="WP_MCM_PARTY_WHICH" text="Hangi Gruba Katılsın" />
-		<string id="WP_MCM_PARTY_WHICH_HINT" text="Gezginin hangi klan grubuna katılacağı. Her grup, klanın yoldaş sınırından en fazla kendi payı kadar gezgin alır (klan liderinin grubu iki katı). İşe Alan Grup: gezgin, onu işe alan lordun grubuna katılır (o grup doluysa işe alınmaz). Grubunu kaybeden işe alınmış bir gezgin, bulunduğu yerleşim yerine gelen ilk klan grubuna katılır. (Varsayılan: İşe Alan Grup)" />
-		<string id="WIP_s4Wn7Kp" text="Grup Başına Başlangıç Gezginleri" />
-		<string id="WIP_h2Tr9Qx" text="Yalnızca yeni seferler. Bir YZ krallık klanının her lord grubu, klanın yoldaş sınırına kadar, bu sayıda yeni gezginle ücretsiz başlar. Önce hükümdar klanlar ve daha yüksek kademeli klanlar doldurulur. Yalnızca Aynı Kültürden İşe Al ayarını kullanır. 0 = kapalı: YZ klanları da sizin gibi gezginsiz başlar. (Varsayılan: 0)" />
+		<string id="WP_MCM_PARTY_WHICH" text="Hangi Birliğe Katılsın" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="Gezginin hangi klan birliğine katılacağı. Her birlik, klanın yoldaş sınırından en fazla kendi payı kadar gezgin alır (klan liderinin birliği iki katı). İşe Alan Birlik: gezgin, onu işe alan lordun birliğine katılır (o birlik doluysa işe alınmaz). Birliğini kaybeden işe alınmış bir gezgin, bulunduğu yerleşim yerine gelen ilk klan birliğine katılır. (Varsayılan: İşe Alan Birlik)" />
+		<string id="WIP_s4Wn7Kp" text="Birlik Başına Başlangıç Gezginleri" />
+		<string id="WIP_h2Tr9Qx" text="Yalnızca yeni seferler. Bir YZ krallık klanının her lord birliği, klanın yoldaş sınırına kadar, bu sayıda yeni gezginle ücretsiz başlar. Önce hükümdar klanlar ve daha yüksek kademeli klanlar doldurulur. Yalnızca Aynı Kültürden İşe Al ayarını kullanır. 0 = kapalı: YZ klanları da sizin gibi gezginsiz başlar. (Varsayılan: 0)" />
 		<string id="WIP_c8Lp3Vd" text="Başlangıç Gezginleri Yalnızca Klan Liderlerine" />
-		<string id="WIP_m5Jy6Bz" text="Yalnızca klan liderinin kendi grubu başlangıç gezginleri alır. (Varsayılan: Kapalı)" />
+		<string id="WIP_m5Jy6Bz" text="Yalnızca klan liderinin kendi birliği başlangıç gezginleri alır. (Varsayılan: Kapalı)" />
 		<string id="WP_MCM_PROMOTE_CULTURE" text="Yalnızca Aynı Kültürü Terfi Ettir" />
 		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="Klanlar yalnızca kendi kültürlerinden gezginleri soyluluğa yükseltir. (Varsayılan: Açık)" />
 		<string id="WP_MCM_CHANGE_NAME" text="Terfide Lakabı Kaldır" />
 		<string id="WP_MCM_CHANGE_NAME_HINT" text="Terfi eden gezginler lakaplarını bırakır (ör. 'Çevik'). (Varsayılan: Açık)" />
-		<string id="WP_MCM_TROOP" text="Katılınca Asker Teçhizatı Ver" />
-		<string id="WP_MCM_TROOP_HINT" text="Bir yapay zekâ klanı bir gezgini işe aldığında, savaş teçhizatı krallığın kültüründen, en iyi silah becerisine ve biniciliğine uyan 3-5 kademe bir askerin teçhizatıyla değiştirilir (uygun asker yoksa paralı askerler veya küçük grup askerleri). Yaylar ve arbaletler 2 yığın mühimmatla gelir. Eski teçhizatın değerinin yarısı klan liderine gider. Açıkken gezginler eksik teçhizat satın almaz. (Varsayılan: Kapalı)" />
-		<string id="WP_MCM_BUY" text="Eksik Teçhizat Satın Alma Şansı" />
-		<string id="WP_MCM_BUY_HINT" text="Grup bir yerleşim yerine girdiğinde her boş yuva için eşya satın alma şansı. Yalnızca gezginin kullanabileceği teçhizat; yaylar ve arbaletler mühimmatla, atlar yalnızca biniciler için. Katılımda asker teçhizatı açıkken kullanılmaz. (Varsayılan: %20)" />
-		<string id="WP_MCM_UPGRADE" text="Teçhizat Yükseltme Şansı" />
-		<string id="WP_MCM_UPGRADE_HINT" text="Grup bir yerleşim yerine girdiğinde her dolu yuva için eşyayı yükseltme şansı. (Varsayılan: %10)" />
+		<string id="WP_MCM_TROOP" text="Katılınca Asker Ekipmanı Ver" />
+		<string id="WP_MCM_TROOP_HINT" text="Bir yapay zekâ klanı bir gezgini işe aldığında, savaş ekipmanı krallığın kültüründen, en iyi silah becerisine ve biniciliğine uyan 3-5 kademe bir askerin ekipmanıyla değiştirilir (uygun asker yoksa paralı askerler veya küçük grup askerleri). Yaylar ve kundaklı yaylar 2 yığın mühimmatla gelir. Eski ekipmanın değerinin yarısı klan liderine gider. Açıkken gezginler eksik ekipman satın almaz. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_BUY" text="Eksik Ekipman Satın Alma Şansı" />
+		<string id="WP_MCM_BUY_HINT" text="Birlik bir yerleşim yerine girdiğinde her boş yuva için eşya satın alma şansı. Yalnızca gezginin kullanabileceği ekipman; yaylar ve kundaklı yaylar mühimmatla, atlar yalnızca biniciler için. 'Katılınca Asker Ekipmanı Ver' açıkken kullanılmaz. (Varsayılan: %20)" />
+		<string id="WP_MCM_UPGRADE" text="Ekipman Yükseltme Şansı" />
+		<string id="WP_MCM_UPGRADE_HINT" text="Birlik bir yerleşim yerine girdiğinde her dolu yuva için eşyayı yükseltme şansı. (Varsayılan: %10)" />
 		<string id="WP_MCM_MIN_GOLD" text="Asgari Eşya Fiyatı (Lordun Altınının %'si)" />
 		<string id="WP_MCM_MIN_GOLD_HINT" text="Dikkate alınan en ucuz eşya, lordun altınına oranla. (Varsayılan: %2)" />
 		<string id="WP_MCM_MAX_GOLD" text="Azami Eşya Fiyatı (Lordun Altınının %'si)" />
 		<string id="WP_MCM_MAX_GOLD_HINT" text="Dikkate alınan en pahalı eşya, lordun altınına oranla. Asgari değerden yüksek olmalıdır, yoksa hiçbir şey alınmaz. (Varsayılan: %25)" />
 		<string id="WP_MCM_ITEM_COST" text="Eşya Maliyeti Çarpanı" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="Satın alırken veya yükseltirken eşya değerine uygulanan çarpan. (Varsayılan: 1.0)" />
-		<string id="WP_MCM_CULTURE" text="Yalnızca Kültüre Uygun Teçhizat" />
+		<string id="WP_MCM_CULTURE" text="Yalnızca Kültüre Uygun Ekipman" />
 		<string id="WP_MCM_CULTURE_HINT" text="Yalnızca gezginin kültürüne ait veya kültürü olmayan eşyaları satın alır veya yükseltir. (Varsayılan: Açık)" />
-		<string id="WIP_q7Hk2Nd" text="Terfide Teçhizatı Tamamen Değiştir" />
-		<string id="WIP_v3Rm8Lc" text="Bir gezgin lord olduğunda tüm savaş teçhizatı bir lordun teçhizatıyla değiştirilir ve lordun boş yuvaları da boşaltılır. Kapalı: yalnızca lordun dolu yuvaları kopyalanır. Değiştirilen teçhizatın değerinin yarısı yeni lorda gider. (Varsayılan: Açık)" />
+		<string id="WIP_q7Hk2Nd" text="Terfide Ekipmanı Tamamen Değiştir" />
+		<string id="WIP_v3Rm8Lc" text="Bir gezgin lord olduğunda tüm savaş ekipmanı bir lordun ekipmanıyla değiştirilir ve lordun boş yuvaları da boşaltılır. Kapalı: yalnızca lordun dolu yuvaları kopyalanır. Değiştirilen ekipmanın değerinin yarısı yeni lorda gider. (Varsayılan: Açık)" />
 		<string id="WIP_d6Nw4Rk" text="Yeni Gezginleri Donat" />
-		<string id="WIP_k9Ds2Vy" text="Her yeni gezgin, en iyi silah becerisine ve seviyesine uyan kendi kültürünün asker teçhizatıyla başlar (kademe 3-5; at yalnızca Binicilik Atletizmden yüksekse). Yalnızca savaş teçhizatı. Görev ve hikâye karakterleri teçhizatlarını korur. Katılınca Asker Teçhizatı Ver açıkken bir yapay zekâ klanı onları tutarsa, teçhizat yalnızca klanın kültürü farklıysa değiştirilir. (Varsayılan: Açık)" />
-		<string id="WP_MCM_AI_ROLES" text="YZ Grup Rollerini Etkinleştir" />
-		<string id="WP_MCM_AI_ROLES_HINT" text="YZ grupları İzci/Cerrah/Mühendis/Levazım Subayı rollerini lider yerine o yetenekte en iyi kahramana verir. (Varsayılan: Açık)" />
+		<string id="WIP_k9Ds2Vy" text="Her yeni gezgin, en iyi silah becerisine ve seviyesine uyan kendi kültürünün asker ekipmanıyla başlar (kademe 3-5; at yalnızca Binicilik Atletizmden yüksekse). Yalnızca savaş ekipmanı. Görev ve hikâye karakterleri ekipmanlarını korur. Katılınca Asker Ekipmanı Ver açıkken bir yapay zekâ klanı onları tutarsa, ekipman yalnızca klanın kültürü farklıysa değiştirilir. (Varsayılan: Açık)" />
+		<string id="WP_MCM_AI_ROLES" text="YZ Birlik Rollerini Etkinleştir" />
+		<string id="WP_MCM_AI_ROLES_HINT" text="YZ birlikleri İzci/Cerrah/Mühendis/İaşeci rollerini lider yerine o beceride en iyi kahramana verir. (Varsayılan: Açık)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Kahraman Katılınca Ata" />
-		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="Bir kahraman gruba katıldığında rolleri hemen yeniden değerlendirir. (Varsayılan: Açık)" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="Bir kahraman birliğe katıldığında rolleri hemen yeniden değerlendirir. (Varsayılan: Açık)" />
 		<string id="WP_MCM_AI_ROLES_INTERVAL" text="Yeniden Atama Aralığı (Gün)" />
 		<string id="WP_MCM_AI_ROLES_INTERVAL_HINT" text="Rolleri her N günde bir yeniden değerlendirir. 0 = yalnızca katılımda. (Varsayılan: 1)" />
-		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="Rol İçin Asgari Yetenek" />
-		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="Bir kahramanın rolü liderden alabilmesi için ilgili yetenekte en az bu değere sahip olması gerekir. (Varsayılan: 0)" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="Rol İçin Asgari Beceri" />
+		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="Bir kahramanın rolü liderden alabilmesi için ilgili beceride en az bu değere sahip olması gerekir. (Varsayılan: 0)" />
 		<string id="WP_MCM_AI_ROLES_NOBLES" text="Soylular Rol Alabilir" />
 		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Kapalı = roller için yalnızca gezginler dikkate alınır. (Varsayılan: Açık)" />
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Rol Dolduracak Gezginleri Tercih Et" />
-		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="YZ lordları bir gezgini yalnızca bir sebeple işe alır: bir rolde gruptaki herkesten daha yeteneklidir (sırasıyla Cerrah, Levazım Subayı, İzci, Mühendis) ya da bir savaşçıdır. Açık: önce rol gezginleri, sonra savaşçılar. Kapalı: önce savaşçılar. Roller için 'YZ Grup Rollerini Etkinleştir' gerekir. (Varsayılan: Açık)" />
-		<string id="WP_MCM_NOBLES" text="Gruplarda Soyluları Etkinleştir" />
-		<string id="WP_MCM_NOBLES_HINT" text="Boştaki klan soyluları bir grup rolünü dolduruyor veya savaşçı iseler klanlarının gruplarına katılır, artık öyle olmadıklarında ayrılır. Valisi olmayan bir tımarın vali olarak ihtiyaç duyduğu soylular evde kalır. Klan lideri, valiler, ilk varis, hamile soylular, rehineler ve çocuklar asla yer değiştirmez ve bir yetişkin lord her zaman evde kalır. (Varsayılan: Açık)" />
-		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Grup Sınırının Altında da Katıl" />
-		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Soylular, klan daha fazla grup çıkarabilecekken bile gruplara katılır. Kapalı = yalnızca klanın grup sınırına ulaşıldığında. (Varsayılan: Kapalı)" />
-		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Grup Başına Azami Soylu" />
-		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Tek bir grupta bulunabilecek, lider olmayan azami soylu sayısı. 0 = sınırsız. (Varsayılan: 0)" />
-		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="Hangi Gruba Katılsın" />
-		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Soylunun hangi klan grubuna katılacağı. İşe Alan Grup: boştaki soylu, bulunduğu yerleşim yerine gelip onu kabul eden klan grubuna katılır. (Varsayılan: İşe Alan Grup)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="YZ lordları bir gezgini yalnızca bir sebeple işe alır: bir rolde birlikteki herkesten daha yeteneklidir (sırasıyla Cerrah, İaşeci, İzci, Mühendis) ya da bir savaşçıdır. Açık: önce rol gezginleri, sonra savaşçılar. Kapalı: önce savaşçılar. Roller için 'YZ Birlik Rollerini Etkinleştir' gerekir. (Varsayılan: Açık)" />
+		<string id="WP_MCM_NOBLES" text="Birliklerde Soyluları Etkinleştir" />
+		<string id="WP_MCM_NOBLES_HINT" text="Boştaki klan soyluları bir birlik rolünü dolduruyor veya savaşçı iseler klanlarının birliklerine katılır, artık öyle olmadıklarında ayrılır. Valisi olmayan bir tımarın vali olarak ihtiyaç duyduğu soylular evde kalır. Klan lideri, valiler, ilk varis, hamile soylular, rehineler ve çocuklar asla yer değiştirmez ve bir yetişkin lord her zaman evde kalır. (Varsayılan: Açık)" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Birlik Sınırının Altında da Katıl" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Soylular, klan daha fazla birlik çıkarabilecekken bile birliklere katılır. Kapalı = yalnızca klanın birlik sınırına ulaşıldığında. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Birlik Başına Azami Soylu" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Tek bir birlikte bulunabilecek, lider olmayan azami soylu sayısı. 0 = sınırsız. (Varsayılan: 0)" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="Hangi Birliğe Katılsın" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Soylunun hangi klan birliğine katılacağı. İşe Alan Birlik: boştaki soylu, bulunduğu yerleşim yerine gelip onu kabul eden klan birliğine katılır. (Varsayılan: İşe Alan Birlik)" />
 		<string id="WP_MCM_NOBLES_SWAP" text="Liderlik Değişimi" />
-		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Katılan bir soylunun, oyunun kendi grup komuta puanına göre grubun liderliğini ne zaman devralacağı. Eski kayıtlar: bu seçeneği yeniden seçin. (Varsayılan: Komuta → Yaş)" />
-		<string id="WIP_n5Hd2Lp" text="Soylular Şehir Sokaklarında Dolaşır" />
-		<string id="WIP_q8Zr3Mv" text="Şehri ziyaret eden bazı lordlar, iç kalede beklemek yerine gündüz şehir merkezinde dolaşır. Vali, şehrin sahibi ve hükümdar görev yerlerinde kalır. (Varsayılan: Açık)" />
+		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Katılan bir soylunun, oyunun kendi birlik komuta puanına göre birliğin liderliğini ne zaman devralacağı. Eski kayıtlar: bu seçeneği yeniden seçin. (Varsayılan: Komuta → Yaş)" />
+		<string id="WIP_n5Hd2Lp" text="Soylular Kent Sokaklarında Dolaşır" />
+		<string id="WIP_q8Zr3Mv" text="Kenti ziyaret eden bazı lordlar, iç kalede beklemek yerine gündüz kent merkezinde dolaşır. Vali, kentin sahibi ve hükümdar görev yerlerinde kalır. (Varsayılan: Açık)" />
 		<string id="WIP_b3Tx9Kw" text="Soylu Dolaşma Şansı" />
 		<string id="WIP_y6Gm4Rd" text="Ziyaretteki her lordun sokaklarda dolaşması için günlük şans. (Varsayılan: %25)" />
-		<string id="WIP_c7Jp2Nf" text="Şehir Başına Azami Dolaşan Soylu" />
-		<string id="WIP_v4Ls8Qe" text="Bir şehrin sokaklarında aynı anda dolaşabilecek azami lord sayısı. (Varsayılan: 3)" />
-		<string id="WP_MCM_NOBLES_LEAVE" text="Gruptan Ayrılma Koşulu" />
-		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Bir grupta bulunan soylunun, klanın yeni bir grup çıkarabilmesi için gruptan ne zaman ayrılacağı. Yalnızca klan grup sınırının altındayken kontrol edilir; oyun grubu ertesi gün oluşturur. (Varsayılan: Boşta Soylu Yok veya Daha İyi Aday Var)" />
-		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Ayrılma İçin Grup Doluluğu" />
-		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="Ayrılma yalnızca grup en az bu oranda dolu olduğunda düşünülür. %0 = boyutu yok say. (Varsayılan: %0)" />
-		<string id="WP_MCM_TAVERN_ENABLE" text="Tavernada Belirmeyi Etkinleştir" />
-		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="Mod, her şehir tavernasında 'Şehir Başına Gezgin' sayısını korur. Kapalı = oyunun kendi gezgin sayısı. (Varsayılan: Açık)" />
+		<string id="WIP_c7Jp2Nf" text="Kent Başına Azami Dolaşan Soylu" />
+		<string id="WIP_v4Ls8Qe" text="Bir kentin sokaklarında aynı anda dolaşabilecek azami lord sayısı. (Varsayılan: 3)" />
+		<string id="WP_MCM_NOBLES_LEAVE" text="Birlikten Ayrılma Koşulu" />
+		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Bir birlikte bulunan soylunun, klanın yeni bir birlik çıkarabilmesi için birlikten ne zaman ayrılacağı. Yalnızca klan birlik sınırının altındayken kontrol edilir; oyun birliği ertesi gün oluşturur. (Varsayılan: Boşta Soylu Yok veya Daha İyi Aday Var)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Ayrılma İçin Birlik Doluluğu" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="Ayrılma yalnızca birlik en az bu oranda dolu olduğunda düşünülür. %0 = boyutu yok say. (Varsayılan: %0)" />
+		<string id="WP_MCM_TAVERN_ENABLE" text="Handa Belirmeyi Etkinleştir" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="Mod, her kent hanında 'Kent Başına Gezgin' sayısını korur. Kapalı = oyunun kendi gezgin sayısı. (Varsayılan: Açık)" />
 		<string id="WP_MCM_TAVERN_CULTURE" text="Kültüre Uygun Belirme" />
-		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="Beliren gezginler şehrin kültürüne uyar. Hem modun hem de oyunun kendi belirmelerine uygulanır; uygun şablon yoksa herhangi bir kültür kullanılır. (Varsayılan: Açık)" />
+		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="Beliren gezginler kentin kültürüne uyar. Hem modun hem de oyunun kendi belirmelerine uygulanır; uygun şablon yoksa herhangi bir kültür kullanılır. (Varsayılan: Açık)" />
 		<string id="WP_MCM_TAVERN_UNIQUE" text="Yalnızca Benzersiz Gezginler" />
 		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="Şablonunun zaten yaşayan bir kahramanı olan gezgini asla oluşturmaz (kopyaları önler). Boş şablon yoksa belirme atlanır. (Varsayılan: Kapalı)" />
-		<string id="WP_MCM_REFRESH_TAVERN" text="Tüm Tavernaları Şimdi Yenile" />
+		<string id="WP_MCM_REFRESH_TAVERN" text="Tüm Hanları Şimdi Yenile" />
 		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="Yenile" />
-		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Her tavernayı şimdi 'Şehir Başına Gezgin' sayısına kadar doldurur. 'Gezgin Sürekliliği' kapalıysa fazla gezginler de kaldırılır." />
-		<string id="WIP_Rt4vN8q" text="Gezginler Şehir Sokaklarında Dolaşır" />
-		<string id="WIP_h2KcW7s" text="İşe alınabilir gezginler gündüz şehir merkezinde dolaşır; gece, sağanak yağmurda ve tipide tavernaya döner. (Varsayılan: Açık)" />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="Her hanı şimdi 'Kent Başına Gezgin' sayısına kadar doldurur. 'Gezgin Sürekliliği' kapalıysa fazla gezginler de kaldırılır." />
+		<string id="WIP_Rt4vN8q" text="Gezginler Kent Sokaklarında Dolaşır" />
+		<string id="WIP_h2KcW7s" text="İşe alınabilir gezginler gündüz kent merkezinde dolaşır; gece, sağanak yağmurda ve tipide hana döner. (Varsayılan: Açık)" />
 		<string id="WIP_q7Lm2Xa" text="Tanışılan Gezginleri Koru" />
-		<string id="WIP_Z9dk4Rf" text="Tanıştığınız gezginler asla kaldırılmaz: ne oyunun günlük temizliğiyle, ne günlük taverna kırpmasıyla, ne de 'Fazla Gezginleri Temizle' ile. (Varsayılan: Açık)" />
+		<string id="WIP_Z9dk4Rf" text="Tanıştığınız gezginler asla kaldırılmaz: ne oyunun günlük temizliğiyle, ne günlük han kırpmasıyla, ne de 'Fazla Gezginleri Temizle' ile. (Varsayılan: Açık)" />
 		<string id="WIP_c3Vt8Hn" text="Gezgin Sürekliliği" />
-		<string id="WIP_P5wq1Ld" text="Gezginler asla sebepsiz kaldırılmaz: rastgele kaldırma, taverna kırpması ve günlük belirme olmaz; ölen gezginler ansiklopedideki kayıtlarını korur. Tavernalar yeni oyunda doldurulur; ardından her krallık her mevsimin ilk günü bir yeni gezgin alır (bkz. 'Şehir Başına Gezgin'). Kapalı = günlük tamamlama ve kırpma. (Varsayılan: Açık)" />
+		<string id="WIP_P5wq1Ld" text="Gezginler asla sebepsiz kaldırılmaz: rastgele kaldırma, han kırpması ve günlük belirme olmaz; ölen gezginler ansiklopedideki kayıtlarını korur. Hanlar yeni oyunda doldurulur; ardından her krallık her mevsimin ilk günü bir yeni gezgin alır (bkz. 'Kent Başına Gezgin'). Kapalı = günlük tamamlama ve kırpma. (Varsayılan: Açık)" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Yoldaş Sınırını Değiştir" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Oyunun yoldaş sınırı yerine aşağıdaki iki değeri sizin ve her YZ klanı için kullanır (YZ lordları da aynı sınıra kadar işe alır). (Varsayılan: Açık)" />
 		<string id="WP_MCM_PLAYER_MAX" text="Temel Azami Yoldaş" />
 		<string id="WP_MCM_PLAYER_MAX_HINT" text="Klan kademesi 0'da yoldaş yeri. (Oyunda ve Varsayılan: 3)" />
 		<string id="WP_MCM_PLAYER_TIER" text="Klan Kademesi Başına Ek Yoldaş" />
 		<string id="WP_MCM_PLAYER_TIER_HINT" text="Her klan kademesi için ek yoldaş yeri. (Oyunda ve Varsayılan: 1)" />
-		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Klan Grupları Arasında Kahraman Aktarımı" />
-		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Yoldaşları ve aile üyelerini grup ekranından klanınızın grupları ve garnizonları arasında taşıyın. (Varsayılan: Açık)" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Klan Birlikleri Arasında Kahraman Aktarımı" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Yoldaşları ve aile üyelerini birlik ekranından klanınızın birlikleri ve garnizonları arasında taşıyın. (Varsayılan: Açık)" />
 		<string id="WIP_k9Wd5Hm" text="Takipçiler Lordun Salonuna Girer" />
 		<string id="WIP_g2Rv7Xt" text="Sizi takip eden klan lordları ve yoldaşlar da lordun salonuna girer. Arenaya yine girmezler. (Varsayılan: Açık)" />
 		<string id="WP_MCM_DIAL_FAMILY" text="'Aileye Kat' Diyaloğu" />
@@ -130,7 +130,7 @@
 		<string id="WP_MCM_DIAL_NOBLE" text="'Soylu Yap' Diyaloğu" />
 		<string id="WP_MCM_DIAL_NOBLE_HINT" text="Bir yoldaşı soylu yapmak için bir diyalog ekler. Kaydı yeniden yükledikten sonra etkili olur. (Varsayılan: Açık)" />
 		<string id="WP_MCM_XP_ENABLE" text="Kahraman Deneyim Çarpanlarını Etkinleştir" />
-		<string id="WP_MCM_XP_ENABLE_HINT" text="Kahramanların kazandığı tüm yetenek deneyimini (savaşlar, kuşatmalar, turnuvalar, sığınaklar, simüle edilen savaşlar ve savaş dışı yetenekler) aşağıdaki kategorilere göre ölçekler. (Varsayılan: Kapalı)" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="Kahramanların kazandığı tüm beceri deneyimini (savaşlar, kuşatmalar, turnuvalar, sığınaklar, simüle edilen savaşlar ve savaş dışı beceriler) aşağıdaki kategorilere göre ölçekler. (Varsayılan: Kapalı)" />
 		<string id="WP_MCM_XP_PLAYER" text="Oyuncu" />
 		<string id="WP_MCM_XP_PLAYER_HINT" text="Kendi karakteriniz için deneyim çarpanı. (Varsayılan: 1.0)" />
 		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="Oyuncu Klanı Yoldaşları" />
@@ -141,24 +141,24 @@
 		<string id="WP_MCM_XP_AI_LORDS_HINT" text="Krallık klanlarının soyluları için deneyim çarpanı. (Varsayılan: 1.0)" />
 		<string id="WP_MCM_XP_AI_WANDERERS" text="YZ Gezginleri" />
 		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="YZ krallık klanlarınca işe alınan gezginler için deneyim çarpanı. (Varsayılan: 1.0)" />
-		<string id="WP_MCM_XP_MERCENARIES" text="Paralı Askerler ve Küçük Hizipler" />
-		<string id="WP_MCM_XP_MERCENARIES_HINT" text="Paralı asker / küçük hizip klanlarının lordları ve gezginleri için deneyim çarpanı. (Varsayılan: 1.0)" />
+		<string id="WP_MCM_XP_MERCENARIES" text="Paralı Askerler ve Küçük Gruplar" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="Paralı asker / küçük grup klanlarının lordları ve gezginleri için deneyim çarpanı. (Varsayılan: 1.0)" />
 		<string id="WP_MCM_DEV_ENABLE" text="Gezgin Gelişimini Etkinleştir" />
-		<string id="WP_MCM_DEV_ENABLE_HINT" text="Belirdiğinde gezginin mevcut şablon yeteneklerini güçlendirir (bir şifacı şifacı kalır) ve buna uygun odak, nitelik ve seviye belirler. (Varsayılan: Açık)" />
+		<string id="WP_MCM_DEV_ENABLE_HINT" text="Belirdiğinde gezginin mevcut şablon becerilerini güçlendirir (bir şifacı şifacı kalır) ve buna uygun odak, nitelik ve seviye belirler. (Varsayılan: Açık)" />
 		<string id="WP_MCM_DEV_MIN_AGE" text="Asgari Yaş" />
 		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="Bundan genç gezginlerin yaşı aralık içinde yeniden belirlenir. (Varsayılan: 22)" />
 		<string id="WP_MCM_DEV_MAX_AGE" text="Azami Yaş" />
 		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="Bundan yaşlı gezginlerin yaşı aralık içinde yeniden belirlenir. (Varsayılan: 38)" />
-		<string id="WP_MCM_DEV_PRIMARY" text="Birincil Yetenek Bonusu (%)" />
-		<string id="WP_MCM_DEV_PRIMARY_HINT" text="Gezginin en güçlü 2 şablon yeteneğine uygulanan bonus. (Varsayılan: 30)" />
-		<string id="WP_MCM_DEV_SECONDARY" text="İkincil Yetenek Bonusu (%)" />
-		<string id="WP_MCM_DEV_SECONDARY_HINT" text="Sonraki en güçlü 3 şablon yeteneğine uygulanan bonus. (Varsayılan: 15)" />
-		<string id="WP_MCM_DEV_CAP" text="Yetenek Sınırı" />
-		<string id="WP_MCM_DEV_CAP_HINT" text="Bonuslar bir yeteneği asla bu değerin üzerine çıkarmaz. (Varsayılan: 200)" />
+		<string id="WP_MCM_DEV_PRIMARY" text="Birincil Beceri Bonusu (%)" />
+		<string id="WP_MCM_DEV_PRIMARY_HINT" text="Gezginin en güçlü 2 şablon becerisine uygulanan bonus. (Varsayılan: 30)" />
+		<string id="WP_MCM_DEV_SECONDARY" text="İkincil Beceri Bonusu (%)" />
+		<string id="WP_MCM_DEV_SECONDARY_HINT" text="Sonraki en güçlü 3 şablon becerisine uygulanan bonus. (Varsayılan: 15)" />
+		<string id="WP_MCM_DEV_CAP" text="Beceri Sınırı" />
+		<string id="WP_MCM_DEV_CAP_HINT" text="Bonuslar bir beceriyi asla bu değerin üzerine çıkarmaz. (Varsayılan: 200)" />
 		<string id="WP_MCM_DEV_AGE_SCALING" text="Yaşa Göre Ölçekleme" />
 		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="Bonus yaşla ölçeklenir: Asgari Yaş bonusun yarısını, Azami Yaş tamamını alır. (Varsayılan: Açık)" />
 		<string id="WP_MCM_DEV_AUTO_ATTR" text="Odak, Nitelik ve Seviyeyi Eşle" />
-		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="Her yetenek öğrenme sınırı içinde kalsın diye odak puanlarını ve nitelikleri artırır, seviyeyi yeteneklerden yeniden hesaplar. Oyunun değerlerini asla düşürmez. (Varsayılan: Açık)" />
+		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="Her beceri öğrenme sınırı içinde kalsın diye odak puanlarını ve nitelikleri artırır, seviyeyi becerilerden yeniden hesaplar. Oyunun değerlerini asla düşürmez. (Varsayılan: Açık)" />
 		<string id="WP_MCM_COMPAT_BE_INNS" text="'BE – Settlement Interactions' Köy Gezginlerini İşe Al" />
 		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="Bannerlord Expanded – Settlement Interactions kuruluysa, bir köye giren YZ lordları orada beliren gezginleri işe alabilir. (Varsayılan: Açık)" />
 		<string id="WP_MCM_MAX_CLEAN" text="Azami Toplam Gezgin" />
@@ -173,7 +173,7 @@
 		<string id="WIP_s7Gd3Vy" text="Mod etkinliğini modun logs klasöründeki bir günlük dosyasına yazar (yalnızca İngilizce). (Varsayılan: Kapalı)" />
 		<string id="wp_recruit_message" text="{LORD}, {WANDERER} adlı gezgini işe aldı ({SETTLEMENT})." />
 		<string id="WIP_e5Kq1Zm" text="bilinmeyen bir yer" />
-		<string id="wp_refresh_done" text="Tüm şehirlerde {CLEAR} gezgin temizlendi ve {SPAWN} gezgin oluşturuldu." />
+		<string id="wp_refresh_done" text="Tüm kentlerde {CLEAR} gezgin temizlendi ve {SPAWN} gezgin oluşturuldu." />
 		<string id="wp_excess_wanderers" text="Temizlenecek fazla gezgin yok ({COUNT}/{MAX})." />
 		<string id="wp_clear_done" text="{REMOVE} gezgin temizlendi ({MAX} korundu)." />
 		<string id="wp_family_root" text="Seni aileme katmak istiyorum." />
@@ -189,41 +189,41 @@
 		<string id="wp_promote_confirm" text="Ayağa kalk - bundan böyle diyarımın bir soylususun!" />
 		<string id="wp_promote_cancel" text="Bir daha düşündüm de, boş ver." />
 		<string id="wp_promote_done" text="Teşekkürler lordum, sizi hayal kırıklığına uğratmayacağım." />
-		<string id="wp_other_hero_root" text="Grubundaki başka biriyle konuşmak istiyorum." />
+		<string id="wp_other_hero_root" text="Birliğindeki başka biriyle konuşmak istiyorum." />
 		<string id="wp_other_hero_menu_npc" text="Pekâlâ, kiminle konuşmak istersin?" />
 		<string id="WIP_Fq3kT9z" text="Beni Takip Et" />
-		<string id="WIP_mL7xP2c" text="Bu kahraman şehir, kale ve köy sahnelerinde (sokaklar ve taverna) sizinle birlikte yürür." />
+		<string id="WIP_mL7xP2c" text="Bu kahraman kent, kale ve köy sahnelerinde (sokaklar ve han) sizinle birlikte yürür." />
 		<string id="WIP_G8N3v8p" text="{PARTNER} ile evli." />
 		<string id="WIP_0stIDNc" text="{PARTNER} ile evli. İkisi yalnızca birlikte işe alınabilir." />
 		<string id="WIP_EUjEYUe" text="{PARTNER} ile evli. İkisi ya birlikte kalır ya da birlikte gider." />
 		<string id="WP_TOOLTIP_ROLES" text="Roller" />
 		<string id="WIP_fX0toXb" text="Sözleşmeler" />
 		<string id="WIP_DY8fQsv" text="İşe Alma Fiyatı Çarpanı" />
-		<string id="WIP_cMo7LA9" text="Bir gezgini işe alma fiyatını çarpar; YZ lordları ve sizin için geçerlidir. Temel fiyat oyunun kendi fiyatıdır (teçhizat değeri ve seviye). İşe alanla olan ilişki fiyatı değiştirir: -10 veya daha kötüyse +%20, +10 veya daha iyiyse -%20, +20 veya daha iyiyse -%50; -20 veya daha kötüyse gezgin reddeder. (Varsayılan: %100)" />
+		<string id="WIP_cMo7LA9" text="Bir gezgini işe alma fiyatını çarpar; YZ lordları ve sizin için geçerlidir. Temel fiyat oyunun kendi fiyatıdır (ekipman değeri ve seviye). İşe alanla olan ilişki fiyatı değiştirir: -10 veya daha kötüyse +%20, +10 veya daha iyiyse -%20, +20 veya daha iyiyse -%50; -20 veya daha kötüyse gezgin reddeder. (Varsayılan: %100)" />
 		<string id="WIP_tFk2Twi" text="Tek İşe Alım İçin Azami Altın Payı" />
 		<string id="WIP_xX2ZMuP" text="Bir YZ lordu, fiyat kendi altınının en fazla bu payı kadarsa gezgin işe alır. Aynı kural bir sözleşme yenilendiğinde de geçerlidir. (Varsayılan: %50)" />
-		<string id="WIP_0L35izH" text="Savaşçı İçin Asgari Savaş Yeteneği" />
-		<string id="WIP_i45FEqu" text="En iyi savaş yeteneği (Tek Elli, Çift Elli, Sırıklı Silahlar, Yay, Arbalet veya Fırlatma) en az bu değerde olan bir gezgin ya da soylu savaşçı sayılır: YZ lordlarının onu işe alması veya gruba katması için bir sebeptir. Soylu kadınların gruba katılması için Soylu Kadınlar İçin En Düşük Savaş Yeteneği de gerekir. (Varsayılan: 100)" />
+		<string id="WIP_0L35izH" text="Savaşçı İçin Asgari Savaş Becerisi" />
+		<string id="WIP_i45FEqu" text="En iyi savaş becerisi (Tek Elli, Çift Elli, Gönderli Silahlar, Yay, Kundaklı Yay veya Fırlatma) en az bu değerde olan bir gezgin ya da soylu savaşçı sayılır: YZ lordlarının onu işe alması veya birliğe katması için bir sebeptir. Soylu kadınların birliğe katılması için Soylu Kadınlar İçin En Düşük Savaş Becerisi de gerekir. (Varsayılan: 100)" />
 		<string id="WIP_0Bmry6j" text="YZ İşe Alma ve Ayrılma Mesajlarını Göster" />
 		<string id="WIP_KwJ91zV" text="Bir YZ lordu gezgin işe aldığında veya bir gezgin bir YZ klanından ayrıldığında mesaj gösterir. (Varsayılan: Kapalı)" />
 		<string id="WIP_MgB2J6Y" text="Sözleşme Süresi (Yıl)" />
-		<string id="WIP_C1Ize46" text="YZ lordları gezginleri bu kadar yıllığına işe alır. Yazın ilk günü, gezgin bir grup rolü üstleniyorsa, bir tımarı yönetiyorsa veya bir savaşçıysa ve klanın ona gücü yetiyorsa süresi dolan sözleşme yenilenir ve yeniden ödenir; aksi halde evine döner. (Varsayılan: 1)" />
+		<string id="WIP_C1Ize46" text="YZ lordları gezginleri bu kadar yıllığına işe alır. Yazın ilk günü, gezgin bir birlik rolü üstleniyorsa, bir tımarı yönetiyorsa veya bir savaşçıysa ve klanın ona gücü yetiyorsa süresi dolan sözleşme yenilenir ve yeniden ödenir; aksi halde evine döner. (Varsayılan: 1)" />
 		<string id="WIP_gjY0DpG" text="Ayrılmadan Önce Ödenmeyen Ücret Günleri" />
-		<string id="WIP_L3nnElm" text="Her mevsimin ilk günü gezginler, geçen mevsim en az bu kadar gün ücretlerini ödeyemeyen bir YZ grubundan ayrılır. Bir tımarı yöneten gezginler, klan lideri onlara aynı sayıda gün ücret ödeyemediğinde ayrılır. (Varsayılan: 7)" />
+		<string id="WIP_L3nnElm" text="Her mevsimin ilk günü gezginler, geçen mevsim en az bu kadar gün ücretlerini ödeyemeyen bir YZ birliğinden ayrılır. Bir tımarı yöneten gezginler, klan lideri onlara aynı sayıda gün ücret ödeyemediğinde ayrılır. (Varsayılan: 7)" />
 		<string id="WIP_zIdFB8f" text="Hizmet Yılı" />
 		<string id="WIP_8zDItIZ" text="Yazın ilk günü her YZ klan lideri gezginlerinden birini soyluluğa yükseltebilir. Gezginin klanda en az bu kadar yıl geçirmiş olması gerekir. En iyi sicile sahip olan kazanır: en çok kazanılan savaş, sonra en çok yenilen düşman, sonra en uzun hizmet. (Varsayılan: 3)" />
 		<string id="WIP_No9CuuL" text="Kazanılan Savaşlar" />
 		<string id="WIP_0Fhcs7w" text="Gezginin soyluluğa yükseltilmesi için kazanmış olması gereken savaş sayısı. Yağmalar, sığınaklar ve 5'ten az düşmana karşı dövüşler sayılmaz. Sayım, mod kurulduğunda başlar. (Varsayılan: 20)" />
 		<string id="WIP_2qVpiNl" text="Yenilen Düşmanlar" />
 		<string id="WIP_oYqAG7n" text="Gezginin soyluluğa yükseltilmesi için öldürmüş veya bayıltmış olması gereken düşman sayısı. (Varsayılan: 10)" />
-		<string id="WIP_GV3V6tZ" text="Grup Rolü Savaş Şartlarını Yarıya İndirir" />
-		<string id="WIP_4PFEBbv" text="Grup rolü olan bir gezginin (cerrah, levazım subayı, izci, mühendis...) kazanılan savaşların ve yenilen düşmanların yalnızca yarısına ihtiyacı vardır. (Varsayılan: Açık)" />
+		<string id="WIP_GV3V6tZ" text="Birlik Rolü Savaş Şartlarını Yarıya İndirir" />
+		<string id="WIP_4PFEBbv" text="Birlik rolü olan bir gezginin (cerrah, iaşeci, izci, mühendis...) kazanılan savaşların ve yenilen düşmanların yalnızca yarısına ihtiyacı vardır. (Varsayılan: Açık)" />
 		<string id="WIP_Ok1BxZN" text="Soylu Sınırını Değiştir" />
 		<string id="WIP_02oyiSw" text="Klanda çocuklar dahil bu kadar veya daha fazla yaşayan lord varken terfi olmaz. 0 = oyunun kendi aile büyüklüğü sınırı: 4 + 4 × klan kademesi. (Varsayılan: 0)" />
 		<string id="WIP_MB0Fmbs" text="Terfi Mesajlarını Göster" />
 		<string id="WIP_WPP1vWA" text="Bir YZ klanı bir gezgini soyluluğa yükselttiğinde mesaj gösterir. (Varsayılan: Açık)" />
-		<string id="WIP_Yqd8n8o" text="Şehir Başına Gezgin" />
-		<string id="WIP_p3Y5B3W" text="Her şehrin tavernasında bekleyen gezgin sayısı. Yeni bir oyun her şehri bu sayıya kadar doldurur. 'Gezgin Sürekliliği' açıkken her krallık her mevsimin ilk günü başkentinde ya da bu sayının altındaki en yakın şehrinde bir yeni gezgin alır; kapalıyken her taverna her gün tamamlanır ve kırpılır. (Varsayılan: 6)" />
+		<string id="WIP_Yqd8n8o" text="Kent Başına Gezgin" />
+		<string id="WIP_p3Y5B3W" text="Her kentin hanında bekleyen gezgin sayısı. Yeni bir oyun her kenti bu sayıya kadar doldurur. 'Gezgin Sürekliliği' açıkken her krallık her mevsimin ilk günü başkentinde ya da bu sayının altındaki en yakın kentinde bir yeni gezgin alır; kapalıyken her han her gün tamamlanır ve kırpılır. (Varsayılan: 6)" />
 		<string id="WIP_8wCZPjo" text="{WANDERER}, {CLAN} klanının hizmetinden ayrıldı." />
 		<string id="WIP_3qYiic1" text="{LEADER}, {WANDERER} adlı gezgini {CLAN} klanının soyluluğuna yükseltti." />
 		<string id="WIP_xTWQy13" text="Seni takip etmeyeceğim. Başka birini bul." />
@@ -243,19 +243,19 @@
 		<string id="WIP_b9XtQ3r" text="{PARTY} birliğine önderlik ediyor." />
 		<string id="WIP_Dk6wJ0s" text="{PARTY} birliğinde {ROLES} olarak yer alıyor." />
 		<string id="WIP_m4GyL7u" text="{PARTY} birliğinde savaşçı olarak yer alıyor." />
-		<string id="WIP_T8vNe2k" text="{SETTLEMENT} şehrinde iş arıyor." />
+		<string id="WIP_T8vNe2k" text="{SETTLEMENT} kentinde iş arıyor." />
 		<string id="WIP_c3PzR6y" text="{WANDERER}, {CLAN} klanından {LORD} adına hizmete girdi." />
 		<string id="WIP_q7RbT4x" text="Savaş Kayıtları" />
 		<string id="WIP_W1sFx5h" text="Birlik" />
-		<string id="WIP_j6QaU9n" text="Görev" />
+		<string id="WIP_j6QaU9n" text="Rol" />
 		<string id="WIP_Y2dKo8v" text="Lider" />
 		<string id="WIP_f0LmS3t" text="Savaşçı" />
-		<string id="WIP_aR4nV7c" text="Tüm görevler" />
-		<string id="WIP_oL8eH2m" text="Diğer görevler" />
-		<string id="WIP_h2Wn6Fc" text="Soylu Kadınlar İçin En Düşük Savaş Yeteneği" />
-		<string id="WIP_u7Kd3Xq" text="YZ klanlarının soylu kadınları ancak bu savaş yeteneğinden itibaren savaşçı olarak gruba katılır; savaşçılar için genel alt sınır daha yüksekse o geçerlidir. Bir grup rolünü dolduranlar yine katılır ve kendi grubuna liderlik etmek bundan etkilenmez. (Varsayılan: 150)" />
+		<string id="WIP_aR4nV7c" text="Tüm roller" />
+		<string id="WIP_oL8eH2m" text="Diğer roller" />
+		<string id="WIP_h2Wn6Fc" text="Soylu Kadınlar İçin En Düşük Savaş Becerisi" />
+		<string id="WIP_u7Kd3Xq" text="YZ klanlarının soylu kadınları ancak bu savaş becerisinden itibaren savaşçı olarak birliğe katılır; savaşçılar için genel alt sınır daha yüksekse o geçerlidir. Bir birlik rolünü dolduranlar yine katılır ve kendi birliğine liderlik etmek bundan etkilenmez. (Varsayılan: 150)" />
 		<string id="WIP_g4Vr8Ts" text="YZ Klanları Uygun Valiler Atar" />
-		<string id="WIP_m9Pb2Ja" text="YZ klanları, avantajları ve yetenekleri o kente veya kaleye yarayan valiler seçer, grupta rolü olmayanları valisi olmayan tımara geri çağırır ve bir valinin gruba liderlik etmesine ancak yerine geçecek biri varsa izin verir. Kapalı = oyun seçer. (Varsayılan: Açık)" />
+		<string id="WIP_m9Pb2Ja" text="YZ klanları, avantajları ve becerileri o kente veya kaleye yarayan valiler seçer, birlik rolü olmayanları valisi olmayan tımara geri çağırır ve bir valinin birliğe liderlik etmesine ancak yerine geçecek biri varsa izin verir. Kapalı = oyun seçer. (Varsayılan: Açık)" />
 		<string id="WIP_d6Qy5Le" text="Gezginler Vali Olabilir" />
 		<string id="WIP_z3Hc7Ug" text="YZ klanları işe aldıkları gezginleri de vali olarak atar ve valisi olmayan tımar için gezgin işe alır. Klan lideri onlara günlük ücret öder. YZ Klanları Uygun Valiler Atar ayarını gerektirir. (Varsayılan: Açık)" />
 		<string id="WIP_k4Wn8Rt" text="Gezginler Birlik Yönetebilir" />

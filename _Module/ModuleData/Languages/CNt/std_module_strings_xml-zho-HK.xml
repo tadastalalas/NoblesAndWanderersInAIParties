@@ -4,8 +4,8 @@
 		<tag language="繁體中文" />
 	</tags>
 	<strings>
-		<string id="WP_WANDERERS_IN_PARTIES" text="AI 隊伍中的貴族與流浪者" />
-		<string id="MCM_GENERAL" text="AI 流浪者" />
+		<string id="WP_WANDERERS_IN_PARTIES" text="AI 隊伍中的貴族與浪人" />
+		<string id="MCM_GENERAL" text="AI 浪人" />
 		<string id="MCM_PROMOTION" text="晉升" />
 		<string id="MCM_EQUIPMENT" text="裝備" />
 		<string id="MCM_AI_ROLES" text="AI 隊伍職務" />
@@ -15,7 +15,7 @@
 		<string id="MCM_PLAYER" text="玩家" />
 		<string id="MCM_DIALOGUES" text="對話" />
 		<string id="MCM_XP" text="英雄經驗" />
-		<string id="MCM_WANDERER_DEV" text="流浪者養成" />
+		<string id="MCM_WANDERER_DEV" text="浪人養成" />
 		<string id="MCM_COMPATIBILITIES" text="相容性" />
 		<string id="MCM_CLEANUP" text="清理工具" />
 		<string id="WP_MCM_MODE_RANDOM" text="隨機" />
@@ -32,28 +32,28 @@
 		<string id="WP_MCM_SWAP_CMD_AGE" text="指揮→年齡" />
 		<string id="WP_MCM_SWAP_AGE_CMD" text="年齡→指揮" />
 		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="僅家族領袖可招募" />
-		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="只有家族領袖會招募流浪者，其他領主一律不招募。[ 預設：停用 ]" />
-		<string id="WP_MCM_RECRUIT_CULTURE" text="僅招募同文化流浪者" />
-		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="家族只招募與自己同文化的流浪者。停用時，仍會優先招募與家族同文化的流浪者。[ 預設：啟用 ]" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="只有家族領袖會招募浪人，其他領主一律不招募。[ 預設：停用 ]" />
+		<string id="WP_MCM_RECRUIT_CULTURE" text="僅招募同文化浪人" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="家族只招募與自己同文化的浪人。停用時，仍會優先招募與家族同文化的浪人。[ 預設：啟用 ]" />
 		<string id="WP_MCM_GENDER_ANY" text="不限" />
 		<string id="WP_MCM_GENDER_MALE" text="僅男性" />
 		<string id="WP_MCM_GENDER_FEMALE" text="僅女性" />
-		<string id="WP_MCM_GENDER" text="可招募流浪者性別" />
-		<string id="WP_MCM_GENDER_HINT" text="AI 家族只招募此性別的流浪者。同樣適用於初始流浪者。已招募的流浪者會留下。[ 預設：不限 ]" />
+		<string id="WP_MCM_GENDER" text="可招募浪人性別" />
+		<string id="WP_MCM_GENDER_HINT" text="AI 家族只招募此性別的浪人。同樣適用於初始浪人。已招募的浪人會留下。[ 預設：不限 ]" />
 		<string id="WP_MCM_PARTY_WHICH" text="加入哪支隊伍" />
-		<string id="WP_MCM_PARTY_WHICH_HINT" text="流浪者加入哪支家族隊伍。每支隊伍最多容納其應佔的家族同伴上限份額（家族領袖的隊伍為兩倍）。招募者的隊伍：加入招募他的領主的隊伍（該隊伍已滿則不會招募）。失去隊伍的已招募流浪者會加入下一支來到其所在定居點的家族隊伍。[ 預設：招募者的隊伍 ]" />
-		<string id="WIP_s4Wn7Kp" text="每支隊伍的初始流浪者" />
-		<string id="WIP_h2Tr9Qx" text="僅限新戰役。AI 王國家族的每支領主隊伍開局免費獲得這麼多新流浪者，不超過家族的同伴上限。統治家族和等級更高的家族優先。遵循「僅招募同文化流浪者」。0 = 關閉：AI 家族和你一樣，開局沒有流浪者。[ 預設：0 ]" />
-		<string id="WIP_c8Lp3Vd" text="初始流浪者僅限家族首領" />
-		<string id="WIP_m5Jy6Bz" text="只有家族首領自己的隊伍獲得初始流浪者。[ 預設：停用 ]" />
-		<string id="WP_MCM_PROMOTE_CULTURE" text="僅晉升同文化流浪者" />
-		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="家族只將與自己同文化的流浪者冊封為貴族。[ 預設：啟用 ]" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="浪人加入哪支家族隊伍。每支隊伍最多容納其應佔的家族同伴上限份額（家族領袖的隊伍為兩倍）。招募者的隊伍：加入招募他的領主的隊伍（該隊伍已滿則不會招募）。失去隊伍的已招募浪人會加入下一支來到其所在定居點的家族隊伍。[ 預設：招募者的隊伍 ]" />
+		<string id="WIP_s4Wn7Kp" text="每支隊伍的初始浪人" />
+		<string id="WIP_h2Tr9Qx" text="僅限新戰役。AI 王國家族的每支領主隊伍開局免費獲得這麼多新浪人，不超過家族的同伴上限。統治家族和等級更高的家族優先。遵循「僅招募同文化浪人」。0 = 關閉：AI 家族和你一樣，開局沒有浪人。[ 預設：0 ]" />
+		<string id="WIP_c8Lp3Vd" text="初始浪人僅限家族首領" />
+		<string id="WIP_m5Jy6Bz" text="只有家族首領自己的隊伍獲得初始浪人。[ 預設：停用 ]" />
+		<string id="WP_MCM_PROMOTE_CULTURE" text="僅晉升同文化浪人" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="家族只將與自己同文化的浪人冊封為貴族。[ 預設：啟用 ]" />
 		<string id="WP_MCM_CHANGE_NAME" text="晉升時移除綽號" />
-		<string id="WP_MCM_CHANGE_NAME_HINT" text="晉升的流浪者會去掉綽號（例如「迅捷者」）。[ 預設：啟用 ]" />
+		<string id="WP_MCM_CHANGE_NAME_HINT" text="晉升的浪人會去掉綽號（例如「迅捷者」）。[ 預設：啟用 ]" />
 		<string id="WP_MCM_TROOP" text="加入時給予士兵裝備" />
-		<string id="WP_MCM_TROOP_HINT" text="AI家族雇用流浪者時，其戰鬥裝備會被替換為王國文化中3至5階、符合其最高武器技能和騎術的士兵裝備（若沒有合適的，則使用傭兵或小派系士兵）。弓和弩附帶2組彈藥。舊裝備價值的一半歸家族首領所有。啟用時，流浪者不會購買缺少的裝備。[ 預設：停用 ]" />
+		<string id="WP_MCM_TROOP_HINT" text="AI家族雇用浪人時，其戰鬥裝備會被替換為王國文化中3至5階、符合其最高武器技能和騎術的士兵裝備（若沒有合適的，則使用傭兵或小派系士兵）。弓和弩附帶2組彈藥。舊裝備價值的一半歸家族首領所有。啟用時，浪人不會購買缺少的裝備。[ 預設：停用 ]" />
 		<string id="WP_MCM_BUY" text="補購缺失裝備機率" />
-		<string id="WP_MCM_BUY_HINT" text="隊伍進入定居點時，每個空裝備欄購買物品的機率。只購買流浪者能使用的裝備；弓和弩會連同彈藥一起購買，馬匹只給騎手。啟用加入時給予士兵裝備時不生效。[ 預設：20% ]" />
+		<string id="WP_MCM_BUY_HINT" text="隊伍進入定居點時，每個空裝備欄購買物品的機率。只購買浪人能使用的裝備；弓和弩會連同彈藥一起購買，馬匹只給騎手。啟用加入時給予士兵裝備時不生效。[ 預設：20% ]" />
 		<string id="WP_MCM_UPGRADE" text="升級裝備機率" />
 		<string id="WP_MCM_UPGRADE_HINT" text="隊伍進入定居點時，每個已裝備欄位升級物品的機率。[ 預設：10% ]" />
 		<string id="WP_MCM_MIN_GOLD" text="最低物品價格（佔領主金錢百分比）" />
@@ -63,11 +63,11 @@
 		<string id="WP_MCM_ITEM_COST" text="物品花費倍率" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="購買或升級時對物品價值套用的倍率。[ 預設：1.0 ]" />
 		<string id="WP_MCM_CULTURE" text="僅限同文化裝備" />
-		<string id="WP_MCM_CULTURE_HINT" text="只購買或升級屬於流浪者所屬文化或無文化的物品。[ 預設：啟用 ]" />
+		<string id="WP_MCM_CULTURE_HINT" text="只購買或升級屬於浪人所屬文化或無文化的物品。[ 預設：啟用 ]" />
 		<string id="WIP_q7Hk2Nd" text="晉升時完全替換裝備" />
-		<string id="WIP_v3Rm8Lc" text="流浪者成為領主時，其全部戰鬥裝備會被替換為某位領主的裝備，該領主空著的裝備欄也會被清空。停用：只複製該領主已裝備的欄位。被替換裝備價值的一半歸新領主所有。[ 預設：啟用 ]" />
-		<string id="WIP_d6Nw4Rk" text="為新流浪者配裝" />
-		<string id="WIP_k9Ds2Vy" text="每個新流浪者一開始就穿著本文化的士兵裝備，與其最高武器技能和等級相符（3-5階；只有騎術高於跑動時才有馬）。僅限戰鬥裝備。任務和劇情角色保留原有裝備。啟用「加入時給予士兵裝備」時，AI家族僱用他們後，只有家族文化不同才會更換裝備。[ 預設：啟用 ]" />
+		<string id="WIP_v3Rm8Lc" text="浪人成為領主時，其全部戰鬥裝備會被替換為某位領主的裝備，該領主空著的裝備欄也會被清空。停用：只複製該領主已裝備的欄位。被替換裝備價值的一半歸新領主所有。[ 預設：啟用 ]" />
+		<string id="WIP_d6Nw4Rk" text="為新浪人配裝" />
+		<string id="WIP_k9Ds2Vy" text="每個新浪人一開始就穿著本文化的士兵裝備，與其最高武器技能和等級相符（3-5階；只有騎術高於跑動時才有馬）。僅限戰鬥裝備。任務和劇情角色保留原有裝備。啟用「加入時給予士兵裝備」時，AI家族僱用他們後，只有家族文化不同才會更換裝備。[ 預設：啟用 ]" />
 		<string id="WP_MCM_AI_ROLES" text="啟用 AI 隊伍職務" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="AI 隊伍會把斥候／外科醫生／工程師／軍需官交給技能最好的英雄，而不是隊長。[ 預設：啟用 ]" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="英雄加入時分配" />
@@ -77,11 +77,11 @@
 		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="擔任職務的最低技能" />
 		<string id="WP_MCM_AI_ROLES_MIN_SKILL_HINT" text="英雄的相關技能至少要達到此值，才能從隊長手中接任職務。[ 預設：0 ]" />
 		<string id="WP_MCM_AI_ROLES_NOBLES" text="貴族可擔任職務" />
-		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="停用則只有流浪者會被考慮擔任職務。[ 預設：啟用 ]" />
-		<string id="WP_MCM_AI_ROLES_HIRE" text="優先招募可擔任職務的流浪者" />
-		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI 領主只會因特定理由招募流浪者：他在某項職務上比隊伍中任何人都更熟練（外科醫生、軍需官、斥候、工程師，依此順序），或他是戰士。啟用：先招職務流浪者，再招戰士。停用：先招戰士。職務需要「啟用 AI 隊伍職務」。[ 預設：啟用 ]" />
+		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="停用則只有浪人會被考慮擔任職務。[ 預設：啟用 ]" />
+		<string id="WP_MCM_AI_ROLES_HIRE" text="優先招募可擔任職務的浪人" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI 領主只會因特定理由招募浪人：他在某項職務上比隊伍中任何人都更熟練（外科醫生、軍需官、斥候、工程師，依此順序），或他是戰士。啟用：先招職務浪人，再招戰士。停用：先招戰士。職務需要「啟用 AI 隊伍職務」。[ 預設：啟用 ]" />
 		<string id="WP_MCM_NOBLES" text="啟用貴族加入隊伍" />
-		<string id="WP_MCM_NOBLES_HINT" text="閒置的家族貴族若能擔任隊伍職務或是戰士，就會加入家族隊伍，不再符合時便離開。空缺封地需要其擔任總督的貴族會留在家中。家族領袖、總督、第一繼承人、懷孕的貴族、人質和孩童絕不會被調動，且總有一名成年領主留守家中。[ 預設：啟用 ]" />
+		<string id="WP_MCM_NOBLES_HINT" text="閒置的家族貴族若能擔任隊伍職務或是戰士，就會加入家族隊伍，不再符合時便離開。空缺領地需要其擔任總督的貴族會留在家中。家族領袖、總督、第一繼承人、懷孕的貴族、人質和孩童絕不會被調動，且總有一名成年領主留守家中。[ 預設：啟用 ]" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="未達隊伍上限也加入" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="即使家族還能組建更多隊伍，貴族仍會加入隊伍。停用則只在家族達到隊伍上限時才加入。[ 預設：停用 ]" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="每支隊伍貴族上限" />
@@ -101,20 +101,20 @@
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="隊伍達此規模時考慮離開" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="隊伍至少達到這個滿員程度才會考慮離開。0% 表示不看規模。[ 預設：0% ]" />
 		<string id="WP_MCM_TAVERN_ENABLE" text="啟用酒館生成" />
-		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="模組讓每座城鎮的酒館保持「每座城鎮的流浪者」的數量。停用則使用遊戲本身的流浪者數量。[ 預設：啟用 ]" />
+		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="模組讓每座城鎮的酒館保持「每座城鎮的浪人」的數量。停用則使用遊戲本身的浪人數量。[ 預設：啟用 ]" />
 		<string id="WP_MCM_TAVERN_CULTURE" text="依文化生成" />
-		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="生成的流浪者與城鎮文化相符。對本模組與原版的生成都適用，若沒有符合的模板，則改用任意文化。[ 預設：啟用 ]" />
-		<string id="WP_MCM_TAVERN_UNIQUE" text="僅限不重複流浪者" />
-		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="不會生成模板已有在世英雄的流浪者（避免重複）。若沒有空閒模板，則跳過生成。[ 預設：停用 ]" />
+		<string id="WP_MCM_TAVERN_CULTURE_HINT" text="生成的浪人與城鎮文化相符。對本模組與原版的生成都適用，若沒有符合的模板，則改用任意文化。[ 預設：啟用 ]" />
+		<string id="WP_MCM_TAVERN_UNIQUE" text="僅限不重複浪人" />
+		<string id="WP_MCM_TAVERN_UNIQUE_HINT" text="不會生成模板已有在世英雄的浪人（避免重複）。若沒有空閒模板，則跳過生成。[ 預設：停用 ]" />
 		<string id="WP_MCM_REFRESH_TAVERN" text="立即刷新所有酒館" />
 		<string id="WP_MCM_REFRESH_TAVERN_BTN" text="刷新" />
-		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="立即將每間酒館補足到「每座城鎮的流浪者」的數量。未啟用「流浪者延續」時，也會移除多餘的流浪者。" />
-		<string id="WIP_Rt4vN8q" text="流浪者在城鎮街道漫步" />
-		<string id="WIP_h2KcW7s" text="可招募的流浪者白天在城鎮中心走動，夜間或遇到大雨和暴風雪時返回酒館。[ 預設：啟用 ]" />
-		<string id="WIP_q7Lm2Xa" text="保留已結識的流浪者" />
-		<string id="WIP_Z9dk4Rf" text="你結識過的流浪者絕不會被移除：不受原版每日清理、酒館每日削減或「清除多餘流浪者」影響。[ 預設：啟用 ]" />
-		<string id="WIP_c3Vt8Hn" text="流浪者延續" />
-		<string id="WIP_P5wq1Ld" text="流浪者絕不會無故被移除：沒有隨機移除、沒有酒館削減、沒有每日生成，死亡的流浪者保留其百科全書條目。新遊戲時填滿酒館；之後每個王國在每個季節的第一天獲得一名新流浪者（見「每座城鎮的流浪者」）。停用則每日補足與削減。[ 預設：啟用 ]" />
+		<string id="WP_MCM_REFRESH_TAVERN_HINT" text="立即將每間酒館補足到「每座城鎮的浪人」的數量。未啟用「浪人延續」時，也會移除多餘的浪人。" />
+		<string id="WIP_Rt4vN8q" text="浪人在城鎮街道漫步" />
+		<string id="WIP_h2KcW7s" text="可招募的浪人白天在城鎮中心走動，夜間或遇到大雨和暴風雪時返回酒館。[ 預設：啟用 ]" />
+		<string id="WIP_q7Lm2Xa" text="保留已結識的浪人" />
+		<string id="WIP_Z9dk4Rf" text="你結識過的浪人絕不會被移除：不受原版每日清理、酒館每日削減或「清除多餘浪人」影響。[ 預設：啟用 ]" />
+		<string id="WIP_c3Vt8Hn" text="浪人延續" />
+		<string id="WIP_P5wq1Ld" text="浪人絕不會無故被移除：沒有隨機移除、沒有酒館削減、沒有每日生成，死亡的浪人保留其百科全書條目。新遊戲時填滿酒館；之後每個王國在每個季節的第一天獲得一名新浪人（見「每座城鎮的浪人」）。停用則每日補足與削減。[ 預設：啟用 ]" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="覆寫同伴上限" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="以下面兩個數值取代原版的同伴上限，適用於你和每個 AI 家族（AI 領主招募也以同一上限為準）。[ 預設：啟用 ]" />
 		<string id="WP_MCM_PLAYER_MAX" text="基礎同伴上限" />
@@ -130,52 +130,52 @@
 		<string id="WP_MCM_DIAL_NOBLE" text="「冊封貴族」對話" />
 		<string id="WP_MCM_DIAL_NOBLE_HINT" text="新增一段對話，可冊封同伴為貴族。重新載入存檔後生效。[ 預設：啟用 ]" />
 		<string id="WP_MCM_XP_ENABLE" text="啟用英雄經驗倍率" />
-		<string id="WP_MCM_XP_ENABLE_HINT" text="依下方各類別，調整英雄獲得的所有技能經驗（戰鬥、圍城、比武、藏身處、模擬戰鬥與非戰鬥技能）。[ 預設：停用 ]" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="依下方各類別，調整英雄獲得的所有技能經驗（戰鬥、圍城、競技大賽、藏身處、模擬戰鬥與非戰鬥技能）。[ 預設：停用 ]" />
 		<string id="WP_MCM_XP_PLAYER" text="玩家" />
 		<string id="WP_MCM_XP_PLAYER_HINT" text="你自己角色的經驗倍率。[ 預設：1.0 ]" />
 		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="玩家家族同伴" />
-		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="你家族中流浪者的經驗倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="你家族中浪人的經驗倍率。[ 預設：1.0 ]" />
 		<string id="WP_MCM_XP_PLAYER_NOBLES" text="玩家家族貴族" />
 		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="你家族中家人與貴族的經驗倍率。[ 預設：1.0 ]" />
 		<string id="WP_MCM_XP_AI_LORDS" text="AI 領主" />
 		<string id="WP_MCM_XP_AI_LORDS_HINT" text="王國家族貴族的經驗倍率。[ 預設：1.0 ]" />
-		<string id="WP_MCM_XP_AI_WANDERERS" text="AI 流浪者" />
-		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="被 AI 王國家族招募的流浪者的經驗倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_XP_AI_WANDERERS" text="AI 浪人" />
+		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="被 AI 王國家族招募的浪人的經驗倍率。[ 預設：1.0 ]" />
 		<string id="WP_MCM_XP_MERCENARIES" text="僱傭兵與小型勢力" />
-		<string id="WP_MCM_XP_MERCENARIES_HINT" text="僱傭兵與小型勢力家族的領主和流浪者的經驗倍率。[ 預設：1.0 ]" />
-		<string id="WP_MCM_DEV_ENABLE" text="啟用流浪者養成" />
-		<string id="WP_MCM_DEV_ENABLE_HINT" text="生成時強化流浪者模板原有的技能（醫者仍是醫者），並推算出相應的專精、屬性與等級。[ 預設：啟用 ]" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="僱傭兵與小型勢力家族的領主和浪人的經驗倍率。[ 預設：1.0 ]" />
+		<string id="WP_MCM_DEV_ENABLE" text="啟用浪人養成" />
+		<string id="WP_MCM_DEV_ENABLE_HINT" text="生成時強化浪人模板原有的技能（醫者仍是醫者），並推算出相應的專注、屬性與等級。[ 預設：啟用 ]" />
 		<string id="WP_MCM_DEV_MIN_AGE" text="最小年齡" />
-		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="年齡低於此值的流浪者會被重新抽選到範圍內。[ 預設：22 ]" />
+		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="年齡低於此值的浪人會被重新抽選到範圍內。[ 預設：22 ]" />
 		<string id="WP_MCM_DEV_MAX_AGE" text="最大年齡" />
-		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="年齡高於此值的流浪者會被重新抽選到範圍內。[ 預設：38 ]" />
+		<string id="WP_MCM_DEV_MAX_AGE_HINT" text="年齡高於此值的浪人會被重新抽選到範圍內。[ 預設：38 ]" />
 		<string id="WP_MCM_DEV_PRIMARY" text="主要技能加成（%）" />
-		<string id="WP_MCM_DEV_PRIMARY_HINT" text="套用於流浪者模板中最強的 2 項技能的加成。[ 預設：30 ]" />
+		<string id="WP_MCM_DEV_PRIMARY_HINT" text="套用於浪人模板中最強的 2 項技能的加成。[ 預設：30 ]" />
 		<string id="WP_MCM_DEV_SECONDARY" text="次要技能加成（%）" />
 		<string id="WP_MCM_DEV_SECONDARY_HINT" text="套用於接下來最強的 3 項技能的加成。[ 預設：15 ]" />
 		<string id="WP_MCM_DEV_CAP" text="技能上限" />
 		<string id="WP_MCM_DEV_CAP_HINT" text="加成不會讓任何技能超過此值。[ 預設：200 ]" />
 		<string id="WP_MCM_DEV_AGE_SCALING" text="依年齡調整" />
 		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="加成隨年齡調整：最小年齡只得一半加成，最大年齡得滿額加成。[ 預設：啟用 ]" />
-		<string id="WP_MCM_DEV_AUTO_ATTR" text="配合專精、屬性與等級" />
-		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="提高專精點與屬性，使每項技能都在其學習上限之內，並依技能重新計算等級。不會降低原版數值。[ 預設：啟用 ]" />
-		<string id="WP_MCM_COMPAT_BE_INNS" text="招募 BE – Settlement Interactions 的村莊流浪者" />
-		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="若已安裝 Bannerlord Expanded – Settlement Interactions，進入村莊的 AI 領主可招募該模組在村莊生成的流浪者。[ 預設：啟用 ]" />
-		<string id="WP_MCM_MAX_CLEAN" text="流浪者總數上限" />
-		<string id="WP_MCM_MAX_CLEAN_HINT" text="「清除多餘流浪者」按鈕的目標數量。[ 預設：200 ]" />
-		<string id="WP_MCM_CLEAN_CLAN" text="計入家族流浪者" />
-		<string id="WP_MCM_CLEAN_CLAN_HINT" text="已被 AI 家族招募的流浪者也計入上述上限。[ 預設：停用 ]" />
-		<string id="WP_MCM_CLEAN" text="清除多餘流浪者" />
+		<string id="WP_MCM_DEV_AUTO_ATTR" text="配合專注、屬性與等級" />
+		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="提高專注點與屬性，使每項技能都在其學習上限之內，並依技能重新計算等級。不會降低原版數值。[ 預設：啟用 ]" />
+		<string id="WP_MCM_COMPAT_BE_INNS" text="招募 BE – Settlement Interactions 的村莊浪人" />
+		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="若已安裝 Bannerlord Expanded – Settlement Interactions，進入村莊的 AI 領主可招募該模組在村莊生成的浪人。[ 預設：啟用 ]" />
+		<string id="WP_MCM_MAX_CLEAN" text="浪人總數上限" />
+		<string id="WP_MCM_MAX_CLEAN_HINT" text="「清除多餘浪人」按鈕的目標數量。[ 預設：200 ]" />
+		<string id="WP_MCM_CLEAN_CLAN" text="計入家族浪人" />
+		<string id="WP_MCM_CLEAN_CLAN_HINT" text="已被 AI 家族招募的浪人也計入上述上限。[ 預設：停用 ]" />
+		<string id="WP_MCM_CLEAN" text="清除多餘浪人" />
 		<string id="WP_MCM_CLEAN_BTN" text="清除" />
-		<string id="WP_MCM_CLEAN_HINT" text="移除未被招募的流浪者，直到總數不超過上述上限。" />
+		<string id="WP_MCM_CLEAN_HINT" text="移除未被招募的浪人，直到總數不超過上述上限。" />
 		<string id="WIP_t4Hn8Qe" text="技術設定" />
 		<string id="WIP_L2xw9Pk" text="除錯日誌" />
 		<string id="WIP_s7Gd3Vy" text="將模組活動寫入模組 logs 資料夾中的日誌檔（僅英文）。[ 預設：停用 ]" />
 		<string id="wp_recruit_message" text="{LORD}在{SETTLEMENT}招募了{WANDERER}。" />
 		<string id="WIP_e5Kq1Zm" text="未知地點" />
-		<string id="wp_refresh_done" text="已清理{CLEAR}名流浪者，並在所有城鎮生成{SPAWN}名新流浪者。" />
-		<string id="wp_excess_wanderers" text="沒有多餘的流浪者可清理（{COUNT}/{MAX}）。" />
-		<string id="wp_clear_done" text="已清理{REMOVE}名流浪者（保留{MAX}名）。" />
+		<string id="wp_refresh_done" text="已清理{CLEAR}名浪人，並在所有城鎮生成{SPAWN}名新浪人。" />
+		<string id="wp_excess_wanderers" text="沒有多餘的浪人可清理（{COUNT}/{MAX}）。" />
+		<string id="wp_clear_done" text="已清理{REMOVE}名浪人（保留{MAX}名）。" />
 		<string id="wp_family_root" text="我想讓你成為我的正式家族成員。" />
 		<string id="wp_family_menu_npc" text="很好——我該以什麼樣的身份加入你的家族？" />
 		<string id="wp_family_as_parent" text="……作為我的父母。" />
@@ -199,31 +199,31 @@
 		<string id="WP_TOOLTIP_ROLES" text="職務" />
 		<string id="WIP_fX0toXb" text="合約" />
 		<string id="WIP_DY8fQsv" text="招募價格倍率" />
-		<string id="WIP_cMo7LA9" text="招募流浪者價格的倍率，AI 領主和你都適用。基礎價格為遊戲原本的價格（裝備價值與等級）。與招募者的關係會改變價格：-10 或更低 +20%，+10 或更高 -20%，+20 或更高 -50%；-20 或更低時流浪者會拒絕。[ 預設：100% ]" />
+		<string id="WIP_cMo7LA9" text="招募浪人價格的倍率，AI 領主和你都適用。基礎價格為遊戲原本的價格（裝備價值與等級）。與招募者的關係會改變價格：-10 或更低 +20%，+10 或更高 -20%，+20 或更高 -50%；-20 或更低時浪人會拒絕。[ 預設：100% ]" />
 		<string id="WIP_tFk2Twi" text="單次招募的金錢佔比上限" />
-		<string id="WIP_xX2ZMuP" text="只有當價格不超過 AI 領主自身金錢的這個比例時，他才會招募流浪者。續簽合約時也適用同樣的規則。[ 預設：50% ]" />
+		<string id="WIP_xX2ZMuP" text="只有當價格不超過 AI 領主自身金錢的這個比例時，他才會招募浪人。續簽合約時也適用同樣的規則。[ 預設：50% ]" />
 		<string id="WIP_0L35izH" text="戰士最低戰鬥技能" />
-		<string id="WIP_i45FEqu" text="最高戰鬥技能（單手、雙手、長桿、弓、弩或投擲）至少達到此值的流浪者或貴族算作戰士：這是 AI 領主招募他或讓他加入隊伍的理由。女貴族還須達到「女貴族最低戰鬥技能」才會隨隊。[ 預設：100 ]" />
+		<string id="WIP_i45FEqu" text="最高戰鬥技能（單手武器、雙手武器、長桿、弓、弩或投擲）至少達到此值的浪人或貴族算作戰士：這是 AI 領主招募他或讓他加入隊伍的理由。女貴族還須達到「女貴族最低戰鬥技能」才會隨隊。[ 預設：100 ]" />
 		<string id="WIP_0Bmry6j" text="顯示 AI 招募與離開訊息" />
-		<string id="WIP_KwJ91zV" text="AI 領主招募流浪者或流浪者離開 AI 家族時顯示一則訊息。[ 預設：停用 ]" />
+		<string id="WIP_KwJ91zV" text="AI 領主招募浪人或浪人離開 AI 家族時顯示一則訊息。[ 預設：停用 ]" />
 		<string id="WIP_MgB2J6Y" text="合約期限（年）" />
-		<string id="WIP_C1Ize46" text="AI 領主招募流浪者的合約年數。每年夏季第一天，若流浪者擔任隊伍職務、治理封地或是戰士，且家族負擔得起，到期的合約會續簽並再次付款；否則他會回家。[ 預設：1 ]" />
+		<string id="WIP_C1Ize46" text="AI 領主招募浪人的合約年數。每年夏季第一天，若浪人擔任隊伍職務、治理領地或是戰士，且家族負擔得起，到期的合約會續簽並再次付款；否則他會回家。[ 預設：1 ]" />
 		<string id="WIP_gjY0DpG" text="離開前的欠薪天數" />
-		<string id="WIP_L3nnElm" text="每個季節的第一天，若 AI 隊伍在上一季中至少有這麼多天付不出薪餉，流浪者就會離開該隊伍。若家族領袖有同樣多天付不出薪餉，治理封地的流浪者也會離開。[ 預設：7 ]" />
+		<string id="WIP_L3nnElm" text="每個季節的第一天，若 AI 隊伍在上一季中至少有這麼多天付不出薪餉，浪人就會離開該隊伍。若家族領袖有同樣多天付不出薪餉，治理領地的浪人也會離開。[ 預設：7 ]" />
 		<string id="WIP_zIdFB8f" text="服役年數" />
-		<string id="WIP_8zDItIZ" text="每年夏季第一天，每位 AI 家族領袖可將其一名流浪者冊封為貴族。該流浪者至少需要在家族中待滿這麼多年。戰績最佳者勝出：先比獲勝戰鬥最多，再比擊敗敵人最多，最後比服役最久。[ 預設：3 ]" />
+		<string id="WIP_8zDItIZ" text="每年夏季第一天，每位 AI 家族領袖可將其一名浪人冊封為貴族。該浪人至少需要在家族中待滿這麼多年。戰績最佳者勝出：先比獲勝戰鬥最多，再比擊敗敵人最多，最後比服役最久。[ 預設：3 ]" />
 		<string id="WIP_No9CuuL" text="獲勝戰鬥" />
-		<string id="WIP_0Fhcs7w" text="流浪者被冊封為貴族前必須贏得的戰鬥數。劫掠、藏身處以及對手少於 5 人的戰鬥不計。從安裝本模組時開始計算。[ 預設：20 ]" />
+		<string id="WIP_0Fhcs7w" text="浪人被冊封為貴族前必須贏得的戰鬥數。劫掠、藏身處以及對手少於 5 人的戰鬥不計。從安裝本模組時開始計算。[ 預設：20 ]" />
 		<string id="WIP_2qVpiNl" text="擊敗敵人數" />
-		<string id="WIP_oYqAG7n" text="流浪者被冊封為貴族前必須殺死或擊倒的敵人數。[ 預設：10 ]" />
+		<string id="WIP_oYqAG7n" text="浪人被冊封為貴族前必須殺死或擊倒的敵人數。[ 預設：10 ]" />
 		<string id="WIP_GV3V6tZ" text="隊伍職務減半戰鬥要求" />
-		<string id="WIP_4PFEBbv" text="擔任隊伍職務（外科醫生、軍需官、斥候、工程師……）的流浪者只需一半的獲勝戰鬥和擊敗敵人數。[ 預設：啟用 ]" />
+		<string id="WIP_4PFEBbv" text="擔任隊伍職務（外科醫生、軍需官、斥候、工程師……）的浪人只需一半的獲勝戰鬥和擊敗敵人數。[ 預設：啟用 ]" />
 		<string id="WIP_Ok1BxZN" text="覆寫貴族上限" />
 		<string id="WIP_02oyiSw" text="家族在世的領主（含孩童）達到此數量或更多時不會晉升。0 = 使用遊戲本身的家族規模上限：4 + 4 × 家族階級。[ 預設：0 ]" />
 		<string id="WIP_MB0Fmbs" text="顯示晉升訊息" />
-		<string id="WIP_WPP1vWA" text="AI 家族將流浪者冊封為貴族時顯示一則訊息。[ 預設：啟用 ]" />
-		<string id="WIP_Yqd8n8o" text="每座城鎮的流浪者" />
-		<string id="WIP_p3Y5B3W" text="每座城鎮酒館中等待的流浪者數量。新遊戲會把每座城鎮填滿到此數量。啟用「流浪者延續」時，每個王國在每個季節的第一天獲得一名新流浪者，出現在其首都或其最近一座低於此數量的城鎮；未啟用時，每間酒館每日補足與削減。[ 預設：6 ]" />
+		<string id="WIP_WPP1vWA" text="AI 家族將浪人冊封為貴族時顯示一則訊息。[ 預設：啟用 ]" />
+		<string id="WIP_Yqd8n8o" text="每座城鎮的浪人" />
+		<string id="WIP_p3Y5B3W" text="每座城鎮酒館中等待的浪人數量。新遊戲會把每座城鎮填滿到此數量。啟用「浪人延續」時，每個王國在每個季節的第一天獲得一名新浪人，出現在其首都或其最近一座低於此數量的城鎮；未啟用時，每間酒館每日補足與削減。[ 預設：6 ]" />
 		<string id="WIP_8wCZPjo" text="{WANDERER}不再為{CLAN}效力。" />
 		<string id="WIP_3qYiic1" text="{LEADER}將{WANDERER}冊封為{CLAN}的貴族。" />
 		<string id="WIP_xTWQy13" text="我不會追隨你。去找別人吧。" />
@@ -237,7 +237,7 @@
 		<string id="WIP_6nDMZ2h" text="最大勝利：" />
 		<string id="WIP_XeVOI3L" text="{PLACE}附近，{YEAR}年，{SIZE}名士兵" />
 		<string id="WIP_1FJeKDJ" text="擊敗數" />
-		<string id="WIP_Hn2cV8e" text="{WANDERER}是來自{SETTLEMENT}的流浪者。" />
+		<string id="WIP_Hn2cV8e" text="{WANDERER}是來自{SETTLEMENT}的浪人。" />
 		<string id="WIP_z5KpM1w" text="{?FEMALE}她{?}他{\?}效力於{CLAN}的{LORD}。" />
 		<string id="WIP_r6YfN2d" text="{?FEMALE}她{?}他{\?}效力於{CLAN}。" />
 		<string id="WIP_b9XtQ3r" text="{?FEMALE}她{?}他{\?}率領著{PARTY}。" />
@@ -255,11 +255,11 @@
 		<string id="WIP_h2Wn6Fc" text="女貴族最低戰鬥技能" />
 		<string id="WIP_u7Kd3Xq" text="AI 家族的女貴族戰鬥技能達到此值，才會以戰士身分隨隊；若戰士的通用最低值更高，則以通用值為準。能擔任隊伍職務的女貴族仍會隨隊，自己率領隊伍也不受影響。[ 預設：150 ]" />
 		<string id="WIP_g4Vr8Ts" text="AI 家族任命合適的總督" />
-		<string id="WIP_m9Pb2Ja" text="AI 家族會選擇其專長和技能對該城鎮或城堡有幫助的總督，為空缺的封地召回隊伍中沒有職務的成員，並且只有在有人能接替時才讓總督率領隊伍。停用 = 由遊戲選擇。[ 預設：啟用 ]" />
-		<string id="WIP_d6Qy5Le" text="流浪者可擔任總督" />
-		<string id="WIP_z3Hc7Ug" text="AI 家族也會任命已招募的流浪者為總督，並為空缺的封地招募流浪者。家族領袖每天付給他們薪餉。需要啟用「AI 家族任命合適的總督」。[ 預設：啟用 ]" />
-		<string id="WIP_k4Wn8Rt" text="流浪者可率領部隊" />
-		<string id="WIP_u7Fe3Lq" text="當 AI 家族有空餘的部隊名額而沒有領主可以帶隊時，由已招募的最佳流浪者率領部隊。他從不發起軍團，並會把部隊交給加入的領主。關閉 = 流浪者不再獲得新部隊；已在帶隊的流浪者保留部隊。[ 預設：啟用 ]" />
+		<string id="WIP_m9Pb2Ja" text="AI 家族會選擇其專精和技能對該城鎮或城堡有幫助的總督，為空缺的領地召回隊伍中沒有職務的成員，並且只有在有人能接替時才讓總督率領隊伍。停用 = 由遊戲選擇。[ 預設：啟用 ]" />
+		<string id="WIP_d6Qy5Le" text="浪人可擔任總督" />
+		<string id="WIP_z3Hc7Ug" text="AI 家族也會任命已招募的浪人為總督，並為空缺的領地招募浪人。家族領袖每天付給他們薪餉。需要啟用「AI 家族任命合適的總督」。[ 預設：啟用 ]" />
+		<string id="WIP_k4Wn8Rt" text="浪人可率領部隊" />
+		<string id="WIP_u7Fe3Lq" text="當 AI 家族有空餘的部隊名額而沒有領主可以帶隊時，由已招募的最佳浪人率領部隊。他從不發起軍團，並會把部隊交給加入的領主。關閉 = 浪人不再獲得新部隊；已在帶隊的浪人保留部隊。[ 預設：啟用 ]" />
 		<string id="WIP_e5Tb9Vn" text="{MOD}：無法關閉 Harvest And Production 的總督選擇功能，因此兩個模組可能都會為 AI 家族選擇總督。請在模組頁面上回報此問題。" />
 		<string id="WIP_r8Kd5Wm" text="優先選擇相同文化的總督" />
 		<string id="WIP_y2Nf6Cx" text="AI 家族選擇總督時，會優先選擇與該城鎮或城堡文化相同的人，但前提是他也能勝任。停用 = 不考慮文化。需要啟用「AI 家族任命合適的總督」。[ 預設：啟用 ]" />

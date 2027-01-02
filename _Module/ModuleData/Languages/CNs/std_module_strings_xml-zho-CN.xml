@@ -51,7 +51,7 @@
 		<string id="WP_MCM_CHANGE_NAME" text="晋升时移除绰号" />
 		<string id="WP_MCM_CHANGE_NAME_HINT" text="晋升的流浪者会去掉绰号（例如“迅捷者”）。[ 默认：启用 ]" />
 		<string id="WP_MCM_TROOP" text="加入时给予士兵装备" />
-		<string id="WP_MCM_TROOP_HINT" text="AI家族雇用流浪者时，其战斗装备会被替换为王国文化中3至5阶、符合其最高武器技能和骑术的士兵装备（若没有合适的，则使用雇佣兵或小派系士兵）。弓和弩附带2组弹药。旧装备价值的一半归家族首领所有。启用时，流浪者不会购买缺少的装备。[ 默认：禁用 ]" />
+		<string id="WP_MCM_TROOP_HINT" text="AI家族雇用流浪者时，其战斗装备会被替换为王国文化中3至5阶、符合其最高武器技能和骑术的士兵装备（若没有合适的，则使用雇佣兵或小阵营士兵）。弓和弩附带2组弹药。旧装备价值的一半归家族首领所有。启用时，流浪者不会购买缺少的装备。[ 默认：禁用 ]" />
 		<string id="WP_MCM_BUY" text="补购缺失装备几率" />
 		<string id="WP_MCM_BUY_HINT" text="队伍进入定居点时，每个空装备栏购买物品的几率。只购买流浪者能使用的装备；弓和弩会连同弹药一起购买，马匹只给骑手。启用加入时给予士兵装备时不生效。[ 默认：20% ]" />
 		<string id="WP_MCM_UPGRADE" text="升级装备几率" />
@@ -130,7 +130,7 @@
 		<string id="WP_MCM_DIAL_NOBLE" text="“册封贵族”对话" />
 		<string id="WP_MCM_DIAL_NOBLE_HINT" text="新增一段对话，可册封同伴为贵族。重新载入存档后生效。[ 默认：启用 ]" />
 		<string id="WP_MCM_XP_ENABLE" text="启用英雄经验倍率" />
-		<string id="WP_MCM_XP_ENABLE_HINT" text="依下方各类别，调整英雄获得的所有技能经验（战斗、围城、比武、藏身处、模拟战斗与非战斗技能）。[ 默认：禁用 ]" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="依下方各类别，调整英雄获得的所有技能经验（战斗、围城、竞技大赛、藏身处、模拟战斗与非战斗技能）。[ 默认：禁用 ]" />
 		<string id="WP_MCM_XP_PLAYER" text="玩家" />
 		<string id="WP_MCM_XP_PLAYER_HINT" text="你自己角色的经验倍率。[ 默认：1.0 ]" />
 		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="玩家家族同伴" />
@@ -141,8 +141,8 @@
 		<string id="WP_MCM_XP_AI_LORDS_HINT" text="王国家族贵族的经验倍率。[ 默认：1.0 ]" />
 		<string id="WP_MCM_XP_AI_WANDERERS" text="AI 流浪者" />
 		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="被 AI 王国家族招募的流浪者的经验倍率。[ 默认：1.0 ]" />
-		<string id="WP_MCM_XP_MERCENARIES" text="雇佣兵与小型势力" />
-		<string id="WP_MCM_XP_MERCENARIES_HINT" text="雇佣兵与小型势力家族的领主和流浪者的经验倍率。[ 默认：1.0 ]" />
+		<string id="WP_MCM_XP_MERCENARIES" text="雇佣兵与小型阵营" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="雇佣兵与小型阵营家族的领主和流浪者的经验倍率。[ 默认：1.0 ]" />
 		<string id="WP_MCM_DEV_ENABLE" text="启用流浪者养成" />
 		<string id="WP_MCM_DEV_ENABLE_HINT" text="生成时强化流浪者模板原有的技能（医者仍是医者），并推算出相应的专精、属性与等级。[ 默认：启用 ]" />
 		<string id="WP_MCM_DEV_MIN_AGE" text="最小年龄" />
@@ -255,7 +255,7 @@
 		<string id="WIP_h2Wn6Fc" text="女贵族最低战斗技能" />
 		<string id="WIP_u7Kd3Xq" text="AI 家族的女贵族战斗技能达到此值，才会以战士身份随队；若战士的通用最低值更高，则以通用值为准。能担任队伍职务的女贵族仍会随队，自己率领队伍也不受影响。[ 默认：150 ]" />
 		<string id="WIP_g4Vr8Ts" text="AI 家族任命合适的总督" />
-		<string id="WIP_m9Pb2Ja" text="AI 家族会选择其专长和技能对该城镇或城堡有帮助的总督，为空缺的封地召回队伍中没有职务的成员，并且只有在有人能接替时才让总督率领队伍。禁用 = 由游戏选择。[ 默认：启用 ]" />
+		<string id="WIP_m9Pb2Ja" text="AI 家族会选择其特长和技能对该城镇或城堡有帮助的总督，为空缺的封地召回队伍中没有职务的成员，并且只有在有人能接替时才让总督率领队伍。禁用 = 由游戏选择。[ 默认：启用 ]" />
 		<string id="WIP_d6Qy5Le" text="流浪者可担任总督" />
 		<string id="WIP_z3Hc7Ug" text="AI 家族也会任命已招募的流浪者为总督，并为空缺的封地招募流浪者。家族领袖每天付给他们薪饷。需要启用“AI 家族任命合适的总督”。[ 默认：启用 ]" />
 		<string id="WIP_k4Wn8Rt" text="流浪者可率领部队" />

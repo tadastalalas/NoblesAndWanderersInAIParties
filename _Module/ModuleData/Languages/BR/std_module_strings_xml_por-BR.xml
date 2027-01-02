@@ -41,9 +41,9 @@
 		<string id="WP_MCM_GENDER" text="Gênero dos Andarilhos Elegíveis" />
 		<string id="WP_MCM_GENDER_HINT" text="Os clãs da IA só contratam andarilhos deste gênero. Também vale para os andarilhos iniciais. Os já contratados ficam. (Padrão: Qualquer)" />
 		<string id="WP_MCM_PARTY_WHICH" text="Em Qual Grupo Entrar" />
-		<string id="WP_MCM_PARTY_WHICH_HINT" text="Em qual grupo do clã o andarilho entra. Cada grupo comporta no máximo sua parte do limite de companheiros do clã (o grupo do líder do clã, o dobro). Grupo Contratante: ele entra no grupo do lorde que o contratou (não é contratado se esse grupo estiver cheio). Um andarilho contratado que perdeu seu grupo entra no próximo grupo do clã que chegar ao seu assentamento. (Padrão: Grupo Contratante)" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="Em qual grupo do clã o andarilho entra. Cada grupo comporta no máximo sua parte do limite de companheiros do clã (o grupo do líder do clã, o dobro). Grupo Contratante: ele entra no grupo do lorde que o contratou (não é contratado se esse grupo estiver cheio). Um andarilho contratado que perdeu seu grupo entra no próximo grupo do clã que chegar ao seu povoamento. (Padrão: Grupo Contratante)" />
 		<string id="WIP_s4Wn7Kp" text="Andarilhos Iniciais por Grupo" />
-		<string id="WIP_h2Tr9Qx" text="Só em campanhas novas. Cada grupo de lorde de um clã de reino da IA começa com este número de novos andarilhos, de graça, até o limite de companheiros do clã. Clãs governantes e clãs de nível mais alto são preenchidos primeiro. Usa Contratar Só da Mesma Cultura. 0 = desligado: os clãs da IA começam sem andarilhos, como você. (Padrão: 0)" />
+		<string id="WIP_h2Tr9Qx" text="Só em campanhas novas. Cada grupo de lorde de um clã de reino da IA começa com este número de novos andarilhos, de graça, até o limite de companheiros do clã. Clãs governantes e clãs de categoria mais alta são preenchidos primeiro. Usa Contratar Só da Mesma Cultura. 0 = desligado: os clãs da IA começam sem andarilhos, como você. (Padrão: 0)" />
 		<string id="WIP_c8Lp3Vd" text="Andarilhos Iniciais Só para Líderes de Clã" />
 		<string id="WIP_m5Jy6Bz" text="Só o grupo do próprio líder do clã recebe andarilhos iniciais. (Padrão: Desligado)" />
 		<string id="WP_MCM_PROMOTE_CULTURE" text="Promover Só da Mesma Cultura" />
@@ -51,11 +51,11 @@
 		<string id="WP_MCM_CHANGE_NAME" text="Remover Alcunha na Promoção" />
 		<string id="WP_MCM_CHANGE_NAME_HINT" text="Andarilhos promovidos perdem a alcunha (ex.: 'o Veloz'). (Padrão: Ligado)" />
 		<string id="WP_MCM_TROOP" text="Dar Equipamento de Tropa ao Entrar" />
-		<string id="WP_MCM_TROOP_HINT" text="Quando um clã da IA contrata um andarilho, o equipamento de batalha dele é trocado pelo de uma tropa de nível 3 a 5 da cultura do reino que combine com sua melhor perícia de arma e com a montaria (tropas mercenárias ou de facções menores se nenhuma servir). Arcos e bestas vêm com 2 pilhas de munição. Metade do valor do equipamento antigo vai para o líder do clã. Ligado, os andarilhos não compram equipamento faltante. (Padrão: Desligado)" />
+		<string id="WP_MCM_TROOP_HINT" text="Quando um clã da IA contrata um andarilho, o equipamento de batalha dele é trocado pelo de uma tropa de categoria 3 a 5 da cultura do reino que combine com sua melhor habilidade de arma e com a montaria (tropas mercenárias ou de facções menores se nenhuma servir). Arcos e bestas vêm com 2 pilhas de munição. Metade do valor do equipamento antigo vai para o líder do clã. Ligado, os andarilhos não compram equipamento faltante. (Padrão: Desligado)" />
 		<string id="WP_MCM_BUY" text="Chance de Comprar Equipamento Faltante" />
-		<string id="WP_MCM_BUY_HINT" text="Chance por espaço vazio de comprar um item quando o grupo entra em um assentamento. Só equipamento que o andarilho consegue usar; arcos e bestas vêm com munição, cavalos só para cavaleiros. Não é usado com o equipamento de tropa ao entrar ligado. (Padrão: 20%)" />
+		<string id="WP_MCM_BUY_HINT" text="Chance por espaço vazio de comprar um item quando o grupo entra em um povoamento. Só equipamento que o andarilho consegue usar; arcos e bestas vêm com munição, cavalos só para cavaleiros. Não é usado com o equipamento de tropa ao entrar ligado. (Padrão: 20%)" />
 		<string id="WP_MCM_UPGRADE" text="Chance de Melhorar Equipamento" />
-		<string id="WP_MCM_UPGRADE_HINT" text="Chance por espaço equipado de melhorar um item quando o grupo entra em um assentamento. (Padrão: 10%)" />
+		<string id="WP_MCM_UPGRADE_HINT" text="Chance por espaço equipado de melhorar um item quando o grupo entra em um povoamento. (Padrão: 10%)" />
 		<string id="WP_MCM_MIN_GOLD" text="Preço Mín. do Item (% do Ouro do Lorde)" />
 		<string id="WP_MCM_MIN_GOLD_HINT" text="Item mais barato considerado, como parte do ouro do lorde. (Padrão: 2%)" />
 		<string id="WP_MCM_MAX_GOLD" text="Preço Máx. do Item (% do Ouro do Lorde)" />
@@ -67,7 +67,7 @@
 		<string id="WIP_q7Hk2Nd" text="Troca Total de Equipamento na Promoção" />
 		<string id="WIP_v3Rm8Lc" text="Quando um andarilho vira lorde, todo o seu equipamento de batalha é trocado pelo de um lorde, e os espaços vazios do lorde também ficam vazios. Desligado: só os espaços preenchidos do lorde são copiados. Metade do valor do equipamento trocado vai para o novo lorde. (Padrão: Ligado)" />
 		<string id="WIP_d6Nw4Rk" text="Vestir Novos Andarilhos" />
-		<string id="WIP_k9Ds2Vy" text="Todo novo andarilho começa com um equipamento de tropa da própria cultura que combina com sua melhor perícia de arma e seu nível (nível 3-5; cavalo só se Montaria for maior que Atletismo). Só equipamento de batalha. Personagens de missão e de história mantêm o equipamento. Quando um clã da IA o contrata com Dar Equipamento de Tropa ao Entrar ligado, o equipamento só é trocado se a cultura do clã for diferente. (Padrão: Ligado)" />
+		<string id="WIP_k9Ds2Vy" text="Todo novo andarilho começa com um equipamento de tropa da própria cultura que combina com sua melhor habilidade de arma e seu nível (categoria 3-5; cavalo só se Montaria for maior que Atletismo). Só equipamento de batalha. Personagens de missão e de história mantêm o equipamento. Quando um clã da IA o contrata com Dar Equipamento de Tropa ao Entrar ligado, o equipamento só é trocado se a cultura do clã for diferente. (Padrão: Ligado)" />
 		<string id="WP_MCM_AI_ROLES" text="Ativar Funções nos Grupos da IA" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="Os grupos da IA atribuem Batedor/Cirurgião/Engenheiro/Intendente ao herói mais habilidoso em vez do líder. (Padrão: Ligado)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Atribuir Quando um Herói Entra" />
@@ -79,15 +79,15 @@
 		<string id="WP_MCM_AI_ROLES_NOBLES" text="Nobres Podem Ter Funções" />
 		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Desligado = só andarilhos são considerados para as funções. (Padrão: Ligado)" />
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Preferir Andarilhos Que Ocupem uma Função" />
-		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Os lordes da IA só contratam um andarilho por um motivo: ele é mais habilidoso que qualquer membro do grupo em uma função (Cirurgião, Intendente, Batedor, Engenheiro, nesta ordem) ou é um lutador. Ligado: primeiro andarilhos de função, depois lutadores. Desligado: lutadores primeiro. As funções requerem Ativar Funções nos Grupos da IA. (Padrão: Ligado)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Os lordes da IA só contratam um andarilho por um motivo: ele é mais habilidoso que qualquer membro do grupo em uma função (Cirurgião, Intendente, Batedor, Engenheiro, nesta ordem) ou é um combatente. Ligado: primeiro andarilhos de função, depois combatentes. Desligado: combatentes primeiro. As funções requerem Ativar Funções nos Grupos da IA. (Padrão: Ligado)" />
 		<string id="WP_MCM_NOBLES" text="Ativar Nobres nos Grupos" />
-		<string id="WP_MCM_NOBLES_HINT" text="Nobres ociosos do clã entram nos grupos do seu clã quando ocupam uma função no grupo ou são lutadores, e saem quando isso deixa de valer. Os nobres necessários como governadores de um feudo vazio ficam em casa. O líder do clã, os governadores, o primeiro herdeiro, nobres grávidas, reféns e crianças nunca são movidos, e um lorde adulto sempre fica em casa. (Padrão: Ligado)" />
+		<string id="WP_MCM_NOBLES_HINT" text="Nobres ociosos do clã entram nos grupos do seu clã quando ocupam uma função no grupo ou são combatentes, e saem quando isso deixa de valer. Os nobres necessários como governadores de um feudo vazio ficam em casa. O líder do clã, os governadores, o primeiro herdeiro, nobres grávidas, reféns e crianças nunca são movidos, e um lorde adulto sempre fica em casa. (Padrão: Ligado)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Entrar Mesmo Abaixo do Limite de Grupos" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Os nobres entram nos grupos mesmo quando o clã ainda poderia formar mais grupos. Desligado = só quando o limite de grupos do clã é atingido. (Padrão: Desligado)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Máx. de Nobres por Grupo" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Máximo de nobres, além do líder, que um grupo pode ter. 0 = ilimitado. (Padrão: 0)" />
 		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="Em Qual Grupo Entrar" />
-		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Em qual grupo do clã um nobre entra. Grupo Contratante: um nobre ocioso entra no grupo do clã que chegar ao seu assentamento e o aceitar. (Padrão: Grupo Contratante)" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Em qual grupo do clã um nobre entra. Grupo Contratante: um nobre ocioso entra no grupo do clã que chegar ao seu povoamento e o aceitar. (Padrão: Grupo Contratante)" />
 		<string id="WP_MCM_NOBLES_SWAP" text="Troca de Liderança" />
 		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Quando um nobre que entra assume a liderança do grupo, usando a própria pontuação de comando de grupo do jogo. Saves antigos: selecione esta opção de novo. (Padrão: Comando → Idade)" />
 		<string id="WIP_n5Hd2Lp" text="Nobres Andam Pelas Ruas da Cidade" />
@@ -118,9 +118,9 @@
 		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Substituir Limite de Companheiros" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Usa os dois valores abaixo em vez do limite de companheiros do jogo base, para você e para todos os clãs da IA (os lordes da IA contratam até o mesmo limite). (Padrão: Ligado)" />
 		<string id="WP_MCM_PLAYER_MAX" text="Máx. Base de Companheiros" />
-		<string id="WP_MCM_PLAYER_MAX_HINT" text="Vagas de companheiros no nível 0 do clã. (Jogo base e Padrão: 3)" />
-		<string id="WP_MCM_PLAYER_TIER" text="Bônus de Companheiros por Nível do Clã" />
-		<string id="WP_MCM_PLAYER_TIER_HINT" text="Vagas extras de companheiros por nível do clã. (Jogo base e Padrão: 1)" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="Vagas de companheiros na categoria 0 do clã. (Jogo base e Padrão: 3)" />
+		<string id="WP_MCM_PLAYER_TIER" text="Bônus de Companheiros por Categoria do Clã" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="Vagas extras de companheiros por categoria do clã. (Jogo base e Padrão: 1)" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Permitir Transferir Heróis Entre Grupos do Clã" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Move companheiros e familiares entre os grupos e guarnições do seu clã pela tela do grupo. (Padrão: Ligado)" />
 		<string id="WIP_k9Wd5Hm" text="Seguidores Entram no Salão do Lorde" />
@@ -202,12 +202,12 @@
 		<string id="WIP_cMo7LA9" text="Multiplica o preço para contratar um andarilho, para os lordes da IA e para você. O preço base é o do próprio jogo (valor do equipamento e nível). A relação com quem contrata o altera: -10 ou pior +20%, +10 ou melhor -20%, +20 ou melhor -50%; com -20 ou pior, o andarilho recusa. (Padrão: 100%)" />
 		<string id="WIP_tFk2Twi" text="Parcela Máx. do Ouro por Contratação" />
 		<string id="WIP_xX2ZMuP" text="Um lorde da IA só contrata um andarilho se o preço for no máximo esta parcela do próprio ouro. A mesma regra vale quando um contrato é renovado. (Padrão: 50%)" />
-		<string id="WIP_0L35izH" text="Habilidade de Combate Mínima do Lutador" />
-		<string id="WIP_i45FEqu" text="Um andarilho ou nobre cuja melhor habilidade de combate (Uma Mão, Duas Mãos, Armas de Haste, Arco, Besta ou Arremesso) seja pelo menos este valor conta como lutador: um motivo para os lordes da IA o contratarem ou o levarem para um grupo. As mulheres nobres também precisam atingir Habilidade de Combate Mínima Para Mulheres Nobres para ir junto. (Padrão: 100)" />
+		<string id="WIP_0L35izH" text="Habilidade de Combate Mínima do Combatente" />
+		<string id="WIP_i45FEqu" text="Um andarilho ou nobre cuja melhor habilidade de combate (Uma Mão, Duas Mãos, Armas de Haste, Arco, Besta ou Arremesso) seja pelo menos este valor conta como combatente: um motivo para os lordes da IA o contratarem ou o levarem para um grupo. As mulheres nobres também precisam atingir Habilidade de Combate Mínima Para Mulheres Nobres para ir junto. (Padrão: 100)" />
 		<string id="WIP_0Bmry6j" text="Mostrar Mensagens de Contratação e Saída da IA" />
 		<string id="WIP_KwJ91zV" text="Mostra uma mensagem quando um lorde da IA contrata um andarilho ou quando um andarilho deixa um clã da IA. (Padrão: Desligado)" />
 		<string id="WIP_MgB2J6Y" text="Duração do Contrato (Anos)" />
-		<string id="WIP_C1Ize46" text="Os lordes da IA contratam andarilhos por este número de anos. No primeiro dia do verão, um contrato vencido é renovado e pago de novo se o andarilho tiver uma função no grupo, governar um feudo ou for um lutador e o clã puder pagá-lo; caso contrário, ele volta para casa. (Padrão: 1)" />
+		<string id="WIP_C1Ize46" text="Os lordes da IA contratam andarilhos por este número de anos. No primeiro dia do verão, um contrato vencido é renovado e pago de novo se o andarilho tiver uma função no grupo, governar um feudo ou for um combatente e o clã puder pagá-lo; caso contrário, ele volta para casa. (Padrão: 1)" />
 		<string id="WIP_gjY0DpG" text="Dias sem Salário Antes de Sair" />
 		<string id="WIP_L3nnElm" text="No primeiro dia de cada estação, os andarilhos deixam um grupo da IA que não conseguiu pagar os salários em pelo menos este número de dias da estação passada. Os andarilhos que governam um feudo vão embora quando o líder do clã deixou de pagá-los por esse mesmo número de dias. (Padrão: 7)" />
 		<string id="WIP_zIdFB8f" text="Anos de Serviço" />
@@ -219,7 +219,7 @@
 		<string id="WIP_GV3V6tZ" text="Função no Grupo Reduz Requisitos de Batalha pela Metade" />
 		<string id="WIP_4PFEBbv" text="Um andarilho que tem uma função no grupo (cirurgião, intendente, batedor, engenheiro...) precisa de apenas metade das batalhas vencidas e dos inimigos derrotados. (Padrão: Ligado)" />
 		<string id="WIP_Ok1BxZN" text="Substituir Limite de Nobres" />
-		<string id="WIP_02oyiSw" text="Nenhuma promoção enquanto o clã tiver este número de lordes vivos ou mais, incluindo crianças. 0 = o limite de tamanho de família do próprio jogo: 4 + 4 × nível do clã. (Padrão: 0)" />
+		<string id="WIP_02oyiSw" text="Nenhuma promoção enquanto o clã tiver este número de lordes vivos ou mais, incluindo crianças. 0 = o limite de tamanho de família do próprio jogo: 4 + 4 × categoria do clã. (Padrão: 0)" />
 		<string id="WIP_MB0Fmbs" text="Mostrar Mensagens de Promoção" />
 		<string id="WIP_WPP1vWA" text="Mostra uma mensagem quando um clã da IA eleva um andarilho à nobreza. (Padrão: Ligado)" />
 		<string id="WIP_Yqd8n8o" text="Andarilhos por Cidade" />
@@ -253,7 +253,7 @@
 		<string id="WIP_aR4nV7c" text="Todas as funções" />
 		<string id="WIP_oL8eH2m" text="Outras funções" />
 		<string id="WIP_h2Wn6Fc" text="Habilidade de Combate Mínima Para Mulheres Nobres" />
-		<string id="WIP_u7Kd3Xq" text="As mulheres nobres dos clãs da IA só acompanham os grupos como lutadoras a partir desta habilidade de combate; o mínimo geral para lutadores continua valendo quando é maior. As que ocupam uma função no grupo continuam indo junto, e liderar o próprio grupo não é afetado. (Padrão: 150)" />
+		<string id="WIP_u7Kd3Xq" text="As mulheres nobres dos clãs da IA só acompanham os grupos como combatentes a partir desta habilidade de combate; o mínimo geral para combatentes continua valendo quando é maior. As que ocupam uma função no grupo continuam indo junto, e liderar o próprio grupo não é afetado. (Padrão: 150)" />
 		<string id="WIP_g4Vr8Ts" text="Clãs da IA Nomeiam Governadores Adequados" />
 		<string id="WIP_m9Pb2Ja" text="Os clãs da IA escolhem governadores cujas vantagens e habilidades ajudam aquela cidade ou castelo, chamam de volta para um feudo vazio quem acompanha um grupo sem função e só deixam um governador liderar um grupo quando alguém pode substituí-lo. Desligado = o jogo escolhe. (Padrão: Ligado)" />
 		<string id="WIP_d6Qy5Le" text="Andarilhos Podem Ser Governadores" />

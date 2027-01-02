@@ -98,7 +98,7 @@
 		<string id="WIP_v4Ls8Qe" text="Nombre maximal de seigneurs se promenant en même temps dans les rues d'une ville. (Par défaut : 3)" />
 		<string id="WP_MCM_NOBLES_LEAVE" text="Quitter le groupe quand" />
 		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Quand un noble présent dans un groupe le quitte pour que le clan puisse lever un nouveau groupe. Vérifié seulement tant que le clan est sous sa limite de groupes ; le jeu crée le groupe le lendemain. (Par défaut : Aucun noble libre ou meilleur candidat)" />
-		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Envisager le départ à partir de la taille" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Envisager le départ à partir de la taille du groupe" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="N'envisager le départ que si le groupe est au moins rempli à ce point. 0 % = ignorer la taille. (Par défaut : 0 %)" />
 		<string id="WP_MCM_TAVERN_ENABLE" text="Activer les apparitions en taverne" />
 		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="Le mod maintient Vagabonds par ville dans chaque taverne de ville. Désactivé = le nombre de vagabonds du jeu. (Par défaut : activé)" />
@@ -144,7 +144,7 @@
 		<string id="WP_MCM_XP_MERCENARIES" text="Mercenaires &amp; factions mineures" />
 		<string id="WP_MCM_XP_MERCENARIES_HINT" text="Multiplicateur d'XP pour les seigneurs et vagabonds des clans mercenaires / de factions mineures. (Par défaut : 1.0)" />
 		<string id="WP_MCM_DEV_ENABLE" text="Activer le développement des vagabonds" />
-		<string id="WP_MCM_DEV_ENABLE_HINT" text="À l'apparition, renforce les compétences existantes du modèle d'un vagabond (un guérisseur reste guérisseur) et en déduit focus, attributs et niveau correspondants. (Par défaut : activé)" />
+		<string id="WP_MCM_DEV_ENABLE_HINT" text="À l'apparition, renforce les compétences existantes du modèle d'un vagabond (un guérisseur reste guérisseur) et en déduit concentration, attributs et niveau correspondants. (Par défaut : activé)" />
 		<string id="WP_MCM_DEV_MIN_AGE" text="Âge min" />
 		<string id="WP_MCM_DEV_MIN_AGE_HINT" text="Les vagabonds plus jeunes reçoivent un nouvel âge tiré dans la plage. (Par défaut : 22)" />
 		<string id="WP_MCM_DEV_MAX_AGE" text="Âge max" />
@@ -157,8 +157,8 @@
 		<string id="WP_MCM_DEV_CAP_HINT" text="Les bonus ne font jamais dépasser cette valeur à une compétence. (Par défaut : 200)" />
 		<string id="WP_MCM_DEV_AGE_SCALING" text="Ajustement selon l'âge" />
 		<string id="WP_MCM_DEV_AGE_SCALING_HINT" text="Le bonus augmente avec l'âge : l'âge min reçoit la moitié du bonus, l'âge max le bonus complet. (Par défaut : activé)" />
-		<string id="WP_MCM_DEV_AUTO_ATTR" text="Ajuster focus, attributs &amp; niveau" />
-		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="Augmente les points de focus et les attributs pour que chaque compétence reste dans sa limite d'apprentissage, et recalcule le niveau à partir des compétences. Ne baisse jamais les valeurs du jeu de base. (Par défaut : activé)" />
+		<string id="WP_MCM_DEV_AUTO_ATTR" text="Ajuster concentration, attributs &amp; niveau" />
+		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="Augmente les points de concentration et les attributs pour que chaque compétence reste dans sa limite d'apprentissage, et recalcule le niveau à partir des compétences. Ne baisse jamais les valeurs du jeu de base. (Par défaut : activé)" />
 		<string id="WP_MCM_COMPAT_BE_INNS" text="Recruter les vagabonds de village de 'BE – Settlement Interactions'" />
 		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="Si Bannerlord Expanded – Settlement Interactions est installé, les seigneurs IA qui entrent dans un village peuvent recruter les vagabonds qu'il y fait apparaître. (Par défaut : activé)" />
 		<string id="WP_MCM_MAX_CLEAN" text="Vagabonds max au total" />
@@ -203,7 +203,7 @@
 		<string id="WIP_tFk2Twi" text="Part max de l'or par recrutement" />
 		<string id="WIP_xX2ZMuP" text="Un seigneur IA ne recrute un vagabond que si le prix ne dépasse pas cette part de son propre or. La même règle s'applique au renouvellement d'un contrat. (Par défaut : 50 %)" />
 		<string id="WIP_0L35izH" text="Compétence de combat min pour combattant" />
-		<string id="WIP_i45FEqu" text="Un vagabond ou un noble dont la meilleure compétence de combat (Une main, Deux mains, Arme d'hast, Arc, Arbalète ou Lancer) atteint au moins cette valeur est considéré comme combattant : une raison pour les seigneurs IA de le recruter ou de le prendre dans un groupe. Pour accompagner un groupe, les femmes nobles doivent aussi atteindre la Compétence de combat minimale des femmes nobles. (Par défaut : 100)" />
+		<string id="WIP_i45FEqu" text="Un vagabond ou un noble dont la meilleure compétence de combat (Maniement à une main, Maniement à deux mains, Arme d'hast, Arc, Arbalète ou Lancer) atteint au moins cette valeur est considéré comme combattant : une raison pour les seigneurs IA de le recruter ou de le prendre dans un groupe. Pour accompagner un groupe, les femmes nobles doivent aussi atteindre la Compétence de combat minimale des femmes nobles. (Par défaut : 100)" />
 		<string id="WIP_0Bmry6j" text="Afficher les messages de recrutement et de départ IA" />
 		<string id="WIP_KwJ91zV" text="Affiche un message quand un seigneur IA recrute un vagabond ou qu'un vagabond quitte un clan IA. (Par défaut : désactivé)" />
 		<string id="WIP_MgB2J6Y" text="Durée du contrat (années)" />

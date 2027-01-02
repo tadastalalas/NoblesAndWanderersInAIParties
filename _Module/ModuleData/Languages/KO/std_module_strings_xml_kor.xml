@@ -21,7 +21,7 @@
 		<string id="WP_MCM_MODE_RANDOM" text="무작위" />
 		<string id="WP_MCM_MODE_LOW_TROOPS" text="병력이 가장 적은 부대" />
 		<string id="WP_MCM_MODE_LOW_HEROES" text="영웅이 가장 적은 부대" />
-		<string id="WP_MCM_MODE_CLAN_LEADER" text="가문 수장의 부대" />
+		<string id="WP_MCM_MODE_CLAN_LEADER" text="클랜 수장의 부대" />
 		<string id="WP_MCM_MODE_RELATION" text="관계가 가장 좋은 부대" />
 		<string id="WP_MCM_MODE_HIRING_PARTY" text="고용한 부대" />
 		<string id="WP_MCM_LEAVE_NEVER" text="안 함" />
@@ -31,29 +31,29 @@
 		<string id="WP_MCM_SWAP_NEVER" text="안 함" />
 		<string id="WP_MCM_SWAP_CMD_AGE" text="지휘력 → 나이" />
 		<string id="WP_MCM_SWAP_AGE_CMD" text="나이 → 지휘력" />
-		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="가문 수장만 고용 가능" />
-		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="가문 수장만 방랑자를 고용하며, 다른 영주는 고용하지 않습니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE" text="클랜 수장만 고용 가능" />
+		<string id="WP_MCM_CLAN_LEADERS_CAN_HIRE_HINT" text="클랜 수장만 방랑자를 고용하며, 다른 영주는 고용하지 않습니다. (기본값: 꺼짐)" />
 		<string id="WP_MCM_RECRUIT_CULTURE" text="같은 문화만 고용" />
-		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="가문은 자신과 같은 문화의 방랑자만 고용합니다. 꺼져 있어도 가문과 같은 문화의 방랑자를 우선합니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_RECRUIT_CULTURE_HINT" text="클랜은 자신과 같은 문화의 방랑자만 고용합니다. 꺼져 있어도 클랜과 같은 문화의 방랑자를 우선합니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_GENDER_ANY" text="제한 없음" />
 		<string id="WP_MCM_GENDER_MALE" text="남성만" />
 		<string id="WP_MCM_GENDER_FEMALE" text="여성만" />
 		<string id="WP_MCM_GENDER" text="대상 방랑자 성별" />
-		<string id="WP_MCM_GENDER_HINT" text="AI 가문은 이 성별의 방랑자만 고용합니다. 시작 방랑자에게도 적용됩니다. 이미 고용된 방랑자는 남습니다. (기본값: 제한 없음)" />
+		<string id="WP_MCM_GENDER_HINT" text="AI 클랜은 이 성별의 방랑자만 고용합니다. 시작 방랑자에게도 적용됩니다. 이미 고용된 방랑자는 남습니다. (기본값: 제한 없음)" />
 		<string id="WP_MCM_PARTY_WHICH" text="합류할 부대" />
-		<string id="WP_MCM_PARTY_WHICH_HINT" text="방랑자가 합류할 가문 부대입니다. 각 부대는 가문 동료 한도 중 자기 몫까지만 보유합니다(가문 수장의 부대는 두 배). 고용한 부대: 자신을 고용한 영주의 부대에 합류합니다(그 부대가 가득 찼다면 고용되지 않음). 부대를 잃은 고용된 방랑자는 자신이 있는 정착지에 다음으로 오는 가문 부대에 합류합니다. (기본값: 고용한 부대)" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="방랑자가 합류할 클랜 부대입니다. 각 부대는 클랜 동료 한도 중 자기 몫까지만 보유합니다(클랜 수장의 부대는 두 배). 고용한 부대: 자신을 고용한 영주의 부대에 합류합니다(그 부대가 가득 찼다면 고용되지 않음). 부대를 잃은 고용된 방랑자는 자신이 있는 정착지에 다음으로 오는 클랜 부대에 합류합니다. (기본값: 고용한 부대)" />
 		<string id="WIP_s4Wn7Kp" text="부대당 시작 방랑자" />
-		<string id="WIP_h2Tr9Qx" text="새 캠페인 전용. AI 왕국 가문의 각 영주 부대는 가문의 동료 한도 안에서 이 수만큼의 새 방랑자를 무료로 데리고 시작합니다. 통치 가문과 등급이 높은 가문이 먼저 채워집니다. '같은 문화만 고용'을 따릅니다. 0 = 꺼짐: AI 가문도 플레이어처럼 방랑자 없이 시작합니다. (기본값: 0)" />
-		<string id="WIP_c8Lp3Vd" text="가문 지도자만 시작 방랑자" />
-		<string id="WIP_m5Jy6Bz" text="가문 지도자 본인의 부대만 시작 방랑자를 받습니다. (기본값: 꺼짐)" />
+		<string id="WIP_h2Tr9Qx" text="새 캠페인 전용. AI 왕국 클랜의 각 영주 부대는 클랜의 동료 한도 안에서 이 수만큼의 새 방랑자를 무료로 데리고 시작합니다. 통치 클랜과 등급이 높은 클랜이 먼저 채워집니다. '같은 문화만 고용'을 따릅니다. 0 = 꺼짐: AI 클랜도 플레이어처럼 방랑자 없이 시작합니다. (기본값: 0)" />
+		<string id="WIP_c8Lp3Vd" text="클랜 지도자만 시작 방랑자" />
+		<string id="WIP_m5Jy6Bz" text="클랜 지도자 본인의 부대만 시작 방랑자를 받습니다. (기본값: 꺼짐)" />
 		<string id="WP_MCM_PROMOTE_CULTURE" text="같은 문화만 승격" />
-		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="가문은 자신과 같은 문화의 방랑자만 귀족으로 승격시킵니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="클랜은 자신과 같은 문화의 방랑자만 귀족으로 승격시킵니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_CHANGE_NAME" text="승격 시 별명 제거" />
 		<string id="WP_MCM_CHANGE_NAME_HINT" text="승격된 방랑자는 별명(예: '날쌘')을 잃습니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_TROOP" text="합류 시 병사 장비 지급" />
-		<string id="WP_MCM_TROOP_HINT" text="AI 가문이 방랑자를 고용하면 전투 장비가 왕국 문화의 3~5등급 병사 장비로 교체됩니다. 가장 높은 무기 기술과 승마에 맞는 병사가 선택됩니다(맞는 병사가 없으면 용병이나 소규모 세력 병사). 활과 석궁에는 탄약 2묶음이 함께 지급됩니다. 기존 장비 가치의 절반은 가문 지도자에게 갑니다. 켜져 있으면 방랑자는 부족한 장비를 구매하지 않습니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_TROOP_HINT" text="AI 클랜이 방랑자를 고용하면 전투 장비가 왕국 문화의 3~5등급 병사 장비로 교체됩니다. 가장 높은 무기 기술과 승마에 맞는 병사가 선택됩니다(맞는 병사가 없으면 용병이나 소규모 세력 병사). 활과 석궁에는 탄약 2묶음이 함께 지급됩니다. 기존 장비 가치의 절반은 클랜 지도자에게 갑니다. 켜져 있으면 방랑자는 부족한 장비를 구매하지 않습니다. (기본값: 꺼짐)" />
 		<string id="WP_MCM_BUY" text="부족한 장비 구매 확률" />
-		<string id="WP_MCM_BUY_HINT" text="부대가 정착지에 들어갈 때 빈 슬롯마다 아이템을 구매할 확률입니다. 방랑자가 사용할 수 있는 장비만 사며, 활과 석궁은 탄약과 함께, 말은 기수에게만 삽니다. 합류 시 병사 장비가 켜져 있으면 사용되지 않습니다. (기본값: 20%)" />
+		<string id="WP_MCM_BUY_HINT" text="부대가 정착지에 들어갈 때 빈 슬롯마다 아이템을 구매할 확률입니다. 방랑자가 사용할 수 있는 장비만 사며, 활과 석궁은 탄약과 함께, 말은 기수에게만 삽니다. '합류 시 병사 장비 지급'이 켜져 있으면 사용되지 않습니다. (기본값: 20%)" />
 		<string id="WP_MCM_UPGRADE" text="장비 업그레이드 확률" />
 		<string id="WP_MCM_UPGRADE_HINT" text="부대가 정착지에 들어갈 때 장착된 슬롯마다 아이템을 업그레이드할 확률입니다. (기본값: 10%)" />
 		<string id="WP_MCM_MIN_GOLD" text="최소 아이템 가격 (영주 소지금의 %)" />
@@ -64,10 +64,10 @@
 		<string id="WP_MCM_ITEM_COST_HINT" text="구매 또는 업그레이드 시 아이템 가치에 적용되는 배율입니다. (기본값: 1.0)" />
 		<string id="WP_MCM_CULTURE" text="문화에 맞는 장비만" />
 		<string id="WP_MCM_CULTURE_HINT" text="방랑자의 문화에 속하거나 문화가 없는 아이템만 구매하거나 업그레이드합니다. (기본값: 켜짐)" />
-		<string id="WIP_q7Hk2Nd" text="승진 시 장비 전체 교체" />
+		<string id="WIP_q7Hk2Nd" text="승격 시 장비 전체 교체" />
 		<string id="WIP_v3Rm8Lc" text="방랑자가 영주가 되면 전투 장비 전체가 한 영주의 장비로 교체되며, 그 영주의 빈 슬롯도 비워집니다. 꺼짐: 영주의 채워진 슬롯만 복사합니다. 교체된 장비 가치의 절반은 새 영주에게 갑니다. (기본값: 켜짐)" />
 		<string id="WIP_d6Nw4Rk" text="새 방랑자에게 장비 입히기" />
-		<string id="WIP_k9Ds2Vy" text="모든 새 방랑자는 가장 높은 무기 기술과 레벨에 맞는 자기 문화의 병사 장비를 입고 시작합니다(3-5티어, 승마가 운동보다 높을 때만 말 지급). 전투 장비만 해당합니다. 퀘스트 및 스토리 캐릭터는 장비를 유지합니다. 합류 시 병사 장비 지급이 켜진 상태로 AI 가문이 고용하면 가문의 문화가 다를 때만 장비를 교체합니다. (기본값: 켜짐)" />
+		<string id="WIP_k9Ds2Vy" text="모든 새 방랑자는 가장 높은 무기 기술과 레벨에 맞는 자기 문화의 병사 장비를 입고 시작합니다(3~5등급, 승마가 운동보다 높을 때만 말 지급). 전투 장비만 해당합니다. 퀘스트 및 스토리 캐릭터는 장비를 유지합니다. 합류 시 병사 장비 지급이 켜진 상태로 AI 클랜이 고용하면 클랜의 문화가 다를 때만 장비를 교체합니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_AI_ROLES" text="AI 부대 역할 활성화" />
 		<string id="WP_MCM_AI_ROLES_HINT" text="AI 부대가 정찰병/군의관/공병/병참장교 역할을 부대장 대신 해당 기술이 가장 높은 영웅에게 맡깁니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="영웅 합류 시 배정" />
@@ -81,13 +81,13 @@
 		<string id="WP_MCM_AI_ROLES_HIRE" text="역할을 맡을 방랑자 우선" />
 		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="AI 영주는 이유가 있을 때만 방랑자를 고용합니다: 어떤 역할에서 부대의 누구보다 기술이 높거나(군의관, 병참장교, 정찰병, 공병 순), 전사인 경우입니다. 켜짐: 역할 방랑자 먼저, 그다음 전사. 꺼짐: 전사 먼저. 역할은 'AI 부대 역할 활성화'가 필요합니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_NOBLES" text="부대 내 귀족 활성화" />
-		<string id="WP_MCM_NOBLES_HINT" text="할 일 없는 가문 귀족은 부대 역할을 맡을 수 있거나 전사일 때 가문 부대에 합류하고, 더 이상 그렇지 않으면 떠납니다. 총독이 없는 봉지에 총독으로 필요한 귀족은 집에 남습니다. 가문 수장, 총독, 제1 상속자, 임신한 귀족, 인질, 아이는 절대 이동하지 않으며, 성인 영주 한 명은 항상 집에 남습니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_NOBLES_HINT" text="할 일 없는 클랜 귀족은 부대 역할을 맡을 수 있거나 전사일 때 클랜 부대에 합류하고, 더 이상 그렇지 않으면 떠납니다. 총독이 없는 봉지에 총독으로 필요한 귀족은 집에 남습니다. 클랜 수장, 총독, 제1 상속자, 임신한 귀족, 인질, 아이는 절대 이동하지 않으며, 성인 영주 한 명은 항상 집에 남습니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="부대 한도 미만이어도 합류" />
-		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="가문이 아직 부대를 더 편성할 수 있어도 귀족이 부대에 합류합니다. 꺼짐 = 가문의 부대 한도에 도달했을 때만. (기본값: 꺼짐)" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="클랜이 아직 부대를 더 편성할 수 있어도 귀족이 부대에 합류합니다. 꺼짐 = 클랜의 부대 한도에 도달했을 때만. (기본값: 꺼짐)" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY" text="부대당 최대 귀족 수" />
 		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="한 부대에 있을 수 있는 부대장 외 귀족의 최대 수입니다. 0 = 무제한. (기본값: 0)" />
 		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="합류할 부대" />
-		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="귀족이 합류할 가문 부대입니다. 고용한 부대: 할 일 없는 귀족은 자신이 있는 정착지에 와서 받아 주는 가문 부대에 합류합니다. (기본값: 고용한 부대)" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="귀족이 합류할 클랜 부대입니다. 고용한 부대: 할 일 없는 귀족은 자신이 있는 정착지에 와서 받아 주는 클랜 부대에 합류합니다. (기본값: 고용한 부대)" />
 		<string id="WP_MCM_NOBLES_SWAP" text="지휘권 교체" />
 		<string id="WP_MCM_NOBLES_SWAP_HINT" text="합류한 귀족이 부대 지휘권을 넘겨받는 조건이며, 게임 자체의 부대 지휘 점수를 사용합니다. 이전 세이브: 이 옵션을 다시 선택하세요. (기본값: 지휘력 → 나이)" />
 		<string id="WIP_n5Hd2Lp" text="귀족이 도시 거리를 돌아다님" />
@@ -97,7 +97,7 @@
 		<string id="WIP_c7Jp2Nf" text="도시당 최대 배회 귀족 수" />
 		<string id="WIP_v4Ls8Qe" text="한 번에 도시 거리를 돌아다니는 영주의 최대 수입니다. (기본값: 3)" />
 		<string id="WP_MCM_NOBLES_LEAVE" text="부대 이탈 조건" />
-		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="부대에 있는 귀족이 가문이 새 부대를 편성할 수 있도록 부대를 떠나는 조건입니다. 가문이 부대 한도 미만일 때만 확인하며, 부대는 다음 날 게임이 생성합니다. (기본값: 이끌 귀족이 없거나 더 나은 후보가 있을 때)" />
+		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="부대에 있는 귀족이 클랜이 새 부대를 편성할 수 있도록 부대를 떠나는 조건입니다. 클랜이 부대 한도 미만일 때만 확인하며, 부대는 다음 날 게임이 생성합니다. (기본값: 이끌 귀족이 없거나 더 나은 후보가 있을 때)" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="이탈을 고려할 부대 규모" />
 		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="부대가 최소 이 비율만큼 찼을 때만 이탈을 고려합니다. 0% = 규모 무시. (기본값: 0%)" />
 		<string id="WP_MCM_TAVERN_ENABLE" text="선술집 생성 활성화" />
@@ -116,33 +116,33 @@
 		<string id="WIP_c3Vt8Hn" text="방랑자 연속성" />
 		<string id="WIP_P5wq1Ld" text="방랑자가 이유 없이 제거되지 않습니다: 무작위 제거, 선술집 감축, 일일 생성이 없으며, 사망한 방랑자도 백과사전 항목이 유지됩니다. 선술집은 새 게임 시작 시 채워지고, 이후 각 왕국은 매 계절 첫날 새 방랑자 한 명을 얻습니다('도시당 방랑자 수' 참고). 꺼짐 = 매일 보충 및 감축. (기본값: 켜짐)" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="동료 한도 덮어쓰기" />
-		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="바닐라 동료 한도 대신 아래 두 값을 플레이어와 모든 AI 가문에 사용합니다(AI 영주도 같은 한도까지 고용). (기본값: 켜짐)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="바닐라 동료 한도 대신 아래 두 값을 플레이어와 모든 AI 클랜에 사용합니다(AI 영주도 같은 한도까지 고용). (기본값: 켜짐)" />
 		<string id="WP_MCM_PLAYER_MAX" text="기본 최대 동료 수" />
-		<string id="WP_MCM_PLAYER_MAX_HINT" text="가문 등급 0에서의 동료 슬롯입니다. (바닐라 &amp; 기본값: 3)" />
-		<string id="WP_MCM_PLAYER_TIER" text="가문 등급당 추가 동료" />
-		<string id="WP_MCM_PLAYER_TIER_HINT" text="가문 등급마다 추가되는 동료 슬롯입니다. (바닐라 &amp; 기본값: 1)" />
-		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="가문 부대 간 영웅 이동 허용" />
-		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="부대 화면에서 동료와 가족을 가문의 부대와 수비대 사이로 이동할 수 있습니다. (기본값: 켜짐)" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="클랜 등급 0에서의 동료 슬롯입니다. (바닐라 &amp; 기본값: 3)" />
+		<string id="WP_MCM_PLAYER_TIER" text="클랜 등급당 추가 동료" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="클랜 등급마다 추가되는 동료 슬롯입니다. (바닐라 &amp; 기본값: 1)" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="클랜 부대 간 영웅 이동 허용" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="부대 화면에서 동료와 가족을 클랜의 부대와 주둔군 사이로 이동할 수 있습니다. (기본값: 켜짐)" />
 		<string id="WIP_k9Wd5Hm" text="수행원도 영주의 전당에 입장" />
-		<string id="WIP_g2Rv7Xt" text="당신을 따르는 가문 영주와 동료도 영주의 전당에 들어옵니다. 투기장에는 여전히 들어오지 않습니다. (기본값: 켜짐)" />
+		<string id="WIP_g2Rv7Xt" text="당신을 따르는 클랜 영주와 동료도 영주의 전당에 들어옵니다. 투기장에는 여전히 들어오지 않습니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_DIAL_FAMILY" text="'가족으로 삼기' 대화" />
 		<string id="WP_MCM_DIAL_FAMILY_HINT" text="동료를 가족으로 맞아들이는 대화를 추가합니다. 세이브를 다시 불러온 후 적용됩니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_DIAL_NOBLE" text="'귀족으로 삼기' 대화" />
 		<string id="WP_MCM_DIAL_NOBLE_HINT" text="동료를 귀족으로 서임하는 대화를 추가합니다. 세이브를 다시 불러온 후 적용됩니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_XP_ENABLE" text="영웅 경험치 배율 활성화" />
-		<string id="WP_MCM_XP_ENABLE_HINT" text="영웅이 얻는 모든 기술 경험치(전투, 공성전, 토너먼트, 은신처, 자동 전투, 비전투 기술)를 아래 분류별로 조정합니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_XP_ENABLE_HINT" text="영웅이 얻는 모든 기술 경험치(전투, 공성전, 마상 시합, 은신처, 자동 전투, 비전투 기술)를 아래 분류별로 조정합니다. (기본값: 꺼짐)" />
 		<string id="WP_MCM_XP_PLAYER" text="플레이어" />
 		<string id="WP_MCM_XP_PLAYER_HINT" text="자신의 캐릭터 경험치 배율입니다. (기본값: 1.0)" />
-		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="플레이어 가문 동료" />
-		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="자신의 가문에 있는 방랑자의 경험치 배율입니다. (기본값: 1.0)" />
-		<string id="WP_MCM_XP_PLAYER_NOBLES" text="플레이어 가문 귀족" />
-		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="자신의 가문에 있는 가족과 귀족의 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS" text="플레이어 클랜 동료" />
+		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="자신의 클랜에 있는 방랑자의 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES" text="플레이어 클랜 귀족" />
+		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="자신의 클랜에 있는 가족과 귀족의 경험치 배율입니다. (기본값: 1.0)" />
 		<string id="WP_MCM_XP_AI_LORDS" text="AI 영주" />
-		<string id="WP_MCM_XP_AI_LORDS_HINT" text="왕국 가문 귀족의 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_XP_AI_LORDS_HINT" text="왕국 클랜 귀족의 경험치 배율입니다. (기본값: 1.0)" />
 		<string id="WP_MCM_XP_AI_WANDERERS" text="AI 방랑자" />
-		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="AI 왕국 가문에 고용된 방랑자의 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="AI 왕국 클랜에 고용된 방랑자의 경험치 배율입니다. (기본값: 1.0)" />
 		<string id="WP_MCM_XP_MERCENARIES" text="용병 &amp; 소규모 세력" />
-		<string id="WP_MCM_XP_MERCENARIES_HINT" text="용병/소규모 세력 가문의 영주와 방랑자의 경험치 배율입니다. (기본값: 1.0)" />
+		<string id="WP_MCM_XP_MERCENARIES_HINT" text="용병/소규모 세력 클랜의 영주와 방랑자의 경험치 배율입니다. (기본값: 1.0)" />
 		<string id="WP_MCM_DEV_ENABLE" text="방랑자 성장 활성화" />
 		<string id="WP_MCM_DEV_ENABLE_HINT" text="생성 시 방랑자 템플릿의 기존 기술을 강화하고(치료사는 치료사로 유지) 그에 맞는 집중, 속성, 레벨을 산출합니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_DEV_MIN_AGE" text="최소 나이" />
@@ -163,8 +163,8 @@
 		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="Bannerlord Expanded – Settlement Interactions가 설치되어 있으면 마을에 들어간 AI 영주가 그곳에 생성된 방랑자를 고용할 수 있습니다. (기본값: 켜짐)" />
 		<string id="WP_MCM_MAX_CLEAN" text="최대 방랑자 총수" />
 		<string id="WP_MCM_MAX_CLEAN_HINT" text="'초과 방랑자 제거' 버튼의 목표값입니다. (기본값: 200)" />
-		<string id="WP_MCM_CLEAN_CLAN" text="가문 방랑자 포함" />
-		<string id="WP_MCM_CLEAN_CLAN_HINT" text="AI 가문에 이미 고용된 방랑자도 위 한도에 포함합니다. (기본값: 꺼짐)" />
+		<string id="WP_MCM_CLEAN_CLAN" text="클랜 방랑자 포함" />
+		<string id="WP_MCM_CLEAN_CLAN_HINT" text="AI 클랜에 이미 고용된 방랑자도 위 한도에 포함합니다. (기본값: 꺼짐)" />
 		<string id="WP_MCM_CLEAN" text="초과 방랑자 제거" />
 		<string id="WP_MCM_CLEAN_BTN" text="제거" />
 		<string id="WP_MCM_CLEAN_HINT" text="총수가 위 한도 이하가 될 때까지 고용되지 않은 방랑자를 제거합니다." />
@@ -203,15 +203,15 @@
 		<string id="WIP_tFk2Twi" text="1회 고용당 최대 소지금 비율" />
 		<string id="WIP_xX2ZMuP" text="AI 영주는 가격이 자기 소지금의 이 비율 이하일 때만 방랑자를 고용합니다. 계약을 갱신할 때도 같은 규칙이 적용됩니다. (기본값: 50%)" />
 		<string id="WIP_0L35izH" text="전사 최소 전투 기술" />
-		<string id="WIP_i45FEqu" text="최고 전투 기술(한손 무기, 양손 무기, 장병기, 활, 석궁, 투척)이 이 값 이상인 방랑자나 귀족은 전사로 간주되며, AI 영주가 그를 고용하거나 부대에 받아들일 이유가 됩니다. 귀족 여성이 동행하려면 '귀족 여성 최소 전투 기술'도 충족해야 합니다. (기본값: 100)" />
+		<string id="WIP_i45FEqu" text="최고 전투 기술(한손 무기, 양손 무기, 폴암, 활, 석궁, 투척)이 이 값 이상인 방랑자나 귀족은 전사로 간주되며, AI 영주가 그를 고용하거나 부대에 받아들일 이유가 됩니다. 귀족 여성이 동행하려면 '귀족 여성 최소 전투 기술'도 충족해야 합니다. (기본값: 100)" />
 		<string id="WIP_0Bmry6j" text="AI 고용 및 이탈 메시지 표시" />
-		<string id="WIP_KwJ91zV" text="AI 영주가 방랑자를 고용하거나 방랑자가 AI 가문을 떠나면 메시지를 표시합니다. (기본값: 꺼짐)" />
+		<string id="WIP_KwJ91zV" text="AI 영주가 방랑자를 고용하거나 방랑자가 AI 클랜을 떠나면 메시지를 표시합니다. (기본값: 꺼짐)" />
 		<string id="WIP_MgB2J6Y" text="계약 기간 (년)" />
-		<string id="WIP_C1Ize46" text="AI 영주는 이 햇수만큼 방랑자를 고용합니다. 여름 첫날, 방랑자가 부대 역할을 맡고 있거나 봉지를 다스리거나 전사이고 가문이 비용을 감당할 수 있으면 만료된 계약이 갱신되고 다시 지불됩니다. 그렇지 않으면 그는 집으로 돌아갑니다. (기본값: 1)" />
+		<string id="WIP_C1Ize46" text="AI 영주는 이 햇수만큼 방랑자를 고용합니다. 여름 첫날, 방랑자가 부대 역할을 맡고 있거나 봉지를 다스리거나 전사이고 클랜이 비용을 감당할 수 있으면 만료된 계약이 갱신되고 다시 지불됩니다. 그렇지 않으면 그는 집으로 돌아갑니다. (기본값: 1)" />
 		<string id="WIP_gjY0DpG" text="이탈 전 임금 미지급 일수" />
-		<string id="WIP_L3nnElm" text="각 계절 첫날, 지난 계절 동안 최소 이 일수만큼 임금을 지불하지 못한 AI 부대에서 방랑자가 떠납니다. 봉지를 다스리는 방랑자는 가문 수장이 같은 일수만큼 임금을 지불하지 못하면 떠납니다. (기본값: 7)" />
+		<string id="WIP_L3nnElm" text="각 계절 첫날, 지난 계절 동안 최소 이 일수만큼 임금을 지불하지 못한 AI 부대에서 방랑자가 떠납니다. 봉지를 다스리는 방랑자는 클랜 수장이 같은 일수만큼 임금을 지불하지 못하면 떠납니다. (기본값: 7)" />
 		<string id="WIP_zIdFB8f" text="복무 연수" />
-		<string id="WIP_8zDItIZ" text="여름 첫날, 각 AI 가문 수장은 자신의 방랑자 한 명을 귀족으로 승격시킬 수 있습니다. 방랑자는 가문에서 최소 이 햇수 이상 지내야 합니다. 가장 좋은 기록이 선택됩니다: 승리한 전투가 가장 많은 순, 다음은 쓰러뜨린 적이 가장 많은 순, 다음은 복무 기간이 가장 긴 순. (기본값: 3)" />
+		<string id="WIP_8zDItIZ" text="여름 첫날, 각 AI 클랜 수장은 자신의 방랑자 한 명을 귀족으로 승격시킬 수 있습니다. 방랑자는 클랜에서 최소 이 햇수 이상 지내야 합니다. 가장 좋은 기록이 선택됩니다: 승리한 전투가 가장 많은 순, 다음은 쓰러뜨린 적이 가장 많은 순, 다음은 복무 기간이 가장 긴 순. (기본값: 3)" />
 		<string id="WIP_No9CuuL" text="승리한 전투" />
 		<string id="WIP_0Fhcs7w" text="방랑자가 귀족으로 승격되려면 승리해야 하는 전투 수입니다. 약탈, 은신처, 적이 5명 미만인 전투는 포함되지 않습니다. 모드를 설치한 시점부터 집계합니다. (기본값: 20)" />
 		<string id="WIP_2qVpiNl" text="쓰러뜨린 적" />
@@ -219,9 +219,9 @@
 		<string id="WIP_GV3V6tZ" text="부대 역할 시 전투 조건 절반" />
 		<string id="WIP_4PFEBbv" text="부대 역할(군의관, 병참장교, 정찰병, 공병 등)을 맡은 방랑자는 승리한 전투와 쓰러뜨린 적이 절반만 필요합니다. (기본값: 켜짐)" />
 		<string id="WIP_Ok1BxZN" text="귀족 한도 덮어쓰기" />
-		<string id="WIP_02oyiSw" text="가문의 살아 있는 영주가 아이를 포함해 이 수 이상이면 승격하지 않습니다. 0 = 게임 자체의 가족 규모 한도: 4 + 4 × 가문 등급. (기본값: 0)" />
+		<string id="WIP_02oyiSw" text="클랜의 살아 있는 영주가 아이를 포함해 이 수 이상이면 승격하지 않습니다. 0 = 게임 자체의 가족 규모 한도: 4 + 4 × 클랜 등급. (기본값: 0)" />
 		<string id="WIP_MB0Fmbs" text="승격 메시지 표시" />
-		<string id="WIP_WPP1vWA" text="AI 가문이 방랑자를 귀족으로 승격시키면 메시지를 표시합니다. (기본값: 켜짐)" />
+		<string id="WIP_WPP1vWA" text="AI 클랜이 방랑자를 귀족으로 승격시키면 메시지를 표시합니다. (기본값: 켜짐)" />
 		<string id="WIP_Yqd8n8o" text="도시당 방랑자 수" />
 		<string id="WIP_p3Y5B3W" text="각 도시 선술집에서 기다리는 방랑자 수입니다. 새 게임은 모든 도시를 이 수까지 채웁니다. '방랑자 연속성'이 켜져 있으면 각 왕국은 매 계절 첫날 수도 또는 이 수에 못 미치는 가장 가까운 자국 도시에서 새 방랑자 한 명을 얻습니다. 꺼져 있으면 모든 선술집이 매일 보충 및 감축됩니다. (기본값: 6)" />
 		<string id="WIP_8wCZPjo" text="{WANDERER}이(가) {CLAN}을(를) 떠났습니다." />
@@ -253,16 +253,16 @@
 		<string id="WIP_aR4nV7c" text="모든 역할" />
 		<string id="WIP_oL8eH2m" text="기타 역할" />
 		<string id="WIP_h2Wn6Fc" text="귀족 여성 최소 전투 기술" />
-		<string id="WIP_u7Kd3Xq" text="AI 가문의 귀족 여성은 전투 기술이 이 값 이상일 때만 전사로서 부대에 동행합니다. 전사의 일반 최소값이 더 높으면 그 값이 적용됩니다. 부대 역할을 맡는 여성은 그대로 동행하며, 자신의 부대를 이끄는 데에는 영향이 없습니다. (기본값: 150)" />
-		<string id="WIP_g4Vr8Ts" text="AI 가문이 적합한 총독 임명" />
-		<string id="WIP_m9Pb2Ja" text="AI 가문은 특전과 기술이 해당 도시나 성에 도움이 되는 총독을 고르고, 역할 없이 동행하는 사람을 총독이 없는 봉지로 불러들이며, 대신할 사람이 있을 때만 총독이 부대를 이끌게 합니다. 꺼짐 = 게임이 선택합니다. (기본값: 켜짐)" />
+		<string id="WIP_u7Kd3Xq" text="AI 클랜의 귀족 여성은 전투 기술이 이 값 이상일 때만 전사로서 부대에 동행합니다. 전사의 일반 최소값이 더 높으면 그 값이 적용됩니다. 부대 역할을 맡는 여성은 그대로 동행하며, 자신의 부대를 이끄는 데에는 영향이 없습니다. (기본값: 150)" />
+		<string id="WIP_g4Vr8Ts" text="AI 클랜이 적합한 총독 임명" />
+		<string id="WIP_m9Pb2Ja" text="AI 클랜은 특성과 기술이 해당 도시나 성에 도움이 되는 총독을 고르고, 역할 없이 동행하는 사람을 총독이 없는 봉지로 불러들이며, 대신할 사람이 있을 때만 총독이 부대를 이끌게 합니다. 꺼짐 = 게임이 선택합니다. (기본값: 켜짐)" />
 		<string id="WIP_d6Qy5Le" text="방랑자도 총독 가능" />
-		<string id="WIP_z3Hc7Ug" text="AI 가문은 고용한 방랑자도 총독으로 임명하고, 총독이 없는 봉지를 위해 방랑자를 고용합니다. 가문 수장이 매일 임금을 지불합니다. 'AI 가문이 적합한 총독 임명'이 필요합니다. (기본값: 켜짐)" />
+		<string id="WIP_z3Hc7Ug" text="AI 클랜은 고용한 방랑자도 총독으로 임명하고, 총독이 없는 봉지를 위해 방랑자를 고용합니다. 클랜 수장이 매일 임금을 지불합니다. 'AI 클랜이 적합한 총독 임명'이 필요합니다. (기본값: 켜짐)" />
 		<string id="WIP_k4Wn8Rt" text="방랑자도 부대 지휘 가능" />
-		<string id="WIP_u7Fe3Lq" text="AI 가문에 빈 부대 자리가 있지만 맡을 영주가 없으면, 고용한 방랑자 중 가장 뛰어난 자가 부대를 이끕니다. 방랑자는 군대를 소집하지 않으며, 영주가 부대에 합류하면 지휘권을 넘깁니다. 끔 = 방랑자에게 새 부대를 주지 않으며, 이미 이끄는 자는 부대를 유지합니다. (기본값: 켜짐)" />
-		<string id="WIP_e5Tb9Vn" text="{MOD}: Harvest And Production의 총독 선택 기능을 끌 수 없어 두 모드가 모두 AI 가문의 총독을 고를 수 있습니다. 모드 페이지에 알려 주세요." />
+		<string id="WIP_u7Fe3Lq" text="AI 클랜에 빈 부대 자리가 있지만 맡을 영주가 없으면, 고용한 방랑자 중 가장 뛰어난 자가 부대를 이끕니다. 방랑자는 군대를 소집하지 않으며, 영주가 부대에 합류하면 지휘권을 넘깁니다. 끔 = 방랑자에게 새 부대를 주지 않으며, 이미 이끄는 자는 부대를 유지합니다. (기본값: 켜짐)" />
+		<string id="WIP_e5Tb9Vn" text="{MOD}: Harvest And Production의 총독 선택 기능을 끌 수 없어 두 모드가 모두 AI 클랜의 총독을 고를 수 있습니다. 모드 페이지에 알려 주세요." />
 		<string id="WIP_r8Kd5Wm" text="같은 문화의 총독 우선" />
-		<string id="WIP_y2Nf6Cx" text="AI 가문은 총독을 고를 때 해당 도시나 성과 같은 문화의 사람을 우선하지만, 총독 일에도 적합할 때만 그렇게 합니다. 꺼짐 = 문화를 고려하지 않습니다. 'AI 가문이 적합한 총독 임명'이 필요합니다. (기본값: 켜짐)" />
-		<string id="WIP_q7Lw3Hd" text="{WANDERER}이(가) 가능한 한 빨리 당신의 가문을 떠날 것입니다." />
+		<string id="WIP_y2Nf6Cx" text="AI 클랜은 총독을 고를 때 해당 도시나 성과 같은 문화의 사람을 우선하지만, 총독 일에도 적합할 때만 그렇게 합니다. 꺼짐 = 문화를 고려하지 않습니다. 'AI 클랜이 적합한 총독 임명'이 필요합니다. (기본값: 켜짐)" />
+		<string id="WIP_q7Lw3Hd" text="{WANDERER}이(가) 가능한 한 빨리 당신의 클랜을 떠날 것입니다." />
 	</strings>
 </base>

@@ -43,7 +43,7 @@
 		<string id="WP_MCM_PARTY_WHICH" text="Welchem Trupp beitreten" />
 		<string id="WP_MCM_PARTY_WHICH_HINT" text="Welchem Clantrupp ein Wanderer beitritt. Jeder Trupp fasst höchstens seinen Anteil am Gefährtenlimit des Clans (der Trupp des Clanoberhaupts doppelt so viel). Anwerbender Trupp: Er tritt dem Trupp des Lords bei, der ihn angeworben hat (keine Anwerbung, wenn dieser Trupp voll ist). Ein angeworbener Wanderer, der seinen Trupp verloren hat, tritt dem nächsten Clantrupp bei, der in seine Siedlung kommt. (Standard: Anwerbender Trupp)" />
 		<string id="WIP_s4Wn7Kp" text="Start-Wanderer pro Trupp" />
-		<string id="WIP_h2Tr9Qx" text="Nur neue Kampagnen. Jeder Fürstentrupp eines KI-Königreichsclans beginnt kostenlos mit so vielen neuen Wanderern, bis zum Gefährtenlimit des Clans. Herrscherclans und Clans höherer Stufe werden zuerst gefüllt. Nutzt Nur gleiche Kultur anwerben. 0 = aus: KI-Clans beginnen wie du ohne Wanderer. (Standard: 0)" />
+		<string id="WIP_h2Tr9Qx" text="Nur neue Kampagnen. Jeder Fürstentrupp eines KI-Königreichsclans beginnt kostenlos mit so vielen neuen Wanderern, bis zum Gefährtenlimit des Clans. Herrscherclans und Clans höheren Rangs werden zuerst gefüllt. Nutzt Nur gleiche Kultur anwerben. 0 = aus: KI-Clans beginnen wie du ohne Wanderer. (Standard: 0)" />
 		<string id="WIP_c8Lp3Vd" text="Start-Wanderer nur für Clananführer" />
 		<string id="WIP_m5Jy6Bz" text="Nur der eigene Trupp des Clananführers erhält Start-Wanderer. (Standard: Aus)" />
 		<string id="WP_MCM_PROMOTE_CULTURE" text="Nur gleiche Kultur befördern" />
@@ -51,7 +51,7 @@
 		<string id="WP_MCM_CHANGE_NAME" text="Beinamen bei Beförderung entfernen" />
 		<string id="WP_MCM_CHANGE_NAME_HINT" text="Beförderte Wanderer legen ihren Beinamen ab (z. B. 'der Schnelle'). (Standard: An)" />
 		<string id="WP_MCM_TROOP" text="Truppenausrüstung beim Beitritt" />
-		<string id="WP_MCM_TROOP_HINT" text="Wenn ein KI-Clan einen Wanderer anheuert, wird seine Kampfausrüstung durch die Ausrüstung einer Truppe der Stufe 3-5 aus der Kultur des Königreichs ersetzt, die zu seiner besten Waffenfertigkeit und zum Reiten passt (Söldner- oder Kleinfraktionstruppen, wenn keine passt). Bögen und Armbrüste kommen mit 2 Munitionsstapeln. Die Hälfte des Werts der alten Ausrüstung geht an den Clanführer. Wenn an, kaufen Wanderer keine fehlende Ausrüstung. (Standard: Aus)" />
+		<string id="WP_MCM_TROOP_HINT" text="Wenn ein KI-Clan einen Wanderer anheuert, wird seine Kampfausrüstung durch die Ausrüstung einer Truppe des Rangs 3-5 aus der Kultur des Königreichs ersetzt, die zu seiner besten Waffenfertigkeit und zum Reiten passt (Söldner- oder Kleinfraktionstruppen, wenn keine passt). Bögen und Armbrüste kommen mit 2 Munitionsstapeln. Die Hälfte des Werts der alten Ausrüstung geht an den Clanführer. Wenn an, kaufen Wanderer keine fehlende Ausrüstung. (Standard: Aus)" />
 		<string id="WP_MCM_BUY" text="Chance, fehlende Ausrüstung zu kaufen" />
 		<string id="WP_MCM_BUY_HINT" text="Chance je leerem Platz, einen Gegenstand zu kaufen, wenn der Trupp eine Siedlung betritt. Nur Ausrüstung, die der Wanderer benutzen kann; Bögen und Armbrüste mit Munition, Pferde nur für Reiter. Nicht aktiv, solange Truppenausrüstung beim Beitritt an ist. (Standard: 20 %)" />
 		<string id="WP_MCM_UPGRADE" text="Chance, Ausrüstung aufzuwerten" />
@@ -69,7 +69,7 @@
 		<string id="WIP_d6Nw4Rk" text="Neue Wanderer ausrüsten" />
 		<string id="WIP_k9Ds2Vy" text="Jeder neue Wanderer beginnt mit einer Truppenausrüstung seiner eigenen Kultur, passend zu seiner besten Waffenfertigkeit und Stufe (Rang 3-5; ein Pferd nur, wenn Reiten höher als Athletik ist). Nur Kampfausrüstung. Quest- und Story-Figuren behalten ihre Ausrüstung. Wenn ein KI-Clan sie bei aktivierter Truppenausrüstung beim Beitritt anheuert, wird die Ausrüstung nur ersetzt, wenn die Kultur des Clans eine andere ist. (Standard: An)" />
 		<string id="WP_MCM_AI_ROLES" text="KI-Truppenrollen aktivieren" />
-		<string id="WP_MCM_AI_ROLES_HINT" text="KI-Trupps vergeben Kundschafter/Wundarzt/Ingenieur/Quartiermeister an den fähigsten Helden statt an den Anführer. (Standard: An)" />
+		<string id="WP_MCM_AI_ROLES_HINT" text="KI-Trupps vergeben Kundschafter/Wundarzt/Baumeister/Quartiermeister an den fähigsten Helden statt an den Anführer. (Standard: An)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Beim Beitritt eines Helden zuweisen" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="Rollen sofort neu bewerten, wenn ein Held einem Trupp beitritt. (Standard: An)" />
 		<string id="WP_MCM_AI_ROLES_INTERVAL" text="Neuzuweisungsintervall (Tage)" />
@@ -79,7 +79,7 @@
 		<string id="WP_MCM_AI_ROLES_NOBLES" text="Adlige können Rollen übernehmen" />
 		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Aus = nur Wanderer kommen für Rollen in Frage. (Standard: An)" />
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Wanderer bevorzugen, die eine Rolle füllen" />
-		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="KI-Lords werben einen Wanderer nur aus einem Grund an: Er ist für eine Rolle fähiger als jeder im Trupp (Wundarzt, Quartiermeister, Kundschafter, Ingenieur, in dieser Reihenfolge), oder er ist ein Kämpfer. An: zuerst Rollen-Wanderer, dann Kämpfer. Aus: zuerst Kämpfer. Rollen erfordern KI-Truppenrollen aktivieren. (Standard: An)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="KI-Lords werben einen Wanderer nur aus einem Grund an: Er ist für eine Rolle fähiger als jeder im Trupp (Wundarzt, Quartiermeister, Kundschafter, Baumeister, in dieser Reihenfolge), oder er ist ein Kämpfer. An: zuerst Rollen-Wanderer, dann Kämpfer. Aus: zuerst Kämpfer. Rollen erfordern KI-Truppenrollen aktivieren. (Standard: An)" />
 		<string id="WP_MCM_NOBLES" text="Adlige in Trupps aktivieren" />
 		<string id="WP_MCM_NOBLES_HINT" text="Untätige Clan-Adlige treten den Trupps ihres Clans bei, wenn sie eine Truppenrolle ausfüllen oder Kämpfer sind, und gehen, wenn das nicht mehr zutrifft. Adlige, die ein unbesetztes Lehen als Statthalter braucht, bleiben zu Hause. Das Clanoberhaupt, Statthalter, der erste Erbe, schwangere Adlige, Geiseln und Kinder werden nie bewegt, und ein erwachsener Lord bleibt immer zu Hause. (Standard: An)" />
 		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Auch unter dem Trupplimit beitreten" />
@@ -118,9 +118,9 @@
 		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Gefährtenlimit überschreiben" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Die beiden Werte unten statt des Vanilla-Gefährtenlimits verwenden, für dich und für jeden KI-Clan (KI-Lords werben bis zum selben Limit an). (Standard: An)" />
 		<string id="WP_MCM_PLAYER_MAX" text="Grundzahl max. Gefährten" />
-		<string id="WP_MCM_PLAYER_MAX_HINT" text="Gefährtenplätze bei Clanstufe 0. (Vanilla &amp; Standard: 3)" />
-		<string id="WP_MCM_PLAYER_TIER" text="Bonus-Gefährten pro Clanstufe" />
-		<string id="WP_MCM_PLAYER_TIER_HINT" text="Zusätzliche Gefährtenplätze pro Clanstufe. (Vanilla &amp; Standard: 1)" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="Gefährtenplätze bei Clanrang 0. (Vanilla &amp; Standard: 3)" />
+		<string id="WP_MCM_PLAYER_TIER" text="Bonus-Gefährten pro Clanrang" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="Zusätzliche Gefährtenplätze pro Clanrang. (Vanilla &amp; Standard: 1)" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Heldentransfer zwischen Clantrupps erlauben" />
 		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Gefährten und Familie über den Truppbildschirm zwischen den Trupps und Garnisonen deines Clans verschieben. (Standard: An)" />
 		<string id="WIP_k9Wd5Hm" text="Gefolge betritt die Fürstenhalle" />
@@ -203,7 +203,7 @@
 		<string id="WIP_tFk2Twi" text="Max. Goldanteil pro Anwerbung" />
 		<string id="WIP_xX2ZMuP" text="Ein KI-Lord wirbt einen Wanderer nur an, wenn der Preis höchstens diesem Anteil seines eigenen Goldes entspricht. Dieselbe Regel gilt, wenn ein Vertrag verlängert wird. (Standard: 50 %)" />
 		<string id="WIP_0L35izH" text="Mindest-Kampffertigkeit für Kämpfer" />
-		<string id="WIP_i45FEqu" text="Ein Wanderer oder Adliger, dessen beste Kampffertigkeit (Einhandwaffen, Zweihandwaffen, Stangenwaffen, Bogen, Armbrust oder Wurfwaffen) mindestens diesen Wert hat, gilt als Kämpfer: ein Grund für KI-Lords, ihn anzuwerben oder in einen Trupp aufzunehmen. Adlige Frauen brauchen zum Mitreiten außerdem die Mindest-Kampffertigkeit für adlige Frauen. (Standard: 100)" />
+		<string id="WIP_i45FEqu" text="Ein Wanderer oder Adliger, dessen beste Kampffertigkeit (Einhändig, Zweihändig, Stangenwaffen, Bogen, Armbrust oder Wurfwaffen) mindestens diesen Wert hat, gilt als Kämpfer: ein Grund für KI-Lords, ihn anzuwerben oder in einen Trupp aufzunehmen. Adlige Frauen brauchen zum Mitreiten außerdem die Mindest-Kampffertigkeit für adlige Frauen. (Standard: 100)" />
 		<string id="WIP_0Bmry6j" text="KI-Anwerbe- und Abgangsmeldungen anzeigen" />
 		<string id="WIP_KwJ91zV" text="Zeigt eine Meldung an, wenn ein KI-Lord einen Wanderer anwirbt oder ein Wanderer einen KI-Clan verlässt. (Standard: Aus)" />
 		<string id="WIP_MgB2J6Y" text="Vertragsdauer (Jahre)" />
@@ -217,9 +217,9 @@
 		<string id="WIP_2qVpiNl" text="Besiegte Feinde" />
 		<string id="WIP_oYqAG7n" text="Feinde, die der Wanderer getötet oder bewusstlos geschlagen haben muss, um in den Adelsstand erhoben zu werden. (Standard: 10)" />
 		<string id="WIP_GV3V6tZ" text="Truppenrolle halbiert Kampfanforderungen" />
-		<string id="WIP_4PFEBbv" text="Ein Wanderer mit einer Truppenrolle (Wundarzt, Quartiermeister, Kundschafter, Ingenieur ...) braucht nur die Hälfte der gewonnenen Schlachten und besiegten Feinde. (Standard: An)" />
+		<string id="WIP_4PFEBbv" text="Ein Wanderer mit einer Truppenrolle (Wundarzt, Quartiermeister, Kundschafter, Baumeister ...) braucht nur die Hälfte der gewonnenen Schlachten und besiegten Feinde. (Standard: An)" />
 		<string id="WIP_Ok1BxZN" text="Adelslimit überschreiben" />
-		<string id="WIP_02oyiSw" text="Keine Beförderung, solange der Clan so viele lebende Lords oder mehr hat, Kinder eingeschlossen. 0 = das eigene Familiengrößenlimit des Spiels: 4 + 4 × Clanstufe. (Standard: 0)" />
+		<string id="WIP_02oyiSw" text="Keine Beförderung, solange der Clan so viele lebende Lords oder mehr hat, Kinder eingeschlossen. 0 = das eigene Familiengrößenlimit des Spiels: 4 + 4 × Clanrang. (Standard: 0)" />
 		<string id="WIP_MB0Fmbs" text="Beförderungsmeldungen anzeigen" />
 		<string id="WIP_WPP1vWA" text="Zeigt eine Meldung an, wenn ein KI-Clan einen Wanderer in den Adelsstand erhebt. (Standard: An)" />
 		<string id="WIP_Yqd8n8o" text="Wanderer pro Stadt" />
@@ -255,7 +255,7 @@
 		<string id="WIP_h2Wn6Fc" text="Mindest-Kampffertigkeit für adlige Frauen" />
 		<string id="WIP_u7Kd3Xq" text="Adlige Frauen der KI-Clans reiten erst ab dieser Kampffertigkeit als Kämpferinnen mit; der allgemeine Mindestwert für Kämpfer gilt weiterhin, wenn er höher ist. Wer eine Truppenrolle ausfüllt, reitet trotzdem mit, und das Führen eines eigenen Trupps ist nicht betroffen. (Standard: 150)" />
 		<string id="WIP_g4Vr8Ts" text="KI-Clans ernennen geeignete Statthalter" />
-		<string id="WIP_m9Pb2Ja" text="KI-Clans wählen Statthalter, deren Talente und Fertigkeiten der Stadt oder Burg nützen, rufen Mitreitende ohne Truppenrolle in ein unbesetztes Lehen zurück und lassen einen Statthalter nur dann einen Trupp führen, wenn ihn jemand ersetzen kann. Aus = das Spiel wählt. (Standard: An)" />
+		<string id="WIP_m9Pb2Ja" text="KI-Clans wählen Statthalter, deren Vorteile und Fertigkeiten der Stadt oder Burg nützen, rufen Mitreitende ohne Truppenrolle in ein unbesetztes Lehen zurück und lassen einen Statthalter nur dann einen Trupp führen, wenn ihn jemand ersetzen kann. Aus = das Spiel wählt. (Standard: An)" />
 		<string id="WIP_d6Qy5Le" text="Wanderer können Statthalter sein" />
 		<string id="WIP_z3Hc7Ug" text="KI-Clans ernennen auch ihre angeworbenen Wanderer zu Statthaltern und werben Wanderer für ein unbesetztes Lehen an. Das Clanoberhaupt zahlt ihnen einen täglichen Sold. Benötigt KI-Clans ernennen geeignete Statthalter. (Standard: An)" />
 		<string id="WIP_k4Wn8Rt" text="Wanderer können Trupps anführen" />

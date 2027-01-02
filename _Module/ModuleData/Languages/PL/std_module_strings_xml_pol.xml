@@ -4,12 +4,12 @@
 		<tag language="Polski" />
 	</tags>
 	<strings>
-		<string id="WP_WANDERERS_IN_PARTIES" text="Szlachta i wędrowcy w drużynach AI" />
-		<string id="MCM_GENERAL" text="Wędrowcy AI" />
+		<string id="WP_WANDERERS_IN_PARTIES" text="Szlachta i wędrowcy w grupach SI" />
+		<string id="MCM_GENERAL" text="Wędrowcy SI" />
 		<string id="MCM_PROMOTION" text="Awans" />
-		<string id="MCM_EQUIPMENT" text="Ekwipunek" />
-		<string id="MCM_AI_ROLES" text="Role w drużynach AI" />
-		<string id="MCM_NOBLES_IN_PARTIES" text="Szlachta AI" />
+		<string id="MCM_EQUIPMENT" text="Wyposażenie" />
+		<string id="MCM_AI_ROLES" text="Role w grupach SI" />
+		<string id="MCM_NOBLES_IN_PARTIES" text="Szlachta SI" />
 		<string id="MCM_NOBLES_LEAVE" text="Ustawienia odejścia" />
 		<string id="MCM_TAVERN_SPAWNS" text="Pojawianie się w karczmach" />
 		<string id="MCM_PLAYER" text="Gracz" />
@@ -21,9 +21,9 @@
 		<string id="WP_MCM_MODE_RANDOM" text="Losowo" />
 		<string id="WP_MCM_MODE_LOW_TROOPS" text="Najmniej żołnierzy" />
 		<string id="WP_MCM_MODE_LOW_HEROES" text="Najmniej bohaterów" />
-		<string id="WP_MCM_MODE_CLAN_LEADER" text="Drużyna przywódcy klanu" />
+		<string id="WP_MCM_MODE_CLAN_LEADER" text="Grupa przywódcy klanu" />
 		<string id="WP_MCM_MODE_RELATION" text="Najlepsze relacje" />
-		<string id="WP_MCM_MODE_HIRING_PARTY" text="Drużyna zatrudniająca" />
+		<string id="WP_MCM_MODE_HIRING_PARTY" text="Grupa zatrudniająca" />
 		<string id="WP_MCM_LEAVE_NEVER" text="Nigdy" />
 		<string id="WP_MCM_LEAVE_NO_FREE" text="Brak wolnych szlachciców do dowodzenia" />
 		<string id="WP_MCM_LEAVE_NO_FREE_OR_BETTER" text="Brak wolnych szlachciców lub lepszy kandydat" />
@@ -39,39 +39,39 @@
 		<string id="WP_MCM_GENDER_MALE" text="Tylko mężczyźni" />
 		<string id="WP_MCM_GENDER_FEMALE" text="Tylko kobiety" />
 		<string id="WP_MCM_GENDER" text="Płeć wędrowców" />
-		<string id="WP_MCM_GENDER_HINT" text="Klany AI zatrudniają tylko wędrowców tej płci. Dotyczy też początkowych wędrowców. Już zatrudnieni zostają. (Domyślnie: Dowolna)" />
-		<string id="WP_MCM_PARTY_WHICH" text="Do której drużyny dołączyć" />
-		<string id="WP_MCM_PARTY_WHICH_HINT" text="Do której drużyny klanu dołącza wędrowiec. Każda drużyna mieści najwyżej swoją część limitu towarzyszy klanu (drużyna przywódcy klanu dwa razy więcej). Drużyna zatrudniająca: dołącza do drużyny lorda, który go zatrudnił (nie zostaje zatrudniony, jeśli ta drużyna jest pełna). Zatrudniony wędrowiec, który stracił drużynę, dołącza do następnej drużyny klanu, która przybędzie do jego osady. (Domyślnie: Drużyna zatrudniająca)" />
-		<string id="WIP_s4Wn7Kp" text="Początkowi wędrowcy na drużynę" />
-		<string id="WIP_h2Tr9Qx" text="Tylko nowe kampanie. Każda drużyna lorda z klanu królestwa AI zaczyna z tyloma nowymi wędrowcami, za darmo, do limitu towarzyszy klanu. Klany władców i klany wyższego poziomu są obsadzane najpierw. Uwzględnia Zatrudniaj tylko z tej samej kultury. 0 = wył.: klany AI zaczynają bez wędrowców, tak jak ty. (Domyślnie: 0)" />
+		<string id="WP_MCM_GENDER_HINT" text="Klany SI zatrudniają tylko wędrowców tej płci. Dotyczy też początkowych wędrowców. Już zatrudnieni zostają. (Domyślnie: Dowolna)" />
+		<string id="WP_MCM_PARTY_WHICH" text="Do której grupy dołączyć" />
+		<string id="WP_MCM_PARTY_WHICH_HINT" text="Do której grupy klanu dołącza wędrowiec. Każda grupa mieści najwyżej swoją część limitu towarzyszy klanu (grupa przywódcy klanu dwa razy więcej). Grupa zatrudniająca: dołącza do grupy lorda, który go zatrudnił (nie zostaje zatrudniony, jeśli ta grupa jest pełna). Zatrudniony wędrowiec, który stracił grupę, dołącza do następnej grupy klanu, która przybędzie do jego osiedla. (Domyślnie: Grupa zatrudniająca)" />
+		<string id="WIP_s4Wn7Kp" text="Początkowi wędrowcy na grupę" />
+		<string id="WIP_h2Tr9Qx" text="Tylko nowe kampanie. Każda grupa lorda z klanu królestwa SI zaczyna z tyloma nowymi wędrowcami, za darmo, do limitu towarzyszy klanu. Klany władców i klany wyższej rangi są obsadzane najpierw. Uwzględnia Zatrudniaj tylko z tej samej kultury. 0 = wył.: klany SI zaczynają bez wędrowców, tak jak ty. (Domyślnie: 0)" />
 		<string id="WIP_c8Lp3Vd" text="Początkowi wędrowcy tylko dla przywódców klanu" />
-		<string id="WIP_m5Jy6Bz" text="Tylko drużyna samego przywódcy klanu dostaje początkowych wędrowców. (Domyślnie: wył.)" />
+		<string id="WIP_m5Jy6Bz" text="Tylko grupa samego przywódcy klanu dostaje początkowych wędrowców. (Domyślnie: wył.)" />
 		<string id="WP_MCM_PROMOTE_CULTURE" text="Awansuj tylko z tej samej kultury" />
 		<string id="WP_MCM_PROMOTE_CULTURE_HINT" text="Klany nadają szlachectwo tylko wędrowcom własnej kultury. (Domyślnie: wł.)" />
 		<string id="WP_MCM_CHANGE_NAME" text="Usuń przydomek przy awansie" />
 		<string id="WP_MCM_CHANGE_NAME_HINT" text="Awansowani wędrowcy tracą przydomek (np. 'Szybki'). (Domyślnie: wł.)" />
-		<string id="WP_MCM_TROOP" text="Ekwipunek żołnierza przy dołączeniu" />
-		<string id="WP_MCM_TROOP_HINT" text="Gdy klan SI zatrudni wędrowca, jego ekwipunek bojowy zostaje zastąpiony ekwipunkiem żołnierza poziomu 3-5 z kultury królestwa, pasującym do jego najlepszej umiejętności broni i jazdy konnej (najemnicy lub żołnierze pomniejszych frakcji, jeśli żaden nie pasuje). Łuki i kusze mają 2 stosy amunicji. Połowa wartości starego ekwipunku trafia do przywódcy klanu. Gdy wł., wędrowcy nie kupują brakującego ekwipunku. (Domyślnie: wył.)" />
-		<string id="WP_MCM_BUY" text="Szansa na zakup brakującego ekwipunku" />
-		<string id="WP_MCM_BUY_HINT" text="Szansa na zakup przedmiotu do każdego pustego miejsca, gdy drużyna wkracza do osady. Tylko ekwipunek, którego wędrowiec może używać; łuki i kusze z amunicją, konie tylko dla jeźdźców. Nieużywane, gdy ekwipunek żołnierza przy dołączeniu jest wł. (Domyślnie: 20%)" />
-		<string id="WP_MCM_UPGRADE" text="Szansa na ulepszenie ekwipunku" />
-		<string id="WP_MCM_UPGRADE_HINT" text="Szansa na ulepszenie przedmiotu w każdym zajętym miejscu, gdy drużyna wkracza do osady. (Domyślnie: 10%)" />
+		<string id="WP_MCM_TROOP" text="Wyposażenie żołnierza przy dołączeniu" />
+		<string id="WP_MCM_TROOP_HINT" text="Gdy klan SI zatrudni wędrowca, jego wyposażenie bojowe zostaje zastąpione wyposażeniem żołnierza rangi 3-5 z kultury królestwa, pasującym do jego najlepszej umiejętności broni i jazdy konnej (najemnicy lub żołnierze pomniejszych frakcji, jeśli żaden nie pasuje). Łuki i kusze mają 2 stosy amunicji. Połowa wartości starego wyposażenia trafia do przywódcy klanu. Gdy wł., wędrowcy nie kupują brakującego wyposażenia. (Domyślnie: wył.)" />
+		<string id="WP_MCM_BUY" text="Szansa na zakup brakującego wyposażenia" />
+		<string id="WP_MCM_BUY_HINT" text="Szansa na zakup przedmiotu do każdego pustego miejsca, gdy grupa wkracza do osiedla. Tylko wyposażenie, którego wędrowiec może używać; łuki i kusze z amunicją, konie tylko dla jeźdźców. Nieużywane, gdy wyposażenie żołnierza przy dołączeniu jest wł. (Domyślnie: 20%)" />
+		<string id="WP_MCM_UPGRADE" text="Szansa na ulepszenie wyposażenia" />
+		<string id="WP_MCM_UPGRADE_HINT" text="Szansa na ulepszenie przedmiotu w każdym zajętym miejscu, gdy grupa wkracza do osiedla. (Domyślnie: 10%)" />
 		<string id="WP_MCM_MIN_GOLD" text="Min. cena przedmiotu (% złota lorda)" />
 		<string id="WP_MCM_MIN_GOLD_HINT" text="Najtańszy rozważany przedmiot jako część złota lorda. (Domyślnie: 2%)" />
 		<string id="WP_MCM_MAX_GOLD" text="Maks. cena przedmiotu (% złota lorda)" />
 		<string id="WP_MCM_MAX_GOLD_HINT" text="Najdroższy rozważany przedmiot jako część złota lorda. Musi być wyższa niż Min., inaczej nic nie zostanie kupione. (Domyślnie: 25%)" />
 		<string id="WP_MCM_ITEM_COST" text="Mnożnik kosztu przedmiotów" />
 		<string id="WP_MCM_ITEM_COST_HINT" text="Mnożnik stosowany do wartości przedmiotu przy zakupie lub ulepszeniu. (Domyślnie: 1.0)" />
-		<string id="WP_MCM_CULTURE" text="Tylko ekwipunek zgodny z kulturą" />
+		<string id="WP_MCM_CULTURE" text="Tylko wyposażenie zgodne z kulturą" />
 		<string id="WP_MCM_CULTURE_HINT" text="Kupuje lub ulepsza tylko przedmioty kultury wędrowca lub bez kultury. (Domyślnie: wł.)" />
-		<string id="WIP_q7Hk2Nd" text="Pełna wymiana ekwipunku przy awansie" />
-		<string id="WIP_v3Rm8Lc" text="Gdy wędrowiec zostaje lordem, cały jego ekwipunek bojowy zostaje zastąpiony ekwipunkiem lorda, a miejsca puste u lorda również zostają opróżnione. Wył.: kopiowane są tylko zajęte miejsca lorda. Połowa wartości wymienionego ekwipunku trafia do nowego lorda. (Domyślnie: wł.)" />
+		<string id="WIP_q7Hk2Nd" text="Pełna wymiana wyposażenia przy awansie" />
+		<string id="WIP_v3Rm8Lc" text="Gdy wędrowiec zostaje lordem, całe jego wyposażenie bojowe zostaje zastąpione wyposażeniem lorda, a miejsca puste u lorda również zostają opróżnione. Wył.: kopiowane są tylko zajęte miejsca lorda. Połowa wartości wymienionego wyposażenia trafia do nowego lorda. (Domyślnie: wł.)" />
 		<string id="WIP_d6Nw4Rk" text="Ubieraj nowych wędrowców" />
-		<string id="WIP_k9Ds2Vy" text="Każdy nowy wędrowiec zaczyna w ekwipunku żołnierza własnej kultury, dopasowanym do jego najlepszej umiejętności bojowej i poziomu (poziom 3-5; koń tylko gdy Jazda konna jest wyższa niż Atletyka). Tylko ekwipunek bojowy. Postacie z zadań i fabuły zachowują swój ekwipunek. Gdy klan SI zatrudni ich przy włączonym Ekwipunku żołnierza przy dołączeniu, ekwipunek jest wymieniany tylko wtedy, gdy kultura klanu jest inna. (Domyślnie: wł.)" />
-		<string id="WP_MCM_AI_ROLES" text="Włącz role w drużynach AI" />
-		<string id="WP_MCM_AI_ROLES_HINT" text="Drużyny AI przydzielają role zwiadowcy/chirurga/inżyniera/kwatermistrza bohaterowi z najwyższą umiejętnością zamiast dowódcy. (Domyślnie: wł.)" />
+		<string id="WIP_k9Ds2Vy" text="Każdy nowy wędrowiec zaczyna w wyposażeniu żołnierza własnej kultury, dopasowanym do jego najlepszej umiejętności bojowej i poziomu (ranga 3-5; koń tylko gdy Jazda konna jest wyższa niż Atletyka). Tylko wyposażenie bojowe. Postacie z zadań i fabuły zachowują swoje wyposażenie. Gdy klan SI zatrudni ich przy włączonym Wyposażeniu żołnierza przy dołączeniu, wyposażenie jest wymieniane tylko wtedy, gdy kultura klanu jest inna. (Domyślnie: wł.)" />
+		<string id="WP_MCM_AI_ROLES" text="Włącz role w grupach SI" />
+		<string id="WP_MCM_AI_ROLES_HINT" text="Grupy SI przydzielają role zwiadowcy/chirurga/inżyniera/kwatermistrza bohaterowi z najwyższą umiejętnością zamiast dowódcy. (Domyślnie: wł.)" />
 		<string id="WP_MCM_AI_ROLES_ON_JOIN" text="Przydzielaj po dołączeniu bohatera" />
-		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="Natychmiast ponownie ocenia role, gdy bohater dołącza do drużyny. (Domyślnie: wł.)" />
+		<string id="WP_MCM_AI_ROLES_ON_JOIN_HINT" text="Natychmiast ponownie ocenia role, gdy bohater dołącza do grupy. (Domyślnie: wł.)" />
 		<string id="WP_MCM_AI_ROLES_INTERVAL" text="Odstęp ponownego przydziału (dni)" />
 		<string id="WP_MCM_AI_ROLES_INTERVAL_HINT" text="Ponownie ocenia role co N dni. 0 = tylko przy dołączeniu. (Domyślnie: 1)" />
 		<string id="WP_MCM_AI_ROLES_MIN_SKILL" text="Minimalna umiejętność do roli" />
@@ -79,27 +79,27 @@
 		<string id="WP_MCM_AI_ROLES_NOBLES" text="Szlachta może pełnić role" />
 		<string id="WP_MCM_AI_ROLES_NOBLES_HINT" text="Wył. = do ról brani są pod uwagę tylko wędrowcy. (Domyślnie: wł.)" />
 		<string id="WP_MCM_AI_ROLES_HIRE" text="Preferuj wędrowców do ról" />
-		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Lordowie AI zatrudniają wędrowca tylko z konkretnego powodu: jest w danej roli bardziej wykwalifikowany niż ktokolwiek w drużynie (chirurg, kwatermistrz, zwiadowca, inżynier, w tej kolejności) albo jest wojownikiem. Wł.: najpierw wędrowcy do ról, potem wojownicy. Wył.: najpierw wojownicy. Role wymagają opcji Włącz role w drużynach AI. (Domyślnie: wł.)" />
-		<string id="WP_MCM_NOBLES" text="Włącz szlachtę w drużynach" />
-		<string id="WP_MCM_NOBLES_HINT" text="Bezczynni szlachcice klanu dołączają do drużyn swojego klanu, gdy pełnią rolę w drużynie lub są wojownikami, i odchodzą, gdy już tego nie spełniają. Szlachcice potrzebni jako namiestnicy pustego lenna zostają w domu. Przywódca klanu, namiestnicy, pierwszy dziedzic, szlachcianki w ciąży, zakładnicy i dzieci nigdy nie są przenoszeni, a jeden dorosły lord zawsze zostaje w domu. (Domyślnie: wł.)" />
-		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Dołączaj także poniżej limitu drużyn" />
-		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Szlachcice dołączają do drużyn, nawet gdy klan może jeszcze wystawić więcej drużyn. Wył. = tylko po osiągnięciu limitu drużyn klanu. (Domyślnie: wył.)" />
-		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Maks. szlachciców na drużynę" />
-		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Maksymalna liczba szlachciców (poza dowódcą) w jednej drużynie. 0 = bez limitu. (Domyślnie: 0)" />
-		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="Do której drużyny dołączyć" />
-		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Do której drużyny klanu dołącza szlachcic. Drużyna zatrudniająca: bezczynny szlachcic dołącza do drużyny klanu, która przybędzie do jego osady i go przyjmie. (Domyślnie: Drużyna zatrudniająca)" />
+		<string id="WP_MCM_AI_ROLES_HIRE_HINT" text="Lordowie SI zatrudniają wędrowca tylko z konkretnego powodu: jest w danej roli bardziej wykwalifikowany niż ktokolwiek w grupie (chirurg, kwatermistrz, zwiadowca, inżynier, w tej kolejności) albo jest wojownikiem. Wł.: najpierw wędrowcy do ról, potem wojownicy. Wył.: najpierw wojownicy. Role wymagają opcji Włącz role w grupach SI. (Domyślnie: wł.)" />
+		<string id="WP_MCM_NOBLES" text="Włącz szlachtę w grupach" />
+		<string id="WP_MCM_NOBLES_HINT" text="Bezczynni szlachcice klanu dołączają do grup swojego klanu, gdy pełnią rolę w grupie lub są wojownikami, i odchodzą, gdy już tego nie spełniają. Szlachcice potrzebni jako namiestnicy pustego lenna zostają w domu. Przywódca klanu, namiestnicy, pierwszy dziedzic, szlachcianki w ciąży, zakładnicy i dzieci nigdy nie są przenoszeni, a jeden dorosły lord zawsze zostaje w domu. (Domyślnie: wł.)" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY" text="Dołączaj także poniżej limitu grup" />
+		<string id="WP_MCM_NOBLES_JOIN_EARLY_HINT" text="Szlachcice dołączają do grup, nawet gdy klan może jeszcze wystawić więcej grup. Wył. = tylko po osiągnięciu limitu grup klanu. (Domyślnie: wył.)" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY" text="Maks. szlachciców na grupę" />
+		<string id="WP_MCM_NOBLES_MAX_PARTY_HINT" text="Maksymalna liczba szlachciców (poza dowódcą) w jednej grupie. 0 = bez limitu. (Domyślnie: 0)" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH" text="Do której grupy dołączyć" />
+		<string id="WP_MCM_NOBLES_PARTY_WHICH_HINT" text="Do której grupy klanu dołącza szlachcic. Grupa zatrudniająca: bezczynny szlachcic dołącza do grupy klanu, która przybędzie do jego osiedla i go przyjmie. (Domyślnie: Grupa zatrudniająca)" />
 		<string id="WP_MCM_NOBLES_SWAP" text="Zmiana dowodzenia" />
-		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Kiedy dołączający szlachcic przejmuje dowodzenie drużyną, według oceny dowodzenia drużyną używanej przez grę. Starsze zapisy: wybierz tę opcję ponownie. (Domyślnie: Dowodzenie → wiek)" />
+		<string id="WP_MCM_NOBLES_SWAP_HINT" text="Kiedy dołączający szlachcic przejmuje dowodzenie grupą, według oceny dowodzenia grupą używanej przez grę. Starsze zapisy: wybierz tę opcję ponownie. (Domyślnie: Dowodzenie → wiek)" />
 		<string id="WIP_n5Hd2Lp" text="Szlachta przechadza się po ulicach" />
 		<string id="WIP_q8Zr3Mv" text="Niektórzy lordowie odwiedzający miasto przechadzają się w dzień po centrum, zamiast czekać w twierdzy. Namiestnik, właściciel miasta i władca pozostają na swoich miejscach. (Domyślnie: wł.)" />
 		<string id="WIP_b3Tx9Kw" text="Szansa na przechadzkę szlachcica" />
 		<string id="WIP_y6Gm4Rd" text="Dzienna szansa, że odwiedzający lord wyjdzie na ulice. (Domyślnie: 25%)" />
 		<string id="WIP_c7Jp2Nf" text="Maks. spacerujących szlachciców na miasto" />
 		<string id="WIP_v4Ls8Qe" text="Największa liczba lordów jednocześnie na ulicach miasta. (Domyślnie: 3)" />
-		<string id="WP_MCM_NOBLES_LEAVE" text="Opuść drużynę, gdy" />
-		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Kiedy szlachcic jadący w drużynie ją opuszcza, aby klan mógł wystawić nową drużynę. Sprawdzane tylko, gdy klan jest poniżej limitu drużyn; gra tworzy drużynę następnego dnia. (Domyślnie: Brak wolnych szlachciców lub lepszy kandydat)" />
-		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Rozważ odejście przy zapełnieniu drużyny" />
-		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="Rozważa odejście dopiero, gdy drużyna jest zapełniona co najmniej w tym stopniu. 0% = ignoruj rozmiar. (Domyślnie: 0%)" />
+		<string id="WP_MCM_NOBLES_LEAVE" text="Opuść grupę, gdy" />
+		<string id="WP_MCM_NOBLES_LEAVE_HINT" text="Kiedy szlachcic jadący w grupie ją opuszcza, aby klan mógł wystawić nową grupę. Sprawdzane tylko, gdy klan jest poniżej limitu grup; gra tworzy grupę następnego dnia. (Domyślnie: Brak wolnych szlachciców lub lepszy kandydat)" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER" text="Rozważ odejście przy zapełnieniu grupy" />
+		<string id="WP_MCM_NOBLES_LEAVE_CONSIDER_HINT" text="Rozważa odejście dopiero, gdy grupa jest zapełniona co najmniej w tym stopniu. 0% = ignoruj rozmiar. (Domyślnie: 0%)" />
 		<string id="WP_MCM_TAVERN_ENABLE" text="Włącz pojawianie się w karczmach" />
 		<string id="WP_MCM_TAVERN_ENABLE_HINT" text="Mod utrzymuje w każdej karczmie miejskiej liczbę wędrowców z opcji Wędrowcy na miasto. Wył. = liczba wędrowców z gry. (Domyślnie: wł.)" />
 		<string id="WP_MCM_TAVERN_CULTURE" text="Pojawianie się zgodne z kulturą" />
@@ -116,13 +116,13 @@
 		<string id="WIP_c3Vt8Hn" text="Ciągłość wędrowców" />
 		<string id="WIP_P5wq1Ld" text="Wędrowcy nigdy nie są usuwani bez powodu: brak losowych usunięć, przycinania karczm i codziennego pojawiania się, a martwi wędrowcy zachowują wpis w encyklopedii. Karczmy są zapełniane na początku nowej gry; potem każde królestwo otrzymuje jednego nowego wędrowca w pierwszy dzień każdej pory roku (zob. Wędrowcy na miasto). Wył. = codzienne uzupełnianie i przycinanie. (Domyślnie: wł.)" />
 		<string id="WP_MCM_PLAYER_MAX_ENABLE" text="Zastąp limit towarzyszy" />
-		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Używa dwóch poniższych wartości zamiast limitu towarzyszy z gry podstawowej, dla ciebie i dla każdego klanu AI (lordowie AI zatrudniają do tego samego limitu). (Domyślnie: wł.)" />
+		<string id="WP_MCM_PLAYER_MAX_ENABLE_HINT" text="Używa dwóch poniższych wartości zamiast limitu towarzyszy z gry podstawowej, dla ciebie i dla każdego klanu SI (lordowie SI zatrudniają do tego samego limitu). (Domyślnie: wł.)" />
 		<string id="WP_MCM_PLAYER_MAX" text="Podstawowy maks. towarzyszy" />
-		<string id="WP_MCM_PLAYER_MAX_HINT" text="Miejsca dla towarzyszy przy poziomie klanu 0. (Gra podstawowa &amp; domyślnie: 3)" />
-		<string id="WP_MCM_PLAYER_TIER" text="Premia towarzyszy za poziom klanu" />
-		<string id="WP_MCM_PLAYER_TIER_HINT" text="Dodatkowe miejsca dla towarzyszy za każdy poziom klanu. (Gra podstawowa &amp; domyślnie: 1)" />
-		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Przenoszenie bohaterów między drużynami klanu" />
-		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Pozwala przenosić towarzyszy i rodzinę między drużynami i garnizonami twojego klanu z ekranu drużyny. (Domyślnie: wł.)" />
+		<string id="WP_MCM_PLAYER_MAX_HINT" text="Miejsca dla towarzyszy przy randze klanu 0. (Gra podstawowa &amp; domyślnie: 3)" />
+		<string id="WP_MCM_PLAYER_TIER" text="Premia towarzyszy za rangę klanu" />
+		<string id="WP_MCM_PLAYER_TIER_HINT" text="Dodatkowe miejsca dla towarzyszy za każdą rangę klanu. (Gra podstawowa &amp; domyślnie: 1)" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER" text="Przenoszenie bohaterów między grupami klanu" />
+		<string id="WP_MCM_PLAYER_COMPANION_TRANSFER_HINT" text="Pozwala przenosić towarzyszy i rodzinę między grupami i garnizonami twojego klanu z ekranu grupy. (Domyślnie: wł.)" />
 		<string id="WIP_k9Wd5Hm" text="Świta wchodzi do sali lorda" />
 		<string id="WIP_g2Rv7Xt" text="Lordowie klanu i towarzysze, którzy za tobą podążają, również wchodzą do sali lorda. Nadal nie wchodzą na arenę. (Domyślnie: wł.)" />
 		<string id="WP_MCM_DIAL_FAMILY" text="Dialog 'Przyjmij do rodziny'" />
@@ -137,10 +137,10 @@
 		<string id="WP_MCM_XP_PLAYER_COMPANIONS_HINT" text="Mnożnik PD dla wędrowców w twoim klanie. (Domyślnie: 1.0)" />
 		<string id="WP_MCM_XP_PLAYER_NOBLES" text="Szlachta klanu gracza" />
 		<string id="WP_MCM_XP_PLAYER_NOBLES_HINT" text="Mnożnik PD dla członków rodziny i szlachty w twoim klanie. (Domyślnie: 1.0)" />
-		<string id="WP_MCM_XP_AI_LORDS" text="Lordowie AI" />
+		<string id="WP_MCM_XP_AI_LORDS" text="Lordowie SI" />
 		<string id="WP_MCM_XP_AI_LORDS_HINT" text="Mnożnik PD dla szlachty klanów królestw. (Domyślnie: 1.0)" />
-		<string id="WP_MCM_XP_AI_WANDERERS" text="Wędrowcy AI" />
-		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="Mnożnik PD dla wędrowców zatrudnionych przez klany królestw AI. (Domyślnie: 1.0)" />
+		<string id="WP_MCM_XP_AI_WANDERERS" text="Wędrowcy SI" />
+		<string id="WP_MCM_XP_AI_WANDERERS_HINT" text="Mnożnik PD dla wędrowców zatrudnionych przez klany królestw SI. (Domyślnie: 1.0)" />
 		<string id="WP_MCM_XP_MERCENARIES" text="Najemnicy &amp; pomniejsze frakcje" />
 		<string id="WP_MCM_XP_MERCENARIES_HINT" text="Mnożnik PD dla lordów i wędrowców klanów najemnych / pomniejszych frakcji. (Domyślnie: 1.0)" />
 		<string id="WP_MCM_DEV_ENABLE" text="Włącz rozwój wędrowców" />
@@ -160,11 +160,11 @@
 		<string id="WP_MCM_DEV_AUTO_ATTR" text="Dopasuj skupienie, atrybuty &amp; poziom" />
 		<string id="WP_MCM_DEV_AUTO_ATTR_HINT" text="Podnosi punkty skupienia i atrybuty, aby każda umiejętność mieściła się w swoim limicie nauki, i przelicza poziom na podstawie umiejętności. Nigdy nie obniża wartości z gry podstawowej. (Domyślnie: wł.)" />
 		<string id="WP_MCM_COMPAT_BE_INNS" text="Zatrudniaj wiejskich wędrowców z 'BE – Settlement Interactions'" />
-		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="Jeśli zainstalowano Bannerlord Expanded – Settlement Interactions, lordowie AI wkraczający do wioski mogą zatrudniać wędrowców, którzy się tam pojawiają. (Domyślnie: wł.)" />
+		<string id="WP_MCM_COMPAT_BE_INNS_HINT" text="Jeśli zainstalowano Bannerlord Expanded – Settlement Interactions, lordowie SI wkraczający do wioski mogą zatrudniać wędrowców, którzy się tam pojawiają. (Domyślnie: wł.)" />
 		<string id="WP_MCM_MAX_CLEAN" text="Maks. łączna liczba wędrowców" />
 		<string id="WP_MCM_MAX_CLEAN_HINT" text="Cel dla przycisku 'Usuń nadmiar wędrowców'. (Domyślnie: 200)" />
 		<string id="WP_MCM_CLEAN_CLAN" text="Licz wędrowców klanów" />
-		<string id="WP_MCM_CLEAN_CLAN_HINT" text="Wędrowcy już zatrudnieni przez klany AI wliczają się do powyższego limitu. (Domyślnie: wył.)" />
+		<string id="WP_MCM_CLEAN_CLAN_HINT" text="Wędrowcy już zatrudnieni przez klany SI wliczają się do powyższego limitu. (Domyślnie: wył.)" />
 		<string id="WP_MCM_CLEAN" text="Usuń nadmiar wędrowców" />
 		<string id="WP_MCM_CLEAN_BTN" text="Usuń" />
 		<string id="WP_MCM_CLEAN_HINT" text="Usuwa niezatrudnionych wędrowców, aż łączna liczba spadnie do powyższego limitu lub poniżej." />
@@ -189,7 +189,7 @@
 		<string id="wp_promote_confirm" text="Powstań – odtąd należysz do szlachty mego królestwa!" />
 		<string id="wp_promote_cancel" text="Po namyśle – nieważne." />
 		<string id="wp_promote_done" text="Dziękuję, panie. Nie zawiodę cię." />
-		<string id="wp_other_hero_root" text="Chcę porozmawiać z innym członkiem twojej drużyny." />
+		<string id="wp_other_hero_root" text="Chcę porozmawiać z innym członkiem twojej grupy." />
 		<string id="wp_other_hero_menu_npc" text="Dobrze – z kim chcesz porozmawiać?" />
 		<string id="WIP_Fq3kT9z" text="Chodź za mną" />
 		<string id="WIP_mL7xP2c" text="Ten bohater chodzi z tobą po miastach, zamkach i wioskach (ulice i karczma)." />
@@ -199,29 +199,29 @@
 		<string id="WP_TOOLTIP_ROLES" text="Role" />
 		<string id="WIP_fX0toXb" text="Kontrakty" />
 		<string id="WIP_DY8fQsv" text="Mnożnik ceny zatrudnienia" />
-		<string id="WIP_cMo7LA9" text="Mnoży cenę zatrudnienia wędrowca, dla lordów AI i dla ciebie. Cena bazowa to cena z gry (wartość ekwipunku i poziom). Relacja z zatrudniającym ją zmienia: -10 lub gorzej +20%, +10 lub lepiej -20%, +20 lub lepiej -50%; przy -20 lub gorzej wędrowiec odmawia. (Domyślnie: 100%)" />
+		<string id="WIP_cMo7LA9" text="Mnoży cenę zatrudnienia wędrowca, dla lordów SI i dla ciebie. Cena bazowa to cena z gry (wartość wyposażenia i poziom). Relacja z zatrudniającym ją zmienia: -10 lub gorzej +20%, +10 lub lepiej -20%, +20 lub lepiej -50%; przy -20 lub gorzej wędrowiec odmawia. (Domyślnie: 100%)" />
 		<string id="WIP_tFk2Twi" text="Maks. część złota na jedno zatrudnienie" />
-		<string id="WIP_xX2ZMuP" text="Lord AI zatrudnia wędrowca tylko wtedy, gdy cena wynosi najwyżej tę część jego własnego złota. Ta sama zasada obowiązuje przy odnawianiu kontraktu. (Domyślnie: 50%)" />
+		<string id="WIP_xX2ZMuP" text="Lord SI zatrudnia wędrowca tylko wtedy, gdy cena wynosi najwyżej tę część jego własnego złota. Ta sama zasada obowiązuje przy odnawianiu kontraktu. (Domyślnie: 50%)" />
 		<string id="WIP_0L35izH" text="Min. umiejętność bojowa wojownika" />
-		<string id="WIP_i45FEqu" text="Wędrowiec lub szlachcic, którego najlepsza umiejętność bojowa (Broń jednoręczna, Broń dwuręczna, Broń drzewcowa, Łuk, Kusza lub Rzucanie) wynosi co najmniej tyle, liczy się jako wojownik: to powód, by lordowie AI go zatrudnili lub przyjęli do drużyny. Aby jeździć z drużyną, szlachcianki muszą też spełniać wymóg Minimalna umiejętność bojowa szlachcianek. (Domyślnie: 100)" />
-		<string id="WIP_0Bmry6j" text="Pokazuj komunikaty AI o zatrudnieniu i odejściu" />
-		<string id="WIP_KwJ91zV" text="Wyświetla komunikat, gdy lord AI zatrudni wędrowca lub gdy wędrowiec opuści klan AI. (Domyślnie: wył.)" />
+		<string id="WIP_i45FEqu" text="Wędrowiec lub szlachcic, którego najlepsza umiejętność bojowa (Walka bronią jednoręczną, Walka bronią dwuręczną, Broń drzewcowa, Łuk, Kusza lub Rzucanie) wynosi co najmniej tyle, liczy się jako wojownik: to powód, by lordowie SI go zatrudnili lub przyjęli do grupy. Aby jeździć z grupą, szlachcianki muszą też spełniać wymóg Minimalna umiejętność bojowa szlachcianek. (Domyślnie: 100)" />
+		<string id="WIP_0Bmry6j" text="Pokazuj komunikaty SI o zatrudnieniu i odejściu" />
+		<string id="WIP_KwJ91zV" text="Wyświetla komunikat, gdy lord SI zatrudni wędrowca lub gdy wędrowiec opuści klan SI. (Domyślnie: wył.)" />
 		<string id="WIP_MgB2J6Y" text="Długość kontraktu (lata)" />
-		<string id="WIP_C1Ize46" text="Lordowie AI zatrudniają wędrowców na tyle lat. W pierwszy dzień lata wygasły kontrakt jest odnawiany i ponownie opłacany, jeśli wędrowiec pełni rolę w drużynie, zarządza lennem lub jest wojownikiem, a klan stać na niego; w przeciwnym razie wraca do domu. (Domyślnie: 1)" />
+		<string id="WIP_C1Ize46" text="Lordowie SI zatrudniają wędrowców na tyle lat. W pierwszy dzień lata wygasły kontrakt jest odnawiany i ponownie opłacany, jeśli wędrowiec pełni rolę w grupie, zarządza lennem lub jest wojownikiem, a klan stać na niego; w przeciwnym razie wraca do domu. (Domyślnie: 1)" />
 		<string id="WIP_gjY0DpG" text="Dni bez żołdu przed odejściem" />
-		<string id="WIP_L3nnElm" text="W pierwszy dzień każdej pory roku wędrowcy opuszczają drużynę AI, która w poprzedniej porze roku nie mogła wypłacić żołdu przez co najmniej tyle dni. Wędrowcy zarządzający lennem odchodzą, gdy przywódca klanu nie mógł im płacić przez tyle samo dni. (Domyślnie: 7)" />
+		<string id="WIP_L3nnElm" text="W pierwszy dzień każdej pory roku wędrowcy opuszczają grupę SI, która w poprzedniej porze roku nie mogła wypłacić żołdu przez co najmniej tyle dni. Wędrowcy zarządzający lennem odchodzą, gdy przywódca klanu nie mógł im płacić przez tyle samo dni. (Domyślnie: 7)" />
 		<string id="WIP_zIdFB8f" text="Lata służby" />
-		<string id="WIP_8zDItIZ" text="W pierwszy dzień lata każdy przywódca klanu AI może nadać szlachectwo jednemu ze swoich wędrowców. Wędrowiec musi spędzić w klanie co najmniej tyle lat. Wygrywa najlepszy dorobek: najwięcej wygranych bitew, potem najwięcej pokonanych wrogów, potem najdłuższa służba. (Domyślnie: 3)" />
+		<string id="WIP_8zDItIZ" text="W pierwszy dzień lata każdy przywódca klanu SI może nadać szlachectwo jednemu ze swoich wędrowców. Wędrowiec musi spędzić w klanie co najmniej tyle lat. Wygrywa najlepszy dorobek: najwięcej wygranych bitew, potem najwięcej pokonanych wrogów, potem najdłuższa służba. (Domyślnie: 3)" />
 		<string id="WIP_No9CuuL" text="Wygrane bitwy" />
 		<string id="WIP_0Fhcs7w" text="Bitwy, które wędrowiec musi wygrać, by otrzymać szlachectwo. Najazdy, kryjówki i walki z mniej niż 5 wrogami się nie liczą. Liczenie zaczyna się od instalacji moda. (Domyślnie: 20)" />
 		<string id="WIP_2qVpiNl" text="Pokonani wrogowie" />
 		<string id="WIP_oYqAG7n" text="Wrogowie, których wędrowiec musi zabić lub ogłuszyć, by otrzymać szlachectwo. (Domyślnie: 10)" />
-		<string id="WIP_GV3V6tZ" text="Rola w drużynie zmniejsza o połowę wymagania bitewne" />
-		<string id="WIP_4PFEBbv" text="Wędrowiec pełniący rolę w drużynie (chirurg, kwatermistrz, zwiadowca, inżynier...) potrzebuje tylko połowy wygranych bitew i pokonanych wrogów. (Domyślnie: wł.)" />
+		<string id="WIP_GV3V6tZ" text="Rola w grupie zmniejsza o połowę wymagania bitewne" />
+		<string id="WIP_4PFEBbv" text="Wędrowiec pełniący rolę w grupie (chirurg, kwatermistrz, zwiadowca, inżynier...) potrzebuje tylko połowy wygranych bitew i pokonanych wrogów. (Domyślnie: wł.)" />
 		<string id="WIP_Ok1BxZN" text="Zastąp limit szlachciców" />
-		<string id="WIP_02oyiSw" text="Brak awansów, dopóki klan ma tylu lub więcej żyjących lordów, wliczając dzieci. 0 = limit wielkości rodziny z gry: 4 + 4 × poziom klanu. (Domyślnie: 0)" />
+		<string id="WIP_02oyiSw" text="Brak awansów, dopóki klan ma tylu lub więcej żyjących lordów, wliczając dzieci. 0 = limit wielkości rodziny z gry: 4 + 4 × ranga klanu. (Domyślnie: 0)" />
 		<string id="WIP_MB0Fmbs" text="Pokazuj komunikaty o awansie" />
-		<string id="WIP_WPP1vWA" text="Wyświetla komunikat, gdy klan AI nada szlachectwo wędrowcowi. (Domyślnie: wł.)" />
+		<string id="WIP_WPP1vWA" text="Wyświetla komunikat, gdy klan SI nada szlachectwo wędrowcowi. (Domyślnie: wł.)" />
 		<string id="WIP_Yqd8n8o" text="Wędrowcy na miasto" />
 		<string id="WIP_p3Y5B3W" text="Wędrowcy czekający w karczmie każdego miasta. Nowa gra zapełnia każde miasto do tej liczby. Z opcją Ciągłość wędrowców każde królestwo otrzymuje jednego nowego wędrowca w pierwszy dzień każdej pory roku, w swojej stolicy lub w swoim najbliższym mieście poniżej tej liczby; bez niej każda karczma jest codziennie uzupełniana i przycinana. (Domyślnie: 6)" />
 		<string id="WIP_8wCZPjo" text="{WANDERER} odchodzi ze służby klanu {CLAN}." />
@@ -240,29 +240,29 @@
 		<string id="WIP_Hn2cV8e" text="{WANDERER} to {?FEMALE}wędrowniczka{?}wędrowiec{\?} z miasta {SETTLEMENT}." />
 		<string id="WIP_z5KpM1w" text="Służy klanowi {CLAN} pod rozkazami: {LORD}." />
 		<string id="WIP_r6YfN2d" text="Służy klanowi {CLAN}." />
-		<string id="WIP_b9XtQ3r" text="Dowodzi oddziałem {PARTY}." />
-		<string id="WIP_Dk6wJ0s" text="Jedzie z oddziałem {PARTY} jako {ROLES}." />
-		<string id="WIP_m4GyL7u" text="Jedzie z oddziałem {PARTY} jako {?FEMALE}wojowniczka{?}wojownik{\?}." />
+		<string id="WIP_b9XtQ3r" text="Dowodzi grupą {PARTY}." />
+		<string id="WIP_Dk6wJ0s" text="Jedzie z grupą {PARTY} jako {ROLES}." />
+		<string id="WIP_m4GyL7u" text="Jedzie z grupą {PARTY} jako {?FEMALE}wojowniczka{?}wojownik{\?}." />
 		<string id="WIP_T8vNe2k" text="Szuka pracy w mieście {SETTLEMENT}." />
 		<string id="WIP_c3PzR6y" text="{WANDERER} {?FEMALE}wstąpiła{?}wstąpił{\?} na służbę klanu {CLAN} pod rozkazami: {LORD}." />
 		<string id="WIP_q7RbT4x" text="Kronika bitewna" />
-		<string id="WIP_W1sFx5h" text="Oddział" />
+		<string id="WIP_W1sFx5h" text="Grupa" />
 		<string id="WIP_j6QaU9n" text="Rola" />
 		<string id="WIP_Y2dKo8v" text="Dowódca" />
 		<string id="WIP_f0LmS3t" text="Wojownik" />
 		<string id="WIP_aR4nV7c" text="Wszystkie role" />
 		<string id="WIP_oL8eH2m" text="Pozostałe role" />
 		<string id="WIP_h2Wn6Fc" text="Minimalna umiejętność bojowa szlachcianek" />
-		<string id="WIP_u7Kd3Xq" text="Szlachcianki klanów AI jeżdżą z drużyną jako wojowniczki dopiero od tej umiejętności bojowej; ogólne minimum dla wojowników nadal obowiązuje, gdy jest wyższe. Te, które pełnią rolę w drużynie, jeżdżą mimo to, a dowodzenie własną drużyną pozostaje bez zmian. (Domyślnie: 150)" />
-		<string id="WIP_g4Vr8Ts" text="Klany AI mianują odpowiednich namiestników" />
-		<string id="WIP_m9Pb2Ja" text="Klany AI wybierają namiestników, których atuty i umiejętności pomagają danemu miastu lub zamkowi, odwołują do pustego lenna osoby jeżdżące z drużyną bez roli i pozwalają namiestnikowi dowodzić drużyną tylko wtedy, gdy ktoś może go zastąpić. Wył. = wybiera gra. (Domyślnie: wł.)" />
+		<string id="WIP_u7Kd3Xq" text="Szlachcianki klanów SI jeżdżą z grupą jako wojowniczki dopiero od tej umiejętności bojowej; ogólne minimum dla wojowników nadal obowiązuje, gdy jest wyższe. Te, które pełnią rolę w grupie, jeżdżą mimo to, a dowodzenie własną grupą pozostaje bez zmian. (Domyślnie: 150)" />
+		<string id="WIP_g4Vr8Ts" text="Klany SI mianują odpowiednich namiestników" />
+		<string id="WIP_m9Pb2Ja" text="Klany SI wybierają namiestników, których talenty i umiejętności pomagają danemu miastu lub zamkowi, odwołują do pustego lenna osoby jeżdżące z grupą bez roli i pozwalają namiestnikowi dowodzić grupą tylko wtedy, gdy ktoś może go zastąpić. Wył. = wybiera gra. (Domyślnie: wł.)" />
 		<string id="WIP_d6Qy5Le" text="Wędrowcy mogą być namiestnikami" />
-		<string id="WIP_z3Hc7Ug" text="Klany AI mianują namiestnikami także zatrudnionych wędrowców i zatrudniają wędrowców do pustego lenna. Przywódca klanu płaci im dzienny żołd. Wymaga opcji Klany AI mianują odpowiednich namiestników. (Domyślnie: wł.)" />
-		<string id="WIP_k4Wn8Rt" text="Wędrowcy mogą dowodzić oddziałami" />
-		<string id="WIP_u7Fe3Lq" text="Gdy żaden lord klanu AI nie może objąć wolnego miejsca na oddział, dowodzi nim najlepszy zatrudniony wędrowiec. Nigdy nie zwołuje armii i oddaje oddział lordowi, który do niego dołączy. Wył. = brak nowych oddziałów dla wędrowców; ci, którzy już dowodzą, zachowują swoje. (Domyślnie: wł.)" />
-		<string id="WIP_e5Tb9Vn" text="{MOD}: nie udało się wyłączyć wyboru namiestników z Harvest And Production, więc oba mody mogą wybierać namiestników dla klanów AI. Zgłoś to na stronie moda." />
+		<string id="WIP_z3Hc7Ug" text="Klany SI mianują namiestnikami także zatrudnionych wędrowców i zatrudniają wędrowców do pustego lenna. Przywódca klanu płaci im dzienny żołd. Wymaga opcji Klany SI mianują odpowiednich namiestników. (Domyślnie: wł.)" />
+		<string id="WIP_k4Wn8Rt" text="Wędrowcy mogą dowodzić grupami" />
+		<string id="WIP_u7Fe3Lq" text="Gdy żaden lord klanu SI nie może objąć wolnego miejsca na grupę, dowodzi nią najlepszy zatrudniony wędrowiec. Nigdy nie zwołuje armii i oddaje grupę lordowi, który do niej dołączy. Wył. = brak nowych grup dla wędrowców; ci, którzy już dowodzą, zachowują swoje. (Domyślnie: wł.)" />
+		<string id="WIP_e5Tb9Vn" text="{MOD}: nie udało się wyłączyć wyboru namiestników z Harvest And Production, więc oba mody mogą wybierać namiestników dla klanów SI. Zgłoś to na stronie moda." />
 		<string id="WIP_r8Kd5Wm" text="Preferuj namiestników tej samej kultury" />
-		<string id="WIP_y2Nf6Cx" text="Wybierając namiestnika, klany AI wolą kogoś z kultury danego miasta lub zamku, ale tylko wtedy, gdy nadaje się też do tej funkcji. Wył. = kultura nie ma znaczenia. Wymaga opcji Klany AI mianują odpowiednich namiestników. (Domyślnie: wł.)" />
+		<string id="WIP_y2Nf6Cx" text="Wybierając namiestnika, klany SI wolą kogoś z kultury danego miasta lub zamku, ale tylko wtedy, gdy nadaje się też do tej funkcji. Wył. = kultura nie ma znaczenia. Wymaga opcji Klany SI mianują odpowiednich namiestników. (Domyślnie: wł.)" />
 		<string id="WIP_q7Lw3Hd" text="{WANDERER} odejdzie z twojego klanu, gdy tylko będzie to możliwe." />
 	</strings>
 </base>
